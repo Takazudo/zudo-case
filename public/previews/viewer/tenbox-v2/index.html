@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja" data-viewer-state="loading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>10BOX-v2 — 3Dビューアー</title>
+<script>(function(){var q=new URLSearchParams(location.search),c=document.documentElement.classList;if(q.get('embed')==='1')c.add('is-embedded');if(q.get('capture')==='1')c.add('is-capture');})();</script>
+<link rel="stylesheet" href="../shared/viewer-ui.css">
+<link rel="stylesheet" href="../shared/dimension-guide.css">
+<link rel="stylesheet" href="../shared/appearance.css">
+<link rel="stylesheet" href="../shared/case-viewer.css">
+</head>
+<body>
+<main class="viewer-page">
+<header class="standalone-header"><div><h1>10BOX-v2 / 3Dビューアー</h1><p>現行の10BOX-v2一式（本体・蓋・レール・スペーサー・スタンド）を、組み立て座標のまま表示します。</p></div></header>
+<section class="viewer-shell" aria-label="10BOX-v2 の立体ビューアー">
+<div class="viewer-stage" data-backdrop="cool-slate" data-backdrop-tone="light">
+<div class="viewer-canvas" id="stage"></div>
+<div class="viewer-heading"><div class="viewer-eyebrow"><b>10BOX</b><span>ZUDO CASE / CURRENT ASSEMBLY</span></div><h2>10BOX-v2</h2><p id="stage-description">3U・60HP　二枠構成・現行一式</p></div>
+<div class="viewer-status" id="stage-status" role="status">読み込み中</div>
+<div class="selection-label" id="selection-label" hidden></div>
+<div class="viewer-footer"><div class="interaction-hint">ドラッグで回転<br>ホイール・2本指で拡大縮小</div><div class="viewer-actions">
+<button type="button" class="icon-button" data-action="dimensions" aria-label="寸法線の表示を切り替える" title="寸法線" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 15 11-11 5 5L9 20Z M12 7l2 2m-5 1 2 2m-5 1 2 2"/></svg></button>
+<button type="button" class="icon-button" data-action="zoom-in" aria-label="拡大" title="拡大">＋</button>
+<button type="button" class="icon-button" data-action="zoom-out" aria-label="縮小" title="縮小">−</button>
+<button type="button" class="icon-button" data-action="reset" aria-label="視点をリセット" title="視点をリセット"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.7 7M4 4v6h6"/></svg></button>
+<button type="button" class="icon-button" data-action="fullscreen" aria-label="全画面で表示" title="全画面で表示"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+</div></div>
+<div class="loading" id="loading" role="status">現行モデルを読み込んでいます…</div>
+<div class="viewer-error" id="error" hidden role="alert"><p id="error-message"></p><button type="button" id="retry">もう一度読み込む</button></div>
+</div>
+<aside class="viewer-panel" aria-label="表示設定">
+<div class="control-intro"><p class="design-description">現行の10BOX-v2（10BOX-V2-FEEDBACK-R02）の一式です。スタンドを含め、部品は組み立て座標のまま配置しています。</p><div class="spec-badges"><span><b>3U</b></span><span><b>60</b>HP</span><span>部品 <b id="spec-parts">—</b></span></div><p class="dimension-line" id="spec-revision">—</p><p class="dimension-line" id="dimensions">外形を読み込んでいます…</p></div>
+<p class="dimension-help">右の定規ボタンで、組み立て時の外形寸法（mm）を表示します。値は現行モデルの形状データから求めた参考値です。</p>
+<section class="control-section appearance-controls" data-appearance-controls aria-label="色と背景"></section>
+<section class="control-section"><h3>見え方 <span class="section-en">VIEW</span></h3><div class="view-buttons five" role="group" aria-label="視点"><button type="button" data-view="iso" aria-pressed="true">斜め</button><button type="button" data-view="front" aria-pressed="false">正面</button><button type="button" data-view="side" aria-pressed="false">側面</button><button type="button" data-view="back" aria-pressed="false">背面</button><button type="button" data-view="top" aria-pressed="false">上面</button></div>
+<div class="range-block"><label for="explode">部品を離す <output id="explode-output" for="explode">0%</output></label><input id="explode" type="range" min="0" max="100" value="0" step="1"><div class="range-limits"><span>組み立て</span><span>分解</span></div></div></section>
+<section class="control-section"><h3>蓋とスタンド <span class="section-en">LID / STAND</span></h3><div class="state-buttons three" role="group" aria-label="蓋の状態"><button type="button" data-lid="closed" aria-pressed="true">閉じる</button><button type="button" data-lid="open" aria-pressed="false">外す</button><button type="button" data-lid="exploded" aria-pressed="false">分解</button></div><p class="palette-label">蓋を外す・分解は表示だけの動きです（蓋は90mm持ち上げ）。実物の着脱・嵌合は未確認です。</p><div class="display-grid" style="margin-top:12px"><label class="toggle-row">スタンドを表示<input type="checkbox" data-stand-toggle checked></label></div></section>
+<section class="control-section"><h3>表示する部品 <span class="section-en">PARTS</span></h3><div class="display-grid" id="category-controls"></div><button type="button" id="show-all" class="viewer-select" style="margin-top:13px">すべて表示</button></section>
+<section class="control-section" aria-live="polite"><h3>選択した部品 <span class="section-en">SELECTION</span></h3><div id="selection-details" class="selection-details"><p class="selection-empty">部品をクリックすると、名前・材料・IDを表示します。</p></div><button type="button" id="clear-selection" class="viewer-select" hidden style="margin-top:10px">選択を解除</button></section>
+<p class="viewer-note"><strong>製造承認はありません</strong>（production_approved: false）。画面表示は物理的な検証・承認ではありません。</p>
+<p class="viewer-note">背景・色・視点・表示/非表示・分解・蓋の移動・スタンドの表示は表示だけの設定で、形状データ・数量・ダウンロードデータは変わりません。</p>
+</aside>
+</section>
+</main>
+<script type="module" src="./viewer.js"></script>
+</body>
+</html>

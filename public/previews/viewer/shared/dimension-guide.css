@@ -1,0 +1,27 @@
+/* Shared 3D reference dimensions. Pixel spacing is a UI affordance; values are mm. */
+.dimension-guide{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.dimension-guide[hidden],.dimension-guide-svg[hidden]{display:none}
+.dimension-guide-svg{display:block;width:100%;height:100%;overflow:visible}
+.dimension-leaders{fill:none;stroke:#e4e0d8;stroke-width:1;stroke-dasharray:3 3;opacity:.58}
+.dimension-line-svg{fill:none;stroke:#f1ece4;stroke-width:1.1}
+.dimension-label-bg{fill:#17191cec;stroke:#686864;stroke-width:.6}
+.dimension-label-text{fill:#f0ece3;font:10px ui-sans-serif,system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.015em}
+.dimension-readout{position:absolute;left:24px;right:76px;bottom:20px;width:max-content;max-width:calc(100% - 100px);padding:8px 10px;background:#17191ce8;border-left:2px solid #9c9b92;font-size:10px;line-height:1.7;color:#d4d0c8}
+.dimension-reference-title{font-size:9px;color:#aaa9a3;letter-spacing:.035em}
+.dimension-reference-values{font-variant-numeric:tabular-nums;color:#ede9e0}
+.dimension-reference-note{font-size:9px;line-height:1.6;color:#9c9d98;max-width:38em}
+.has-dimensions .interaction-hint{visibility:hidden}
+.has-dimensions .selection-label{bottom:140px;max-width:calc(100% - 100px)}
+.viewer-stage .viewer-footer{inset:0;display:block;pointer-events:none;z-index:3}
+.viewer-stage .interaction-hint{position:absolute;left:25px;bottom:20px}
+.viewer-stage .viewer-actions{position:absolute;right:20px;top:50%;bottom:auto;transform:translateY(-50%);display:flex;flex-direction:column;gap:5px;pointer-events:auto}
+.viewer-stage .viewer-actions .icon-button{width:44px;min-height:44px;border-radius:4px;background:#202225e8}
+.viewer-stage .viewer-actions .icon-button[aria-pressed=true]{color:#f1ede4;background:#434442;border-color:#afaca3}
+.viewer-stage .viewer-actions .icon-button svg{width:18px;height:18px}
+.dimension-help{font-size:10px;line-height:1.8;color:#a8aaa4;margin-top:10px!important}
+@media(max-width:760px){
+  .viewer-stage .viewer-actions{right:15px;gap:5px}
+  .viewer-stage .interaction-hint{left:18px;bottom:16px}
+  .dimension-readout{left:18px;bottom:16px;right:68px;max-width:calc(100% - 86px);font-size:10px;padding:7px 8px}
+  .dimension-reference-title,.dimension-reference-note{font-size:9px}
+}
