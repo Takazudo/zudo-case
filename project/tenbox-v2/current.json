@@ -1,32 +1,919 @@
 {
-  "schema_version": 1,
-  "family": "tenbox-v2",
-  "current_revision": "R8-LID-LEDGE-01",
-  "status": "current",
-  "development_stage": "ongoing_prototype",
-  "selected_on": "2026-11-24",
-  "selection_basis": "explicit_user_instruction",
-  "issue": "https://github.com/Takazudo/zudo-case/issues/149",
-  "production_approved": false,
-  "source": "engineering/tenbox-v2/r8-lid-ledge-01/",
-  "docs": "src/content/docs/tenbox-v2/",
-  "artifact_registry": "project/tenbox-v2/r8-lid-ledge-01.json",
-  "preserved_baseline_registry": "project/tenbox-v2/manifest.json",
-  "preview": "/previews/tenbox-v2-r8-lid-ledge-01.html",
-  "downloads": {
-    "print": "/downloads/candidate/tenbox-v2-r8-lid-ledge-01-print.zip",
-    "review": "/downloads/candidate/tenbox-v2-r8-lid-ledge-01-review.zip",
-    "source": "/downloads/candidate/tenbox-v2-r8-lid-ledge-01-source.zip"
+ "schema": "zudo-case-current-family-1",
+ "family": "tenbox-v2",
+ "display_name": "10BOX-v2",
+ "current_revision": "10BOX-V2-FEEDBACK-R02",
+ "status": "current",
+ "development_stage": "ongoing_prototype",
+ "selected_on": "2026-11-29",
+ "selection_basis": "explicit_user_instruction",
+ "issue": "https://github.com/Takazudo/zudo-case/issues/152",
+ "production_approved": false,
+ "publication_policy": "latest-only: superseded R5-R8 / R8-LID-LEDGE-01 reader pages, previews and downloads are no longer published",
+ "resource_bundle": {
+  "name": "zudo-case-current-agent-resources-20261129-r01.zip",
+  "bytes": 13722142,
+  "sha256": "13f5d9693e138850fa55d93d8a3dbbdcb506cc393418133a3e0d5558a54eeb29",
+  "index": "project/current-resources/resource-index-20261129-r01.json"
+ },
+ "selected_package": {
+  "path": "engineering/tenbox-v2/current/package/10box-v2-feedback-r02.zip",
+  "sha256": "51ae0cc7614e609bd3f829bb94da8ba5e1484ce8bdd673798b2c43db39aabbae",
+  "bytes": 10135214,
+  "recorded_checks": {
+   "total": 312,
+   "passed": 312
   },
-  "notes": [
-    "R8-LID-LEDGE-01 is the current working revision, explicitly selected after the user approved the connected front/back lid retaining ledges. Ongoing prototyping describes the whole 10BOX-v2 project.",
-    "Only the two central ledge gaps in each front/back lid panel change from R8. The two outer bracket windows, mounting holes, locating tongue, bounds and all other case parts are retained. The common front/back part is printed twice.",
-    "The complete print set contains 15 projects, 22 stored objects, 23 physical parts and 16 plate runs. Two lid projects receive the approved geometry; the other 13 are byte-identical to R8. Saved H2D settings and placements are preserved.",
-    "R5-R8 sources, archives and generation receipts remain immutable dependencies and historical evidence. manifest.json retains its original R5 input/hash contract; generation-time pending labels do not override the current selection.",
-    "Current selection is not physical validation or production approval. Native Studio load/slice and physical print/fit/load remain unperformed. Artifact hashes and verification are recorded in artifact_registry."
-  ],
-  "lid_downloads": {
-    "stl": "/downloads/candidate/10box-v2-lid-frontback-connected-r01.stl",
-    "project": "/downloads/candidate/10box-v2-lid-frontback-connected-r01.3mf"
+  "toolchain": {
+   "python": "3.12.14",
+   "cadquery": "2.7.0",
+   "numpy": "2.3.5",
+   "scipy": "1.17.0",
+   "trimesh": "4.11.1"
+  },
+  "base_revision": "R8-LID-LEDGE-01"
+ },
+ "not_selected": [
+  "10BOX-V2-BOTTOM-TABS-R01"
+ ],
+ "retained_inputs": {
+  "lid-top": {
+   "path": "engineering/tenbox-v2/current/retained/r8-lid-ledge-01-review/lid-top-single.stl",
+   "sha256": "ffe4c56801641144d61cc791c6d919d73edc18b97f604be460d67087b05c0d37",
+   "original": {
+    "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+    "path": "public/downloads/candidate/tenbox-v2-r8-lid-ledge-01-review.zip#stl-review/lid-top-single.stl",
+    "archive_sha256": "6db7381ce902eb2c099b52b06550060e48614ac084912875ffcd4ea759edd1e6"
+   }
+  },
+  "spacer": {
+   "path": "engineering/tenbox-v2/current/retained/r8-lid-ledge-01-review/spacer-8mm-reference.stl",
+   "sha256": "5cb1f72b90fe9382648b3393e17e5c9dddc0354c1917fd8a89d2738a7fba72aa",
+   "original": {
+    "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+    "path": "public/downloads/candidate/tenbox-v2-r8-lid-ledge-01-review.zip#stl-review/spacer-8mm-reference.stl",
+    "archive_sha256": "6db7381ce902eb2c099b52b06550060e48614ac084912875ffcd4ea759edd1e6"
+   }
+  },
+  "spacer-step": {
+   "path": "engineering/tenbox-v2/current/retained/r8-lid-ledge-01-review/spacer-8mm-reference.step",
+   "sha256": "9d174f857cb865e489a151ec34da0f4422f3d33fbe7797ce79139f1c5edaea29",
+   "original": {
+    "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+    "path": "public/downloads/candidate/tenbox-v2-r8-lid-ledge-01-review.zip#step/spacer-8mm-reference.step",
+    "archive_sha256": "6db7381ce902eb2c099b52b06550060e48614ac084912875ffcd4ea759edd1e6"
+   }
+  },
+  "stand": {
+   "path": "engineering/tenbox-v2/current/retained/original-stl/10box-leg-base.stl",
+   "sha256": "6080f1acb413f9a0fc04b0cd79b28a036b70d01f9729e43b8c9cf10b337d04c1",
+   "original": {
+    "path": "engineering/tenbox-v2/r5/source/10box-v2-r5/source-preserved/10box-leg-base.stl",
+    "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d"
+   }
+  },
+  "stand-connector": {
+   "path": "engineering/tenbox-v2/current/retained/original-stl/10box-leg-connector.stl",
+   "sha256": "61929fedcde650b06c57c13502cf880e9997dcc3d28abc72cfa467df6b080016",
+   "original": {
+    "path": "engineering/tenbox-v2/r5/source/10box-v2-r5/source-preserved/10box-leg-connector.stl",
+    "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d"
+   }
   }
+ },
+ "assembly": {
+  "records": 202,
+  "meshes": 202,
+  "schema": "tenbox-feedback-assembly-1",
+  "bounds_mm": [
+   -177.5,
+   -154.0,
+   -41.821,
+   177.5,
+   154.0,
+   135.4
+  ],
+  "closed_case_bounds_mm": [
+   -168.7,
+   -154.0,
+   -3.5,
+   168.7,
+   154.0,
+   133.0
+  ],
+  "coordinates": "X width / Y front-to-back / Z up; mesh positions are placed assembly coordinates in mm",
+  "brackets": {
+   "body": 8,
+   "lid": 8
+  },
+  "removed_brackets": [
+   "bracket-back-3",
+   "bracket-back-4",
+   "bracket-back-5",
+   "bracket-back-6",
+   "bracket-back-7",
+   "bracket-front-3",
+   "bracket-front-4",
+   "bracket-front-5",
+   "bracket-front-6",
+   "bracket-front-7"
+  ],
+  "roof_underside_z_mm": 128,
+  "roof_top_z_mm": 133,
+  "lid_clearance": {
+   "roof_underside_z_mm": 128,
+   "rail_plane_z_mm": 88.131103,
+   "available_height_mm": 39.868897000000004,
+   "assumed_panel_and_knob_height_mm": 27,
+   "nominal_clearance_mm": 12.868897000000004,
+   "shortfall_mm": 0,
+   "assumed_envelope_fits": true,
+   "lid_geometry_changed": true,
+   "status": "Nominal CAD clearance after 20 mm lid extension; physical fit untested.",
+   "roof_geometry_changed": false,
+   "roof_placement_changed": true
+  },
+  "floor_protective_pads_added": 8,
+  "floor_bolts": "M5×12 ×8 (was M5×10)"
+ },
+ "preview": {
+  "path": "/previews/viewer/tenbox-v2/",
+  "model": "/previews/viewer/models/tenbox-v2.json",
+  "model_sha256": "719f99c9ad61dbf2ecdac9b738f9d29e6fa33b3b957087b53474536c7d345c5b",
+  "model_bytes": 7763497
+ },
+ "downloads": {
+  "full_set": {
+   "path": "/downloads/current/10box-v2-feedback-r02-full-set.zip",
+   "role": "現行の完全な印刷・CADセット（全印刷部品のSTL、組立座標STEP、数量表、R02検証記録）",
+   "sha256": "37b3dee21ff6484138e53b41312a98866b53f61bf56db10995eef79c51deb742",
+   "bytes": 1484092,
+   "members": 28
+  },
+  "replacement_panels": {
+   "path": "/downloads/current/10box-v2-feedback-r02.zip",
+   "sha256": "51ae0cc7614e609bd3f829bb94da8ba5e1484ce8bdd673798b2c43db39aabbae",
+   "bytes": 10135214,
+   "role": "補助: 変更した7形状・10枚だけの保存パッケージ（生成コード付き）。完全なセットではない。"
+  }
+ },
+ "print_catalogue": [
+  {
+   "id": "body-front",
+   "name": "本体・前パネル",
+   "print_quantity": 1,
+   "optional": false,
+   "role": "printed panel",
+   "revision": "10BOX-V2-FEEDBACK-R02",
+   "changed_in_current": true,
+   "stl": {
+    "member": "stl/10box-v2-body-front-r02.stl",
+    "sha256": "dc5583b33435b840f6d2da463c57b422b283c793daf6a67fd937c2461cec42da",
+    "bytes": 10284,
+    "source": "engineering/tenbox-v2/current/package/10box-v2-feedback-r02.zip#stl/10box-v2-body-front-r02.stl",
+    "print_pose": "広い外側面を下、Z=0、45°（底板は−45°）配置済み。追加で回転させない。",
+    "triangles": 204,
+    "min_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "max_mm": [
+     253.2149,
+     253.2149,
+     8.0
+    ],
+    "size_mm": [
+     253.215,
+     253.215,
+     8.0
+    ]
+   },
+   "assembly_part_ids": [
+    "body-front"
+   ],
+   "assembly_boxes_mm": {
+    "body-front": [
+     -168.4,
+     -150.0,
+     36.3,
+     168.4,
+     -142.0,
+     72.0
+    ]
+   }
+  },
+  {
+   "id": "body-back",
+   "name": "本体・後パネル",
+   "print_quantity": 1,
+   "optional": false,
+   "role": "printed panel",
+   "revision": "10BOX-V2-FEEDBACK-R02",
+   "changed_in_current": true,
+   "stl": {
+    "member": "stl/10box-v2-body-back-r02.stl",
+    "sha256": "f1db0800fd279d0426b37f69b64b6c821c9f8758da4c32a7d1610b9b2c4950e6",
+    "bytes": 456084,
+    "source": "engineering/tenbox-v2/current/package/10box-v2-feedback-r02.zip#stl/10box-v2-body-back-r02.stl",
+    "print_pose": "広い外側面を下、Z=0、45°（底板は−45°）配置済み。追加で回転させない。",
+    "triangles": 9120,
+    "min_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "max_mm": [
+     278.6708,
+     278.6708,
+     8.0
+    ],
+    "size_mm": [
+     278.671,
+     278.671,
+     8.0
+    ]
+   },
+   "assembly_part_ids": [
+    "body-back"
+   ],
+   "assembly_boxes_mm": {
+    "body-back": [
+     -168.4,
+     142.0,
+     0.3,
+     168.4,
+     150.0,
+     72.0
+    ]
+   }
+  },
+  {
+   "id": "body-left",
+   "name": "本体・左側板",
+   "print_quantity": 1,
+   "optional": false,
+   "role": "printed panel",
+   "revision": "10BOX-V2-FEEDBACK-R02",
+   "changed_in_current": true,
+   "stl": {
+    "member": "stl/10box-v2-body-left-r02.stl",
+    "sha256": "92f139c6f3c2d69945880965d52123eeb4f214e92aea84088cd95e1ac571ab46",
+    "bytes": 552884,
+    "source": "engineering/tenbox-v2/current/package/10box-v2-feedback-r02.zip#stl/10box-v2-body-left-r02.stl",
+    "print_pose": "広い外側面を下、Z=0、45°（底板は−45°）配置済み。追加で回転させない。",
+    "triangles": 11056,
+    "min_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "max_mm": [
+     240.0644,
+     265.5202,
+     8.0
+    ],
+    "size_mm": [
+     240.064,
+     265.52,
+     8.0
+    ]
+   },
+   "assembly_part_ids": [
+    "body-left"
+   ],
+   "assembly_boxes_mm": {
+    "body-left": [
+     -168.7,
+     -154.0,
+     -3.5,
+     -160.7,
+     154.0,
+     72.00226
+    ]
+   }
+  },
+  {
+   "id": "body-right",
+   "name": "本体・右側板",
+   "print_quantity": 1,
+   "optional": false,
+   "role": "printed panel",
+   "revision": "10BOX-V2-FEEDBACK-R02",
+   "changed_in_current": true,
+   "stl": {
+    "member": "stl/10box-v2-body-right-r02.stl",
+    "sha256": "b7fe8fa4df5c6216140e607ad350edc8d17f330aa1deb9f5d8f3558af0b24bc7",
+    "bytes": 552884,
+    "source": "engineering/tenbox-v2/current/package/10box-v2-feedback-r02.zip#stl/10box-v2-body-right-r02.stl",
+    "print_pose": "広い外側面を下、Z=0、45°（底板は−45°）配置済み。追加で回転させない。",
+    "triangles": 11056,
+    "min_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "max_mm": [
+     265.5186,
+     240.0628,
+     8.0
+    ],
+    "size_mm": [
+     265.519,
+     240.063,
+     8.0
+    ]
+   },
+   "assembly_part_ids": [
+    "body-right"
+   ],
+   "assembly_boxes_mm": {
+    "body-right": [
+     160.7,
+     -154.0,
+     -3.5,
+     168.7,
+     154.0,
+     72.0
+    ]
+   }
+  },
+  {
+   "id": "floor-common",
+   "name": "共通底板（前後共通）",
+   "print_quantity": 2,
+   "optional": false,
+   "role": "printed panel",
+   "revision": "10BOX-V2-FEEDBACK-R02",
+   "changed_in_current": true,
+   "stl": {
+    "member": "stl/10box-v2-floor-common-r02.stl",
+    "sha256": "8df2c6caad72cade42d290be41e817ad75e8521245c8f2bd50e437fe48dad6da",
+    "bytes": 82884,
+    "source": "engineering/tenbox-v2/current/package/10box-v2-feedback-r02.zip#stl/10box-v2-floor-common-r02.stl",
+    "print_pose": "広い外側面を下、Z=0、45°（底板は−45°）配置済み。追加で回転させない。",
+    "triangles": 1656,
+    "min_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "max_mm": [
+     316.8505,
+     311.1937,
+     5.0
+    ],
+    "size_mm": [
+     316.851,
+     311.194,
+     5.0
+    ]
+   },
+   "assembly_part_ids": [
+    "body-bottom-front",
+    "body-bottom-back"
+   ],
+   "assembly_boxes_mm": {
+    "body-bottom-front": [
+     -168.4,
+     -154.0,
+     36.0,
+     168.4,
+     0.0,
+     41.0
+    ],
+    "body-bottom-back": [
+     -168.4,
+     -0.0,
+     0.0,
+     168.4,
+     154.0,
+     5.0
+    ]
+   }
+  },
+  {
+   "id": "lid-front-back",
+   "name": "蓋の前後縁（共通）",
+   "print_quantity": 2,
+   "optional": false,
+   "role": "printed panel",
+   "revision": "10BOX-V2-FEEDBACK-R02",
+   "changed_in_current": true,
+   "stl": {
+    "member": "stl/10box-v2-lid-frontback-r02.stl",
+    "sha256": "b70691bdd94a411f51caa39a321d88b24d98ea83a524a68c6a355451004720b9",
+    "bytes": 19684,
+    "source": "engineering/tenbox-v2/current/package/10box-v2-feedback-r02.zip#stl/10box-v2-lid-frontback-r02.stl",
+    "print_pose": "広い外側面を下、Z=0、45°（底板は−45°）配置済み。追加で回転させない。",
+    "triangles": 392,
+    "min_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "max_mm": [
+     279.9435,
+     279.9435,
+     10.0
+    ],
+    "size_mm": [
+     279.943,
+     279.943,
+     10.0
+    ]
+   },
+   "assembly_part_ids": [
+    "lid-front",
+    "lid-back"
+   ],
+   "assembly_boxes_mm": {
+    "lid-front": [
+     -163.7,
+     -150.0,
+     64.5,
+     163.70796,
+     -140.0,
+     132.99986
+    ],
+    "lid-back": [
+     -163.70796,
+     140.0,
+     64.5,
+     163.7,
+     150.0,
+     132.99986
+    ]
+   }
+  },
+  {
+   "id": "lid-sides",
+   "name": "蓋の左右縁（共通）",
+   "print_quantity": 2,
+   "optional": false,
+   "role": "printed panel",
+   "revision": "10BOX-V2-FEEDBACK-R02",
+   "changed_in_current": true,
+   "stl": {
+    "member": "stl/10box-v2-lid-sides-r02.stl",
+    "sha256": "0dd5f06c94178b173b75c4885e2cf38fa81f50a5e35f91ce6255c2fb6377ff27",
+    "bytes": 13684,
+    "source": "engineering/tenbox-v2/current/package/10box-v2-feedback-r02.zip#stl/10box-v2-lid-sides-r02.stl",
+    "print_pose": "広い外側面を下、Z=0、45°（底板は−45°）配置済み。追加で回転させない。",
+    "triangles": 272,
+    "min_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "max_mm": [
+     255.2654,
+     255.2654,
+     13.0
+    ],
+    "size_mm": [
+     255.265,
+     255.265,
+     13.0
+    ]
+   },
+   "assembly_part_ids": [
+    "lid-left",
+    "lid-right"
+   ],
+   "assembly_boxes_mm": {
+    "lid-left": [
+     -168.7,
+     -150.0,
+     72.00019,
+     -155.7,
+     150.0,
+     133.0
+    ],
+    "lid-right": [
+     155.7,
+     -150.0,
+     72.00019,
+     168.7,
+     150.0,
+     133.0
+    ]
+   }
+  },
+  {
+   "id": "lid-top",
+   "name": "蓋の天板（317×290×5 mm、形状は変更なし）",
+   "print_quantity": 1,
+   "optional": false,
+   "role": "printed part (unchanged geometry)",
+   "revision": "R8-LID-LEDGE-01 (retained; assembly position +20 mm)",
+   "changed_in_current": false,
+   "stl": {
+    "member": "stl/10box-v2-lid-top-single.stl",
+    "sha256": "e6f98ac9c917db342bc578b9fc0dccaf5ef2dc33681cf6913f61350d4db2c022",
+    "bytes": 43884,
+    "source": "engineering/tenbox-v2/current/retained/r8-lid-ledge-01-review/lid-top-single.stl",
+    "original": {
+     "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+     "path": "public/downloads/candidate/tenbox-v2-r8-lid-ledge-01-review.zip#stl-review/lid-top-single.stl",
+     "archive_sha256": "6db7381ce902eb2c099b52b06550060e48614ac084912875ffcd4ea759edd1e6"
+    },
+    "print_pose": "広い面を下、Z=0。",
+    "triangles": 876,
+    "min_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "max_mm": [
+     317.0,
+     290.0,
+     5.0
+    ],
+    "size_mm": [
+     317.0,
+     290.0,
+     5.0
+    ]
+   },
+   "assembly_part_ids": [
+    "lid-top-single"
+   ],
+   "assembly_boxes_mm": {
+    "lid-top-single": [
+     -158.5,
+     -145.0,
+     128.0,
+     158.5,
+     145.0,
+     133.0
+    ]
+   },
+   "note": "R8の組立座標のSTLを(+158.5, +145, −108) mm平行移動してZ=0へ置いた印刷姿勢。形状は同一。"
+  },
+  {
+   "id": "stand",
+   "name": "スタンドの脚（左右共通）",
+   "print_quantity": 2,
+   "optional": false,
+   "role": "printed part (unchanged geometry)",
+   "revision": "original supplied STL (retained)",
+   "changed_in_current": false,
+   "stl": {
+    "member": "stl/10box-leg-base.stl",
+    "sha256": "6080f1acb413f9a0fc04b0cd79b28a036b70d01f9729e43b8c9cf10b337d04c1",
+    "bytes": 2884,
+    "source": "engineering/tenbox-v2/current/retained/original-stl/10box-leg-base.stl",
+    "original": {
+     "path": "engineering/tenbox-v2/r5/source/10box-v2-r5/source-preserved/10box-leg-base.stl",
+     "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d"
+    },
+    "print_pose": "広い面を下、Z=0。",
+    "triangles": 56,
+    "min_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "max_mm": [
+     301.867,
+     77.8215,
+     30.0
+    ],
+    "size_mm": [
+     301.867,
+     77.821,
+     30.0
+    ]
+   },
+   "assembly_part_ids": [
+    "stand-left",
+    "stand-right"
+   ],
+   "assembly_boxes_mm": {
+    "stand-left": [
+     -103.25418,
+     -151.868,
+     -41.821,
+     -73.254178,
+     149.999035,
+     36.000472
+    ],
+    "stand-right": [
+     73.254176,
+     -151.868,
+     -41.821,
+     103.254178,
+     149.999035,
+     36.000472
+    ]
+   }
+  },
+  {
+   "id": "stand-connector",
+   "name": "スタンドの連結パネル（前後共通）",
+   "print_quantity": 2,
+   "optional": false,
+   "role": "printed part (unchanged geometry)",
+   "revision": "original supplied STL (retained)",
+   "changed_in_current": false,
+   "stl": {
+    "member": "stl/10box-leg-connector.stl",
+    "sha256": "61929fedcde650b06c57c13502cf880e9997dcc3d28abc72cfa467df6b080016",
+    "bytes": 2284,
+    "source": "engineering/tenbox-v2/current/retained/original-stl/10box-leg-connector.stl",
+    "original": {
+     "path": "engineering/tenbox-v2/r5/source/10box-v2-r5/source-preserved/10box-leg-connector.stl",
+     "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d"
+    },
+    "print_pose": "広い面を下、Z=0。",
+    "triangles": 44,
+    "min_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "max_mm": [
+     266.4904,
+     60.0,
+     5.0
+    ],
+    "size_mm": [
+     266.49,
+     60.0,
+     5.0
+    ]
+   },
+   "assembly_part_ids": [
+    "stand-connector-front",
+    "stand-connector-back"
+   ],
+   "assembly_boxes_mm": {
+    "stand-connector-front": [
+     -133.245178,
+     -60.0,
+     21.012,
+     133.245178,
+     0.0,
+     26.012
+    ],
+    "stand-connector-back": [
+     -133.245178,
+     86.345,
+     -15.006,
+     133.245178,
+     146.345,
+     -10.006
+    ]
+   }
+  },
+  {
+   "id": "spacer-8mm",
+   "name": "8 mmスペーサー OD10/ID5.5",
+   "print_quantity": 8,
+   "optional": false,
+   "role": "printed part (unchanged geometry)",
+   "revision": "R8-LID-LEDGE-01 (retained)",
+   "changed_in_current": false,
+   "stl": {
+    "member": "stl/spacer-8mm.stl",
+    "sha256": "5cb1f72b90fe9382648b3393e17e5c9dddc0354c1917fd8a89d2738a7fba72aa",
+    "bytes": 25284,
+    "source": "engineering/tenbox-v2/current/retained/r8-lid-ledge-01-review/spacer-8mm-reference.stl",
+    "original": {
+     "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+     "path": "public/downloads/candidate/tenbox-v2-r8-lid-ledge-01-review.zip#stl-review/spacer-8mm-reference.stl",
+     "archive_sha256": "6db7381ce902eb2c099b52b06550060e48614ac084912875ffcd4ea759edd1e6"
+    },
+    "print_pose": "広い面を下、Z=0。",
+    "triangles": 504,
+    "min_mm": [
+     -4.9938,
+     -4.9984,
+     0.0
+    ],
+    "max_mm": [
+     5.0,
+     4.9984,
+     8.0
+    ],
+    "size_mm": [
+     9.994,
+     9.997,
+     8.0
+    ]
+   },
+   "assembly_part_ids": [
+    "spacer-left-1",
+    "spacer-left-2",
+    "spacer-left-3",
+    "spacer-left-4",
+    "spacer-right-1",
+    "spacer-right-2",
+    "spacer-right-3",
+    "spacer-right-4"
+   ],
+   "assembly_boxes_mm": {
+    "spacer-left-1": [
+     -163.7,
+     -116.328277,
+     61.820529,
+     -155.7,
+     -106.328277,
+     71.82053
+    ],
+    "spacer-left-2": [
+     -163.7,
+     -25.187744,
+     61.820529,
+     -155.7,
+     -15.187744,
+     71.82053
+    ],
+    "spacer-left-3": [
+     -163.7,
+     15.184265,
+     61.820529,
+     -155.7,
+     25.184265,
+     71.82053
+    ],
+    "spacer-left-4": [
+     -163.7,
+     106.324798,
+     61.820529,
+     -155.7,
+     116.324798,
+     71.82053
+    ],
+    "spacer-right-1": [
+     155.7,
+     -116.328277,
+     61.820529,
+     163.7,
+     -106.328277,
+     71.82053
+    ],
+    "spacer-right-2": [
+     155.7,
+     -25.187744,
+     61.820529,
+     163.7,
+     -15.187744,
+     71.82053
+    ],
+    "spacer-right-3": [
+     155.7,
+     15.184265,
+     61.820529,
+     163.7,
+     25.184265,
+     71.82053
+    ],
+    "spacer-right-4": [
+     155.7,
+     106.324798,
+     61.820529,
+     163.7,
+     116.324798,
+     71.82053
+    ]
+   }
+  }
+ ],
+ "hardware_and_retained_parts": [
+  {
+   "category": "brackets",
+   "group": "body",
+   "name": "Stock L bracket / body-bottom-back",
+   "quantity": 4
+  },
+  {
+   "category": "brackets",
+   "group": "body",
+   "name": "Stock L bracket / body-bottom-front",
+   "quantity": 4
+  },
+  {
+   "category": "brackets",
+   "group": "lid",
+   "name": "Stock L bracket / lid",
+   "quantity": 8
+  },
+  {
+   "category": "hardware",
+   "group": "body",
+   "name": "Inside M5 nut / AF8 h2.7",
+   "quantity": 16
+  },
+  {
+   "category": "hardware",
+   "group": "body",
+   "name": "Outside M5×12 head / inside thread",
+   "quantity": 16
+  },
+  {
+   "category": "hardware",
+   "group": "lid",
+   "name": "Inside M5 nut / AF8 h2.7",
+   "quantity": 8
+  },
+  {
+   "category": "hardware",
+   "group": "lid",
+   "name": "Inside M5 nut / AF8 h4",
+   "quantity": 8
+  },
+  {
+   "category": "hardware",
+   "group": "lid",
+   "name": "Outside M5×12 head / inside thread",
+   "quantity": 8
+  },
+  {
+   "category": "hardware",
+   "group": "lid",
+   "name": "Outside M5×14 head / inside thread",
+   "quantity": 8
+  },
+  {
+   "category": "railHardware",
+   "group": "rails",
+   "name": "Outer rail M5 nut AF8 h5 reference",
+   "quantity": 8
+  },
+  {
+   "category": "railHardware",
+   "group": "rails",
+   "name": "Outer rail washer OD10 ID5 t1",
+   "quantity": 8
+  },
+  {
+   "category": "railHardware",
+   "group": "rails",
+   "name": "Rail M5×25 reference / head below padder",
+   "quantity": 8
+  },
+  {
+   "category": "railPCB",
+   "group": "rails",
+   "name": "3Uフレーム（元形状）",
+   "quantity": 4
+  },
+  {
+   "category": "railPads",
+   "group": "rails",
+   "name": "3Uパダー（元形状）",
+   "quantity": 4
+  },
+  {
+   "category": "rails",
+   "group": "rails",
+   "name": "60HPレール（中央ダブル1本＋前後シングル2本、元形状）",
+   "quantity": 3
+  },
+  {
+   "category": "washers",
+   "group": "body",
+   "name": "Outside washer / OD15 ID5 t1",
+   "quantity": 16
+  },
+  {
+   "category": "washers",
+   "group": "body",
+   "name": "Protective floor washer between plastic and bracket / t1",
+   "quantity": 8
+  },
+  {
+   "category": "washers",
+   "group": "body",
+   "name": "Protective wall washer between plastic and bracket / t1",
+   "quantity": 8
+  },
+  {
+   "category": "washers",
+   "group": "lid",
+   "name": "Outside washer / OD15 ID5 t1",
+   "quantity": 16
+  },
+  {
+   "category": "washers",
+   "group": "lid",
+   "name": "Protective lid wall washer / t1",
+   "quantity": 8
+  },
+  {
+   "category": "washers",
+   "group": "lid",
+   "name": "Protective roof washer / t1",
+   "quantity": 8
+  }
+ ],
+ "not_provided": [
+  "3MF/H2D projects (old projects contain obsolete meshes and are not current)"
+ ],
+ "verification_limits": [
+  "CAD・メッシュのソフトウェア検査のみ。Bambu Studioでの読込・スライス、実際の印刷、現物の嵌合・締結・強度・運搬は未実施。",
+  "production_approved は false。現行の指定は製造承認ではない。"
+ ]
 }

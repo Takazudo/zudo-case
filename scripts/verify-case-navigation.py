@@ -65,15 +65,15 @@ def branch_row(scope, slug):
 
 
 def exercise_printed(page, width):
-    # Printed shows only the current P6 tree; P4/P3 live under the top-level Archive.
+    # zudo-block-v2-7U40HP is latest-only: the current tree and no revision or archive rows.
     visit(page, "/docs/printed-5mm/")
     nav = sidebar(page, width)
-    expected_top = ["printed-5mm/p6-design"]
+    expected_top = ["printed-5mm/design"]
     for slug in expected_top:
         expect(doc_link(nav, slug)).to_have_count(1)
     check(f"{width} printed linked root", doc_link(nav, "printed-5mm").count() == 1)
     check(f"{width} initial Broaden absent at section ceiling", nav.locator("[data-sidebar-broaden]").count() == 0)
-    for old in ["printed-5mm/p4-design", "printed-5mm/design", "printed-5mm/history"]:
+    for old in ["printed-5mm/p4-design", "printed-5mm/p5-design", "printed-5mm/p6-design", "printed-5mm/history"]:
         check(f"{width} printed sidebar omits superseded {old}", doc_link(nav, old).count() == 0)
     actual = nav_hrefs(nav)
     expected = [route_for(row["canonical"]).rstrip("/") for row in ROUTES["entries"] if row["owner"] == "printed-5mm"]
@@ -81,11 +81,11 @@ def exercise_printed(page, width):
     check(f"{width} printed sidebar has no archive link", not any(href.startswith("/docs/archive") for href in actual))
     page.screenshot(path=str(OUT / f"printed-current-{width}.png"), full_page=True)
 
-    focus = branch_row(nav, "printed-5mm/p6-design").locator("[data-sidebar-focus]")
+    focus = branch_row(nav, "printed-5mm/design").locator("[data-sidebar-focus]")
     focus.focus()
     page.keyboard.press("Enter")
     expect(nav.locator("[data-sidebar-broaden]")).to_be_visible()
-    checks.append(f"{width} keyboard focus narrows to P6")
+    checks.append(f"{width} keyboard focus narrows to the current design")
     nav.locator("[data-sidebar-broaden]").click()
     expect(nav.locator("[data-sidebar-broaden]")).to_have_count(0)
     check(f"{width} Broaden returns to printed root and stops", doc_link(nav, "printed-5mm").count() == 1)
@@ -139,23 +139,67 @@ def exercise_sections(page, width):
 
 
 
+FAMILIES = {
+    "printed-5mm": json.loads((ROOT / "project/printed-5mm/current.json").read_text()),
+    "tenbox-v2": TENBOX_CURRENT,
+}
+RETIRED_URLS = [
+    "/previews/printed-5mm-p6-lid-slots.html", "/previews/printed-5mm-p5-tab-joints.html", "/previews/printed-5mm-p3.html",
+    "/previews/tenbox-v2-r8-lid-ledge-01.html", "/previews/tenbox-v2-r5.html",
+    "/downloads/candidate/printed-5mm-p6-lid-slots.zip", "/downloads/candidate/printed-5mm-p6-lid-slots-h2d-3mf.zip",
+    "/downloads/candidate/tenbox-v2-r8-lid-ledge-01-print.zip", "/downloads/candidate/10box-v2-lid-frontback-connected-r01.3mf",
+    "/docs/archive/printed-5mm/p5/", "/docs/archive/tenbox-v2/r5/",
+]
+
+
 def exercise_origin(page, width):
-    visit(page, "/docs/tenbox-v2/preview/")
-    iframe = page.locator(f'iframe[src$="{TENBOX_CURRENT["preview"]}"]')
-    expect(iframe).to_have_count(1)
-    src = urljoin(BASE + "/", iframe.get_attribute("src"))
+    # Click-to-start embeds: no iframe until the reader starts the viewer.
     expected = os.environ.get("EXPECTED_PREVIEW_ORIGIN", BASE).rstrip("/")
-    check(f"{width} integrated 10BOX iframe expected preview origin", src.split("/previews/")[0] == expected)
-    response = page.request.get(src)
-    check(f"{width} integrated iframe HTTP GET", response.status == 200 and "10BOX" in response.text())
-    page.screenshot(path=str(OUT / f"tenbox-iframe-{width}.png"), full_page=True)
+    for project, registry in FAMILIES.items():
+        visit(page, f"/docs/{project}/preview/")
+        host = page.locator("[data-case-viewer]")
+        expect(host).to_have_count(1)
+        check(f"{width} {project} viewer idle until started", page.locator("[data-case-viewer] iframe").count() == 0)
+        src = urljoin(BASE + "/", host.get_attribute("data-src"))
+        check(f"{width} {project} viewer entry is the registry preview", urlparse(src).path in (registry["preview"]["path"], registry["preview"]["path"] + "index.html"))
+        check(f"{width} {project} viewer expected preview origin", src.split("/previews/")[0] == expected)
+        launch = host.locator("[data-cv-launch]")
+        expect(launch).to_be_enabled()
+        launch.click()
+        expect(host).to_have_attribute("data-state", "ready", timeout=30000)
+        iframe = host.locator("iframe")
+        expect(iframe).to_have_count(1)
+        check(f"{width} {project} started iframe src", urljoin(BASE + "/", iframe.get_attribute("src")).split("?")[0] == src.split("?")[0])
+        check(f"{width} {project} no horizontal overflow with viewer", page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+        page.screenshot(path=str(OUT / f"{project}-viewer-{width}.png"), full_page=False)
+        host.locator("[data-cv-close]").click()
+        expect(host).to_have_attribute("data-state", "idle")
+        check(f"{width} {project} close disposes the iframe", host.locator("iframe").count() == 0)
+
+
+def exercise_downloads(page):
+    import hashlib
+    for project, registry in FAMILIES.items():
+        for kind, download in registry["downloads"].items():
+            response = page.request.get(BASE + download["path"])
+            body = response.body()
+            check(f"{project} {kind} full GET 200", response.status == 200)
+            check(f"{project} {kind} bytes and SHA-256", len(body) == download["bytes"] and hashlib.sha256(body).hexdigest() == download["sha256"])
+        model = page.request.get(BASE + registry["preview"]["model"])
+        check(f"{project} viewer model GET and SHA-256", model.status == 200 and hashlib.sha256(model.body()).hexdigest() == registry["preview"]["model_sha256"])
+    for url in RETIRED_URLS:
+        response = page.request.get(BASE + url)
+        check(f"retired {url} is absent (404, no HTML fallback)", response.status == 404)
 
 
 def exercise_archive(page, width):
     visit(page, "/docs/archive/")
-    for project in ["metal-case", "printed-5mm"]:
-        expect(page.locator(f'main a[href^="/docs/archive/{project}"]').first).to_be_visible()
-    checks.append(f"{width} archive landing links project archives")
+    expect(page.locator('main a[href^="/docs/archive/metal-case"]').first).to_be_visible()
+    for project in ["printed-5mm", "tenbox-v2"]:
+        check(f"{width} archive landing has no {project} archive", page.locator(f'main a[href^="/docs/archive/{project}"]').count() == 0)
+        response = page.request.get(f"{BASE}/docs/archive/{project}/")
+        check(f"{width} retired {project} archive URL is absent", response.status == 404)
+    checks.append(f"{width} archive landing links only the metal-case archive")
     visit(page, "/docs/archive/metal-case/design/r10-fullset-01/")
     check(f"{width} archived R10 page shows the archive banner", page.locator("text=アーカイブ（履歴）").count() > 0)
     check(f"{width} archived R10 page points to current R11", page.locator('main a[href*="/docs/metal-case/design/r11-build-feedback-04"]').count() > 0)
@@ -213,6 +257,7 @@ def main():
                 exercise_archive(page, width)
                 if width == 1440:
                     exercise_search(page)
+                    exercise_downloads(page)
                 context.close()
             check("no browser JavaScript errors", not errors)
             report["passed"] = True

@@ -1,0 +1,169 @@
+{
+  "schema": "zudo-case-current-input-mapping-1",
+  "source_commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+  "status": "resource inputs only; no current assembly generated",
+  "latest_packages": [
+    {
+      "filename": "7u40-5mm-bottom-tabs-r01.zip",
+      "sha256": "3ff4d032c0a48743178e4b39309d0ce38a33491fb3d8e9434385dea09ca6a2f4",
+      "dropbox_path": "/codex-artifacts/zudo-case/printed-panel-updates-20261129/7u40-5mm-r01/7u40-5mm-bottom-tabs-r01.zip"
+    },
+    {
+      "filename": "10box-v2-feedback-r02.zip",
+      "sha256": "51ae0cc7614e609bd3f829bb94da8ba5e1484ce8bdd673798b2c43db39aabbae",
+      "dropbox_path": "/codex-artifacts/zudo-case/printed-panel-updates-20261129/10box-v2-r02/10box-v2-feedback-r02.zip"
+    }
+  ],
+  "7u40": {
+    "latest_revision": "P7-PRINTED-5MM-BOTTOM-TABS-R01",
+    "display_name": "zudo-block-v2-7U40HP",
+    "assembly_input": "7u40/inherited/p5-assembly-input.json",
+    "input_coordinates": {
+      "units": "mm",
+      "axes": "X width / Y front-to-back / Z up",
+      "geometry": "mesh p arrays and STEP files already contain assembly world coordinates",
+      "do_not": "Do not apply historical source transforms or print rotations to placed mesh coordinates."
+    },
+    "replace_parts": [
+      {
+        "id": "wall-front",
+        "package": "7u40-5mm-bottom-tabs-r01.zip",
+        "member": "step/wall-front.step",
+        "coordinates": "assembly"
+      },
+      {
+        "id": "wall-back",
+        "package": "7u40-5mm-bottom-tabs-r01.zip",
+        "member": "step/wall-back.step",
+        "coordinates": "assembly"
+      },
+      {
+        "id": "floor-1",
+        "package": "7u40-5mm-bottom-tabs-r01.zip",
+        "member": "step/floor-1.step",
+        "coordinates": "assembly"
+      },
+      {
+        "id": "floor-2",
+        "package": "7u40-5mm-bottom-tabs-r01.zip",
+        "member": "step/floor-2.step",
+        "coordinates": "assembly"
+      },
+      {
+        "id": "lid-top-1",
+        "snapshot_step": "7u40/current-retained/step/lid-top-1.step",
+        "snapshot_mesh_input": "7u40/inherited/p6-current-roof-meshes.json",
+        "coordinates": "assembly"
+      },
+      {
+        "id": "lid-top-2",
+        "snapshot_step": "7u40/current-retained/step/lid-top-2.step",
+        "snapshot_mesh_input": "7u40/inherited/p6-current-roof-meshes.json",
+        "coordinates": "assembly"
+      }
+    ],
+    "remove_part_ids": [
+      "bracket-lower-front-0",
+      "bracket-lower-front-1",
+      "bracket-lower-back-0",
+      "bracket-lower-back-1",
+      "inner-front-0",
+      "outer-front-0",
+      "bolt-front-0",
+      "nut-front-0",
+      "inner-front-1",
+      "outer-front-1",
+      "bolt-front-1",
+      "nut-front-1",
+      "inner-back-0",
+      "outer-back-0",
+      "bolt-back-0",
+      "nut-back-0",
+      "inner-back-1",
+      "outer-back-1",
+      "bolt-back-1",
+      "nut-back-1",
+      "floor-pad-inside-0",
+      "floor-pad-outside-0",
+      "floor-bolt-0",
+      "floor-round-pad-0",
+      "floor-nut-0",
+      "floor-pad-inside-1",
+      "floor-pad-outside-1",
+      "floor-bolt-1",
+      "floor-round-pad-1",
+      "floor-nut-1",
+      "floor-pad-inside-2",
+      "floor-pad-outside-2",
+      "floor-bolt-2",
+      "floor-round-pad-2",
+      "floor-nut-2",
+      "floor-pad-inside-3",
+      "floor-pad-outside-3",
+      "floor-bolt-3",
+      "floor-round-pad-3",
+      "floor-nut-3"
+    ],
+    "retain_all_other_parts": true,
+    "expected_inherited_record_count": 346,
+    "expected_current_record_count_if_same_inventory": 306,
+    "hardware_delta": {
+      "removed_brackets": 4,
+      "removed_bolt_nut_pairs": 8,
+      "removed_protective_oblong_pads": 16,
+      "removed_round_washers": 4,
+      "remaining_body_brackets": 16,
+      "remaining_lid_brackets": 8
+    },
+    "retained_printed_components": [
+      "wall-left",
+      "wall-right",
+      "lid-edge-front",
+      "lid-edge-back",
+      "lid-edge-left",
+      "lid-edge-right",
+      "pad-horizontal",
+      "pad-vertical",
+      "washer-round",
+      "lid-top-1",
+      "lid-top-2"
+    ],
+    "slotted_roof_print_to_assembly_translation_mm": {
+      "lid-top-1": [
+        -112.9,
+        -165.2,
+        132.5
+      ],
+      "lid-top-2": [
+        -112.9,
+        0.15,
+        132.5
+      ]
+    },
+    "transform_note": "Translations are the inverse of exact copied P6 parameters.json assembly_to_print_translation_mm; STEP/roof mesh payloads do not need them."
+  },
+  "10box-v2": {
+    "latest_revision": "10BOX-V2-FEEDBACK-R02",
+    "complete_current_assembly": {
+      "package": "10box-v2-feedback-r02.zip",
+      "member": "evidence/assembly-model.json",
+      "parts": 202,
+      "meshes": 202,
+      "coordinates": "X width / Y front-to-back / Z up; mm; placed world coordinates"
+    },
+    "additional_inherited_inputs_required": false,
+    "warning": "Do not apply inherited part.source_matrix_z_up to already placed mesh arrays. All required original 15 regeneration inputs are included under source/reference in that latest package."
+  },
+  "excluded": [
+    "old public HTML/UI",
+    "obsolete print catalogues",
+    "all old 3MF templates/projects",
+    "new generated assembly",
+    "prose prompt/plan"
+  ],
+  "source_reference_limits": [
+    "P5 source-reference files are original parametric algorithms and dependencies, not a new current pipeline. The copied placed retained components and extracted raw assembly are sufficient inputs for the current preview importer.",
+    "P6 historical build.py/parameters.json still refer to two old 3MF templates. They are intentionally omitted. Full historical 3MF packaging is not executable from this snapshot; this does not block using the exact retained current STEP/STL/assembly roof meshes.",
+    "Production approval and physical validation remain false."
+  ]
+}

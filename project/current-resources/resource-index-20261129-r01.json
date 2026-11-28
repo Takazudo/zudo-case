@@ -1,0 +1,51 @@
+{
+  "schema": "zudo-case-current-agent-resources-1",
+  "created_date_jst": "2026-11-29",
+  "role": "Exact implementation resource files; not an implementation or execution prompt.",
+  "target_repository": "https://github.com/Takazudo/zudo-case",
+  "target_branch": "main",
+  "inspected_base_sha": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+  "latest_cad": [
+    {
+      "family": "zudo-block-v2-7U40HP",
+      "selected_revision": "P7-PRINTED-5MM-BOTTOM-TABS-R01",
+      "path": "cad/zudo-block-v2-7U40HP/7u40-5mm-bottom-tabs-r01.zip",
+      "sha256": "3ff4d032c0a48743178e4b39309d0ce38a33491fb3d8e9434385dea09ca6a2f4",
+      "bytes": 1260408,
+      "role": "authoritative latest saved CAD package",
+      "dropbox_path": "/codex-artifacts/zudo-case/printed-panel-updates-20261129/7u40-5mm-r01/7u40-5mm-bottom-tabs-r01.zip",
+      "production_approved": false
+    },
+    {
+      "family": "10BOX-v2",
+      "selected_revision": "10BOX-V2-FEEDBACK-R02",
+      "path": "cad/10BOX-v2/10box-v2-feedback-r02.zip",
+      "sha256": "51ae0cc7614e609bd3f829bb94da8ba5e1484ce8bdd673798b2c43db39aabbae",
+      "bytes": 10135214,
+      "role": "authoritative latest saved CAD package",
+      "dropbox_path": "/codex-artifacts/zudo-case/printed-panel-updates-20261129/10box-v2-r02/10box-v2-feedback-r02.zip",
+      "production_approved": false
+    }
+  ],
+  "current_dependency_inputs": {
+    "path": "current-inputs/",
+    "mapping": "current-inputs/dependency-map.json",
+    "provenance": "current-inputs/provenance.json",
+    "role": "Required unchanged parts, exact inherited assembly input, slotted roof meshes, source references and hashes.",
+    "raw_input_is_not_current_geometry": true,
+    "historical_3mf_templates_included": false
+  },
+  "viewer_reference": {
+    "path": "viewer-reference/",
+    "repository": "https://github.com/zudolab/zzmod",
+    "develop_sha": "fe9d781d55778a000e6028cd4aaf2fe054228a77",
+    "main_sha": "ae7691a99e6535cce6e12b64ac79e2ee94e0170f",
+    "all_60_included_source_paths_equal_between_refs": true,
+    "provenance": "viewer-reference/provenance.json",
+    "role": "Exact viewer/appearance/control/vendor source and integration examples. Donor geometry/configuration is reference only.",
+    "old_donor_model_assets_included": false,
+    "standalone_runnable_app": false
+  },
+  "publication_status": "The target repository has not yet adopted these latest CAD revisions.",
+  "scope_note": "No obsolete 10BOX R01 CAD package and no duplicate prompt or plan are included."
+}

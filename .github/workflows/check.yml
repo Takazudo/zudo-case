@@ -36,14 +36,10 @@ jobs:
       - run: pnpm check:docs
       - run: pnpm check:doc-routes
       - run: pnpm test:doc-structure
-      - run: pnpm check:tenbox-v2
-      - run: pnpm check:tenbox-v2-r6
-      - run: pnpm check:tenbox-v2-r7
-      - run: pnpm check:tenbox-v2-r8
-      - run: pnpm check:tenbox-v2-lid-ledge
-      - run: pnpm test:tenbox-v2
-      - run: pnpm check:printed-5mm
-      - run: pnpm test:printed-5mm
+      - name: Regenerate zudo-block-v2-7U40HP and 10BOX-v2 registries, full sets and viewer models in memory
+        run: pnpm check:current-cases
+      - name: Current inventories, published bytes and retired-publication absence
+        run: pnpm test:current-cases
       - run: pnpm check:r9
       - run: node --test tests/fitfix-pcb-materials.test.mjs
       - run: pnpm check:fitfix
@@ -58,6 +54,8 @@ jobs:
       - run: pnpm check:r9-doc-table
       - run: pnpm test:r9
       - run: node --test tests/preview-links.test.mjs tests/preview-origin-isolation.test.mjs
+      - name: Viewer embed message validation, origin checks and height clamp
+        run: pnpm test:case-viewer
       - run: pnpm check:tables
       - run: pnpm check:assets
       - run: pnpm test:setup
@@ -71,6 +69,8 @@ jobs:
       - run: pnpm check:built-preview-links
       - run: pnpm check:built-doc-routes
       - run: pnpm check:images
+      - name: Built output carries no retired zudo-block-v2-7U40HP or 10BOX-v2 publication
+        run: pnpm test:current-cases
       - run: pnpm prepare:worker-assets
       - run: node --test tests/worker-assets.test.mjs tests/worker-assets-deployment.test.mjs
 
@@ -125,173 +125,51 @@ jobs:
       - name: Verify exported cap margins and fixed-bracket travel scope
         run: uv run --locked --project engineering/r9-prototype-01 python engineering/r10-fullset-01/tests/cap_margins.py --check
 
-  printed-5mm-cad:
+  current-cases-cad:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@557e51de59eb14aaaba2ed9621916900a91d50c6 # v6.6.1
-        with:
-          version: 0.10.2
-      - name: Build printed P3 from clean locked source
-        run: |
-          uv sync --locked --project engineering/printed-5mm/p3
-          uv run --locked --project engineering/printed-5mm/p3 python engineering/printed-5mm/p3/build.py --out "$RUNNER_TEMP/printed-p3"
-      - name: Check generated print inventory and accepted geometry
-        run: python3 engineering/printed-5mm/p3/verify.py --out "$RUNNER_TEMP/printed-p3" --published-root .
-      - name: Reject invalid print, scene and parameter inputs
-        run: python3 engineering/printed-5mm/p3/negative.py --out "$RUNNER_TEMP/printed-p3"
-      - name: Install Chromium for the P3 browser regression
-        run: uv run --locked --project engineering/printed-5mm/p3 python -m playwright install --with-deps chromium
-      - name: Exercise the P3 standalone viewer in Chromium
-        run: uv run --locked --project engineering/printed-5mm/p3 python "$RUNNER_TEMP/printed-p3/source/verify_browser.py"
-
-  printed-p4-cad:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@557e51de59eb14aaaba2ed9621916900a91d50c6
-        with:
-          version: 0.10.2
-      - name: Install locked P4 CAD environment
-        run: uv sync --locked --project engineering/printed-5mm/p4-uniform-vents
-      - name: Two clean builds including extracted source and preservation checks
-        run: uv run --locked --project engineering/printed-5mm/p4-uniform-vents python engineering/printed-5mm/p4-uniform-vents/regenerate.py --published-root .
-      - name: Geometry negative tests
-        run: uv run --locked --project engineering/printed-5mm/p4-uniform-vents python engineering/printed-5mm/p4-uniform-vents/validate_parameters.py
-      - name: Build browser test copy and reject stale inputs
-        run: |
-          uv run --locked --project engineering/printed-5mm/p4-uniform-vents python engineering/printed-5mm/p4-uniform-vents/build.py --out "$RUNNER_TEMP/p4-browser"
-          python3 engineering/printed-5mm/p4-uniform-vents/negative.py --out "$RUNNER_TEMP/p4-browser"
-          uv run --locked --project engineering/printed-5mm/p4-uniform-vents python engineering/printed-5mm/p4-uniform-vents/validate_parameters.py --out "$RUNNER_TEMP/p4-browser"
-      - name: Install browser
-        run: uv run --locked --project engineering/printed-5mm/p4-uniform-vents python -m playwright install --with-deps chromium
-      - name: Canvas direct-file viewer regression
-        run: uv run --locked --project engineering/printed-5mm/p4-uniform-vents python "$RUNNER_TEMP/p4-browser/source/verify_browser.py"
-      - name: WebGL direct-file viewer regression
-        env:
-          RENDERER: webgl
-        run: uv run --locked --project engineering/printed-5mm/p4-uniform-vents python "$RUNNER_TEMP/p4-browser/source/verify_browser.py"
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10.30.3
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - name: Integrated local docs and exact download GET hashes
-        run: |
-          pnpm dev --port 4391 > "$RUNNER_TEMP/p4-site.log" 2>&1 &
-          site_pid=$!
-          trap 'kill "$site_pid"' EXIT
-          for attempt in $(seq 1 90); do
-            if curl --fail --silent http://localhost:4391/docs/archive/printed-5mm/p4/preview/ -o /dev/null; then break; fi
-            sleep 2
-          done
-          uv run --locked --project engineering/printed-5mm/p4-uniform-vents python scripts/verify-printed-p4-site.py
-
-  printed-p5-cad:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - uses: astral-sh/setup-uv@557e51de59eb14aaaba2ed9621916900a91d50c6
-        with:
-          version: 0.10.2
-      - name: Install locked P5 CAD environment
-        run: uv sync --locked --project engineering/printed-5mm/p5-tab-joints
-      - name: Clean builds, source ZIP rebuild and historical preservation
-        run: uv run --locked --project engineering/printed-5mm/p5-tab-joints python engineering/printed-5mm/p5-tab-joints/regenerate.py --published-root .
-      - name: Build browser and negative-test copy
-        run: |
-          uv run --locked --project engineering/printed-5mm/p5-tab-joints python engineering/printed-5mm/p5-tab-joints/build.py --out "$RUNNER_TEMP/p5"
-          uv run --locked --project engineering/printed-5mm/p5-tab-joints python engineering/printed-5mm/p5-tab-joints/negative.py --out "$RUNNER_TEMP/p5"
-          uv run --locked --project engineering/printed-5mm/p5-tab-joints python engineering/printed-5mm/p5-tab-joints/validate_parameters.py --out "$RUNNER_TEMP/p5"
-      - name: H2D no-brim projects and deterministic package checks
-        run: |
-          python3 engineering/printed-5mm/p5-h2d-3mf/test_contract.py
-          python3 engineering/printed-5mm/p5-h2d-3mf/regenerate.py --cad "$RUNNER_TEMP/p5" --published-root .
-      - name: Install Chromium
-        run: uv run --locked --project engineering/printed-5mm/p5-tab-joints python -m playwright install --with-deps chromium
-      - name: Canvas and WebGL viewer regressions
-        run: |
-          uv run --locked --project engineering/printed-5mm/p5-tab-joints python "$RUNNER_TEMP/p5/source/verify_browser.py"
-          RENDERER=webgl uv run --locked --project engineering/printed-5mm/p5-tab-joints python "$RUNNER_TEMP/p5/source/verify_browser.py"
-      - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa
-        with:
-          version: 10.30.3
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: 24
-      - run: pnpm install --frozen-lockfile
-      - name: Local docs, embedded viewer and download hashes
-        run: |
-          pnpm dev --port 4391 > "$RUNNER_TEMP/p5-site.log" 2>&1 &
-          site_pid=$!
-          trap 'kill "$site_pid"' EXIT
-          for attempt in $(seq 1 90); do
-            if curl --fail --silent http://localhost:4391/docs/printed-5mm/p5-preview/ -o /dev/null; then break; fi
-            sleep 2
-          done
-          uv run --locked --project engineering/printed-5mm/p5-tab-joints python scripts/verify-printed-p5-site.py
-
-  printed-p6-lid-slots:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - uses: astral-sh/setup-uv@557e51de59eb14aaaba2ed9621916900a91d50c6 # v6.6.1
         with:
           version: 0.10.2
-      - name: Install locked P6 CAD and browser environment
-        run: uv sync --locked --project engineering/printed-5mm/p6-lid-slots
-      - name: Rebuild both lid plates and preserve saved H2D settings
-        run: uv run --locked --project engineering/printed-5mm/p6-lid-slots python engineering/printed-5mm/p6-lid-slots/regenerate.py
-      - name: Verify source ZIP bytes and rebuild from its isolated extraction
-        env:
-          P6_SOURCE_ROOT: ${{ runner.temp }}/printed-p6-source
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.14'
+      - name: Extract the selected packages into disposable directories
         run: |
           python3 - <<'PY'
-          import os
-          import zipfile
+          import hashlib, os, zipfile
           from pathlib import Path
-          root = Path('engineering/printed-5mm/p6-lid-slots')
-          expected = sorted(p.relative_to(root).as_posix() for p in root.rglob('*')
-                            if p.is_file() and '.venv' not in p.parts and '__pycache__' not in p.parts)
-          target = Path(os.environ['P6_SOURCE_ROOT'])
-          assert not target.exists(), 'Preserve an existing extraction'
-          with zipfile.ZipFile('public/downloads/candidate/printed-5mm-p6-lid-slots-source.zip') as archive:
-              assert sorted(archive.namelist()) == expected, 'Source ZIP inventory differs'
-              for name in expected:
-                  assert archive.read(name) == (root / name).read_bytes(), 'Source ZIP bytes differ: ' + name
-              archive.extractall(target)
-          print('P6 source ZIP:', len(expected), 'files match maintained source')
+          temp = Path(os.environ['RUNNER_TEMP'])
+          for name, zip_path, digest in [
+              ('p7-r01', 'engineering/printed-5mm/current/package/7u40-5mm-bottom-tabs-r01.zip', '3ff4d032c0a48743178e4b39309d0ce38a33491fb3d8e9434385dea09ca6a2f4'),
+              ('tenbox-r02', 'engineering/tenbox-v2/current/package/10box-v2-feedback-r02.zip', '51ae0cc7614e609bd3f829bb94da8ba5e1484ce8bdd673798b2c43db39aabbae'),
+          ]:
+              data = Path(zip_path).read_bytes()
+              assert hashlib.sha256(data).hexdigest() == digest, zip_path
+              target = temp / name
+              assert not target.exists(), target
+              zipfile.ZipFile(zip_path).extractall(target)
+              print(name, 'extracted', len(zipfile.ZipFile(zip_path).namelist()), 'members')
           PY
-          uv run --locked --project "$P6_SOURCE_ROOT" python "$P6_SOURCE_ROOT/regenerate.py"
-      - name: Install the locked Chromium browser
-        run: uv run --locked --project engineering/printed-5mm/p6-lid-slots python -m playwright install --with-deps chromium
-      - name: Verify actual P6 mesh preview and desktop/mobile controls in Chromium
+      - name: Reproduce the R01 viewer panel tessellation from its locked CadQuery environment
         run: |
-          python3 -m http.server 8126 --bind 127.0.0.1 --directory public > "$RUNNER_TEMP/printed-p6-http.log" 2>&1 &
-          p6_server_pid=$!
-          trap 'kill "$p6_server_pid" 2>/dev/null || true' EXIT
-          p6_ready=0
-          for attempt in $(seq 1 30); do
-            if curl --fail --silent http://127.0.0.1:8126/previews/printed-5mm-p6-lid-slots.html -o /dev/null; then p6_ready=1; break; fi
-            sleep 1
-          done
-          test "$p6_ready" = 1
-          uv run --locked --project engineering/printed-5mm/p6-lid-slots python engineering/printed-5mm/p6-lid-slots/preview/verify_browser.py --base-url http://127.0.0.1:8126 --output "$RUNNER_TEMP/printed-p6-browser"
-      - name: Record browser verification evidence
-        if: always()
+          uv sync --locked --project "$RUNNER_TEMP/p7-r01/source"
+          uv run --locked --project "$RUNNER_TEMP/p7-r01/source" python engineering/printed-5mm/current/tools/tessellate_r01_panels.py --check
+      - name: Regenerate the R01 replacement panels from the package source
         run: |
-          if test -f "$RUNNER_TEMP/printed-p6-browser/verification.json"; then
-            cat "$RUNNER_TEMP/printed-p6-browser/verification.json"
-          fi
+          uv run --locked --project "$RUNNER_TEMP/p7-r01/source" python "$RUNNER_TEMP/p7-r01/source/build.py" --out "$RUNNER_TEMP/p7-r01-out"
+          python3 scripts/compare-package-build.py --package engineering/printed-5mm/current/package/7u40-5mm-bottom-tabs-r01.zip --out "$RUNNER_TEMP/p7-r01-out"
+      - name: Regenerate the R02 changed panels from the package source
+        run: |
+          uv sync --locked --project "$RUNNER_TEMP/tenbox-r02/source"
+          uv run --locked --project "$RUNNER_TEMP/tenbox-r02/source" python "$RUNNER_TEMP/tenbox-r02/source/build.py" --out "$RUNNER_TEMP/tenbox-r02-out"
+          python3 scripts/compare-package-build.py --package engineering/tenbox-v2/current/package/10box-v2-feedback-r02.zip --out "$RUNNER_TEMP/tenbox-r02-out"
+      - name: Rebuild registries, full sets and viewer models from the committed inputs
+        run: python3 scripts/build-current-cases.py --check
 
-  tenbox-v2-cad-and-browser:
+  case-viewer-browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -299,23 +177,6 @@ jobs:
       - uses: astral-sh/setup-uv@557e51de59eb14aaaba2ed9621916900a91d50c6
         with:
           version: 0.10.2
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
-        with:
-          python-version: '3.12.14'
-      - name: Install independent locked R5 CAD environment
-        run: uv sync --locked --project engineering/tenbox-v2/r5
-      - name: Clean CAD and extracted source-package rebuilds
-        run: uv run --locked --project engineering/tenbox-v2/r5 python engineering/tenbox-v2/r5/regenerate.py
-      - name: Build R6 review geometry, bracket clearances and preserved H2D projects
-        run: uv run --locked --project engineering/tenbox-v2/r5 python engineering/tenbox-v2/r6/build.py --out "$RUNNER_TEMP/tenbox-v2-r6" --no-packages
-      - name: Build R7 inside-nut hardware and bracket-spacing feedback
-        run: uv run --locked --project engineering/tenbox-v2/r5 python engineering/tenbox-v2/r7/build.py --out "$RUNNER_TEMP/tenbox-v2-r7" --no-packages
-      - name: Build R8 lower-slot placement and unchanged R7 print projects
-        run: uv run --locked --project engineering/tenbox-v2/r5 python engineering/tenbox-v2/r8/build.py --out "$RUNNER_TEMP/tenbox-v2-r8" --no-packages
-      - name: Build current connected lid with preserved R8 print projects
-        run: uv run --locked --project engineering/tenbox-v2/r5 python engineering/tenbox-v2/r8-lid-ledge-01/build_current.py --out "$RUNNER_TEMP/tenbox-v2-current" --no-packages
-      - name: Importer dispatch and corrupt ZIP failure fixtures
-        run: python3 engineering/tenbox-v2/r5/test_contract.py
       - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa
         with:
           version: 10.30.3
@@ -326,26 +187,25 @@ jobs:
       - run: pnpm build
       - name: Install pinned browser verification tooling
         run: |
-          uv venv --python 3.12.14 "$RUNNER_TEMP/browser-env"
+          uv venv --python 3.12 "$RUNNER_TEMP/browser-env"
           uv pip install --python "$RUNNER_TEMP/browser-env/bin/python" playwright==1.62.0
           "$RUNNER_TEMP/browser-env/bin/python" -m playwright install --with-deps chromium
-      - name: Verify actual R8 and R7 comparison in Canvas and WebGL
-        run: '"$RUNNER_TEMP/browser-env/bin/python" engineering/tenbox-v2/r8/preview/verify_browser.py --preview "$RUNNER_TEMP/tenbox-v2-r8/tenbox-v2-r8.html" --out "$RUNNER_TEMP/tenbox-v2-r8-browser"'
-      - name: Verify current connected lid meshes and inspection controls
-        run: '"$RUNNER_TEMP/browser-env/bin/python" engineering/tenbox-v2/r8-lid-ledge-01/preview/verify_browser.py --preview "$RUNNER_TEMP/tenbox-v2-current/tenbox-v2-r8-lid-ledge-01.html" --out "$RUNNER_TEMP/tenbox-v2-current-browser"'
-      - name: Canvas/WebGL, integrated iframe, navigation and full HTTP download verification
+          npm install --prefix "$RUNNER_TEMP/node-pw" --no-save --no-package-lock playwright@1.62.0
+          echo "NODE_PATH=$RUNNER_TEMP/node-pw/node_modules" >> "$GITHUB_ENV"
+      - name: Standalone viewers and cross-origin embed (desktop 1440 and mobile 390, source and built bundle)
         run: |
-          pnpm dev --port 4391 > "$RUNNER_TEMP/tenbox-site.log" 2>&1 &
+          pnpm test:case-viewer:browser --out "$RUNNER_TEMP/viewer-src"
+          pnpm test:case-viewer:browser --built --out "$RUNNER_TEMP/viewer-built"
+      - name: Case viewers, split-origin embedding, navigation and full HTTP download verification
+        run: |
+          pnpm dev --port 4391 > "$RUNNER_TEMP/site.log" 2>&1 &
           site_pid=$!
-          python3 -m http.server 4393 --directory dist > "$RUNNER_TEMP/tenbox-built.log" 2>&1 &
-          built_pid=$!
-          ZUDO_CASE_PREVIEW_ORIGIN=http://localhost:4391 pnpm dev --port 4392 > "$RUNNER_TEMP/tenbox-override.log" 2>&1 &
+          ZUDO_CASE_PREVIEW_ORIGIN=http://127.0.0.1:4391 pnpm dev --port 4392 > "$RUNNER_TEMP/override.log" 2>&1 &
           override_pid=$!
-          trap 'kill "$site_pid" "$built_pid" "$override_pid"' EXIT
+          trap 'kill "$site_pid" "$override_pid"' EXIT
           for attempt in $(seq 1 90); do
-            if curl --fail --silent http://localhost:4391/docs/tenbox-v2/preview/ -o /dev/null; then break; fi
+            if curl --fail --silent http://localhost:4391/docs/tenbox-v2/preview/ -o /dev/null && curl --fail --silent http://localhost:4392/docs/tenbox-v2/preview/ -o /dev/null; then break; fi
             sleep 2
           done
-          "$RUNNER_TEMP/browser-env/bin/python" scripts/verify-tenbox-site.py
           "$RUNNER_TEMP/browser-env/bin/python" scripts/verify-case-navigation.py
-          SITE_URL=http://localhost:4392 EXPECTED_PREVIEW_ORIGIN=http://localhost:4391 CASE_NAV_EVIDENCE=.cache/case-navigation-override "$RUNNER_TEMP/browser-env/bin/python" scripts/verify-case-navigation.py
+          SITE_URL=http://localhost:4392 EXPECTED_PREVIEW_ORIGIN=http://127.0.0.1:4391 CASE_NAV_EVIDENCE=.cache/case-navigation-override "$RUNNER_TEMP/browser-env/bin/python" scripts/verify-case-navigation.py

@@ -24,12 +24,18 @@ test('missing markdown, frame/component, and generated preview targets fail', as
   const dir = await mkdtemp(path.join(os.tmpdir(), 'zudo-preview-links-'));
   try {
     await mkdir(path.join(dir, 'downloads/reference'), { recursive: true });
-    await mkdir(path.join(dir, 'previews'), { recursive: true });
+    await mkdir(path.join(dir, 'previews/ok'), { recursive: true });
+    await writeFile(path.join(dir, 'previews/ok/index.html'), '<!doctype html>');
+    await mkdir(path.join(dir, 'previews/no-index'), { recursive: true });
+    assert.deepEqual(await missingPreviewTargets('<CaseViewer path="/previews/ok/" title="x" />', dir), []);
+    assert.deepEqual(await missingPreviewTargets('<CaseViewer path="/previews/no-index/" title="x" />', dir), ['/previews/no-index/']);
     const forms = [
       '[file](/downloads/reference/missing.zip)',
       '<iframe src="/previews/missing.html" />',
       '<PreviewFrame path="/previews/missing.html" />',
       '<PreviewLink path="/downloads/reference/missing.zip">file</PreviewLink>',
+      '<CaseViewer path="/previews/missing-viewer/" title="x" />',
+      '<CaseViewer path="/previews/ok/" title="x" poster="/previews/missing.png" />',
     ];
     for (const form of forms) assert.equal((await missingPreviewTargets(form, dir)).length, 1, form);
     const spec = JSON.parse(await readFile(new URL('../project/current-spec.json', import.meta.url), 'utf8'));

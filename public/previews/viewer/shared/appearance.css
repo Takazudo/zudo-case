@@ -1,0 +1,32 @@
+/* Shared appearance controls (zzmod case/appearance.css, see PROVENANCE.md; acrylic named-swatch rules kept harmlessly). Display only. */
+/* Matches the initial HTML before the viewer module or WebGL has loaded. */
+.viewer-stage[data-backdrop=cool-slate]{background:linear-gradient(180deg,#d3d9e0,#8e99a7)}
+.appearance-field + .appearance-field{margin-top:12px}
+.appearance-caption{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:10px;line-height:1.6;color:#bdbab3}
+.appearance-value{color:#a7a79f;font-size:9px;text-align:right;min-height:1.6em}
+.appearance-swatches{display:flex;gap:4px;flex-wrap:wrap}
+.appearance-swatch{position:relative;display:flex;align-items:center;justify-content:center;width:32px;min-width:32px;height:36px;padding:4px;background:#24262a;border:1px solid #505256;border-radius:4px}
+.appearance-swatch:hover{background:#333539;border-color:#a6a39e}
+.appearance-swatch[aria-pressed=true]{background:#393329;border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.appearance-swatch[aria-pressed=true]::after{content:"";position:absolute;right:3px;bottom:3px;width:5px;height:5px;border:1px solid #272521;border-radius:50%;background:#f6dc9f}
+.appearance-chip{display:block;width:22px;height:24px;border-radius:2px;border:1px solid #ffffff38;flex-shrink:0}
+.appearance-swatch-named{width:auto;min-width:0;flex:1;justify-content:flex-start;gap:7px;padding:4px 7px;font-size:10px;white-space:nowrap}
+.appearance-swatch-named .appearance-chip{width:22px}
+.appearance-swatch-named[aria-pressed=true]::after{right:3px;bottom:3px}
+.viewer-panel .appearance-note{margin-top:10px;color:#979b9b;font-size:9px;line-height:1.8}
+.viewer-stage[data-backdrop-tone=light]::after{box-shadow:none}
+.viewer-stage[data-backdrop-tone=light] .loading{background:#ffffff42;color:#373e45}
+.viewer-stage[data-backdrop-tone=light] .viewer-heading h2{color:#272a2c}
+.viewer-stage[data-backdrop-tone=light] .viewer-heading p{color:#494b4d}
+.viewer-stage[data-backdrop-tone=light] .viewer-eyebrow{color:#55595b}
+.viewer-stage[data-backdrop-tone=light] .viewer-eyebrow b{color:#6e5325}
+.viewer-stage[data-backdrop-tone=light] .interaction-hint{color:#45494c}
+.viewer-stage[data-backdrop-tone=light] .dimension-leaders{stroke:#303537;opacity:.7}
+.viewer-stage[data-backdrop-tone=light] .dimension-line-svg{stroke:#303537}
+.viewer-stage[data-backdrop-tone=light] .viewer-status{background:#252629e8;color:#eeeae2}
+@media(max-width:760px){
+  .appearance-swatch{width:36px;min-width:36px;height:40px}
+  .appearance-swatch-named{width:auto;max-width:170px}
+  .appearance-caption{font-size:11px}
+  .appearance-value,.viewer-panel .appearance-note{font-size:10px}
+}

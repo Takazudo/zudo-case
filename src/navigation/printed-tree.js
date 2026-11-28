@@ -1,11 +1,11 @@
 export const PRINTED_SECTION = "printed-5mm";
 
-// Current-only editorial tree: the linked family root holds the current P6
-// design, whose tasks (preview, files, ventilation) nest under it. Superseded
-// P5/P4/P3 reader pages live in the separate archive section (archive/printed-5mm/).
+// Latest-only editorial tree for zudo-block-v2-7U40HP: the linked family root
+// holds the current design, whose tasks (preview, files, assembly, ventilation)
+// nest under it. Superseded revisions are not published.
 export const printedMembers = new Map([
-  [PRINTED_SECTION, ["printed-5mm/p6-design"]],
-  ["printed-5mm/p6-design", ["printed-5mm/p6-preview", "printed-5mm/p6-print-files", "printed-5mm/ventilation"]],
+  [PRINTED_SECTION, ["printed-5mm/design"]],
+  ["printed-5mm/design", ["printed-5mm/preview", "printed-5mm/print-files", "printed-5mm/assembly", "printed-5mm/ventilation"]],
 ]);
 
 export const printedSidebar = {

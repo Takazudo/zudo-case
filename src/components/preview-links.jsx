@@ -4,8 +4,12 @@ import { previewUrl, previewSourceLabel, PRODUCTION_PREVIEW_ORIGIN } from '../..
 const origin = typeof __ZUDO_CASE_PREVIEW_ORIGIN__ === 'undefined'
   ? PRODUCTION_PREVIEW_ORIGIN : __ZUDO_CASE_PREVIEW_ORIGIN__;
 
+// A viewer directory URL is served by the production preview host itself
+// (Workers assets); the dev server and local overrides need its index.html.
+const entry = path => (origin === PRODUCTION_PREVIEW_ORIGIN || !path.endsWith('/') ? path : `${path}index.html`);
+
 export function PreviewLink({ path, children }) {
-  return h('a', { href: previewUrl(path, origin) }, children);
+  return h('a', { href: previewUrl(entry(path), origin) }, children);
 }
 
 export function PreviewFrame({ path, title, height = 720 }) {

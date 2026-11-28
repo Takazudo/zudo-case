@@ -26,13 +26,13 @@ sidebar_position: 20
 | 区分 | 読者と作業・含む内容 | 含めない内容・隣との境界 |
 |---|---|---|
 | `overview/` | ケースを選ぶ人の入口、系列をまたぐ短い状態要約、共通の用語 | 版別の印刷手順・数量・詳しい設計根拠は各系列へ。全体案内からリンクする |
-| `metal-case/` | 金属ケースを準備する人の３機種の現行版（7U40はR11-BUILD-FEEDBACK-04、3U60・7U60はR6本体＋R8載せ蓋の基準）、見積、発注前確認、金属台帳保守 | R10・R9以前の7U40候補と旧手順は`archive/metal-case/`。家庭印刷や10BOX-v2の仕様は含めない。「10BOX式の載せ蓋」という方式名だけで10BOX-v2へ分類しない |
-| `printed-5mm/` | 7U40・5mm家庭印刷の現行P6の設計・プレビュー・ファイル・通気孔 | 旧P5/P4/P3は`archive/printed-5mm/`。独立した二段3U60HPの10BOX-v2、金属の数量・発注記録は含めない |
-| `tenbox-v2/` | 二段3U60HPの独立10BOX-v2。最新版R8-LID-LEDGE-01の印刷、組立、ファイル、設計根拠と検証限界 | 10BOX-v2全体が試作・改良中。旧R5の読み物は`archive/tenbox-v2/`。7U40のP5改訂ではない |
+| `metal-case/` | 金属ケースを準備する人の３機種の現行版（7U40はR11-BUILD-FEEDBACK-04、3U60・7U60はR6本体＋R8載せ蓋の基準）、見積、発注前確認、金属台帳保守 | R10・R9以前の7U40候補と旧手順は`archive/metal-case/`。zudo-block-v2-7U40HPや10BOX-v2の仕様は含めない。「10BOX式の載せ蓋」という方式名だけで10BOX-v2へ分類しない |
+| `printed-5mm/` | zudo-block-v2-7U40HP（7U40HP・5mm板の家庭印刷ケース）の最新版だけの設計・3Dプレビュー・印刷ファイル・組立・通気孔。内部IDとURLは`printed-5mm`のまま | 旧版のページ・プレビュー・ファイルは公開しない（最新版のみ）。独立した二段3U60HPの10BOX-v2、金属の数量・発注記録は含めない |
+| `tenbox-v2/` | 二段3U60HPの独立10BOX-v2。最新版だけの3Dプレビュー、印刷、組立、ファイル、設計根拠と検証限界 | 10BOX-v2全体が試作・改良中。旧版のページ・プレビュー・ファイルは公開しない（最新版のみ）。zudo-block-v2-7U40HPの改訂ではない |
 | `two-way/` | 2トレーの検討を読む人のTW-01作業版（A/B/Cはどれも現行の比較対象）と、その入力であるF5原資料の参照 | 製造用CADや単トレーの蓋仕様を置き換えない。F5は競合する現行版ではない |
 | `shared/` | 複数系列が参照する部品・元レール・PCB・出典 | 一系列だけの部品数量や採用値は系列側。部品が似ているだけで共通仕様にしない |
 | `development/` | サイトを起動・保守する人の環境、文書編集方針、生成所有と旧URL、配信の仕組み | 金属だけの見積・承認台帳は[金属台帳保守](../metal-case/maintaining-data.mdx)へ。CAD作業は系列のengineeringへ。現在の作業に使わない監査・移行の経緯はアーカイブへ |
-| `archive/` | 置き換わった旧版を読む人の、系列ごとの設計・発注準備・検証・判断の記録 | 現行の手順・数量・ファイル案内を置かない。現行版の生成に使う入力（10BOX-v2のR4固定入力、2WAYのF5、共通のレール・PCB）は古くてもアーカイブにしない |
+| `archive/` | 置き換わった金属ケースの旧版を読む人の、設計・発注準備・検証・判断の記録 | 現行の手順・数量・ファイル案内を置かない。最新版のみのzudo-block-v2-7U40HPと10BOX-v2の旧版は置かない。現行版の生成に使う入力（2WAYのF5、共通のレール・PCB）は古くてもアーカイブにしない |
 
 ## 現行とアーカイブ
 
@@ -44,7 +44,9 @@ sidebar_position: 20
 - 既定の検索はzudo-doc 10.0.3の`search_exclude: true`でアーカイブの個別ページを除きます。入口の`archive/index.mdx`と`archive/<系列>/index.mdx`は検索に残し、アーカイブ全体はそこから閲覧できます。`unlisted`は旧URLの互換ページ専用で、アーカイブには使いません。
 - 前後リンクはzudo-docが最上位区分ごとに解決するため、`archive/`は現行区分の順番に入りません。`pnpm check:built-doc-routes`がこれと検索の扱いを検査します。
 - 旧版のプレビュー・ダウンロードは元のURLとバイト列のまま残し、リンクはアーカイブのページへ移します。生成に使う依存ファイルを移動・削除しません。
-- 履歴がない系列に空のアーカイブ章を作りません。現行版の入力として使う古いファイル（10BOX-v2のR4、2WAYのF5、共通のレール・PCB）は、古いことを理由にアーカイブへ移しません。
+- 履歴がない系列に空のアーカイブ章を作りません。現行版の入力として使う古いファイル（2WAYのF5、共通のレール・PCB、各系列の現行版が継続使用する部品の入力）は、古いことを理由にアーカイブへ移しません。
+
+**最新版のみの系列（2026-11-29のユーザー指示）:** zudo-block-v2-7U40HP（`printed-5mm`）と10BOX-v2（`tenbox-v2`）は、上のアーカイブ方式を使わず、最新版だけを公開します。この2系列については、旧版の読み物・プレビューHTML・モデル・STL/STEP/ZIP/3MFのダウンロード・サムネイル・アーカイブへの案内を削除します。旧URLの文書は互換ページから現行ページへ案内しますが、旧版のバイナリURLは新しいバイト列へ転送せず、存在しない（404）状態にします。現行版の部品一覧・数量・出典・検証範囲は`project/printed-5mm/current.json`と`project/tenbox-v2/current.json`が持ち、`python3 scripts/build-current-cases.py`が完全な印刷セット・組立データ・台帳を生成します。継続使用する部品の入力は`engineering/<系列>/current/`に出典とハッシュ付きで保存します。Gitの履歴とDropboxのバックアップは削除しません。金属ケースと他の系列の方針は変えません。
 
 ## 構成を見直す条件
 
@@ -56,13 +58,13 @@ sidebar_position: 20
 
 ## ナビゲーションとURLの例外
 
-通常はファイルシステムの階層と、リンク先を持つカテゴリの行をそのまま使います。ヘッダーの「ケース」は全体案内への入口で、金属・7U40家庭印刷・10BOX-v2・2WAYを選べます。これはヘッダーだけのグループで、サイドバーに架空の親は作りません。行き先の所有はURL先頭と固有の`categoryMatch`で決まります。
+通常はファイルシステムの階層と、リンク先を持つカテゴリの行をそのまま使います。ヘッダーの「ケース」は全体案内への入口で、金属・zudo-block-v2-7U40HP・10BOX-v2・2WAYを選べます。これはヘッダーだけのグループで、サイドバーに架空の親は作りません。行き先の所有はURL先頭と固有の`categoryMatch`で決まります。
 
 `overview`・`metal-case`・`tenbox-v2`・`two-way`・`shared`・`development`は`src/sidebars.js`の`items: []`と`scopeRoot: "configured"`で、その系列の実際の根を上限にします。初回表示とRestoreは系列全体、Broadenはそこを越えません。短い平坦な区分に狭い`initialPath`を足しません。
 
-**家庭印刷の編集ツリー（決定）:** `printed-5mm`の現行ページは平坦なURLのまま、`src/navigation/printed-tree.js`の編集ツリーでリンク付きの入口の下に現行P6設計を置き、その下にプレビュー・ファイル・通気孔を置きます。旧P5/P4/P3は現行ツリーに含めず、`archive/printed-5mm/`の通常の区分として表示します。ページ追加時はメンバー表にも加え、正式ページがちょうど１回ずつ現れることを検査します。
+**zudo-block-v2-7U40HPの編集ツリー（決定）:** `printed-5mm`の現行ページは平坦なURLのまま、`src/navigation/printed-tree.js`の編集ツリーでリンク付きの入口の下に設計を置き、その下に3Dプレビュー・印刷ファイル・組立・通気孔を置きます。旧版の行はありません。ページ追加時はメンバー表にも加え、正式ページがちょうど１回ずつ現れることを検査します。
 
-この例外は同じコンテキストを渡すHeader/Sidebarの組だけを変更します。パンくず、前後リンク、検索、sitemap、`CategoryNav`はURLベースのままです。したがって家庭印刷の入口と設計ページは編集ツリーと同じ順のリンクを本文へ明示します。通常の一覧は標準`CategoryNav`を使い、互換ページの残るディレクトリは`categories={[...]}`で正式な子だけを列挙します。
+この例外は同じコンテキストを渡すHeader/Sidebarの組だけを変更します。パンくず、前後リンク、検索、sitemap、`CategoryNav`はURLベースのままです。したがってzudo-block-v2-7U40HPの入口と設計ページは編集ツリーと同じ順のリンクを本文へ明示します。通常の一覧は標準`CategoryNav`を使い、互換ページの残るディレクトリは`categories={[...]}`で正式な子だけを列挙します。
 
 ## ページを移動するとき
 
@@ -74,7 +76,7 @@ sidebar_position: 20
 
 ## 数字の更新
 
-金属の表と製作・見積台帳の更新手順は[金属ケースの台帳・製作データを保守する](../metal-case/maintaining-data.mdx#数字の更新)へ移しました。金属用`project/current-spec.json`を他系列の仕様に流用しません。10BOX-v2の現行指定は`project/tenbox-v2/current.json`、現行版の数値・数量・出力と検証は`project/tenbox-v2/r8-lid-ledge-01.json`を参照します。R5の`manifest.json`と版別README・ZIP内の状態表示は生成当時の記録として保全し、現行指定の根拠には使いません。7U40家庭印刷と2WAYは各系列の台帳を参照します。
+金属の表と製作・見積台帳の更新手順は[金属ケースの台帳・製作データを保守する](../metal-case/maintaining-data.mdx#数字の更新)へ移しました。金属用`project/current-spec.json`を他系列の仕様に流用しません。zudo-block-v2-7U40HPと10BOX-v2の現行版・数量・出力と検証は`project/printed-5mm/current.json`と`project/tenbox-v2/current.json`を参照します（`python3 scripts/build-current-cases.py`で生成し、`--check`で照合）。保存パッケージ内のREADMEや状態表示は受領時のバイト列のまま保全し、台帳の代わりに使いません。2WAYは系列の台帳を参照します。
 
 ## 生成物の所有
 
@@ -85,6 +87,8 @@ sidebar_position: 20
 | 金属7U40 R11-04の取込み・公開コピー・現行指定 | `engineering/r11-build-feedback-04/` → `node scripts/sync-r11.mjs` |
 | 金属R9の版・ファイル表（アーカイブ） | 対応する台帳 → `node scripts/sync-r9-doc-table.mjs` |
 | 金属R10のZIP・座金表（アーカイブ）と旧来の`current_fullset_candidate`（R10の記録） | 対応する一式台帳 → `node scripts/sync-fullset.mjs`。現行指定`current_metal_7u40_candidate`には書き込まない |
+| zudo-block-v2-7U40HP・10BOX-v2の台帳・完全な印刷セット・3Dプレビューの組立データ | `engineering/printed-5mm/current/`・`engineering/tenbox-v2/current/` → `python3 scripts/build-current-cases.py` |
+| 3Dプレビューの表示アプリ | `public/previews/viewer/`（zzmodの単体HTML・ESモジュール構成を流用、Three.js r180同梱）。出典は`engineering/viewer/zzmod-reference/` |
 | プレビュー配信元の入口 | `project/current-selection.json` → `node scripts/prepare-worker-assets.mjs` |
 | 系列ごとのCAD・パッケージ・プレビュー | 各`engineering/*/AGENTS.md`・README・版付きソースと検証手順 |
 
@@ -113,7 +117,7 @@ pnpm check:images
 
 ## 過去版の見せ方
 
-旧版は[現行とアーカイブ](#現行とアーカイブ)のとおりアーカイブだけで見せ、版と状態を明示します。旧アーカイブは削除せず、旧ロック蓋や旧一式を最新と呼びません。価格は対象版と条件を保って履歴に残します。文書更新日、CAD改訂日、業者見積日、実測日を区別し、分からない過去発言へ日付を推測しません。
+旧版は[現行とアーカイブ](#現行とアーカイブ)のとおりアーカイブだけで見せ、版と状態を明示します。最新版のみの2系列は旧版を見せません。旧アーカイブは削除せず、旧ロック蓋や旧一式を最新と呼びません。価格は対象版と条件を保って履歴に残します。文書更新日、CAD改訂日、業者見積日、実測日を区別し、分からない過去発言へ日付を推測しません。
 
 ## 見積・製作データの状態を進める
 

@@ -5,7 +5,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { checkNavigationOrder, checkRouteMap, siblingGroup } from '../scripts/lib/doc-structure-checks.mjs';
-import { ARCHIVE_OWNER, GENERATED_MARK, compatibilityRoutes, expectsSearch, frontmatter, isCompatibility, lifecycleOf, renderRoutePages, routeFor } from '../scripts/sync-doc-routes.mjs';
+import { ARCHIVE_OWNER, GENERATED_MARK, baselineSources, compatibilityRoutes, expectsSearch, frontmatter, isCompatibility, lifecycleOf, renderRoutePages, routeFor } from '../scripts/sync-doc-routes.mjs';
 import { renderReferencePages, loadR11Inputs, ARCHIVE_7U40 } from '../scripts/sync-reference-tables.mjs';
 import { sidebars } from '../src/sidebars.js';
 
@@ -64,9 +64,9 @@ test('route map rejects orphaned, hand-written or listed compatibility pages', (
 });
 
 test('every baseline document is accounted for and the generated pages are current', async () => {
-  const sources = map.entries.filter(e => e.source !== null);
+  const sources = baselineSources(map);
   assert.equal(sources.length, map.baseline.documents);
-  assert.equal(new Set(sources.map(e => e.source)).size, sources.length);
+  assert.equal(new Set(sources).size, sources.length);
   const nav = await inventory();
   assert.deepEqual(checkRouteMap(nav, map), []);
   assert.deepEqual(checkNavigationOrder(nav), []);
@@ -118,28 +118,34 @@ test('compatibility pages stay out of category cards', async () => {
   for (const d of nav.filter(d => d.unlisted === true)) assert.doesNotMatch(d.body, /<CategoryNav/, d.path);
 });
 
-test('current printed P6 URLs are canonical; P3/P4/P5/history URLs resolve directly to the archive', async () => {
-  for (const leaf of ['p6-design', 'p6-preview', 'p6-print-files', 'ventilation'])
-    assert.ok(map.entries.some(e => e.canonical === `printed-5mm/${leaf}.mdx` && (e.source === null || e.canonical === e.source) && ['retained', 'split', 'new'].includes(e.treatment)), leaf);
-  const archived = {
-    'printed-5mm/p5-design.mdx': 'archive/printed-5mm/p5/index.mdx',
-    'printed-5mm/p5-preview.mdx': 'archive/printed-5mm/p5/preview.mdx',
-    'printed-5mm/p5-print-files.mdx': 'archive/printed-5mm/p5/print-files.mdx',
-    'printed-5mm/p4-design.mdx': 'archive/printed-5mm/p4/index.mdx',
-    'printed-5mm/p4-preview.mdx': 'archive/printed-5mm/p4/preview.mdx',
-    'printed-5mm/p4-print-files.mdx': 'archive/printed-5mm/p4/print-files.mdx',
-    'printed-5mm/design.mdx': 'archive/printed-5mm/p3/index.mdx',
-    'printed-5mm/preview.mdx': 'archive/printed-5mm/p3/preview.mdx',
-    'printed-5mm/print-files.mdx': 'archive/printed-5mm/p3/print-files.mdx',
-    'printed-5mm/history.mdx': 'archive/printed-5mm/index.mdx',
+test('latest-only printed family: current URLs are canonical; P4/P5/P6/history URLs point to the current pages', async () => {
+  for (const leaf of ['index', 'design', 'preview', 'print-files', 'assembly', 'ventilation'])
+    assert.ok(map.entries.some(e => e.canonical === `printed-5mm/${leaf}.mdx` && (e.source === null || e.canonical === e.source) && ['retained', 'new'].includes(e.treatment)), leaf);
+  const merged = {
+    'printed-5mm/p6-design.mdx': ['printed-5mm/design.mdx', 'alias'],
+    'printed-5mm/p6-preview.mdx': ['printed-5mm/preview.mdx', 'alias'],
+    'printed-5mm/p6-print-files.mdx': ['printed-5mm/print-files.mdx', 'alias'],
+    'printed-5mm/p5-design.mdx': ['printed-5mm/design.mdx', 'baseline'],
+    'printed-5mm/p5-preview.mdx': ['printed-5mm/preview.mdx', 'baseline'],
+    'printed-5mm/p5-print-files.mdx': ['printed-5mm/print-files.mdx', 'baseline'],
+    'printed-5mm/p4-design.mdx': ['printed-5mm/design.mdx', 'baseline'],
+    'printed-5mm/p4-preview.mdx': ['printed-5mm/preview.mdx', 'baseline'],
+    'printed-5mm/p4-print-files.mdx': ['printed-5mm/print-files.mdx', 'baseline'],
+    'printed-5mm/history.mdx': ['printed-5mm/index.mdx', 'alias'],
   };
   const routes = new Map(compatibilityRoutes(map).map(r => [r.source, r]));
-  for (const [old, canonical] of Object.entries(archived)) {
+  for (const [old, [canonical, kind]] of Object.entries(merged)) {
     assert.equal(routes.get(old)?.canonical, canonical, old);
-    assert.equal(lifecycleOf(canonical), 'archive');
+    assert.equal(routes.get(old)?.kind, kind, old);
+    assert.deepEqual(routes.get(old)?.anchors, [], `${old} keeps no anchors of retired revisions`);
   }
   const nav = await inventory();
-  for (const old of Object.keys(archived)) assert.equal(nav.find(d => d.path === old)?.unlisted, true, old);
+  for (const old of Object.keys(merged)) assert.equal(nav.find(d => d.path === old)?.unlisted, true, old);
+  // The two latest-only families keep no archive pages or archive entries.
+  for (const family of ['printed-5mm', 'tenbox-v2']) {
+    assert.ok(!nav.some(d => d.path.startsWith(`archive/${family}/`)), family);
+    assert.ok(!map.entries.some(e => e.canonical.startsWith(`archive/${family}/`)), family);
+  }
 });
 
 test('multi-generation URLs and anchors point directly to one final canonical page (no chains)', async () => {
@@ -188,7 +194,7 @@ test('lifecycle: current owners hold current pages; archive detail pages are exc
     assert.equal(entry.owner === ARCHIVE_OWNER, lifecycleOf(entry.canonical) === 'archive', entry.canonical);
     assert.equal(page.search_exclude === true, !expectsSearch(entry.canonical), entry.canonical);
   }
-  for (const landing of ['archive/index.mdx', 'archive/metal-case/index.mdx', 'archive/printed-5mm/index.mdx']) assert.ok(expectsSearch(landing), landing);
+  for (const landing of ['archive/index.mdx', 'archive/metal-case/index.mdx']) assert.ok(expectsSearch(landing), landing);
   assert.ok(!expectsSearch('archive/metal-case/design/r10-fullset-01.mdx'));
   // No current page lives under the archive, and no archive page under a current owner.
   for (const d of nav.filter(d => d.unlisted !== true)) assert.equal(d.path.startsWith('archive/'), lifecycleOf(d.path) === 'archive', d.path);
@@ -199,13 +205,18 @@ test('lifecycle: current owners hold current pages; archive detail pages are exc
   assert.ok(errors.some(e => e.startsWith('metal-case/status.mdx')));
 });
 
-test('every project has one current entry and the archive has project indexes only where history exists', async () => {
+test('every project has one current entry and the archive has project indexes only where history is kept', async () => {
   const nav = await inventory();
   const has = p => nav.some(d => d.path === p && d.unlisted !== true);
   for (const section of SECTIONS) assert.ok(has(`${section}/index.mdx`), section);
-  for (const project of ['metal-case', 'printed-5mm']) assert.ok(has(`archive/${project}/index.mdx`), project);
+  assert.ok(has('archive/metal-case/index.mdx'));
   const archiveIndex = nav.find(d => d.path === 'archive/index.mdx').body;
-  for (const project of ['metal-case', 'printed-5mm']) assert.match(archiveIndex, new RegExp(`\\(\\./${project}/index\\.mdx\\)`));
+  assert.match(archiveIndex, /\(\.\/metal-case\/index\.mdx\)/);
+  // zudo-block-v2-7U40HP and 10BOX-v2 publish the latest revision only.
+  for (const project of ['printed-5mm', 'tenbox-v2']) {
+    assert.ok(!has(`archive/${project}/index.mdx`), project);
+    assert.doesNotMatch(archiveIndex, new RegExp(`\\(\\./${project}/`), project);
+  }
   // Current pages never send readers to archived pages as current material, but link to the archive explicitly.
   for (const d of nav.filter(d => d.unlisted !== true && lifecycleOf(d.path) === 'current')) {
     for (const m of d.body.matchAll(/\]\((\.[^)#\s]+\.mdx)/g)) {
