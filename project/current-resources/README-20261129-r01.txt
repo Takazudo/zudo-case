@@ -1,0 +1,31 @@
+ZUDO CASE: current implementation resources — 2026-11-29 R01
+
+This resource bundle combines the two latest saved CAD packages with their
+required inherited inputs and a pinned reference copy of the zzmod viewer.
+It contains input files, not an execution prompt or a completed site update.
+
+cad/zudo-block-v2-7U40HP/: exact 7U40 bottom-tab R01 package (four replacement
+panels / two distinct print shapes). The complete case also uses the retained
+current components and mappings in current-inputs/.
+
+cad/10BOX-v2/: exact 10BOX feedback R02 package. Its
+evidence/assembly-model.json contains the complete current assembled model.
+Meshes use millimetres and already placed X-width/Y-depth/Z-up coordinates.
+
+current-inputs/: required inherited 7U40 parts, source references, assembly
+input and slotted roofs. dependency-map.json identifies replacement/removal
+records. The raw inherited 346-record assembly is NOT the current design;
+its documented substitutions and 40 removals yield 306 current records.
+Historical 3MF templates are deliberately absent; source references are not
+a self-contained rebuild of historical 3MF packaging.
+
+viewer-reference/: verified source bytes from zudolab/zzmod, with per-file
+provenance and licenses. It supplies the scene/background/appearance/control
+architecture, not the revised case geometry. Original donor model assets
+are omitted. Original assembly/configuration examples are reference only.
+
+resource-index.json identifies the authoritative inputs, versions and hashes.
+SHA256SUMS.txt verifies all payload files. The two nested CAD ZIPs retain their
+original bytes and their own internal hash inventories. Their recorded CAD
+checks do not constitute native slicing, physical fit or manufacturing
+approval; production_approved remains false.

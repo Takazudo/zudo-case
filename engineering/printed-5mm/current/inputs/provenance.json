@@ -1,0 +1,679 @@
+{
+  "schema": "zudo-case-current-input-provenance-1",
+  "repository": "https://github.com/Takazudo/zudo-case",
+  "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+  "purpose": "Private source-input fixture for adopting the latest two saved case packages independently of obsolete public archives. This is not a newly assembled case or an implementation.",
+  "raw_inherited_assembly_warning": "7u40/inherited/p5-assembly-input.json retains all raw P5 parts, including parts to replace/remove. Apply dependency-map.json in the implementing session; never publish this raw input as the latest case.",
+  "source_script_payload_sha256": {
+    "p5_modelData": "e003079fa4200d3467c7ae715ac1c038fa296a4c3b837dc7a5d3c010bad0041d",
+    "p6_lid_meshes": "53b9e228b547014af3474498db3213998a6aa8c4282e521508e89756aec9c947"
+  },
+  "files": [
+    {
+      "path": "7u40/inherited/p5-assembly-input.json",
+      "sha256": "0fbcfd1112ae1cbbb1c56d9b24dfb22ab1c36acf12bbd9741abce82be1f1c676",
+      "bytes": 8536341,
+      "role": "Raw inherited baseline input; NOT the current assembled case. Apply replacement/removal mapping before publishing.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "public/previews/printed-5mm-p5-tab-joints.html",
+        "sha256": "1fd42bb5970d8b6119fb5e9612fd9d6eadf5eab86140610f4b864a272d067d6c"
+      },
+      "method": "JSON parse and exact value selection; selected records and mesh arrays are unchanged; compact JSON serialization with trailing newline",
+      "selector": {
+        "script_id": "modelData",
+        "parts": "scenes.assembly (all 346 records, original order)",
+        "meshes": "meshes entries referenced by scenes.assembly; original key order"
+      }
+    },
+    {
+      "path": "7u40/inherited/p6-current-roof-meshes.json",
+      "sha256": "50ade0c0546bea13ea50b35f0252831a4ce56f672ca15535abed5489c3b7d250",
+      "bytes": 153425,
+      "role": "Current retained slotted roof meshes, millimetres in assembly coordinates; do not apply print placement again.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "public/previews/printed-5mm-p6-lid-slots.html",
+        "sha256": "95c406bb42d6f8138c1d99e7a5f5fa63893bc5fb048a7ee34bc166a330c2365b"
+      },
+      "method": "JSON parse and exact value selection; selected records and mesh arrays are unchanged; compact JSON serialization with trailing newline",
+      "selector": {
+        "script_id": "p6-lid-meshes",
+        "parts": "parts where id is lid-top-1 or lid-top-2; original order and arrays"
+      }
+    },
+    {
+      "path": "7u40/current-retained/step/wall-left.step",
+      "sha256": "2b441c4c019aef8e4715711b9058d1e863f0408a7d5d6794b4a38e08b808cf10",
+      "bytes": 1360614,
+      "role": "Current unchanged component. STEP is assembly coordinates; STL is print orientation. Quantities come from new current assembly, not old BOM.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/out/step/wall-left.step",
+        "sha256": "2b441c4c019aef8e4715711b9058d1e863f0408a7d5d6794b4a38e08b808cf10"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/current-retained/stl/wall-left.stl",
+      "sha256": "8a069d918b30610a0fc9f3d4ae482f4ab196506d0d50dcb4a4efd1473c8a7800",
+      "bytes": 831484,
+      "role": "Current unchanged component. STEP is assembly coordinates; STL is print orientation. Quantities come from new current assembly, not old BOM.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/out/stl/wall-left.stl",
+        "sha256": "8a069d918b30610a0fc9f3d4ae482f4ab196506d0d50dcb4a4efd1473c8a7800"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/current-retained/step/wall-right.step",
+      "sha256": "d5e74bd9c24f1465db06f08383a14ed78e8f5798bfb1f41d396fe312ed987c42",
+      "bytes": 1255750,
+      "role": "Current unchanged component. STEP is assembly coordinates; STL is print orientation. Quantities come from new current assembly, not old BOM.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/out/step/wall-right.step",
+        "sha256": "d5e74bd9c24f1465db06f08383a14ed78e8f5798bfb1f41d396fe312ed987c42"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/current-retained/stl/wall-right.stl",
+      "sha256": "5c29527d8ea17ecbc6c9a5fcf670b8a7ac314b780170c449a2c973c59e5b6bde",
+      "bytes": 831484,
+      "role": "Current unchanged component. STEP is assembly coordinates; STL is print orientation. Quantities come from new current assembly, not old BOM.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/out/stl/wall-right.stl",
+        "sha256": "5c29527d8ea17ecbc6c9a5fcf670b8a7ac314b780170c449a2c973c59e5b6bde"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/current-retained/step/lid-edge-front.step",
+      "sha256": "8a46eeeb917e5b9d0e15c94b7cf04e1260b10b075bbde6b4610b6d8638012eac",
+      "bytes": 132293,
+      "role": "Current unchanged component. STEP is assembly coordinates; STL is print orientation. Quantities come from new current assembly, not old BOM.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/out/step/lid-edge-front.step",
+        "sha256": "8a46eeeb917e5b9d0e15c94b7cf04e1260b10b075bbde6b4610b6d8638012eac"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/current-retained/stl/lid-edge-front.stl",
+      "sha256": "061d61ff458a9b65b92c9bd8fcd7107e6a2e7cb2e157fc57bf2da666667c5275",
+      "bytes": 55884,
+      "role": "Current unchanged component. STEP is assembly coordinates; STL is print orientation. Quantities come from new current assembly, not old BOM.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/out/stl/lid-edge-front.stl",
+        "sha256": "061d61ff458a9b65b92c9bd8fcd7107e6a2e7cb2e157fc57bf2da666667c5275"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/current-retained/step/lid-edge-back.step",
+      "sha256": "e4266c63362b94c860fdc2de8600804cbf12b5f5f7972468c503eed787eec7da",
+      "bytes": 132029,
+      "role": "Current unchanged component. STEP is assembly coordinates; STL is print orientation. Quantities come from new current assembly, not old BOM.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/out/step/lid-edge-back.step",
+        "sha256": "e4266c63362b94c860fdc2de8600804cbf12b5f5f7972468c503eed787eec7da"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/current-retained/stl/lid-edge-back.stl",
+      "sha256": "061d61ff458a9b65b92c9bd8fcd7107e6a2e7cb2e157fc57bf2da666667c5275",
+      "bytes": 55884,
+      "role": "Current unchanged component. STEP is assembly coordinates; STL is print orientation. Quantities come from new current assembly, not old BOM.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/out/stl/lid-edge-back.stl",
+        "sha256": "061d61ff458a9b65b92c9bd8fcd7107e6a2e7cb2e157fc57bf2da666667c5275"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/current-retained/step/lid-edge-left.step",
+      "sha256": "c598366c95962d8ec9d151e032b2651e94ed1949b1a96eab2c72982e7d6be0ea",
+      "bytes": 132288,
+      "role": "Current unchanged component. STEP is assembly coordinates; STL is print orientation. Quantities come from new current assembly, not old BOM.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/out/step/lid-edge-left.step",
+        "sha256": "c598366c95962d8ec9d151e032b2651e94ed1949b1a96eab2c72982e7d6be0ea"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/current-retained/stl/lid-edge-left.stl",
+      "sha256": "cbb07a4439168bba238728d4aaeadec381ebcf94f19d8dffc39efdad07845e6c",
+      "bytes": 55884,
+      "role": "Current unchanged component. STEP is assembly coordinates; STL is print orientation. Quantities come from new current assembly, not old BOM.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/out/stl/lid-edge-left.stl",
+        "sha256": "cbb07a4439168bba238728d4aaeadec381ebcf94f19d8dffc39efdad07845e6c"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/current-retained/step/lid-edge-right.step",
+      "sha256": "edbbaf7a765486a2ef96b04d561efbb9a93c4cfba69da21bf90bd37b0757c812",
+      "bytes": 132002,
+      "role": "Current unchanged component. STEP is assembly coordinates; STL is print orientation. Quantities come from new current assembly, not old BOM.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/out/step/lid-edge-right.step",
+        "sha256": "edbbaf7a765486a2ef96b04d561efbb9a93c4cfba69da21bf90bd37b0757c812"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/current-retained/stl/lid-edge-right.stl",
+      "sha256": "cbb07a4439168bba238728d4aaeadec381ebcf94f19d8dffc39efdad07845e6c",
+      "bytes": 55884,
+      "role": "Current unchanged component. STEP is assembly coordinates; STL is print orientation. Quantities come from new current assembly, not old BOM.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/out/stl/lid-edge-right.stl",
+        "sha256": "cbb07a4439168bba238728d4aaeadec381ebcf94f19d8dffc39efdad07845e6c"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/current-retained/step/pad-horizontal.step",
+      "sha256": "374e5368a8138f672d25a8ed972c8a66e69389939f43cd307d4efeb2ff0862df",
+      "bytes": 20896,
+      "role": "Current unchanged component. STEP is assembly coordinates; STL is print orientation. Quantities come from new current assembly, not old BOM.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/out/step/pad-horizontal.step",
+        "sha256": "374e5368a8138f672d25a8ed972c8a66e69389939f43cd307d4efeb2ff0862df"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/current-retained/stl/pad-horizontal.stl",
+      "sha256": "2a08d1088fec93f6bc380b2e1be37d9fcd1db7338895a5c2385278b7113ee065",
+      "bytes": 34084,
+      "role": "Current unchanged component. STEP is assembly coordinates; STL is print orientation. Quantities come from new current assembly, not old BOM.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/out/stl/pad-horizontal.stl",
+        "sha256": "2a08d1088fec93f6bc380b2e1be37d9fcd1db7338895a5c2385278b7113ee065"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/current-retained/step/pad-vertical.step",
+      "sha256": "191c4c79a86164ef37c2ef01f13ed7e3e62b7a447bd01c41210ff79fc06c43c3",
+      "bytes": 21184,
+      "role": "Current unchanged component. STEP is assembly coordinates; STL is print orientation. Quantities come from new current assembly, not old BOM.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/out/step/pad-vertical.step",
+        "sha256": "191c4c79a86164ef37c2ef01f13ed7e3e62b7a447bd01c41210ff79fc06c43c3"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/current-retained/stl/pad-vertical.stl",
+      "sha256": "0d27507cc73f7e07b6778dfd6997a6b6acf5757c773675004139d403af56db50",
+      "bytes": 34084,
+      "role": "Current unchanged component. STEP is assembly coordinates; STL is print orientation. Quantities come from new current assembly, not old BOM.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/out/stl/pad-vertical.stl",
+        "sha256": "0d27507cc73f7e07b6778dfd6997a6b6acf5757c773675004139d403af56db50"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/current-retained/step/washer-round.step",
+      "sha256": "c635ad4e53b2402e2982e6a10e1b3a8bb8e8ec02eda3142d82bc92dd992820bf",
+      "bytes": 9312,
+      "role": "Current unchanged component. STEP is assembly coordinates; STL is print orientation. Quantities come from new current assembly, not old BOM.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/out/step/washer-round.step",
+        "sha256": "c635ad4e53b2402e2982e6a10e1b3a8bb8e8ec02eda3142d82bc92dd992820bf"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/current-retained/stl/washer-round.stl",
+      "sha256": "e9dd796d2d49770481ccaed825a24c1f19ddf48a8aa1517442051df525c3ef06",
+      "bytes": 33684,
+      "role": "Current unchanged component. STEP is assembly coordinates; STL is print orientation. Quantities come from new current assembly, not old BOM.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/out/stl/washer-round.stl",
+        "sha256": "e9dd796d2d49770481ccaed825a24c1f19ddf48a8aa1517442051df525c3ef06"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/current-retained/step/lid-top-1.step",
+      "sha256": "cd248a776a57774967f2f178de2b0390988b1225d84933d3be603374ed505a3d",
+      "bytes": 90953,
+      "role": "Current retained P6 slotted roof, not the old round-hole roof.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p6-lid-slots/out/step/lid-top-1.step",
+        "sha256": "cd248a776a57774967f2f178de2b0390988b1225d84933d3be603374ed505a3d"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/current-retained/stl/lid-top-1.stl",
+      "sha256": "d2fa82159ee07ec829d49eb74547cef3ee7c2182c178d70dceed3a973157ec95",
+      "bytes": 78684,
+      "role": "Current retained P6 slotted roof, not the old round-hole roof.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p6-lid-slots/out/stl/lid-top-1.stl",
+        "sha256": "d2fa82159ee07ec829d49eb74547cef3ee7c2182c178d70dceed3a973157ec95"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/current-retained/step/lid-top-2.step",
+      "sha256": "b851119b2e04b72078dfe23efe2b79de551b1262d587c7b2d71677428094f074",
+      "bytes": 90951,
+      "role": "Current retained P6 slotted roof, not the old round-hole roof.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p6-lid-slots/out/step/lid-top-2.step",
+        "sha256": "b851119b2e04b72078dfe23efe2b79de551b1262d587c7b2d71677428094f074"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/current-retained/stl/lid-top-2.stl",
+      "sha256": "ddd7ed45fd2a397baf9c2a92219c14ec0ad9113257cc6e1a1cdb23f8cefed088",
+      "bytes": 78684,
+      "role": "Current retained P6 slotted roof, not the old round-hole roof.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p6-lid-slots/out/stl/lid-top-2.stl",
+        "sha256": "ddd7ed45fd2a397baf9c2a92219c14ec0ad9113257cc6e1a1cdb23f8cefed088"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/inherited/rail-placement.json",
+      "sha256": "ac8fd52debacc738838dc4c9607e4c75b9951696bf664037c5e049480f7ccfb9",
+      "bytes": 7628,
+      "role": "Rigid placement/provenance of retained rails, PCB fixers, padders and spacers.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/out/RAIL-PLACEMENT.json",
+        "sha256": "ac8fd52debacc738838dc4c9607e4c75b9951696bf664037c5e049480f7ccfb9"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/source-reference/p5/source/build_case.py",
+      "sha256": "203a702b0a4d250092ffd9c0c4cd793f27e5f107af88d384856d491a45dd93ac",
+      "bytes": 28382,
+      "role": "Original parametric source/dependency reference. Includes historical baseline geometry; current case assembly must use the replacement mapping.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/source/build_case.py",
+        "sha256": "203a702b0a4d250092ffd9c0c4cd793f27e5f107af88d384856d491a45dd93ac"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/source-reference/p5/source/build_rails.py",
+      "sha256": "ec7913c256c2d1a0a00d7894ef76d86c3519961de8438eaf38b5f2000a69f823",
+      "bytes": 18092,
+      "role": "Original parametric source/dependency reference. Includes historical baseline geometry; current case assembly must use the replacement mapping.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/source/build_rails.py",
+        "sha256": "ec7913c256c2d1a0a00d7894ef76d86c3519961de8438eaf38b5f2000a69f823"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/source-reference/p5/source/joints.py",
+      "sha256": "487f321cff49c7d37e44aece9453a52a4f5667201cf7844735dd935f0d6fde9c",
+      "bytes": 2729,
+      "role": "Original parametric source/dependency reference. Includes historical baseline geometry; current case assembly must use the replacement mapping.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/source/joints.py",
+        "sha256": "487f321cff49c7d37e44aece9453a52a4f5667201cf7844735dd935f0d6fde9c"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/source-reference/p5/source/ventilation.py",
+      "sha256": "6a40e0aa8256333503a3b3fbec3b77fa4e02c9a9dde2248c445ed14e18c7b4d8",
+      "bytes": 4636,
+      "role": "Original parametric source/dependency reference. Includes historical baseline geometry; current case assembly must use the replacement mapping.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/source/ventilation.py",
+        "sha256": "6a40e0aa8256333503a3b3fbec3b77fa4e02c9a9dde2248c445ed14e18c7b4d8"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/source-reference/p5/source/parameters.json",
+      "sha256": "e1a3ec08e1535ffd5a959aaf56952e5f885e71640bad25472aeae71f0daa9f26",
+      "bytes": 4832,
+      "role": "Original parametric source/dependency reference. Includes historical baseline geometry; current case assembly must use the replacement mapping.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/source/parameters.json",
+        "sha256": "e1a3ec08e1535ffd5a959aaf56952e5f885e71640bad25472aeae71f0daa9f26"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/source-reference/p5/pyproject.toml",
+      "sha256": "6922846d1e0106d88b1a5d2b75045967326020b4a9db844655cc790fa1f7b247",
+      "bytes": 210,
+      "role": "Original parametric source/dependency reference. Includes historical baseline geometry; current case assembly must use the replacement mapping.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/pyproject.toml",
+        "sha256": "6922846d1e0106d88b1a5d2b75045967326020b4a9db844655cc790fa1f7b247"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/source-reference/p5/uv.lock",
+      "sha256": "21c6f6a2235a8b33f4555075382eac324d4b3e2a6385591999eaa5f975106a93",
+      "bytes": 121345,
+      "role": "Original parametric source/dependency reference. Includes historical baseline geometry; current case assembly must use the replacement mapping.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/uv.lock",
+        "sha256": "21c6f6a2235a8b33f4555075382eac324d4b3e2a6385591999eaa5f975106a93"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/source-reference/p5/.python-version",
+      "sha256": "e72b03ed5b70312f2782f2b05055c55b24670e126d50e24c4f2c559bf288f810",
+      "bytes": 7,
+      "role": "Original parametric source/dependency reference. Includes historical baseline geometry; current case assembly must use the replacement mapping.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/.python-version",
+        "sha256": "e72b03ed5b70312f2782f2b05055c55b24670e126d50e24c4f2c559bf288f810"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/source-reference/p5/reference/lid-edge.stl",
+      "sha256": "37898c2fdf8f098df66aa5ed88c74cf437e77f5f72be8ab66bc5e785d0887692",
+      "bytes": 25884,
+      "role": "Original parametric source/dependency reference. Includes historical baseline geometry; current case assembly must use the replacement mapping.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/reference/lid-edge.stl",
+        "sha256": "37898c2fdf8f098df66aa5ed88c74cf437e77f5f72be8ab66bc5e785d0887692"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/source-reference/p5/reference/SOURCE-RECEIPT.json",
+      "sha256": "9752403db9439b00f8331cd43e3592ec884db4639e080e902b3d8b1cac0e2c22",
+      "bytes": 1969,
+      "role": "Original parametric source/dependency reference. Includes historical baseline geometry; current case assembly must use the replacement mapping.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/reference/SOURCE-RECEIPT.json",
+        "sha256": "9752403db9439b00f8331cd43e3592ec884db4639e080e902b3d8b1cac0e2c22"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/source-reference/p5/reference/rail-source/build_geometry.py",
+      "sha256": "109d128864a05808232da2f806fcbacf4f871d474ccc84bab153986b6292194d",
+      "bytes": 50199,
+      "role": "Exact retained source rail geometry and receipt dependency.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/reference/rail-source/build_geometry.py",
+        "sha256": "109d128864a05808232da2f806fcbacf4f871d474ccc84bab153986b6292194d"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/source-reference/p5/reference/rail-source/design-parameters.json",
+      "sha256": "5b1b1f7d81f4b9b3747abd7dc72e43cd3952c594bb72e70e955b5766ef13db4b",
+      "bytes": 23552,
+      "role": "Exact retained source rail geometry and receipt dependency.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/reference/rail-source/design-parameters.json",
+        "sha256": "5b1b1f7d81f4b9b3747abd7dc72e43cd3952c594bb72e70e955b5766ef13db4b"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/source-reference/p5/reference/rail-source/source-data/panels/panel-geometry.json",
+      "sha256": "f45a18b791d61bf01d89a35b67916d68719b4d8c165ed1f50852568fb5d58c7c",
+      "bytes": 627540,
+      "role": "Exact retained source rail geometry and receipt dependency.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/reference/rail-source/source-data/panels/panel-geometry.json",
+        "sha256": "f45a18b791d61bf01d89a35b67916d68719b4d8c165ed1f50852568fb5d58c7c"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/source-reference/p5/reference/rail-source/source-data/rail40/rail_dimensions.json",
+      "sha256": "0f1f0a9cbe3d6153ecd979a9a952efb25c30315c49471a9d9e9fa5809def2210",
+      "bytes": 5151,
+      "role": "Exact retained source rail geometry and receipt dependency.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/reference/rail-source/source-data/rail40/rail_dimensions.json",
+        "sha256": "0f1f0a9cbe3d6153ecd979a9a952efb25c30315c49471a9d9e9fa5809def2210"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/source-reference/p5/reference/rail-source/source-data/rail40/rail_mesh.json",
+      "sha256": "6ddbf622f9bcd8f4d1316d76ce2c55b4cecfb3c166de6f88826fda3bb19c2753",
+      "bytes": 16569,
+      "role": "Exact retained source rail geometry and receipt dependency.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p5-tab-joints/reference/rail-source/source-data/rail40/rail_mesh.json",
+        "sha256": "6ddbf622f9bcd8f4d1316d76ce2c55b4cecfb3c166de6f88826fda3bb19c2753"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/source-reference/p6/build.py",
+      "sha256": "dac7fba28eaafcaf106daac14a4a0ae75f068d710fa1c00929c9641335658d20",
+      "bytes": 9366,
+      "role": "Original slotted-roof CAD source/dependency reference. Historical full builder also expects old 3MF templates, deliberately excluded; use exact current STEP/STL payloads for unchanged roof geometry.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p6-lid-slots/build.py",
+        "sha256": "dac7fba28eaafcaf106daac14a4a0ae75f068d710fa1c00929c9641335658d20"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/source-reference/p6/parameters.json",
+      "sha256": "0a4a44b52957197034a1a6a66c21e5e84eb195a314785e858fccd384155b7386",
+      "bytes": 2912,
+      "role": "Original slotted-roof CAD source/dependency reference. Historical full builder also expects old 3MF templates, deliberately excluded; use exact current STEP/STL payloads for unchanged roof geometry.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p6-lid-slots/parameters.json",
+        "sha256": "0a4a44b52957197034a1a6a66c21e5e84eb195a314785e858fccd384155b7386"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/source-reference/p6/pyproject.toml",
+      "sha256": "6922846d1e0106d88b1a5d2b75045967326020b4a9db844655cc790fa1f7b247",
+      "bytes": 210,
+      "role": "Original slotted-roof CAD source/dependency reference. Historical full builder also expects old 3MF templates, deliberately excluded; use exact current STEP/STL payloads for unchanged roof geometry.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p6-lid-slots/pyproject.toml",
+        "sha256": "6922846d1e0106d88b1a5d2b75045967326020b4a9db844655cc790fa1f7b247"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/source-reference/p6/uv.lock",
+      "sha256": "21c6f6a2235a8b33f4555075382eac324d4b3e2a6385591999eaa5f975106a93",
+      "bytes": 121345,
+      "role": "Original slotted-roof CAD source/dependency reference. Historical full builder also expects old 3MF templates, deliberately excluded; use exact current STEP/STL payloads for unchanged roof geometry.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p6-lid-slots/uv.lock",
+        "sha256": "21c6f6a2235a8b33f4555075382eac324d4b3e2a6385591999eaa5f975106a93"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/source-reference/p6/.python-version",
+      "sha256": "e72b03ed5b70312f2782f2b05055c55b24670e126d50e24c4f2c559bf288f810",
+      "bytes": 7,
+      "role": "Original slotted-roof CAD source/dependency reference. Historical full builder also expects old 3MF templates, deliberately excluded; use exact current STEP/STL payloads for unchanged roof geometry.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p6-lid-slots/.python-version",
+        "sha256": "e72b03ed5b70312f2782f2b05055c55b24670e126d50e24c4f2c559bf288f810"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/source-reference/p6/tools/bambu_3mf.py",
+      "sha256": "77934b28e7c77d7417d7fa1867e4cc0f41a11894eef1a1435a81a2ba4354502c",
+      "bytes": 39574,
+      "role": "Original slotted-roof CAD source/dependency reference. Historical full builder also expects old 3MF templates, deliberately excluded; use exact current STEP/STL payloads for unchanged roof geometry.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p6-lid-slots/tools/bambu_3mf.py",
+        "sha256": "77934b28e7c77d7417d7fa1867e4cc0f41a11894eef1a1435a81a2ba4354502c"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/source-reference/p6/reference/lid-top-1.step",
+      "sha256": "e425f3590970abe3679f4864b48fe91cd3fb1f9e9838d72323064960cf9ad6bf",
+      "bytes": 39290,
+      "role": "Original slotted-roof CAD source/dependency reference. Historical full builder also expects old 3MF templates, deliberately excluded; use exact current STEP/STL payloads for unchanged roof geometry.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p6-lid-slots/reference/lid-top-1.step",
+        "sha256": "e425f3590970abe3679f4864b48fe91cd3fb1f9e9838d72323064960cf9ad6bf"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/source-reference/p6/reference/lid-top-2.step",
+      "sha256": "d451b11bbd91b6e9fcbdd27271fb69663d965fd5573a1684fc4ffbd2892880d4",
+      "bytes": 39248,
+      "role": "Original slotted-roof CAD source/dependency reference. Historical full builder also expects old 3MF templates, deliberately excluded; use exact current STEP/STL payloads for unchanged roof geometry.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p6-lid-slots/reference/lid-top-2.step",
+        "sha256": "d451b11bbd91b6e9fcbdd27271fb69663d965fd5573a1684fc4ffbd2892880d4"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "7u40/inherited/p6-roof-verification.json",
+      "sha256": "6dbda1d21ea5cce050f9902cef5ee199068882f8f02b81a03495ade41b749933",
+      "bytes": 10802,
+      "role": "Existing retained P6 roof evidence, copied unchanged; not a newly executed check.",
+      "source": {
+        "repository": "https://github.com/Takazudo/zudo-case",
+        "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
+        "path": "engineering/printed-5mm/p6-lid-slots/out/verification.json",
+        "sha256": "6dbda1d21ea5cce050f9902cef5ee199068882f8f02b81a03495ade41b749933"
+      },
+      "method": "byte-for-byte copy"
+    },
+    {
+      "path": "dependency-map.json",
+      "sha256": "8027133067f3edca87816c040dec88e030d33ad44eee628711ae2236e186bcaf",
+      "bytes": 5792,
+      "role": "Grounded replacement/removal/retention mapping; not applied to raw inputs",
+      "method": "Derivation from latest ZIP README/evidence and exact P5 assembly IDs; no geometry modification",
+      "source_packages": [
+        {
+          "filename": "7u40-5mm-bottom-tabs-r01.zip",
+          "sha256": "3ff4d032c0a48743178e4b39309d0ce38a33491fb3d8e9434385dea09ca6a2f4",
+          "dropbox_path": "/codex-artifacts/zudo-case/printed-panel-updates-20261129/7u40-5mm-r01/7u40-5mm-bottom-tabs-r01.zip"
+        },
+        {
+          "filename": "10box-v2-feedback-r02.zip",
+          "sha256": "51ae0cc7614e609bd3f829bb94da8ba5e1484ce8bdd673798b2c43db39aabbae",
+          "dropbox_path": "/codex-artifacts/zudo-case/printed-panel-updates-20261129/10box-v2-r02/10box-v2-feedback-r02.zip"
+        }
+      ]
+    }
+  ],
+  "rights": "Source provenance retained; this snapshot grants no additional license."
+}
