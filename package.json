@@ -57,6 +57,9 @@
     "build:current-cases": "python3 scripts/build-current-cases.py",
     "check:current-cases": "python3 scripts/build-current-cases.py --check",
     "test:current-cases": "node --test tests/current-cases.test.mjs",
+    "test:case-viewer": "node --test tests/case-viewer.test.mjs",
+    "test:case-viewer:browser": "node scripts/verify-case-viewer.mjs",
+    "render:viewer-posters": "node scripts/render-viewer-posters.mjs",
     "test:case-navigation:browser": "python3 scripts/verify-case-navigation.py"
   },
   "dependencies": {

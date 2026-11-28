@@ -43,7 +43,11 @@ const STYLE = `
  *   height — initial iframe height before the viewer reports its own (clamped 200–2600)
  */
 export function CaseViewer({ path, title, poster, height, description }) {
-  const src = previewUrl(path, origin);
+  // The production preview host (Workers assets, auto-trailing-slash) serves a
+  // viewer directory URL itself; the zfb dev server and local overrides only
+  // serve files, so they get the directory's index.html explicitly.
+  const entry = origin === PRODUCTION_PREVIEW_ORIGIN || !path.endsWith('/') ? path : `${path}index.html`;
+  const src = previewUrl(entry, origin);
   const posterPath = poster || defaultPosterPath(path);
   const posterSrc = posterPath ? previewUrl(posterPath, origin) : null;
   const slug = (/\/previews\/viewer\/([a-z0-9-]+)\//.exec(path) || [])[1] || 'viewer';

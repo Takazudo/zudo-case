@@ -54,6 +54,8 @@ jobs:
       - run: pnpm check:r9-doc-table
       - run: pnpm test:r9
       - run: node --test tests/preview-links.test.mjs tests/preview-origin-isolation.test.mjs
+      - name: Viewer embed message validation, origin checks and height clamp
+        run: pnpm test:case-viewer
       - run: pnpm check:tables
       - run: pnpm check:assets
       - run: pnpm test:setup
@@ -188,7 +190,12 @@ jobs:
           uv venv --python 3.12 "$RUNNER_TEMP/browser-env"
           uv pip install --python "$RUNNER_TEMP/browser-env/bin/python" playwright==1.62.0
           "$RUNNER_TEMP/browser-env/bin/python" -m playwright install --with-deps chromium
-          echo "CHROMIUM_EXECUTABLE=$("$RUNNER_TEMP/browser-env/bin/python" -c 'from playwright.sync_api import sync_playwright as s; p=s().start(); print(p.chromium.executable_path); p.stop()')" >> "$GITHUB_ENV"
+          npm install --prefix "$RUNNER_TEMP/node-pw" --no-save --no-package-lock playwright@1.62.0
+          echo "NODE_PATH=$RUNNER_TEMP/node-pw/node_modules" >> "$GITHUB_ENV"
+      - name: Standalone viewers and cross-origin embed (desktop 1440 and mobile 390, source and built bundle)
+        run: |
+          pnpm test:case-viewer:browser --out "$RUNNER_TEMP/viewer-src"
+          pnpm test:case-viewer:browser --built --out "$RUNNER_TEMP/viewer-built"
       - name: Case viewers, split-origin embedding, navigation and full HTTP download verification
         run: |
           pnpm dev --port 4391 > "$RUNNER_TEMP/site.log" 2>&1 &

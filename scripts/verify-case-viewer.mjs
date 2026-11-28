@@ -277,13 +277,13 @@ async function embedded() {
   console.log('\n# embedded (cross-origin parent)');
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
   const page = await context.newPage();
-  const issues = watch(page, 'parent', { allowAborted: true, allowFailures: [/\/models\/tenbox-v2\.json$/, /\/previews\/viewer\/models\/\?embed=1/] });
+  const issues = watch(page, 'parent', { allowAborted: true, allowFailures: [/\/models\/tenbox-v2\.json$/, /\/previews\/viewer\/models\/(?:index\.html)?\?embed=1/] });
   await page.goto(`${parent.origin}/parent.html`);
   await page.waitForFunction(() => document.querySelectorAll('[data-case-viewer][data-enhanced="true"]').length === 3);
   check(true, 'host: client script enhanced 3 roots');
   const block = '#case-viewer-zudo-block-v2-7u40hp', tenbox = '#case-viewer-tenbox-v2', probe = '#case-viewer-timeout-probe';
   check(await page.locator(`${block} img`).getAttribute('src') === `${preview.origin}/previews/viewer/posters/zudo-block-v2-7u40hp.png`, 'host: idle poster comes from the preview origin');
-  check(await page.locator(`${block} [data-cv-launch]`).getAttribute('aria-describedby') !== null && await page.locator(`${block} .cv-open`).first().getAttribute('href') === `${preview.origin}/previews/viewer/zudo-block-v2-7u40hp/`, 'host: accessible start button + 別タブで開く link');
+  check(await page.locator(`${block} [data-cv-launch]`).getAttribute('aria-describedby') !== null && await page.locator(`${block} .cv-open`).first().getAttribute('href') === `${preview.origin}/previews/viewer/zudo-block-v2-7u40hp/index.html`, 'host: accessible start button + 別タブで開く link');
   await page.screenshot({ path: join(outDir, 'embed-idle.png') });
 
   // idle → loading → ready
