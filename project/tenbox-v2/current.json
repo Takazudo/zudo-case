@@ -41,6 +41,7 @@
    "path": "engineering/tenbox-v2/current/retained/r8-lid-ledge-01-review/lid-top-single.stl",
    "sha256": "ffe4c56801641144d61cc791c6d919d73edc18b97f604be460d67087b05c0d37",
    "original": {
+    "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
     "path": "public/downloads/candidate/tenbox-v2-r8-lid-ledge-01-review.zip#stl-review/lid-top-single.stl",
     "archive_sha256": "6db7381ce902eb2c099b52b06550060e48614ac084912875ffcd4ea759edd1e6"
    }
@@ -49,6 +50,7 @@
    "path": "engineering/tenbox-v2/current/retained/r8-lid-ledge-01-review/spacer-8mm-reference.stl",
    "sha256": "5cb1f72b90fe9382648b3393e17e5c9dddc0354c1917fd8a89d2738a7fba72aa",
    "original": {
+    "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
     "path": "public/downloads/candidate/tenbox-v2-r8-lid-ledge-01-review.zip#stl-review/spacer-8mm-reference.stl",
     "archive_sha256": "6db7381ce902eb2c099b52b06550060e48614ac084912875ffcd4ea759edd1e6"
    }
@@ -57,6 +59,7 @@
    "path": "engineering/tenbox-v2/current/retained/r8-lid-ledge-01-review/spacer-8mm-reference.step",
    "sha256": "9d174f857cb865e489a151ec34da0f4422f3d33fbe7797ce79139f1c5edaea29",
    "original": {
+    "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
     "path": "public/downloads/candidate/tenbox-v2-r8-lid-ledge-01-review.zip#step/spacer-8mm-reference.step",
     "archive_sha256": "6db7381ce902eb2c099b52b06550060e48614ac084912875ffcd4ea759edd1e6"
    }
@@ -143,8 +146,8 @@
   "full_set": {
    "path": "/downloads/current/10box-v2-feedback-r02-full-set.zip",
    "role": "現行の完全な印刷・CADセット（全印刷部品のSTL、組立座標STEP、数量表、R02検証記録）",
-   "sha256": "cfb2ace901d925217f523ea5a9a6b0337dfa2d9b9d867e50e652d1145e5d1e22",
-   "bytes": 1484061,
+   "sha256": "37b3dee21ff6484138e53b41312a98866b53f61bf56db10995eef79c51deb742",
+   "bytes": 1484092,
    "members": 28
   },
   "replacement_panels": {
@@ -511,6 +514,7 @@
     "bytes": 43884,
     "source": "engineering/tenbox-v2/current/retained/r8-lid-ledge-01-review/lid-top-single.stl",
     "original": {
+     "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
      "path": "public/downloads/candidate/tenbox-v2-r8-lid-ledge-01-review.zip#stl-review/lid-top-single.stl",
      "archive_sha256": "6db7381ce902eb2c099b52b06550060e48614ac084912875ffcd4ea759edd1e6"
     },
@@ -677,6 +681,7 @@
     "bytes": 25284,
     "source": "engineering/tenbox-v2/current/retained/r8-lid-ledge-01-review/spacer-8mm-reference.stl",
     "original": {
+     "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
      "path": "public/downloads/candidate/tenbox-v2-r8-lid-ledge-01-review.zip#stl-review/spacer-8mm-reference.stl",
      "archive_sha256": "6db7381ce902eb2c099b52b06550060e48614ac084912875ffcd4ea759edd1e6"
     },
@@ -852,68 +857,20 @@
   {
    "category": "railPCB",
    "group": "rails",
-   "name": "front-frame3u--1-0",
-   "quantity": 1
-  },
-  {
-   "category": "railPCB",
-   "group": "rails",
-   "name": "front-frame3u-1-0",
-   "quantity": 1
-  },
-  {
-   "category": "railPCB",
-   "group": "rails",
-   "name": "rear-frame3u--1-0",
-   "quantity": 1
-  },
-  {
-   "category": "railPCB",
-   "group": "rails",
-   "name": "rear-frame3u-1-0",
-   "quantity": 1
+   "name": "3Uフレーム（元形状）",
+   "quantity": 4
   },
   {
    "category": "railPads",
    "group": "rails",
-   "name": "front-pad3u--1-1",
-   "quantity": 1
-  },
-  {
-   "category": "railPads",
-   "group": "rails",
-   "name": "front-pad3u-1-1",
-   "quantity": 1
-  },
-  {
-   "category": "railPads",
-   "group": "rails",
-   "name": "rear-pad3u--1-1",
-   "quantity": 1
-  },
-  {
-   "category": "railPads",
-   "group": "rails",
-   "name": "rear-pad3u-1-1",
-   "quantity": 1
+   "name": "3Uパダー（元形状）",
+   "quantity": 4
   },
   {
    "category": "rails",
    "group": "rails",
-   "name": "center-double",
-   "quantity": 1
-  },
-  {
-   "category": "rails",
-   "group": "rails",
-   "name": "front-single-1",
-   "quantity": 1
-  },
-  {
-   "category": "rails",
-   "group": "rails",
-   "name": "rear-single-0",
-   "quantity": 1
+   "name": "60HPレール（中央ダブル1本＋前後シングル2本、元形状）",
+   "quantity": 3
   },
   {
    "category": "washers",

@@ -1,16 +1,51 @@
 ---
-title: "P3印刷ファイルと手順（移動済み）"
-description: "旧URLの互換ページ。正式なページは/docs/archive/printed-5mm/p3/print-files/。"
-sidebar_position: 999
-unlisted: true
+title: "zudo-block-v2-7U40HP・印刷ファイル"
+description: "現行P7-PRINTED-5MM-BOTTOM-TABS-R01の完全な印刷セット（全印刷部品のSTL/STEP・数量表）と、交換用4枚だけの保存パッケージ。"
+sidebar_position: 12
 ---
 
-{/* GENERATED: node scripts/sync-doc-routes.mjs / project/doc-routes.json */}
+現行版P7-PRINTED-5MM-BOTTOM-TABS-R01の印刷ファイルです。**完全な印刷セット**だけで、現行のケースの印刷部品をすべて用意できます。
 
-:::note[このページは移動しました]
+<PreviewLink path="/downloads/current/zudo-block-v2-7u40hp-p7-r01-full-set.zip">完全な印刷セットをダウンロード（zudo-block-v2-7u40hp-p7-r01-full-set.zip）</PreviewLink>
 
-正式なページ: **[P3印刷ファイルと手順](../archive/printed-5mm/p3/print-files.mdx)**
+## 印刷する部品と数量
 
-旧URLを残すための互換ページです。本文は移動先だけで管理します。
+| STL（ZIP内） | 部品 | 印刷数 | 版 |
+|---|---|---:|---|
+| `stl/front-back-wall.stl` | 前後の壁（下側タブ付き） | 2 | P7 R01 |
+| `stl/floor-half.stl` | 底板（受け穴付き） | 2 | P7 R01 |
+| `stl/wall-left.stl` | 左の側板 | 1 | 継続使用 |
+| `stl/wall-right.stl` | 右の側板 | 1 | 継続使用 |
+| `stl/lid-edge-front-back.stl` | フタの前後の縁 | 2 | 継続使用 |
+| `stl/lid-edge-left-right.stl` | フタの左右の縁 | 2 | 継続使用 |
+| `stl/lid-top.stl` | フタ天板（長穴付き） | 2 | 継続使用（長穴付き、形状は変更なし） |
+| `stl/pad-horizontal.stl` | 保護パッド 20 × 12 × 1mm | 48 | 継続使用 |
+| `stl/pad-vertical.stl` | 保護パッド 12 × 20 × 1mm | 32 | 継続使用 |
+| `stl/washer-round.stl` | 丸座金 Ø10 × 1mm | 24 | 継続使用 |
 
-:::
+構造部品は10ファイル・14枚、保護パッドと丸座金は104個です。前後の壁・底板・フタの縁・フタ天板は、それぞれ同じSTLを2枚印刷し、組立時に片方を水平面内で180°回します。鏡像化は不要です。保護パッドと丸座金は、取り外した下側金具の分（縦長パッド16枚・丸座金4枚）を除いた数です。
+
+STLは広い面を下にしてZ0に配置済みです。100%・mmで読み込みます。左右の側板は約310.2mm四方の45°平置きで、追加の回転は不要です。STLに材料・ノズル・積層の設定は含みません（ASA想定）。
+
+## ZIPの内容
+
+- `stl/`：上の10ファイル。
+- `step/`：組立座標（X幅・Y前後・Z上）の15ファイル。STLとは座標系が異なります。
+- `print-parts.csv`：印刷数・SHA-256・版。
+- `hardware-and-retained-parts.csv`：L金具・ねじ・ナット・レールユニットなど、印刷しない部品の数量。
+- `evidence/r01-verification.json`：交換4枚の保存パッケージが記録した71項目の検査結果。
+- `README.md`：印刷と組立の要点。
+
+3MF（設定済みプロジェクト）は収録していません。以前の3MFは変更前の形状を含むため、現行のファイルとしては使いません。スライサーでSTLを読み込み、設定してください。
+
+## 交換用4枚だけの保存パッケージ
+
+以前の版を印刷済みで、前後板と底板だけを作り直す場合の補助ファイルです。完全なセットではありません。
+
+<PreviewLink path="/downloads/current/7u40-5mm-bottom-tabs-r01.zip">交換用4枚の保存パッケージをダウンロード（7u40-5mm-bottom-tabs-r01.zip）</PreviewLink>
+
+保存したときのバイト列のままです（SHA-256 `3ff4d032c0a48743178e4b39309d0ce38a33491fb3d8e9434385dea09ca6a2f4`、1,260,408 bytes）。2種類のSTL（各2枚）、組立座標のSTEP4枚、検査記録、生成コード（`source/`、Python 3.13 / CadQuery 2.8.0のlock付き）を含みます。
+
+## 確認範囲
+
+ファイルのハッシュ・寸法・数量はサイトの台帳`project/printed-5mm/current.json`と照合しています。実スライス、実際の印刷、現物の嵌合・締結強度・運搬は未確認で、`production_approved`は`false`です。

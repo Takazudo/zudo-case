@@ -97,7 +97,8 @@ async function cleanStale() {
 
 // The preview-host landing page lists the current preview of each project from the
 // same per-project selection as the docs (project/current-selection.json). Superseded
-// previews keep their URLs but are reached only through the documentation archive.
+// metal-case previews keep their URLs but are reached only through the documentation
+// archive; latest-only projects (lifecycle.latest_only_projects) publish no old previews.
 const selectionPath = fileURLToPath(new URL("../project/current-selection.json", import.meta.url));
 const docsOrigin = "https://zudo-case.zudolab.dev";
 const escapeHtml = (value) => String(value).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -111,13 +112,16 @@ export function renderPreviewIndex(selection) {
   const items = [];
   for (const entry of selection.selections) {
     if (!entry.preview || seen.has(entry.preview.path)) continue;
-    if (!/^\/previews\/[\w./-]+\.html$/.test(entry.preview.path)) throw new Error(`Invalid preview path ${entry.preview.path}`);
+    if (!/^\/previews\/[\w./-]+(?:\.html|\/)$/.test(entry.preview.path) || entry.preview.path.includes("..")) throw new Error(`Invalid preview path ${entry.preview.path}`);
     seen.add(entry.preview.path);
     const models = selection.selections.filter((other) => other.preview?.path === entry.preview.path).map((other) => other.label);
     items.push(`<li><a href="${escapeHtml(entry.preview.path)}">${escapeHtml(entry.preview.label)}</a>（${escapeHtml(models.join("・"))}）</li>`);
   }
+  const latestOnly = (selection.lifecycle.latest_only_projects ?? [])
+    .map((project) => selection.selections.find((entry) => entry.project === project)?.label ?? project)
+    .join("・");
   const archive = `${docsOrigin}/docs/${selection.lifecycle.archive_entry.replace(/(?:\/index)?\.mdx$/, "")}/`;
-  return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>ZUDO CASE previews</title></head><body><h1>ZUDO CASE previews</h1><p><a href="${docsOrigin}/docs/overview/start/">文書の入口（系列を選ぶ）</a></p><h2>現行のプレビュー</h2><ul>${items.join("")}</ul><p>旧版のプレビューは元のURLのまま残し、<a href="${escapeHtml(archive)}">文書のアーカイブ</a>から案内します。</p><p>表示用・参照用の資料です。製作承認データではありません。</p></body></html>\n`;
+  return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>ZUDO CASE previews</title></head><body><h1>ZUDO CASE previews</h1><p><a href="${docsOrigin}/docs/overview/start/">文書の入口（系列を選ぶ）</a></p><h2>現行のプレビュー</h2><ul>${items.join("")}</ul><p>${escapeHtml(latestOnly)}は最新版だけを公開します。金属ケースの旧版のプレビューは元のURLのまま残し、<a href="${escapeHtml(archive)}">文書のアーカイブ</a>から案内します。</p><p>表示用・参照用の資料です。製作承認データではありません。</p></body></html>\n`;
 }
 
 function failAt(step) {

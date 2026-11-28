@@ -135,8 +135,8 @@
   "full_set": {
    "path": "/downloads/current/zudo-block-v2-7u40hp-p7-r01-full-set.zip",
    "role": "現行の完全な印刷・CADセット（全印刷部品のSTL/STEP、数量表、R01検証記録）",
-   "sha256": "780f1706a7cb0ad02b478d22db51633dc1c42c75035d87e5f26892562456a30c",
-   "bytes": 1322656,
+   "sha256": "4930bd1196cbd0a8ea5dad00dc753a17ce6b8c3b0f0e0751c8293415688c6500",
+   "bytes": 1322386,
    "members": 29
   },
   "replacement_panels": {
@@ -1032,398 +1032,50 @@
   {
    "category": "railHardware",
    "group": "railUnit",
-   "name": "Left M5 frame mount 1",
-   "quantity": 1
+   "name": "M5 frame mount",
+   "quantity": 10
   },
   {
    "category": "railHardware",
    "group": "railUnit",
-   "name": "Left M5 frame mount 2",
-   "quantity": 1
+   "name": "frame-mount lock nut",
+   "quantity": 10
   },
   {
    "category": "railHardware",
    "group": "railUnit",
-   "name": "Left M5 frame mount 3",
-   "quantity": 1
+   "name": "outside rail-mount washer",
+   "quantity": 10
   },
   {
    "category": "railHardware",
    "group": "railUnit",
-   "name": "Left M5 frame mount 4",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Left M5 frame mount 5",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Left frame-mount lock nut 1",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Left frame-mount lock nut 2",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Left frame-mount lock nut 3",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Left frame-mount lock nut 4",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Left frame-mount lock nut 5",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Left outside rail-mount washer 1",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Left outside rail-mount washer 2",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Left outside rail-mount washer 3",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Left outside rail-mount washer 4",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Left outside rail-mount washer 5",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Left rail 1 end screw",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Left rail 2 end screw",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Left rail 3 end screw",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Left rail 4 end screw",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Left rail 5 end screw",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Left rail 6 end screw",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Right M5 frame mount 1",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Right M5 frame mount 2",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Right M5 frame mount 3",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Right M5 frame mount 4",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Right M5 frame mount 5",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Right frame-mount lock nut 1",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Right frame-mount lock nut 2",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Right frame-mount lock nut 3",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Right frame-mount lock nut 4",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Right frame-mount lock nut 5",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Right outside rail-mount washer 1",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Right outside rail-mount washer 2",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Right outside rail-mount washer 3",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Right outside rail-mount washer 4",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Right outside rail-mount washer 5",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Right rail 1 end screw",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Right rail 2 end screw",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Right rail 3 end screw",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Right rail 4 end screw",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Right rail 5 end screw",
-   "quantity": 1
-  },
-  {
-   "category": "railHardware",
-   "group": "railUnit",
-   "name": "Right rail 6 end screw",
-   "quantity": 1
+   "name": "rail end screw",
+   "quantity": 12
   },
   {
    "category": "railPCB",
    "group": "railUnit",
-   "name": "Left 7U side frame · PCB 1.6mm",
-   "quantity": 1
-  },
-  {
-   "category": "railPCB",
-   "group": "railUnit",
-   "name": "Right 7U side frame · PCB 1.6mm",
-   "quantity": 1
+   "name": "7U側面フレームPCB 1.6 mm（既存）",
+   "quantity": 2
   },
   {
    "category": "railPads",
    "group": "railUnit",
-   "name": "Left 1U padder · row 3",
-   "quantity": 1
-  },
-  {
-   "category": "railPads",
-   "group": "railUnit",
-   "name": "Left 3U padder · row 1",
-   "quantity": 1
-  },
-  {
-   "category": "railPads",
-   "group": "railUnit",
-   "name": "Left 3U padder · row 2",
-   "quantity": 1
-  },
-  {
-   "category": "railPads",
-   "group": "railUnit",
-   "name": "Right 1U padder · row 3",
-   "quantity": 1
-  },
-  {
-   "category": "railPads",
-   "group": "railUnit",
-   "name": "Right 3U padder · row 1",
-   "quantity": 1
-  },
-  {
-   "category": "railPads",
-   "group": "railUnit",
-   "name": "Right 3U padder · row 2",
-   "quantity": 1
+   "name": "パダーPCB 1.6 mm（既存）",
+   "quantity": 6
   },
   {
    "category": "railSpacers",
    "group": "railUnit",
-   "name": "Left frame spacer 1 · 8mm",
-   "quantity": 1
-  },
-  {
-   "category": "railSpacers",
-   "group": "railUnit",
-   "name": "Left frame spacer 2 · 8mm",
-   "quantity": 1
-  },
-  {
-   "category": "railSpacers",
-   "group": "railUnit",
-   "name": "Left frame spacer 3 · 8mm",
-   "quantity": 1
-  },
-  {
-   "category": "railSpacers",
-   "group": "railUnit",
-   "name": "Left frame spacer 4 · 8mm",
-   "quantity": 1
-  },
-  {
-   "category": "railSpacers",
-   "group": "railUnit",
-   "name": "Left frame spacer 5 · 8mm",
-   "quantity": 1
-  },
-  {
-   "category": "railSpacers",
-   "group": "railUnit",
-   "name": "Right frame spacer 1 · 8mm",
-   "quantity": 1
-  },
-  {
-   "category": "railSpacers",
-   "group": "railUnit",
-   "name": "Right frame spacer 2 · 8mm",
-   "quantity": 1
-  },
-  {
-   "category": "railSpacers",
-   "group": "railUnit",
-   "name": "Right frame spacer 3 · 8mm",
-   "quantity": 1
-  },
-  {
-   "category": "railSpacers",
-   "group": "railUnit",
-   "name": "Right frame spacer 4 · 8mm",
-   "quantity": 1
-  },
-  {
-   "category": "railSpacers",
-   "group": "railUnit",
-   "name": "Right frame spacer 5 · 8mm",
-   "quantity": 1
+   "name": "8 mmスペーサー Ø10/Ø5.5（共通部品HOME-PRINT-SPACER-01）",
+   "quantity": 10
   },
   {
    "category": "rails",
    "group": "railUnit",
-   "name": "40HP rail 1 · 3U row 1",
-   "quantity": 1
-  },
-  {
-   "category": "rails",
-   "group": "railUnit",
-   "name": "40HP rail 2 · 3U row 1",
-   "quantity": 1
-  },
-  {
-   "category": "rails",
-   "group": "railUnit",
-   "name": "40HP rail 3 · 3U row 2",
-   "quantity": 1
-  },
-  {
-   "category": "rails",
-   "group": "railUnit",
-   "name": "40HP rail 4 · 3U row 2",
-   "quantity": 1
-  },
-  {
-   "category": "rails",
-   "group": "railUnit",
-   "name": "40HP rail 5 · 1U row 3",
-   "quantity": 1
-  },
-  {
-   "category": "rails",
-   "group": "railUnit",
-   "name": "40HP rail 6 · 1U row 3",
-   "quantity": 1
+   "name": "40HPレール（既存の印刷レール・元の204 mm形状）",
+   "quantity": 6
   }
  ],
  "removed_hardware": {

@@ -4,8 +4,10 @@ Run with the package's own locked environment (Python 3.13 / CadQuery 2.8.0):
 
     uv sync --locked --project <extracted package>/source
     uv run --locked --project <extracted package>/source \
-        python engineering/printed-5mm/current/tools/tessellate_r01_panels.py
+        python engineering/printed-5mm/current/tools/tessellate_r01_panels.py [--check]
 
+With --check the committed derived/r01-panel-meshes.json must match the fresh
+tessellation byte for byte; nothing is written.
 The STEP solids are already in millimetre assembly coordinates (X width,
 Y front-to-back, Z up). No transform is applied. The output is a display mesh
 for the browser viewer only; the STEP/STL files remain the authoritative CAD.
@@ -79,8 +81,15 @@ def main() -> int:
         "tessellation": {"tolerance_mm": TOLERANCE, "angular_tolerance_rad": ANGULAR_TOLERANCE},
         "parts": parts,
     }
+    text = json.dumps(payload, separators=(",", ":")) + "\n"
+    if "--check" in sys.argv[1:]:
+        if not OUT.exists() or OUT.read_text() != text:
+            print(f"DRIFT: {OUT.relative_to(FAMILY.parents[1])} differs from a fresh tessellation", file=sys.stderr)
+            return 1
+        print("OK: derived panel meshes match a fresh tessellation of the R01 STEP files")
+        return 0
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(payload, separators=(",", ":")) + "\n")
+    OUT.write_text(text)
     for part in parts:
         print(part["id"], part["triangles"], "triangles", part["box"], part["volume_mm3"])
     print("wrote", OUT.relative_to(FAMILY.parents[1]))

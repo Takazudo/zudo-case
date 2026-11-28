@@ -12,13 +12,14 @@
 - `order-map/`：注文用の対応表とメッシュ検査。
 - 旧R7蓋と回転/スライド比較のソースZIPは `../public/downloads/archive/` に保管。
 
-## 家庭印刷ケース（7U40・5mm）
+## zudo-block-v2-7U40HP（7U40HP・5mm）
 
-- `printed-5mm/`：P3（通気孔なし）、P4（Uniform四壁通気孔）、P5（J3差し込み接合）、現行P6（フタ天板の長穴）と各H2D 3MF。作業ルールは`printed-5mm/AGENTS.md`。
+- `printed-5mm/current/`：現行P7-PRINTED-5MM-BOTTOM-TABS-R01の保存パッケージ、継続使用する部品の入力、表示用メッシュ。最新版だけを公開。作業ルールは`printed-5mm/AGENTS.md`。
 
 ## 10BOX-v2（2 × 3U60HP）
 
-- `tenbox-v2/r8-lid-ledge-01/`：独立した家庭印刷ケースの最新版R8-LID-LEDGE-01。蓋の前後棚に残っていた中央2か所の隙間を連結。10BOX-v2全体として試作・改良を継続中。入口は[tenbox-v2/README.md](tenbox-v2/README.md)、現行指定は`../project/tenbox-v2/current.json`、出力と検証記録は`../project/tenbox-v2/r8-lid-ledge-01.json`。R5〜R8と固定R4入力は再生成の根拠として保持。7U40 P5とは別系列。
+- `tenbox-v2/current/`：現行10BOX-V2-FEEDBACK-R02の保存パッケージと継続使用する部品の入力。最新版だけを公開。入口は[tenbox-v2/README.md](tenbox-v2/README.md)、現行の台帳は`../project/tenbox-v2/current.json`。zudo-block-v2-7U40HPとは別系列。
+- `viewer/zzmod-reference/`：両系列の3Dプレビューが流用したzzmodの表示アプリの出典とハッシュ。
 
 ## 2WAY 実験設計
 

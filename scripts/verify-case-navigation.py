@@ -65,15 +65,15 @@ def branch_row(scope, slug):
 
 
 def exercise_printed(page, width):
-    # Printed shows only the current P6 tree; P4/P3 live under the top-level Archive.
+    # zudo-block-v2-7U40HP is latest-only: the current tree and no revision or archive rows.
     visit(page, "/docs/printed-5mm/")
     nav = sidebar(page, width)
-    expected_top = ["printed-5mm/p6-design"]
+    expected_top = ["printed-5mm/design"]
     for slug in expected_top:
         expect(doc_link(nav, slug)).to_have_count(1)
     check(f"{width} printed linked root", doc_link(nav, "printed-5mm").count() == 1)
     check(f"{width} initial Broaden absent at section ceiling", nav.locator("[data-sidebar-broaden]").count() == 0)
-    for old in ["printed-5mm/p4-design", "printed-5mm/design", "printed-5mm/history"]:
+    for old in ["printed-5mm/p4-design", "printed-5mm/p5-design", "printed-5mm/p6-design", "printed-5mm/history"]:
         check(f"{width} printed sidebar omits superseded {old}", doc_link(nav, old).count() == 0)
     actual = nav_hrefs(nav)
     expected = [route_for(row["canonical"]).rstrip("/") for row in ROUTES["entries"] if row["owner"] == "printed-5mm"]
@@ -81,11 +81,11 @@ def exercise_printed(page, width):
     check(f"{width} printed sidebar has no archive link", not any(href.startswith("/docs/archive") for href in actual))
     page.screenshot(path=str(OUT / f"printed-current-{width}.png"), full_page=True)
 
-    focus = branch_row(nav, "printed-5mm/p6-design").locator("[data-sidebar-focus]")
+    focus = branch_row(nav, "printed-5mm/design").locator("[data-sidebar-focus]")
     focus.focus()
     page.keyboard.press("Enter")
     expect(nav.locator("[data-sidebar-broaden]")).to_be_visible()
-    checks.append(f"{width} keyboard focus narrows to P6")
+    checks.append(f"{width} keyboard focus narrows to the current design")
     nav.locator("[data-sidebar-broaden]").click()
     expect(nav.locator("[data-sidebar-broaden]")).to_have_count(0)
     check(f"{width} Broaden returns to printed root and stops", doc_link(nav, "printed-5mm").count() == 1)
@@ -153,9 +153,12 @@ def exercise_origin(page, width):
 
 def exercise_archive(page, width):
     visit(page, "/docs/archive/")
-    for project in ["metal-case", "printed-5mm"]:
-        expect(page.locator(f'main a[href^="/docs/archive/{project}"]').first).to_be_visible()
-    checks.append(f"{width} archive landing links project archives")
+    expect(page.locator('main a[href^="/docs/archive/metal-case"]').first).to_be_visible()
+    for project in ["printed-5mm", "tenbox-v2"]:
+        check(f"{width} archive landing has no {project} archive", page.locator(f'main a[href^="/docs/archive/{project}"]').count() == 0)
+        response = page.request.get(f"{BASE}/docs/archive/{project}/")
+        check(f"{width} retired {project} archive URL is absent", response.status == 404)
+    checks.append(f"{width} archive landing links only the metal-case archive")
     visit(page, "/docs/archive/metal-case/design/r10-fullset-01/")
     check(f"{width} archived R10 page shows the archive banner", page.locator("text=アーカイブ（履歴）").count() > 0)
     check(f"{width} archived R10 page points to current R11", page.locator('main a[href*="/docs/metal-case/design/r11-build-feedback-04"]').count() > 0)

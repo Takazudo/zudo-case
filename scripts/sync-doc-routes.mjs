@@ -12,7 +12,7 @@ const TABLE_END = '{/* DOC-ROUTES-END */}';
 export const OWNER_LABELS = {
   overview: '全体案内',
   'metal-case': '金属ケース',
-  'printed-5mm': '家庭印刷ケース',
+  'printed-5mm': 'zudo-block-v2-7U40HP',
   'tenbox-v2': '10BOX-v2',
   'two-way': '2WAY 実験設計',
   shared: '共通部品・元データ',
@@ -62,15 +62,22 @@ export function isCompatibility(entry) {
 
 // The one enumerator of compatibility routes, shared by generation, source and
 // built checks and the ownership table. `baseline` is the original pre-2026-11-06
-// URL recorded in `source`; `alias` is a later URL listed in `aliases`. Every
-// route points directly at the entry's final canonical page (no chains).
+// URL recorded in `source` or in an alias flagged `baseline: true` (several
+// baseline URLs merged into one canonical page); `alias` is a later URL listed
+// in `aliases`. Every route points directly at the entry's final canonical page
+// (no chains).
 export function compatibilityRoutes(map) {
   const routes = [];
   for (const entry of map.entries) {
     if (isCompatibility(entry)) routes.push({ kind: 'baseline', source: entry.source, canonical: entry.canonical, anchors: entry.anchors ?? [], anchorTargets: entry.anchorTargets, entry });
-    for (const alias of entry.aliases ?? []) routes.push({ kind: 'alias', source: alias.path, canonical: entry.canonical, anchors: alias.anchors ?? [], anchorTargets: alias.anchorTargets, entry });
+    for (const alias of entry.aliases ?? []) routes.push({ kind: alias.baseline === true ? 'baseline' : 'alias', source: alias.path, canonical: entry.canonical, anchors: alias.anchors ?? [], anchorTargets: alias.anchorTargets, entry });
   }
   return routes;
+}
+
+// Every baseline document, whether it is the entry's own source or a merged baseline alias.
+export function baselineSources(map) {
+  return map.entries.flatMap(entry => [entry.source, ...(entry.aliases ?? []).filter(a => a.baseline === true).map(a => a.path)]).filter(Boolean);
 }
 
 export function anchorTarget(entry, anchor) {

@@ -5,7 +5,7 @@
   "documents": 66,
   "anchorsFrom": "zudo-doc 6.2.0 build of the baseline (h2–h4 ids)"
  },
- "note": "文書の所有・ライフサイクル・移動の対応表。物理仕様の台帳ではない。source は2026-11-06再編前の基準URL（baseline.documents件）、aliases はその後の旧URL。互換ページは scripts/sync-doc-routes.mjs が生成し、すべて最終的な正式ページへ直接リンクする。所有archiveの正式ページはアーカイブ（入口以外はsearch_exclude）。",
+ "note": "文書の所有・ライフサイクル・移動の対応表。物理仕様の台帳ではない。source は2026-11-06再編前の基準URL（baseline.documents件）、aliases はその後の旧URL（baseline: true の別名は、同じ正式ページへ統合した基準URL）。互換ページは scripts/sync-doc-routes.mjs が生成し、すべて最終的な正式ページへ直接リンクする。所有archiveの正式ページはアーカイブ（入口以外はsearch_exclude）。",
  "entries": [
   {
    "source": "decisions/decisions.mdx",
@@ -584,11 +584,26 @@
   {
    "source": "printed-5mm/design.mdx",
    "route": "/docs/printed-5mm/design/",
-   "owner": "archive",
-   "canonical": "archive/printed-5mm/p3/index.mdx",
-   "treatment": "archived",
-   "anchors": [
-    "この版を確認する"
+   "owner": "printed-5mm",
+   "canonical": "printed-5mm/design.mdx",
+   "treatment": "retained",
+   "anchors": [],
+   "note": "zudo-block-v2-7U40HP（P7-PRINTED-5MM-BOTTOM-TABS-R01）の現行ページ。旧版のページは削除し、旧URLはこのページへ案内する",
+   "aliases": [
+    {
+     "path": "printed-5mm/p4-design.mdx",
+     "anchors": [],
+     "baseline": true
+    },
+    {
+     "path": "printed-5mm/p5-design.mdx",
+     "anchors": [],
+     "baseline": true
+    },
+    {
+     "path": "printed-5mm/p6-design.mdx",
+     "anchors": []
+    }
    ]
   },
   {
@@ -597,83 +612,73 @@
    "owner": "printed-5mm",
    "canonical": "printed-5mm/index.mdx",
    "treatment": "retained",
-   "note": "系列の入口。現行P6とアーカイブへの案内"
-  },
-  {
-   "source": "printed-5mm/p4-design.mdx",
-   "route": "/docs/printed-5mm/p4-design/",
-   "owner": "archive",
-   "canonical": "archive/printed-5mm/p4/index.mdx",
-   "treatment": "archived",
-   "anchors": [
-    "この版を確認する"
+   "anchors": [],
+   "note": "系列の入口。現行版だけを案内する",
+   "aliases": [
+    {
+     "path": "printed-5mm/history.mdx",
+     "anchors": []
+    }
    ]
-  },
-  {
-   "source": "printed-5mm/p4-preview.mdx",
-   "route": "/docs/printed-5mm/p4-preview/",
-   "owner": "archive",
-   "canonical": "archive/printed-5mm/p4/preview.mdx",
-   "treatment": "archived",
-   "anchors": []
-  },
-  {
-   "source": "printed-5mm/p4-print-files.mdx",
-   "route": "/docs/printed-5mm/p4-print-files/",
-   "owner": "archive",
-   "canonical": "archive/printed-5mm/p4/print-files.mdx",
-   "treatment": "archived",
-   "anchors": []
-  },
-  {
-   "source": "printed-5mm/p5-design.mdx",
-   "route": "/docs/printed-5mm/p5-design/",
-   "owner": "archive",
-   "canonical": "archive/printed-5mm/p5/index.mdx",
-   "treatment": "archived",
-   "anchors": [
-    "この版を確認する"
-   ]
-  },
-  {
-   "source": "printed-5mm/p5-preview.mdx",
-   "route": "/docs/printed-5mm/p5-preview/",
-   "owner": "archive",
-   "canonical": "archive/printed-5mm/p5/preview.mdx",
-   "treatment": "archived",
-   "anchors": []
-  },
-  {
-   "source": "printed-5mm/p5-print-files.mdx",
-   "route": "/docs/printed-5mm/p5-print-files/",
-   "owner": "archive",
-   "canonical": "archive/printed-5mm/p5/print-files.mdx",
-   "treatment": "archived",
-   "anchors": []
   },
   {
    "source": "printed-5mm/preview.mdx",
    "route": "/docs/printed-5mm/preview/",
-   "owner": "archive",
-   "canonical": "archive/printed-5mm/p3/preview.mdx",
-   "treatment": "archived",
-   "anchors": []
+   "owner": "printed-5mm",
+   "canonical": "printed-5mm/preview.mdx",
+   "treatment": "retained",
+   "anchors": [],
+   "note": "zudo-block-v2-7U40HP（P7-PRINTED-5MM-BOTTOM-TABS-R01）の現行ページ。旧版のページは削除し、旧URLはこのページへ案内する",
+   "aliases": [
+    {
+     "path": "printed-5mm/p4-preview.mdx",
+     "anchors": [],
+     "baseline": true
+    },
+    {
+     "path": "printed-5mm/p5-preview.mdx",
+     "anchors": [],
+     "baseline": true
+    },
+    {
+     "path": "printed-5mm/p6-preview.mdx",
+     "anchors": []
+    }
+   ]
   },
   {
    "source": "printed-5mm/print-files.mdx",
    "route": "/docs/printed-5mm/print-files/",
-   "owner": "archive",
-   "canonical": "archive/printed-5mm/p3/print-files.mdx",
-   "treatment": "archived",
-   "anchors": []
+   "owner": "printed-5mm",
+   "canonical": "printed-5mm/print-files.mdx",
+   "treatment": "retained",
+   "anchors": [],
+   "note": "zudo-block-v2-7U40HP（P7-PRINTED-5MM-BOTTOM-TABS-R01）の現行ページ。旧版のページは削除し、旧URLはこのページへ案内する",
+   "aliases": [
+    {
+     "path": "printed-5mm/p4-print-files.mdx",
+     "anchors": [],
+     "baseline": true
+    },
+    {
+     "path": "printed-5mm/p5-print-files.mdx",
+     "anchors": [],
+     "baseline": true
+    },
+    {
+     "path": "printed-5mm/p6-print-files.mdx",
+     "anchors": []
+    }
+   ]
   },
   {
    "source": "printed-5mm/ventilation.mdx",
    "route": "/docs/printed-5mm/ventilation/",
    "owner": "printed-5mm",
    "canonical": "printed-5mm/ventilation.mdx",
-   "treatment": "split",
-   "note": "P4の旧説明はアーカイブへ分割"
+   "treatment": "retained",
+   "anchors": [],
+   "note": "現行の通気孔。旧版の説明は削除"
   },
   {
    "source": "resources/body-preview.mdx",
@@ -949,22 +954,6 @@
   {
    "source": null,
    "route": null,
-   "owner": "archive",
-   "canonical": "archive/printed-5mm/index.mdx",
-   "treatment": "archived",
-   "aliases": [
-    {
-     "path": "printed-5mm/history.mdx",
-     "anchors": [
-      "p4（uniform通気孔）",
-      "p3（通気孔なしの基準）"
-     ]
-    }
-   ]
-  },
-  {
-   "source": null,
-   "route": null,
    "owner": "shared",
    "canonical": "shared/index.mdx",
    "treatment": "new"
@@ -1093,91 +1082,12 @@
   },
   {
    "source": null,
-   "canonical": "archive/printed-5mm/p4/ventilation.mdx",
-   "owner": "archive",
-   "treatment": "new",
-   "anchors": [],
-   "note": "旧printed-5mm/ventilation.mdxのP4説明"
-  },
-  {
-   "source": null,
-   "canonical": "archive/tenbox-v2/index.mdx",
-   "owner": "archive",
-   "treatment": "new",
-   "anchors": [],
-   "note": "10BOX-v2の旧版の入口"
-  },
-  {
-   "source": null,
-   "canonical": "archive/tenbox-v2/r5/assembly.mdx",
-   "owner": "archive",
-   "treatment": "new",
-   "anchors": [],
-   "note": "R8への現行指定更新時に保存したR5の読者向け案内"
-  },
-  {
-   "source": null,
-   "canonical": "archive/tenbox-v2/r5/design-and-validation.mdx",
-   "owner": "archive",
-   "treatment": "new",
-   "anchors": [],
-   "note": "R8への現行指定更新時に保存したR5の読者向け案内"
-  },
-  {
-   "source": null,
-   "canonical": "archive/tenbox-v2/r5/index.mdx",
-   "owner": "archive",
-   "treatment": "new",
-   "anchors": [],
-   "note": "R8への現行指定更新時に保存したR5の読者向け案内"
-  },
-  {
-   "source": null,
-   "canonical": "archive/tenbox-v2/r5/preview.mdx",
-   "owner": "archive",
-   "treatment": "new",
-   "anchors": [],
-   "note": "R8への現行指定更新時に保存したR5の読者向け案内"
-  },
-  {
-   "source": null,
-   "canonical": "archive/tenbox-v2/r5/print-files.mdx",
-   "owner": "archive",
-   "treatment": "new",
-   "anchors": [],
-   "note": "R8への現行指定更新時に保存したR5の読者向け案内"
-  },
-  {
-   "source": null,
-   "canonical": "archive/tenbox-v2/r5/printing.mdx",
-   "owner": "archive",
-   "treatment": "new",
-   "anchors": [],
-   "note": "R8への現行指定更新時に保存したR5の読者向け案内"
-  },
-  {
-   "source": null,
    "route": null,
    "owner": "printed-5mm",
-   "canonical": "printed-5mm/p6-design.mdx",
+   "canonical": "printed-5mm/assembly.mdx",
    "treatment": "new",
-   "note": "P6 フタ天板の長穴。P5の13型を現行の依存部品として継承"
-  },
-  {
-   "source": null,
-   "route": null,
-   "owner": "printed-5mm",
-   "canonical": "printed-5mm/p6-preview.mdx",
-   "treatment": "new",
-   "note": "P6 フタ天板の長穴。P5の13型を現行の依存部品として継承"
-  },
-  {
-   "source": null,
-   "route": null,
-   "owner": "printed-5mm",
-   "canonical": "printed-5mm/p6-print-files.mdx",
-   "treatment": "new",
-   "note": "P6 フタ天板の長穴。P5の13型を現行の依存部品として継承"
+   "anchors": [],
+   "note": "現行版の組立と金具の数量"
   }
  ]
 }

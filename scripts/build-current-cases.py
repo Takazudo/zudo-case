@@ -27,6 +27,7 @@ import csv
 import hashlib
 import io
 import json
+import re
 import struct
 import sys
 import zipfile
@@ -143,6 +144,25 @@ def package_members(path: Path, expected_sha: str):
         name = name.lstrip("*")
         require(sha256(members[name]) == digest, f"package member hash mismatch {name}")
     return data, members
+
+
+RAIL_LABELS = {
+    "printed-5mm": {"rails": "40HPレール（既存の印刷レール・元の204 mm形状）", "railPCB": "7U側面フレームPCB 1.6 mm（既存）",
+                    "railPads": "パダーPCB 1.6 mm（既存）", "railSpacers": "8 mmスペーサー Ø10/Ø5.5（共通部品HOME-PRINT-SPACER-01）",
+                    "railHardware": None},
+    "tenbox-v2": {"rails": "60HPレール（中央ダブル1本＋前後シングル2本、元形状）", "railPCB": "3Uフレーム（元形状）",
+                  "railPads": "3Uパダー（元形状）", "railHardware": None},
+}
+
+
+def hardware_name(family, part):
+    label = RAIL_LABELS.get(family, {}).get(part["cat"])
+    if label:
+        return label
+    name = re.sub(r"^(Left|Right)\s+", "", part["name"])
+    name = re.sub(r"(?<!x)\s+\d+$", "", name)
+    name = re.sub(r"\brail \d+ end screw", "rail end screw", name)
+    return name
 
 
 def model_document(family, display_name, revision, parts, meshes, extra):
@@ -353,7 +373,7 @@ def build_7u40():
     for part in parts:
         if part["cat"] in ("panels", "floor", "lidEdges", "lidRoof", "washers"):
             continue
-        non_printed[(part["cat"], part["group"], part["name"])] += 1
+        non_printed[(part["cat"], part["group"], hardware_name("printed-5mm", part))] += 1
     hardware = [{"category": c, "group": g, "name": n, "quantity": q} for (c, g, n), q in sorted(non_printed.items())]
 
     model = model_document("printed-5mm", P7_NAME, P7_REVISION, parts, meshes, {
@@ -494,16 +514,16 @@ TB_CATEGORIES = [
 ]
 TB_RETAINED = {
     "lid-top": {"path": TB / "retained/r8-lid-ledge-01-review/lid-top-single.stl",
-                "original": {"path": "public/downloads/candidate/tenbox-v2-r8-lid-ledge-01-review.zip#stl-review/lid-top-single.stl",
+                "original": {"commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d", "path": "public/downloads/candidate/tenbox-v2-r8-lid-ledge-01-review.zip#stl-review/lid-top-single.stl",
                              "archive_sha256": "6db7381ce902eb2c099b52b06550060e48614ac084912875ffcd4ea759edd1e6"},
                 "sha256": "ffe4c56801641144d61cc791c6d919d73edc18b97f604be460d67087b05c0d37",
                 "print_translation_mm": [158.5, 145.0, -108.0]},
     "spacer": {"path": TB / "retained/r8-lid-ledge-01-review/spacer-8mm-reference.stl",
-               "original": {"path": "public/downloads/candidate/tenbox-v2-r8-lid-ledge-01-review.zip#stl-review/spacer-8mm-reference.stl",
+               "original": {"commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d", "path": "public/downloads/candidate/tenbox-v2-r8-lid-ledge-01-review.zip#stl-review/spacer-8mm-reference.stl",
                             "archive_sha256": "6db7381ce902eb2c099b52b06550060e48614ac084912875ffcd4ea759edd1e6"},
                "sha256": "5cb1f72b90fe9382648b3393e17e5c9dddc0354c1917fd8a89d2738a7fba72aa"},
     "spacer-step": {"path": TB / "retained/r8-lid-ledge-01-review/spacer-8mm-reference.step",
-                    "original": {"path": "public/downloads/candidate/tenbox-v2-r8-lid-ledge-01-review.zip#step/spacer-8mm-reference.step",
+                    "original": {"commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d", "path": "public/downloads/candidate/tenbox-v2-r8-lid-ledge-01-review.zip#step/spacer-8mm-reference.step",
                                  "archive_sha256": "6db7381ce902eb2c099b52b06550060e48614ac084912875ffcd4ea759edd1e6"},
                     "sha256": "9d174f857cb865e489a151ec34da0f4422f3d33fbe7797ce79139f1c5edaea29"},
     "stand": {"path": TB / "retained/original-stl/10box-leg-base.stl",
@@ -612,7 +632,7 @@ def build_tenbox():
     for part in parts:
         if part["id"] in printed_ids:
             continue
-        non_printed[(part["cat"], part["group"], part["name"])] += 1
+        non_printed[(part["cat"], part["group"], hardware_name("tenbox-v2", part))] += 1
     hardware = [{"category": c, "group": g, "name": n, "quantity": q} for (c, g, n), q in sorted(non_printed.items())]
 
     model = model_document("tenbox-v2", TB_NAME, TB_REVISION, parts, meshes, {

@@ -7,13 +7,13 @@
 | 系列 | 現行の位置づけ | 入口 |
 |---|---|---|
 | 金属ケース | 3U60・7U40・7U60。7U40はR11-BUILD-FEEDBACK-04（CADレビュー候補、現物未検証・価格未見積・未発注）、3U60・7U60はR6本体＋R8載せ蓋の基準 | [metal-case](src/content/docs/metal-case/index.mdx) |
-| 7U40家庭印刷 | 5mm板の現行P6-PRINTED-5MM-LID-SLOTS。長穴付きの同じフタ天板を2枚印刷し、他13部品IDを継承。旧P5/P4/P3はアーカイブ | [printed-5mm](src/content/docs/printed-5mm/index.mdx) |
-| 10BOX-v2 | 二段3U60HPの独立系列。**最新版はR8-LID-LEDGE-01**（下側長穴の配置を維持し、蓋の前後棚を連結）。10BOX-v2全体として試作・改良を継続中 | [tenbox-v2](src/content/docs/tenbox-v2/index.mdx)・[印刷ファイル](src/content/docs/tenbox-v2/print-files.mdx) |
+| zudo-block-v2-7U40HP | 7U40HP・5mm板の家庭印刷ケース。現行P7-PRINTED-5MM-BOTTOM-TABS-R01（前後板・底板の下側タブ）。最新版だけを公開 | [printed-5mm](src/content/docs/printed-5mm/index.mdx)・[3Dプレビュー](src/content/docs/printed-5mm/preview.mdx) |
+| 10BOX-v2 | 二段3U60HPの独立系列。**現行版は10BOX-V2-FEEDBACK-R02**（底板の張り出し・側板の帯・蓋の窓・蓋を20mm高く）。10BOX-v2全体として試作・改良を継続中。最新版だけを公開 | [tenbox-v2](src/content/docs/tenbox-v2/index.mdx)・[印刷ファイル](src/content/docs/tenbox-v2/print-files.mdx) |
 | 2WAY | TW-01が作業版（A/B/Cはどれも現行の比較対象）、F5はその入力の不変の原資料。製造用CADではない | [two-way](src/content/docs/two-way/index.mdx) |
 | 共通部品・元データ | 家庭印刷8mmスペーサーHOME-PRINT-SPACER-01（外径・穴径は仮寸法）、元レール・PCBと出典 | [shared](src/content/docs/shared/index.mdx) |
-| アーカイブ | 置き換わった旧版の記録（金属7U40のR10以前、家庭印刷P4/P3など）。現行の作業には使わない | [archive](src/content/docs/archive/index.mdx) |
+| アーカイブ | 置き換わった金属ケースの旧版の記録（7U40のR10以前など）。現行の作業には使わない | [archive](src/content/docs/archive/index.mdx) |
 
-各系列の現行版の指定は`project/current-selection.json`にあります。通常の文書とナビゲーションは現行版だけを示し、旧版は[アーカイブ](src/content/docs/archive/index.mdx)から読めます。画像・図はサイトの`/files/`、CAD作業の入口は[engineering/README.md](engineering/README.md)です。系列間で形状・数量・注文記録を混ぜません。`engineering/release/`には承認済みファイルを置いていません。注文・支払い・製造承認はユーザーが別に判断します。
+各系列の現行版の指定は`project/current-selection.json`にあります。通常の文書とナビゲーションは現行版だけを示し、金属ケースの旧版は[アーカイブ](src/content/docs/archive/index.mdx)から読めます。zudo-block-v2-7U40HPと10BOX-v2は最新版だけを公開します。画像・図はサイトの`/files/`、CAD作業の入口は[engineering/README.md](engineering/README.md)です。系列間で形状・数量・注文記録を混ぜません。`engineering/release/`には承認済みファイルを置いていません。注文・支払い・製造承認はユーザーが別に判断します。
 
 ## 起動する
 
@@ -34,6 +34,6 @@ pnpm dev
 
 ページ追加、役割変更、カテゴリ変更の前に、共通編集方針[src/content/docs/development/maintenance.mdx](src/content/docs/development/maintenance.mdx)を読んでください。読者の作業、既存ページの重複、カテゴリ所有と境界、意味の変化を確認します。旧URLと生成ページは[文書所有表](src/content/docs/development/doc-structure.mdx)で管理します。
 
-エージェントは[AGENTS.md](AGENTS.md)、CAD変更は対象系列の`engineering/*/AGENTS.md`と版付きREADMEに従います。金属の見積・製作台帳は[金属台帳保守](src/content/docs/metal-case/maintaining-data.mdx)、10BOX-v2の現行指定は[project/tenbox-v2/current.json](project/tenbox-v2/current.json)、現行版の出力・数量・検証記録は`project/tenbox-v2/r8-lid-ledge-01.json`を参照します。既存ソース・受領ZIP・保存マニフェストは不変の根拠として保持します。ライセンスは元資料の表示に従い、文書整理で再ライセンスしません。
+エージェントは[AGENTS.md](AGENTS.md)、CAD変更は対象系列の`engineering/*/AGENTS.md`と版付きREADMEに従います。金属の見積・製作台帳は[金属台帳保守](src/content/docs/metal-case/maintaining-data.mdx)、zudo-block-v2-7U40HPと10BOX-v2の現行版・数量・出典・検証範囲は[project/printed-5mm/current.json](project/printed-5mm/current.json)と[project/tenbox-v2/current.json](project/tenbox-v2/current.json)（`python3 scripts/build-current-cases.py`で生成）を参照します。既存ソース・受領ZIP・保存マニフェストは不変の根拠として保持します。ライセンスは元資料の表示に従い、文書整理で再ライセンスしません。
 
 検査コマンドと確認範囲は[共通編集方針](src/content/docs/development/maintenance.mdx#リンク・資産を確認する)、各系列の再生成・検証は[engineering](engineering/README.md)にあります。配信設定は２ホストですが、リポジトリの更新だけで本番サイト更新済みとは扱いません。

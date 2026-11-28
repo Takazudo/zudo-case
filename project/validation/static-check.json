@@ -1,14 +1,17 @@
 {
-  "checkedAt": "2026-11-24T03:55:44.795Z",
+  "checkedAt": "2026-11-28T18:54:27.399Z",
   "tool": "dependency-free static/document consistency check",
   "officialZudoDocBuild": "not-run-in-this-check",
   "mdxCompiler": "not-run-in-this-check",
-  "mdxPages": 171,
-  "listedPages": 102,
+  "mdxPages": 154,
+  "listedPages": 85,
   "compatibilityPages": 69,
-  "categories": 37,
-  "localLinksChecked": 919,
-  "errors": [],
+  "categories": 31,
+  "localLinksChecked": 801,
+  "errors": [
+    "printed-5mm/preview.mdx: リンク先なし /previews/viewer/zudo-block-v2-7u40hp/",
+    "tenbox-v2/preview.mdx: リンク先なし /previews/viewer/tenbox-v2/"
+  ],
   "warnings": [],
   "note": "リンク先の存在・frontmatter・数量/寸法の算術を確認。MDXコンパイル、機構の強度・干渉、発注適合の検証ではありません。"
 }
