@@ -1,0 +1,25 @@
+/* Current-assembly viewer additions on top of the donor viewer-ui.css.
+   selection-label / status rules adapted from zzmod tenbox/tenbox.css (see PROVENANCE.md). */
+.selection-label{position:absolute;left:27px;bottom:77px;border:1px solid #5b564c;background:#202121eb;border-radius:4px;color:#d8cdb7;font-size:11px;padding:5px 10px;z-index:3;pointer-events:none;max-width:calc(100% - 100px)}
+.viewer-status{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.viewer-canvas canvas:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
+.view-buttons.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.state-buttons.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.category-group+.category-group{margin-top:10px;padding-top:9px;border-top:1px dashed #2c2e32}
+.category-heading{font-size:9px!important;letter-spacing:.08em;color:#8d9195;margin:0 0 4px!important}
+.category-count{color:#74797d;font:9px ui-monospace,SFMono-Regular,Consolas,monospace}
+.selection-details dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;margin:0;font-size:10px;line-height:1.7}
+.selection-details dt{color:#8d9195}
+.selection-details dd{margin:0;color:#e0dad0;overflow-wrap:anywhere}
+.selection-details .mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--gold)}
+.selection-empty{color:#979b9b;font-size:10px;line-height:1.8}
+.viewer-stage .viewer-error{line-height:1.8}
+.viewer-error p{margin:0 0 8px}
+.viewer-panel button:disabled{cursor:not-allowed}
+.is-embedded body{background:var(--bg)}
+@media(max-width:760px){.selection-label{left:18px;bottom:78px;max-width:calc(100% - 86px)}.view-buttons.five button{font-size:11px;padding:6px 0}.selection-details dl{font-size:12px}.category-heading{font-size:10px!important}}
+/* Poster capture (?capture=1): the stage fills the viewport without UI chrome. */
+.is-capture .viewer-page{max-width:none;padding:0}
+.is-capture .standalone-header,.is-capture .viewer-panel,.is-capture .viewer-footer,.is-capture .viewer-heading,.is-capture .viewer-status,.is-capture .selection-label{display:none!important}
+.is-capture .viewer-shell{display:block;border:0;border-radius:0}
+.is-capture .viewer-stage{height:100vh}
