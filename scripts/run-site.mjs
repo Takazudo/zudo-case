@@ -13,12 +13,6 @@ await mkdir(runs, { recursive: true });
 let runRoot;
 const buildLock = path.join(root, '.cache/site-build.lock');
 let ownsBuildLock = false;
-let nativeReady = false;
-let scratchArgument = process.env.ZFB_SCRATCH_DIR;
-for (let i = 0; i < args.length; i++) {
-  if (args[i] === '--scratch-dir') scratchArgument = args[i + 1];
-  else if (args[i].startsWith('--scratch-dir=')) scratchArgument = args[i].slice(14);
-}
 const inputs = new Set(['src', 'pages', 'content', 'components', 'layouts', 'styles', 'data', 'public', 'scripts', 'node_modules', 'tsconfig.json', 'package.json', 'pnpm-lock.yaml']);
 const linkedInputs = new Set(['public', 'node_modules']);
 let previousSources = new Map();
@@ -38,13 +32,8 @@ async function mirrorSources() {
   }
   for (const input of inputs) if (!linkedInputs.has(input)) await collect(input);
   await collect('zfb.config.ts');
-  // https://github.com/Takazudo/zudo-front-builder/issues/4233: native /assets serving omits public/assets; keep these bytes in each dev's owned asset root.
-  if (command === 'dev') await collect('public/assets');
-  const destinationFor = rel => rel.startsWith('public/assets/')
-    ? path.join(path.resolve(runRoot, scratchArgument || '.zfb-build'), 'dev-assets/assets', rel.slice('public/assets/'.length))
-    : path.join(runRoot, rel === 'zfb.config.ts' ? 'authored-zfb.config.ts' : rel);
+  const destinationFor = rel => path.join(runRoot, rel === 'zfb.config.ts' ? 'authored-zfb.config.ts' : rel);
   for (const [rel, bytes] of sources) {
-    if (rel.startsWith('public/assets/') && scratchArgument && !nativeReady) continue;
     const destination = destinationFor(rel);
     if (previousSources.get(rel)?.equals(bytes)) {
       try { await access(destination); continue; }
@@ -56,7 +45,6 @@ async function mirrorSources() {
     await rename(temporary, destination);
   }
   for (const rel of previousSources.keys()) {
-    if (rel.startsWith('public/assets/') && scratchArgument && !nativeReady) continue;
     if (!sources.has(rel)) await rm(destinationFor(rel), { force: true });
   }
   if (previousSources.has('zfb.config.ts') && sources.has('zfb.config.ts')
@@ -65,11 +53,6 @@ async function mirrorSources() {
     // Imported authored config changes need a fresh native process (observed on zfb 4.5.0; retained on 5.2.0).
     restartRequested = true;
     killChildGroup('SIGTERM');
-  }
-  if (scratchArgument && !nativeReady) {
-    for (const [rel, bytes] of previousSources) {
-      if (rel.startsWith('public/assets/') && !sources.has(rel)) sources.set(rel, bytes);
-    }
   }
   previousSources = sources;
 }
@@ -120,15 +103,7 @@ try {
   }, 250);
   do {
     restartRequested = false;
-    nativeReady = false;
-    child = spawn(binary, [command, ...args], { cwd: runRoot, stdio: command === 'dev' ? ['inherit', 'pipe', 'inherit'] : 'inherit', env: process.env, detached: process.platform !== 'win32' });
-    let outputTail = '';
-    child.stdout?.on('data', bytes => {
-      process.stdout.write(bytes);
-      outputTail = (outputTail + bytes.toString()).slice(-1024);
-      // Wait for the native process to validate and lock any explicitly selected scratch root.
-      if (outputTail.includes('ready on')) nativeReady = true;
-    });
+    child = spawn(binary, [command, ...args], { cwd: runRoot, stdio: 'inherit', env: process.env, detached: process.platform !== 'win32' });
     process.exitCode = await new Promise(resolve => {
       child.once('error', error => { console.error(error); resolve(1); });
       child.once('close', (code, signal) => resolve(signal ? 1 : (code ?? 1)));

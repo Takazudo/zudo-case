@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, cp, writeFile, readFile, readdir, symlink, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, cp, writeFile, readFile, readdir, readlink, access, symlink, rm } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { createServer } from 'node:net';
@@ -48,7 +48,6 @@ async function fixture(t) {
   await writeFile(path.join(root, 'zfb.config.ts'), config('authored'));
   const page = text => `import { h } from '@takazudo/zfb/zudo-react';\nimport { PreviewFrame } from '../src/components/preview-links.jsx';\nexport default function Page() { return h('main', null, h('p', null, __KEPT__), h('p', null, ${JSON.stringify(text)}), h(PreviewFrame, { path: '/previews/local.html', title: 'Preview' })); }\n`;
   await writeFile(path.join(root, 'pages/index.tsx'), page('initial'));
-  await writeFile(path.join(root, 'public/assets/live.txt'), 'initial public asset');
   await writeFile(path.join(root, 'public/previews/local.html'), '<!doctype html><p>local public asset</p>');
   function launch(command, args = [], override, direct = false) {
     const env = { ...process.env };
@@ -67,29 +66,41 @@ async function fixture(t) {
     processes.push(run);
     return run;
   }
-  async function served(run, address, matches, status = 200) {
+  async function servedResponse(run, address, status, matchBody) {
     const deadline = Date.now() + 45000;
     while (Date.now() < deadline) {
       assert.equal(run.child.exitCode, null, run.output);
       try {
         const response = await fetch(address, { signal: AbortSignal.timeout(2000) });
-        const text = await response.text();
-        if (response.status === status && matches.every(value => text.includes(value))) return text;
+        const body = Buffer.from(await response.arrayBuffer());
+        if (response.status === status && matchBody(body)) return { body, headers: response.headers };
       } catch (error) { if (error.name === 'AssertionError') throw error; }
       await delay(150);
     }
     throw new Error(`Timed out serving ${address}\n${run.output}`);
+  }
+  async function served(run, address, matches, status = 200) {
+    const { body } = await servedResponse(run, address, status, bytes => {
+      const text = bytes.toString();
+      return matches.every(value => text.includes(value));
+    });
+    return body.toString();
+  }
+  async function servedPng(run, address, expected) {
+    const { headers } = await servedResponse(run, address, 200, body => body.equals(expected));
+    assert.equal(headers.get('content-type'), 'image/png', address);
   }
   async function completes(run) {
     const result = await run.done;
     assert.equal(result.code, 0, run.output);
     return run.output;
   }
-  return { root, launch, served, completes, config, page };
+  return { root, launch, served, servedPng, completes, config, page };
 }
 
 test('real CLI keeps live dev origins through build/check, reloads and distinct ports', { timeout: 180000 }, async t => {
   const f = await fixture(t);
+  assert.ok(!(await readdir(f.root)).includes('dist'));
   const ports = await Promise.all([port(), port(), port()]);
   const urls = ports.map(p => `http://127.0.0.1:${p}`);
   const local = f.launch('dev', ['--host', '127.0.0.1', '--port', String(ports[0])]);
@@ -107,12 +118,36 @@ test('real CLI keeps live dev origins through build/check, reloads and distinct 
   }
   await verify();
   assert.match(await (await fetch(urls[0] + '/previews/local.html')).text(), /local public asset/);
-  await f.served(local, urls[0] + '/assets/live.txt', ['initial public asset']);
-  await f.served(first, urls[1] + '/assets/live.txt', ['initial public asset']);
-  await writeFile(path.join(f.root, 'public/assets/live.txt'), 'edited public asset');
-  await f.served(local, urls[0] + '/assets/live.txt', ['edited public asset']);
-  await f.served(first, urls[1] + '/assets/live.txt', ['edited public asset']);
-  await f.completes(f.launch('check'));
+  const siteRuns = path.join(f.root, '.cache/site-runs');
+  const runRoots = (await readdir(siteRuns)).map(runDir => path.join(siteRuns, runDir));
+  const initialPath = '/assets/images/r6/7u-layout.png';
+  const initialFile = path.join(f.root, 'public', initialPath);
+  const initialBytes = await readFile(initialFile);
+  const updatedBytes = await readFile(path.join(f.root, 'public/assets/images/r6/7u40-rail.png'));
+  const livePath = '/assets/live.png';
+  const liveFile = path.join(f.root, 'public', livePath);
+  const verifyAssets = (asset, bytes) => Promise.all(runs.map((run, i) =>
+    bytes ? f.servedPng(run, urls[i] + asset, bytes) : f.served(run, urls[i] + asset, [], 404)));
+  await verifyAssets(initialPath, initialBytes);
+  for (const runRoot of runRoots) {
+    assert.equal(await readlink(path.join(runRoot, 'public')), path.join(f.root, 'public'));
+    for (const scratch of ['.zfb-build', '.zfb-build/selected']) {
+      const copy = path.join(runRoot, scratch, 'dev-assets', initialPath);
+      await assert.rejects(access(copy), { code: 'ENOENT' }, copy);
+    }
+  }
+  await verifyAssets(livePath);
+  await writeFile(liveFile, initialBytes);
+  await verifyAssets(livePath, initialBytes);
+  await writeFile(liveFile, updatedBytes);
+  await verifyAssets(livePath, updatedBytes);
+  await rm(liveFile);
+  await verifyAssets(livePath);
+  await rm(initialFile);
+  await verifyAssets(initialPath);
+  await writeFile(initialFile, initialBytes);
+  await verifyAssets(initialPath, initialBytes);
+  const check = f.launch('check');
   const build = f.launch('build', ['--no-minify-html']);
   const started = Date.now();
   while (!build.output.includes('info package route')) {
@@ -124,7 +159,7 @@ test('real CLI keeps live dev origins through build/check, reloads and distinct 
   assert.notEqual((await competingBuild.done).code, 0);
   assert.match(competingBuild.output, /Another build owns/);
   await writeFile(path.join(f.root, 'pages/index.tsx'), f.page('edited during build'));
-  await f.completes(build);
+  await Promise.all([f.completes(build), f.completes(check)]);
   const built = await readFile(path.join(f.root, 'dist/index.html'), 'utf8');
   assert.ok(built.includes(`src="${PRODUCTION_PREVIEW_ORIGIN}/previews/local.html"`));
   assert.ok(built.includes('initial'));
@@ -137,10 +172,8 @@ test('real CLI keeps live dev origins through build/check, reloads and distinct 
   await rm(path.join(f.root, 'pages/added.tsx'));
   await f.served(local, urls[0] + '/added/', [], 404);
   await writeFile(path.join(f.root, 'zfb.config.ts'), f.config('changed config'));
-  await rm(path.join(f.root, 'public/assets/live.txt'));
   await verify('edited source', 'changed config');
-  await f.served(local, urls[0] + '/assets/live.txt', [], 404);
-  await f.served(first, urls[1] + '/assets/live.txt', [], 404);
+  await verifyAssets(initialPath, initialBytes);
   const previewPort = await port();
   const preview = f.launch('preview', ['--host', '127.0.0.1', '--port', String(previewPort)]);
   await f.served(preview, `http://127.0.0.1:${previewPort}`, [`src="${PRODUCTION_PREVIEW_ORIGIN}/previews/local.html"`, 'initial']);
