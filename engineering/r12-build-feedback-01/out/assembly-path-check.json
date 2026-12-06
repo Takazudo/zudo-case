@@ -1,0 +1,957 @@
+{
+  "passed": true,
+  "travel_mm": 40.0,
+  "method": "Continuous swept envelope: solid plus the prism of every non-parallel face along the travel vector; positive-volume intersection above 1e-5 mm3 counts as a hit.",
+  "steps": [
+    {
+      "step": 1,
+      "label": "corner guards",
+      "note": "Each corner shell is pushed horizontally onto the standing walls and the floor corner.",
+      "already_installed": 5,
+      "moves": [
+        {
+          "part": "body-corner--1--1",
+          "withdraw_vector_mm": [
+            -28.2843,
+            -28.2843,
+            0.0
+          ],
+          "install_direction": [
+            0.7071,
+            0.7071,
+            -0.0
+          ],
+          "face_prisms": 100,
+          "boolean_tests": 10,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "body-corner--1-1",
+          "withdraw_vector_mm": [
+            -28.2843,
+            28.2843,
+            0.0
+          ],
+          "install_direction": [
+            0.7071,
+            -0.7071,
+            -0.0
+          ],
+          "face_prisms": 100,
+          "boolean_tests": 10,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "body-corner-1--1",
+          "withdraw_vector_mm": [
+            28.2843,
+            -28.2843,
+            0.0
+          ],
+          "install_direction": [
+            -0.7071,
+            0.7071,
+            -0.0
+          ],
+          "face_prisms": 100,
+          "boolean_tests": 10,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "body-corner-1-1",
+          "withdraw_vector_mm": [
+            28.2843,
+            28.2843,
+            0.0
+          ],
+          "install_direction": [
+            -0.7071,
+            -0.7071,
+            -0.0
+          ],
+          "face_prisms": 100,
+          "boolean_tests": 10,
+          "obstacles": [],
+          "clear": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "step": 1,
+      "label": "corner liners",
+      "note": "Each liner slides along the side wall into the corner; its tongue enters the sheet gap.",
+      "already_installed": 9,
+      "moves": [
+        {
+          "part": "liner-corner--1--1-0",
+          "withdraw_vector_mm": [
+            0.0,
+            40.0,
+            0.0
+          ],
+          "install_direction": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "face_prisms": 12,
+          "boolean_tests": 12,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "liner-corner--1--1-1",
+          "withdraw_vector_mm": [
+            0.0,
+            40.0,
+            0.0
+          ],
+          "install_direction": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "face_prisms": 12,
+          "boolean_tests": 12,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "liner-corner--1-1-0",
+          "withdraw_vector_mm": [
+            0.0,
+            -40.0,
+            0.0
+          ],
+          "install_direction": [
+            -0.0,
+            1.0,
+            -0.0
+          ],
+          "face_prisms": 12,
+          "boolean_tests": 12,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "liner-corner--1-1-1",
+          "withdraw_vector_mm": [
+            0.0,
+            -40.0,
+            0.0
+          ],
+          "install_direction": [
+            -0.0,
+            1.0,
+            -0.0
+          ],
+          "face_prisms": 12,
+          "boolean_tests": 12,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "liner-corner-1--1-0",
+          "withdraw_vector_mm": [
+            0.0,
+            40.0,
+            0.0
+          ],
+          "install_direction": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "face_prisms": 12,
+          "boolean_tests": 12,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "liner-corner-1--1-1",
+          "withdraw_vector_mm": [
+            0.0,
+            40.0,
+            0.0
+          ],
+          "install_direction": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "face_prisms": 12,
+          "boolean_tests": 12,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "liner-corner-1-1-0",
+          "withdraw_vector_mm": [
+            0.0,
+            -40.0,
+            0.0
+          ],
+          "install_direction": [
+            -0.0,
+            1.0,
+            -0.0
+          ],
+          "face_prisms": 12,
+          "boolean_tests": 12,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "liner-corner-1-1-1",
+          "withdraw_vector_mm": [
+            0.0,
+            -40.0,
+            0.0
+          ],
+          "install_direction": [
+            -0.0,
+            1.0,
+            -0.0
+          ],
+          "face_prisms": 12,
+          "boolean_tests": 12,
+          "obstacles": [],
+          "clear": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "step": 1,
+      "label": "corner brackets",
+      "note": "Brackets are set against the liners from inside.",
+      "already_installed": 17,
+      "moves": [
+        {
+          "part": "bracket-corner--1--1-0",
+          "withdraw_vector_mm": [
+            28.2843,
+            28.2843,
+            0.0
+          ],
+          "install_direction": [
+            -0.7071,
+            -0.7071,
+            -0.0
+          ],
+          "face_prisms": 6,
+          "boolean_tests": 12,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "bracket-corner--1--1-1",
+          "withdraw_vector_mm": [
+            28.2843,
+            28.2843,
+            0.0
+          ],
+          "install_direction": [
+            -0.7071,
+            -0.7071,
+            -0.0
+          ],
+          "face_prisms": 6,
+          "boolean_tests": 12,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "bracket-corner--1-1-0",
+          "withdraw_vector_mm": [
+            28.2843,
+            -28.2843,
+            0.0
+          ],
+          "install_direction": [
+            -0.7071,
+            0.7071,
+            -0.0
+          ],
+          "face_prisms": 6,
+          "boolean_tests": 12,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "bracket-corner--1-1-1",
+          "withdraw_vector_mm": [
+            28.2843,
+            -28.2843,
+            0.0
+          ],
+          "install_direction": [
+            -0.7071,
+            0.7071,
+            -0.0
+          ],
+          "face_prisms": 6,
+          "boolean_tests": 12,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "bracket-corner-1--1-0",
+          "withdraw_vector_mm": [
+            -28.2843,
+            28.2843,
+            0.0
+          ],
+          "install_direction": [
+            0.7071,
+            -0.7071,
+            -0.0
+          ],
+          "face_prisms": 6,
+          "boolean_tests": 12,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "bracket-corner-1--1-1",
+          "withdraw_vector_mm": [
+            -28.2843,
+            28.2843,
+            0.0
+          ],
+          "install_direction": [
+            0.7071,
+            -0.7071,
+            -0.0
+          ],
+          "face_prisms": 6,
+          "boolean_tests": 12,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "bracket-corner-1-1-0",
+          "withdraw_vector_mm": [
+            -28.2843,
+            -28.2843,
+            0.0
+          ],
+          "install_direction": [
+            0.7071,
+            0.7071,
+            -0.0
+          ],
+          "face_prisms": 6,
+          "boolean_tests": 12,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "bracket-corner-1-1-1",
+          "withdraw_vector_mm": [
+            -28.2843,
+            -28.2843,
+            0.0
+          ],
+          "install_direction": [
+            0.7071,
+            0.7071,
+            -0.0
+          ],
+          "face_prisms": 6,
+          "boolean_tests": 12,
+          "obstacles": [],
+          "clear": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "step": 2,
+      "label": "bottom spans",
+      "note": "Each bottom span is pushed horizontally against its wall; its leaves cover the corner leaves.",
+      "already_installed": 89,
+      "moves": [
+        {
+          "part": "body-bottom-front",
+          "withdraw_vector_mm": [
+            0.0,
+            -40.0,
+            0.0
+          ],
+          "install_direction": [
+            -0.0,
+            1.0,
+            -0.0
+          ],
+          "face_prisms": 19,
+          "boolean_tests": 12,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "body-bottom-back",
+          "withdraw_vector_mm": [
+            0.0,
+            40.0,
+            0.0
+          ],
+          "install_direction": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "face_prisms": 19,
+          "boolean_tests": 12,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "body-bottom-right",
+          "withdraw_vector_mm": [
+            40.0,
+            0.0,
+            0.0
+          ],
+          "install_direction": [
+            -1.0,
+            -0.0,
+            -0.0
+          ],
+          "face_prisms": 19,
+          "boolean_tests": 12,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "body-bottom-left",
+          "withdraw_vector_mm": [
+            -40.0,
+            0.0,
+            0.0
+          ],
+          "install_direction": [
+            1.0,
+            -0.0,
+            -0.0
+          ],
+          "face_prisms": 19,
+          "boolean_tests": 12,
+          "obstacles": [],
+          "clear": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "step": 2,
+      "label": "station liners",
+      "note": "Each liner slides outward on the floor until its toe is under the wall.",
+      "already_installed": 93,
+      "moves": [
+        {
+          "part": "liner-front-0",
+          "withdraw_vector_mm": [
+            0.0,
+            40.0,
+            0.0
+          ],
+          "install_direction": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "face_prisms": 8,
+          "boolean_tests": 15,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "liner-front-1",
+          "withdraw_vector_mm": [
+            0.0,
+            40.0,
+            0.0
+          ],
+          "install_direction": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "face_prisms": 8,
+          "boolean_tests": 15,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "liner-back-0",
+          "withdraw_vector_mm": [
+            0.0,
+            -40.0,
+            0.0
+          ],
+          "install_direction": [
+            -0.0,
+            1.0,
+            -0.0
+          ],
+          "face_prisms": 8,
+          "boolean_tests": 15,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "liner-back-1",
+          "withdraw_vector_mm": [
+            0.0,
+            -40.0,
+            0.0
+          ],
+          "install_direction": [
+            -0.0,
+            1.0,
+            -0.0
+          ],
+          "face_prisms": 8,
+          "boolean_tests": 15,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "liner-right-0",
+          "withdraw_vector_mm": [
+            -40.0,
+            0.0,
+            0.0
+          ],
+          "install_direction": [
+            1.0,
+            -0.0,
+            -0.0
+          ],
+          "face_prisms": 8,
+          "boolean_tests": 15,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "liner-right-1",
+          "withdraw_vector_mm": [
+            -40.0,
+            0.0,
+            0.0
+          ],
+          "install_direction": [
+            1.0,
+            -0.0,
+            -0.0
+          ],
+          "face_prisms": 8,
+          "boolean_tests": 15,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "liner-left-0",
+          "withdraw_vector_mm": [
+            40.0,
+            0.0,
+            0.0
+          ],
+          "install_direction": [
+            -1.0,
+            -0.0,
+            -0.0
+          ],
+          "face_prisms": 8,
+          "boolean_tests": 15,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "liner-left-1",
+          "withdraw_vector_mm": [
+            40.0,
+            0.0,
+            0.0
+          ],
+          "install_direction": [
+            -1.0,
+            -0.0,
+            -0.0
+          ],
+          "face_prisms": 8,
+          "boolean_tests": 15,
+          "obstacles": [],
+          "clear": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "step": 2,
+      "label": "station brackets",
+      "note": "Brackets are set on the liners from inside.",
+      "already_installed": 101,
+      "moves": [
+        {
+          "part": "bracket-front-0",
+          "withdraw_vector_mm": [
+            0.0,
+            40.0,
+            0.0
+          ],
+          "install_direction": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "face_prisms": 3,
+          "boolean_tests": 9,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "bracket-front-1",
+          "withdraw_vector_mm": [
+            0.0,
+            40.0,
+            0.0
+          ],
+          "install_direction": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "face_prisms": 3,
+          "boolean_tests": 9,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "bracket-back-0",
+          "withdraw_vector_mm": [
+            0.0,
+            -40.0,
+            0.0
+          ],
+          "install_direction": [
+            -0.0,
+            1.0,
+            -0.0
+          ],
+          "face_prisms": 3,
+          "boolean_tests": 9,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "bracket-back-1",
+          "withdraw_vector_mm": [
+            0.0,
+            -40.0,
+            0.0
+          ],
+          "install_direction": [
+            -0.0,
+            1.0,
+            -0.0
+          ],
+          "face_prisms": 3,
+          "boolean_tests": 9,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "bracket-right-0",
+          "withdraw_vector_mm": [
+            -40.0,
+            0.0,
+            0.0
+          ],
+          "install_direction": [
+            1.0,
+            -0.0,
+            -0.0
+          ],
+          "face_prisms": 3,
+          "boolean_tests": 9,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "bracket-right-1",
+          "withdraw_vector_mm": [
+            -40.0,
+            0.0,
+            0.0
+          ],
+          "install_direction": [
+            1.0,
+            -0.0,
+            -0.0
+          ],
+          "face_prisms": 3,
+          "boolean_tests": 9,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "bracket-left-0",
+          "withdraw_vector_mm": [
+            40.0,
+            0.0,
+            0.0
+          ],
+          "install_direction": [
+            -1.0,
+            -0.0,
+            -0.0
+          ],
+          "face_prisms": 3,
+          "boolean_tests": 9,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "bracket-left-1",
+          "withdraw_vector_mm": [
+            40.0,
+            0.0,
+            0.0
+          ],
+          "install_direction": [
+            -1.0,
+            -0.0,
+            -0.0
+          ],
+          "face_prisms": 3,
+          "boolean_tests": 9,
+          "obstacles": [],
+          "clear": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "step": 3,
+      "label": "top spans",
+      "note": "Each top span is pushed straight down over the wall edge and the corner leaves.",
+      "already_installed": 173,
+      "moves": [
+        {
+          "part": "body-top-front",
+          "withdraw_vector_mm": [
+            0.0,
+            0.0,
+            40.0
+          ],
+          "install_direction": [
+            -0.0,
+            -0.0,
+            -1.0
+          ],
+          "face_prisms": 18,
+          "boolean_tests": 14,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "body-top-back",
+          "withdraw_vector_mm": [
+            0.0,
+            0.0,
+            40.0
+          ],
+          "install_direction": [
+            -0.0,
+            -0.0,
+            -1.0
+          ],
+          "face_prisms": 18,
+          "boolean_tests": 14,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "body-top-right",
+          "withdraw_vector_mm": [
+            0.0,
+            0.0,
+            40.0
+          ],
+          "install_direction": [
+            -0.0,
+            -0.0,
+            -1.0
+          ],
+          "face_prisms": 18,
+          "boolean_tests": 14,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "body-top-left",
+          "withdraw_vector_mm": [
+            0.0,
+            0.0,
+            40.0
+          ],
+          "install_direction": [
+            -0.0,
+            -0.0,
+            -1.0
+          ],
+          "face_prisms": 18,
+          "boolean_tests": 14,
+          "obstacles": [],
+          "clear": true
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "lid_lift": {
+    "moving_components": 57,
+    "withdraw_vector_mm": [
+      0,
+      0,
+      40.0
+    ],
+    "face_prisms": 222,
+    "boolean_tests": 34,
+    "fixed_components": 287,
+    "obstacles": [],
+    "clear": true,
+    "note": "All 57 lid components lift together. The six rail meshes are represented by their enclosing boxes."
+  },
+  "negative_controls": [
+    {
+      "part": "body-top-right",
+      "withdraw_direction": [
+        1,
+        0,
+        0
+      ],
+      "expected": "blocked",
+      "reason": "the inside fence is behind the wall",
+      "obstacles": [
+        "panel-right",
+        "body-corner-1--1",
+        "body-corner-1-1",
+        "washer-out-right-2",
+        "head-right-2",
+        "washer-out-right-3",
+        "head-right-3"
+      ],
+      "blocked": true
+    },
+    {
+      "part": "body-bottom-right",
+      "withdraw_direction": [
+        0,
+        0,
+        1
+      ],
+      "expected": "blocked",
+      "reason": "the lip is under the floor",
+      "obstacles": [
+        "panel-right",
+        "panel-floor",
+        "body-corner-1--1",
+        "body-corner-1-1",
+        "liner-right-0",
+        "liner-right-1",
+        "bracket-right-0",
+        "bracket-right-1",
+        "shaft-right-0",
+        "nut-right-0",
+        "shaft-right-1",
+        "nut-right-1",
+        "nut-floor-6",
+        "nut-floor-7",
+        "body-top-right"
+      ],
+      "blocked": true
+    },
+    {
+      "part": "body-corner-1-1",
+      "withdraw_direction": [
+        0,
+        0,
+        1
+      ],
+      "expected": "blocked",
+      "reason": "the lip is under the floor",
+      "obstacles": [
+        "panel-back",
+        "panel-right",
+        "panel-floor",
+        "liner-corner-1-1-0",
+        "bracket-corner-1-1-0",
+        "washer-out-back-4",
+        "shaft-back-4",
+        "nut-back-4",
+        "shaft-back-6",
+        "washer-out-right-5",
+        "shaft-right-5",
+        "nut-right-5",
+        "shaft-right-7",
+        "liner-back-0",
+        "liner-right-1",
+        "bracket-back-0",
+        "bracket-right-1",
+        "shaft-back-0",
+        "nut-back-0",
+        "shaft-right-1",
+        "nut-right-1",
+        "nut-floor-1",
+        "nut-floor-6",
+        "body-top-back",
+        "body-top-right",
+        "shaft-back-2",
+        "shaft-right-3"
+      ],
+      "blocked": true
+    },
+    {
+      "part": "body-corner-1-1",
+      "withdraw_direction": [
+        0,
+        0,
+        -1
+      ],
+      "expected": "blocked",
+      "reason": "the cap is over the walls",
+      "obstacles": [
+        "panel-back",
+        "panel-right",
+        "liner-corner-1-1-1",
+        "bracket-corner-1-1-1",
+        "shaft-back-4",
+        "washer-out-back-6",
+        "shaft-back-6",
+        "shaft-right-5",
+        "washer-out-right-7",
+        "shaft-right-7",
+        "body-bottom-back",
+        "body-bottom-right",
+        "shaft-back-0",
+        "shaft-right-1",
+        "washer-out-floor-1",
+        "head-floor-1",
+        "washer-out-floor-6",
+        "head-floor-6",
+        "shaft-back-2",
+        "shaft-right-3"
+      ],
+      "blocked": true
+    }
+  ],
+  "seconds": 19.5,
+  "scope": "Nominal rigid CAD and pure translation in the stated order. Not a tolerance study, tool-access check or physical assembly trial."
+}

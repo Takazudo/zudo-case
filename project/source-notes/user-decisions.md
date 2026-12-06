@@ -57,3 +57,20 @@ M3補助固定・回転ロック・スライドロックは最終案に含めな
 ## 2026-10-26 / 7U40 一式準備への移行
 
 追加の有料小型片注文は費用がかかるため行わず、R2の固定耳付きt1ガード・溝1.70mm・小さい角丸押さえとM5蓋を含む一式を準備する。黒ASA座金は家庭で失敗・調整・再印刷できる部品で、供給セット準備のゲートにしない。素材の質感と接着自体は良好、緩い嵌合は不満。将来の擦れ/剥がれは懸念であり長期破損観測ではない。内側保護材に伴う長穴延長、薄い縁、固定耳とR2の押さえを採用する。注文・支払い・量産承認は別のユーザー判断。旧NEXT-ORDERと小型片先行指示はこの改訂では superseded。
+
+## 2026-12-06 / R11-BUILD-FEEDBACK-04 の現物を組んだ結果
+
+注文した R11-04 の部品が届き、組立を試した上でのユーザー報告。観測と要望を区別して残す。
+
+観測（現物）:
+- 左右の長い3DP部品4個（側面の上辺・下辺）が曲がり、造形品質が良くなかった。JLC3DPからこの形状は高リスクと警告されていた。「The problem seems to be the long and thin shape. everything else was a good quality」。同じ厚さでも短い部品と複雑な角の部品は問題なかった。
+- 蓋はほぼ問題なし。左右の逃げの横に残る幅の狭い小片4箇所は不要に見える。
+- 組立が難しい。「each parts can be combined with complex way ... we'll face "Oh, how can I build this?" at the final phase」。
+
+要望・方針:
+- 上端のネジ穴はL字金具がなくネジとナットで締めるだけなので、長穴ではなくM5が通る丸穴にする。
+- 長い部品は厚くする案（内側に余裕がある）、中央に穴を設けて2分割する案。他の案も歓迎。他の3DP部品もより丈夫な形状にしたい。
+- 角の部品を先に付け、残りの辺の部品を後から付けられる形にしたい。「we can tighten those with screws and nuts. so we don't need to connect those by complex rules」。
+
+これに対する設計提案が `engineering/r12-build-feedback-01/`（R12-BUILD-FEEDBACK-01）。提案であり、現行の指定は R11-BUILD-FEEDBACK-04 のまま。採用はユーザー判断。
+

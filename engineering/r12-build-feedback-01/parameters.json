@@ -1,0 +1,151 @@
+{
+  "revision": "R12-BUILD-FEEDBACK-01",
+  "model": "7u40",
+  "base_revision": "R10-FULLSET-01",
+  "previous_review_revision": "R11-BUILD-FEEDBACK-04",
+  "base_commit": "a51753a",
+  "date": "2026-12-06",
+  "units": "mm",
+  "production_approved": false,
+  "body": {
+    "width": 229.4,
+    "depth": 334.0,
+    "height": 91.0,
+    "metal": 1.5
+  },
+  "guard": {
+    "wall": 1.0,
+    "cover": 5.0,
+    "fit_per_face": 0.1,
+    "lap_leaf": 1.0,
+    "lap_half_width": 10.0,
+    "seam_clearance": 0.2,
+    "skin": 2.0,
+    "station_shoulder": 4.0
+  },
+  "locators": {
+    "panel_edge_gap": 1.0,
+    "note": "R12 has no printed separator in the sheet-edge gaps. The loose L liners set the 1 mm gaps."
+  },
+  "joint_stations": {
+    "front_back_x": [
+      -59.5,
+      59.5
+    ],
+    "side_y": [
+      -95.0,
+      95.0
+    ],
+    "lower_axis_z": 11.5,
+    "upper_axis_z": 80.0,
+    "side_existing_center_retained": false
+  },
+  "slots": {
+    "old_length": 10.5,
+    "width": 5.5,
+    "inward_extension": 5.0,
+    "new_length": 15.5,
+    "center_shift_inward": 2.5
+  },
+  "washers": {
+    "outer_diameter": 15.0,
+    "hole_diameter": 5.0,
+    "thickness": 1.0,
+    "source": "washers-spacer-1mm.3mf",
+    "source_material": "black ASA",
+    "verified_source_transformed_dimensions": true
+  },
+  "hardware": {
+    "body_screw_diameter": 5.0,
+    "body_head_diameter": 12.0,
+    "body_head_height": 1.4,
+    "nut_across_flats": 8.0,
+    "nut_height": 4.0,
+    "corner_local_outer_ear": 2.0,
+    "upper_corner_axis_z": 65.0,
+    "original_upper_corner_axis_z": 66.5,
+    "body_screw_length": 12.0,
+    "corner_nut_rotation_deg": 30.0,
+    "nut_side": "inside except unchanged rail-to-case outside nuts",
+    "dimensions_status": "M5 envelopes are provisional; 16 body joints use AF8 h2.7 thin nuts, the other 24 body joints use h4. Purchased hardware not measured.",
+    "front_back_corner_nut_height": 2.7,
+    "corner_nut_pair_clearance_mm": 1.3,
+    "thin_nut_height": 2.7,
+    "thin_nut_locations": "All 8 floor screws and 8 front/back vertical-corner screws; 16 total",
+    "corner_pad_width": 24
+  },
+  "lid": {
+    "retain_plate_outline_and_bolt_holes": true,
+    "dedicated_hanging_hole": false,
+    "frame_parts": 8,
+    "rise_to_plate_underside": 30.0,
+    "frame_wall": 1.5,
+    "locator_engagement": 12.0,
+    "locator_clearance": 0.7,
+    "extra_wall_joint_screws": 8,
+    "wall_joint_axis_z": 106.0,
+    "locator_edges": [
+      "front",
+      "right",
+      "back",
+      "left"
+    ],
+    "locator_thickness": 2.0,
+    "relief_sliver_limit": 6.0
+  },
+  "feet": {
+    "height": 6.0,
+    "diameter": 10.0,
+    "status": "new provisional height to clear bottom lap, washer and bolt head"
+  },
+  "anodizing_fixture": {
+    "dedicated_hanging_holes_enabled": false,
+    "removed_dedicated_holes": 6,
+    "removed_diameter_mm": 4.0,
+    "slot_only_panels": [
+      "floor",
+      "front",
+      "back"
+    ],
+    "existing_slot_fixture_confirmed": false,
+    "specific_full_panel_hanging_hole_requirement_confirmed": false,
+    "status": "Supplier fixture confirmation remains open for the three slot-only panels. Removing dedicated holes does not establish that existing joining slots are approved anodizing fixture points."
+  },
+  "expected_counts": {
+    "body_slots": 40,
+    "body_screw_sites": 40,
+    "body_round_rail_holes": 10,
+    "body_brackets": 16,
+    "body_thin_nuts": 16,
+    "body_other_nuts": 24,
+    "perpendicular_nut_pairs": 16,
+    "body_nylon_parts": 12,
+    "body_liners": 16,
+    "lid_nylon_parts": 8,
+    "lid_plate_bolt_holes": 8,
+    "dedicated_hanging_holes": 0,
+    "all_sheet_holes": 58,
+    "loose_washers": 64,
+    "upper_printed_round_holes": 8,
+    "new_components": 278
+  },
+  "assumptions": [
+    "All six aluminum sheets, the 16 metal L brackets and every screw, nut and washer position are retained from R11-BUILD-FEEDBACK-04; only printed parts change.",
+    "Body guards are outside-only shells with a 2.0 mm skin. Nothing printed passes through the 1 mm sheet-edge gaps, so each guard installs with one straight push.",
+    "Station joints are flush half-laps (1 + 1 mm). Corner leaves lie under span leaves: corners first, spans afterwards. The outside stack stays 2 mm nylon + 1 mm washer, so M5x12 and the R11 nut heights are unchanged.",
+    "Sixteen loose t1 L liners replace the 32 integral inside ears. Their legs into the sheet gaps set the 1 mm panel spacing. Home-print black ASA is assumed; not printed or fitted.",
+    "The eight upper stations have no L bracket, so their three printed layers use a round 5.5 mm hole. The aluminum slots underneath are unchanged.",
+    "The four ~1.9 mm lid skirt stubs beside the side reliefs are removed by running those reliefs to the frame seam. Only the four lid corner pieces change.",
+    "The 2 mm skin stands 1 mm proud of the lid wall all round. Lid seat height, skirt positions and the 0.7 mm guide clearance are unchanged.",
+    "Thicker walls and simpler sections are expected to print straighter than the 1 mm R11-04 spans; that is an expectation, not a measured result."
+  ],
+  "inside_liners": {
+    "count": 16,
+    "thickness_mm": 1.0,
+    "station": 8,
+    "corner": 8,
+    "gap_tongue_mm": 0.9,
+    "replaces": "the 32 integral inside ears of R11-03/04",
+    "material": "black ASA home-print candidate; PA12 or two loose round washers per bracket are equivalent in thickness"
+  }
+}
