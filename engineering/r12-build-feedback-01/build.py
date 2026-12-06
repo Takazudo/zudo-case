@@ -31,7 +31,7 @@ def main():
         (args.out/'assembly-path-check.json').write_text(json.dumps(reports['assembly'],indent=2,ensure_ascii=False)+'\n')
         (args.out/'reference-clearance.json').write_text(json.dumps(reference,indent=2,ensure_ascii=False)+'\n')
         print('CAD validation:',reports['validation']['checks'],flush=True)
-        print('Straight-push assembly:',{f"{s['step']} {s['label']}":s['passed'] for s in reports['assembly']['steps']},'lid lift:',reports['assembly']['lid_lift']['clear'],flush=True)
+        print('Straight-push assembly:',{f"{s['step']} {s['label']}":s['passed'] for s in reports['assembly']['steps']},'sheet insertions:',[r['clear'] for r in reports['assembly']['sheet_insertions']],'lid lift:',reports['assembly']['lid_lift']['clear'],'controls blocked:',[c['blocked'] for c in reports['assembly']['negative_controls']],flush=True)
         print('Reference clearance:',reference['pass_'],flush=True)
         if not reports['validation']['passed'] or not reports['assembly']['passed'] or not reference['pass_']:
             raise RuntimeError('Review check failed; see validation, assembly-path-check and reference-clearance reports')

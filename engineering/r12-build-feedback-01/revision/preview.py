@@ -112,7 +112,7 @@ def make_preview(parts, body_meta, lid_meta, out):
     # real straight installation direction.  Distances are illustrative.
     def step1(q):
         if q['cat'] == 'panels': return still(q)
-        if q['cat'] == 'corner': return moved(q, [q['sx'], q['sy'], 0])
+        if q['cat'] == 'corner': return moved(q, [0, 1.4 * q['sy'], 0])
         if q['cat'] == 'liner' and q.get('liner_kind') == 'corner': return moved(q, [-.45 * q['sx'], -.45 * q['sy'], 0])
         if q['id'].startswith('bracket-corner-'):
             sx, sy = corner_sign(q); return moved(q, [-.9 * sx, -.9 * sy, 0])
@@ -149,6 +149,8 @@ def make_preview(parts, body_meta, lid_meta, out):
         'build1':staged(step1),
         'build2':staged(step2),
         'build3':staged(step3),
+        'groove':crop('groove',[78,-172,-4,119,-100,36],lambda q:q['cat'] in ('panels','corner','span')),
+        'groovesection':crop('groovesection',[92,-136,-6,120,-126,97],None,True),
         'nylon':printed,
         'longspan':[q for q in printed if q['cat']=='span' and q.get('face') in ('left','right')]+[still(q) for q in full if q['id'] in ('panel-left','panel-right')],
         'section':crop('section',[92,-12,-6,120,0,97],None,True),
@@ -167,7 +169,7 @@ def make_preview(parts, body_meta, lid_meta, out):
             n = normal(q)
             if q['cat']=='panels':q['explode']=[0,0,0]
             elif q['cat']=='span':q['explode']=[0,0,3] if q.get('kind')=='top' else [2.2*v for v in n]
-            elif q['cat']=='corner':q['explode']=[1.1,-1.1,0]
+            elif q['cat']=='corner':q['explode']=[0,-1.6,0]
             elif q['cat']=='brackets':q['explode']=[0,1.2,1.2] if view!='corner' else [-1.2,1.2,0]
             elif q['cat']=='liner':q['explode']=[0,.6,.6] if view!='corner' else [-.6,.6,0]
             elif q['cat']=='sourceFrame':q['explode']=[0,0,0]
@@ -175,6 +177,11 @@ def make_preview(parts, body_meta, lid_meta, out):
         if q['cat'].startswith('lid'):q['explode']=[0,0,2]
         elif q['cat']=='span':q['explode']=[0,0,1] if q.get('kind')=='top' else [1,0,0]
         else:q['explode']=[0,0,0]
+    for q in scenes['groove']:
+        n = normal(q)
+        q['explode']=[0,-2.2,0] if q['cat']=='corner' else [2.2*v for v in n] if q['cat']=='span' else [0,0,0]
+    for q in scenes['groovesection']:
+        q['explode']=[0,0,2] if q['cat'].startswith('lid') else [0,0,0]
     for q in scenes['lidfit']:
         q['explode']=[0,0,2] if q['cat'].startswith('lid') else [0,0,0]
     for i,q in enumerate(scenes['liners']):
@@ -186,7 +193,8 @@ def make_preview(parts, body_meta, lid_meta, out):
         ['継ぎ目の重ね',f"{P['guard']['lap_leaf']:g} + {P['guard']['lap_leaf']:g} mm（外面と面一）"],
         ['上端の穴','板も樹脂も丸穴 Ø5.5 × 8箇所'],
         ['本体のネジ','M5×12 × 40（金具の32箇所は薄ナット）'],
-        ['L字ライナー','t1 × 16個（自宅印刷）'],['丸ワッシャー','Ø15 / Ø5 / t1 mm × 64（自宅印刷）'],
+        ['板の隙間1 mm','樹脂のリブ・突条 0.8 mm で決める'],['角の溝','側板の端を内側の壁 0.8 mm で挟む'],
+        ['L字ライナー','t1 × 16個（自宅印刷・敷くだけ）'],['丸ワッシャー','Ø15 / Ø5 / t1 mm × 64（自宅印刷）'],
         ['アルミ板','壁4枚の上端だけ変更 / 底板・蓋板は同一'],
     ]
     data=dict(revision=P['revision'],parameters=parameters,meshes=meshes,scenes=scenes,

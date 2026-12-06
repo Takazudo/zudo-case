@@ -1,5 +1,5 @@
 """Nominal-CAD checks for the R12 proposal: solids, overlaps, counts, the
-screw stacks, the outside-only rule and the exact difference from R11-04.
+screw stacks, the groove and gap rules and the exact difference from R11-04.
 
 Everything here is exact BRep geometry on nominal dimensions.  It is not a
 physical fit, print-quality, strength or tightening test.
@@ -107,9 +107,14 @@ def _round_hole_checks(body_meta, ids):
     return rows
 
 
-def _outside_only(parts):
-    """No printed guard occupies the cavity, except the top spans' upper fence."""
+def _inside_features(parts):
+    """What the printed guards put inside the cavity: only the declared groove walls."""
     cavity = box(-XM, XM, -YM, YM, T, H)
+    cover = P['guard']['cover']
+    gap = P['locators']['panel_edge_gap']
+    # Corner guards: a wall within 1 mm of a side sheet, at the bottom or the top edge only.
+    layer = box(-XM, XM, -YM, YM, T, H).cut(box(-XM + gap, XM - gap, -YM - 1, YM + 1, T - 1, H + 1))
+    middle = box(-XM, XM, -YM, YM, T + gap + cover + EPS, H - cover - EPS)
     rows = []
     for p in parts:
         if p['cat'] not in ('corner', 'span'):
@@ -117,9 +122,39 @@ def _outside_only(parts):
         inside = p['shape'].intersect(cavity)
         volume = inside.Volume()
         lowest = bounds(inside)[2] if volume > VOL else None
-        top = p.get('kind') == 'top'
-        rows.append(dict(id=p['id'], volume_inside_cavity_mm3=volume, lowest_inside_z_mm=lowest,
-                         passed=(lowest is not None and lowest >= 64 - EPS) if top else volume < VOL))
+        if p['cat'] == 'corner':
+            stray = inside.cut(layer).Volume() + inside.intersect(middle).Volume() if volume > VOL else 0.0
+            passed, rule = volume > VOL and stray < VOL, 'side-sheet groove walls only'
+        elif p.get('kind') == 'top':
+            stray = 0.0
+            passed, rule = lowest is not None and lowest >= 64 - EPS, 'upper fence and ears only'
+        else:
+            stray = volume
+            passed, rule = volume < VOL, 'nothing inside'
+        rows.append(dict(id=p['id'], rule=rule, volume_inside_cavity_mm3=volume, lowest_inside_z_mm=lowest,
+                         volume_outside_the_rule_mm3=stray, passed=passed))
+    return rows
+
+
+def _gap_setters(parts):
+    """The sheet gaps are set by printed ribs and ridges, never by a liner."""
+    gap = P['locators']['panel_edge_gap']
+    printed = [p for p in parts if p['cat'] in ('corner', 'span')]
+    liners = [p for p in parts if p['cat'] == 'liner']
+    rows = []
+    def row(id, region, length):
+        inside = [(p['id'], p['shape'].intersect(region).Volume()) for p in printed]
+        owners = sorted(i for i, v in inside if v > VOL)
+        liner = sum(p['shape'].intersect(region).Volume() for p in liners)
+        rows.append(dict(gap=id, set_by=owners, printed_volume_in_gap_mm3=sum(v for _, v in inside), gap_length_mm=length,
+                         liner_volume_mm3=liner, passed=bool(owners) and liner < VOL))
+    for f in ('front', 'back', 'right', 'left'):
+        half = (XM - gap) if f in ('front', 'back') else D / 2
+        row('floor-to-' + f, world(box(-half, half, T, T + gap, -T, 0), f), 2 * half)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            xs, ys = sorted((sx * (XM - gap), sx * XM)), sorted((sy * YM, sy * D / 2))
+            row(f'side-to-end-{sx}-{sy}', box(*xs, *ys, T + gap, H), H - T - gap)
     return rows
 
 
@@ -147,7 +182,8 @@ def validate_all(parts, body_meta, lid_meta):
             seat = min((p for p in parts if p['cat'] == 'brackets'), key=lambda p: nut.distance(p['shape']))
         nuts.append(dict(site=s['id'], seat=seat['id'], gap_mm=nut.distance(seat['shape'])))
     rounds = _round_hole_checks(body_meta, ids)
-    outside = _outside_only(parts)
+    inside = _inside_features(parts)
+    gaps = _gap_setters(parts)
     panels = [_compare_with_r11(ids['panel-' + f], 'aluminum', f) for f in FACES]
     panels.append(_compare_with_r11(ids['lid-plate'], 'aluminum'))
     walls = [r for r in panels if r['id'] not in ('panel-floor', 'lid-plate')]
@@ -181,7 +217,8 @@ def validate_all(parts, body_meta, lid_meta):
         all_40_nuts_seated=len(nuts) == 40 and all(r['gap_mm'] < EPS for r in nuts),
         eight_upper_holes_are_round_in_sheet_and_print=len(rounds) == 8 and all(r['passed'] for r in rounds),
         every_screw_reaches_the_end_of_its_nut=all(s['projection_mm'] >= -EPS for s in sites),
-        printed_guards_stay_outside_the_cavity=all(r['passed'] for r in outside),
+        inside_printed_features_are_only_the_declared_groove_walls=all(r['passed'] for r in inside),
+        all_eight_sheet_gaps_are_set_by_printed_ribs_not_liners=len(gaps) == 8 and all(r['passed'] for r in gaps),
         floor_and_lid_sheets_identical_to_r11_04=len(kept) == 2 and all(r['identical'] for r in kept),
         four_wall_sheets_differ_from_r11_04_only_by_the_round_upper_holes=len(walls) == 4 and all(
             r['removed_volume_mm3'] < 1e-4 and abs(r['added_volume_mm3'] - slot_to_round) < 1e-3 for r in walls),
@@ -192,5 +229,5 @@ def validate_all(parts, body_meta, lid_meta):
                 expected_counts={k: expected[k] for k in counts}, pairwise_intersection_tests=tested,
                 collisions=collisions, screw_stacks=stacks,
                 screw_projection_beyond_nut_mm={s['id']: round(s['projection_mm'], 4) for s in sites}, nut_seats=nuts, upper_round_holes=rounds,
-                outside_only=outside, aluminum_vs_r11_04=panels, lid_frames_vs_r11_04=lid_frames, lid=lid,
+                inside_features=inside, sheet_gap_setters=gaps, aluminum_vs_r11_04=panels, lid_frames_vs_r11_04=lid_frames, lid=lid,
                 scope='Nominal CAD geometry only. Assembly motions and original-frame clearance are separate reports; no physical, load, fatigue or print-process test.')

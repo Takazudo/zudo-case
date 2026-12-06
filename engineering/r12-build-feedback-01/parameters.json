@@ -21,11 +21,13 @@
     "lap_half_width": 10.0,
     "seam_clearance": 0.2,
     "skin": 3.0,
-    "station_shoulder": 4.0
+    "station_shoulder": 4.0,
+    "gap_rib": 0.8,
+    "groove_wall": 0.8
   },
   "locators": {
     "panel_edge_gap": 1.0,
-    "note": "R12 has no printed separator in the sheet-edge gaps. The loose L liners set the 1 mm gaps."
+    "note": "Printed guards set the panel spacing again: 0.8 mm ribs in the 1 mm floor-to-wall gap on every bottom guard, and a 0.8 mm ridge in the gap between each side sheet and the front/back sheet end on every corner guard. The loose L liners are plain pads and enter no gap."
   },
   "joint_stations": {
     "front_back_x": [
@@ -136,10 +138,11 @@
   "assumptions": [
     "The 16 metal L brackets and every screw, nut and washer position are retained from R11-BUILD-FEEDBACK-04. The floor sheet and the lid sheet are unchanged.",
     "The four wall sheets are reissued with one change: the eight upper screw holes are round 5.5 mm holes on the existing screw axis (Z 77.5) instead of 15.5 x 5.5 slots (user decision 2026-12-06). All other slots and holes are unchanged.",
-    "Body guards are outside-only shells with a 3.0 mm skin (R11-04: 1.0 mm). Nothing printed passes through the 1 mm sheet-edge gaps, so each guard installs with one straight push.",
+    "Body guards have a 3.0 mm outside skin (R11-04: 1.0 mm). Bottom spans and top spans install with one straight push as before; corner guards slide onto the side-sheet ends along Y.",
+    "Grooves are back where they do not trap a part (user decision 2026-12-06): corner guards grip the side-sheet ends, every bottom guard holds the floor edge between its lip and a 0.8 mm rib, and ribs/ridges set the 1 mm sheet gaps. A side sheet with its two corner guards is a self-holding sub-assembly; the floor then slides into its grooves.",
     "Station joints are flush half-laps (1.5 + 1.5 mm). Corner leaves lie under span leaves: corners first, spans afterwards.",
     "All 40 body screws stay M5x12. The 3 mm skin uses up the spare thread of a full-height nut, so the 32 bracket sites use thin (h2.7) nuts; the 8 upper sites keep full-height nuts. Longer screws were tried in CAD (user decision 2026-12-06: screw length is not a constraint) and rejected: M5x16 at the upper side-wall corners runs into the rail frame PCBs.",
-    "Sixteen loose t1 L liners replace the 32 integral inside ears. Their legs into the sheet gaps set the 1 mm panel spacing. They are home-printed black ASA like the washers; not printed or fitted yet.",
+    "Sixteen loose t1 L liners replace the 32 integral inside ears. They are plain pads under the brackets and no longer set any spacing. Home-printed black ASA like the washers; not printed or fitted yet.",
     "The eight upper stations have no L bracket, so the aluminum and all printed layers there use a round 5.5 mm hole.",
     "The four ~1.9 mm lid skirt stubs beside the side reliefs are removed by running those reliefs to the frame seam. Only the four lid corner pieces change.",
     "The 3 mm skin stands 2 mm proud of the lid wall all round. Lid seat height, skirt positions and the 0.7 mm guide clearance are unchanged.",
@@ -151,8 +154,16 @@
     "thickness_mm": 1.0,
     "station": 8,
     "corner": 8,
-    "gap_tongue_mm": 0.9,
     "replaces": "the 32 integral inside ears of R11-03/04",
-    "material": "black ASA, home-printed like the washers (user decision 2026-12-06): inside-only parts, no appearance requirement"
+    "material": "black ASA, home-printed like the washers (user decision 2026-12-06): inside-only parts, no appearance requirement",
+    "role": "plain t1 pad between an L bracket and the sheets; no locating function"
+  },
+  "grooves": {
+    "user_decision": "2026-12-06: the panel-holding grooves of R11-04 were convenient in the real build; keep them wherever they do not make assembly hard.",
+    "floor_groove": "Every bottom guard: the floor edge sits between the under-floor lip and a 0.8 mm rib above it; the wall stands on that rib.",
+    "side_sheet_groove": "Each corner guard grips its side-sheet end on four sides: outer skin, 0.8 mm inner wall (low wall 5 mm high, top fence 5 mm high, full-height ridge at the very end), cap above, rib below.",
+    "front_back_sheet_seat": "Front/back sheet ends sit against the skin, on the rib, under the cap and between the two ridges. No wall behind them, so they can be put in from inside.",
+    "corner_install_direction": "along the side sheet (Y), not diagonal",
+    "rib_and_wall_thickness_mm": 0.8
   }
 }

@@ -19,9 +19,9 @@
     }
   },
   "pa12_volume_cm3": {
-    "body": 149.0307770226889,
+    "body": 152.9813047982937,
     "lid": 120.05500186674686,
-    "total": 269.0857788894358
+    "total": 273.03630666504057
   },
   "longest_pa12_dimension_mm": 209.60000000000002,
   "aluminum": "Floor and lid sheets are geometrically identical to R11-04; the four wall sheets change only at the eight upper holes (slot -> round 5.5 mm). See validation.json.",
@@ -202,7 +202,7 @@
         31.1,
         31.0
       ],
-      "volume_mm3": 8792.458858960941,
+      "volume_mm3": 8918.538858960934,
       "transform": {
         "face": null,
         "placement": "local_min_XYZ_zero",
@@ -295,13 +295,13 @@
       "files": {
         "step": {
           "path": "pa12/body-bottom-front.step",
-          "sha256": "1e746bec2b9d8e5345a6724f910f0d48810e47bbb684c5b5b8c1b50360a97701",
-          "bytes": 199447
+          "sha256": "10d46f680261f092f0536f7fc1198cf1f21a572ea98dd0bf691e3182ee2fc17b",
+          "bytes": 227651
         },
         "stl": {
           "path": "pa12/body-bottom-front.stl",
-          "sha256": "13567a660218bd2d68ba018c52d3ed83335f190a985e036fbf50ff8a3f867997",
-          "bytes": 159884
+          "sha256": "74f94451827244873aa2c26177acd68fc510ab4d61748452e717d8eceacf5f8c",
+          "bytes": 161484
         }
       },
       "checks": {
@@ -314,7 +314,7 @@
             "volume_match": true
           },
           "bbox_error_mm": 2.3092638912203256e-14,
-          "volume_error_mm3": 5.4569682106375694e-12,
+          "volume_error_mm3": 2.000888343900442e-11,
           "dimensions_mm": [
             138.6,
             31.1,
@@ -330,17 +330,17 @@
           "watertight": true,
           "winding_consistent": true,
           "positive_volume": true,
-          "vertices": 1592,
-          "triangles": 3196,
+          "vertices": 1608,
+          "triangles": 3228,
           "bbox_error_mm": 6.103515630684342e-06,
-          "volume_error_mm3": 0.046837614854666754,
-          "cad_volume_mm3": 8792.458858960941,
+          "volume_error_mm3": 0.046865614740454475,
+          "cad_volume_mm3": 8918.538858960934,
           "edge_incidence_histogram": {
-            "2": 4794
+            "2": 4842
           }
         }
       },
-      "note": "外側から水平に押し当てる。外皮3mm＋底面の折り返し3mm。内側へ回る形状なし。",
+      "note": "外側から水平に押し当てる。外皮3mm＋底面の折り返し3mm。底板は折り返しとリブ（0.8mm）の間の溝に入り、壁板はリブに載る。",
       "production_approved": false
     },
     {
@@ -506,7 +506,7 @@
         31.1,
         31.0
       ],
-      "volume_mm3": 8792.458858960947,
+      "volume_mm3": 8918.53885896097,
       "transform": {
         "face": null,
         "placement": "local_min_XYZ_zero",
@@ -599,13 +599,13 @@
       "files": {
         "step": {
           "path": "pa12/body-bottom-back.step",
-          "sha256": "bdef21e6a006ea276629f128fbe3c9d4384a71aadd3a5ff01d4a2071f726c1ef",
-          "bytes": 199028
+          "sha256": "fa78e1b50b0d6b204416390287be38fb936ecac13e8e459210e7ca8d840ec86c",
+          "bytes": 227277
         },
         "stl": {
           "path": "pa12/body-bottom-back.stl",
-          "sha256": "8e3da067ffb9f21784fc88479d93a42b93aa3958e23ef4fbde3282b199538679",
-          "bytes": 159884
+          "sha256": "1302894bb983ccbcab108e18b0a46cd56ae88d8df8e1773a4495338d5edc8326",
+          "bytes": 161484
         }
       },
       "checks": {
@@ -618,7 +618,7 @@
             "volume_match": true
           },
           "bbox_error_mm": 8.041450852596689e-29,
-          "volume_error_mm3": 2.1827872842550278e-11,
+          "volume_error_mm3": 7.275957614183426e-12,
           "dimensions_mm": [
             138.6,
             31.1,
@@ -634,17 +634,17 @@
           "watertight": true,
           "winding_consistent": true,
           "positive_volume": true,
-          "vertices": 1592,
-          "triangles": 3196,
+          "vertices": 1608,
+          "triangles": 3228,
           "bbox_error_mm": 6.103515630684342e-06,
-          "volume_error_mm3": 0.04683058213049662,
-          "cad_volume_mm3": 8792.458858960947,
+          "volume_error_mm3": 0.04689329573920986,
+          "cad_volume_mm3": 8918.53885896097,
           "edge_incidence_histogram": {
-            "2": 4794
+            "2": 4842
           }
         }
       },
-      "note": "外側から水平に押し当てる。外皮3mm＋底面の折り返し3mm。内側へ回る形状なし。",
+      "note": "外側から水平に押し当てる。外皮3mm＋底面の折り返し3mm。底板は折り返しとリブ（0.8mm）の間の溝に入り、壁板はリブに載る。",
       "production_approved": false
     },
     {
@@ -810,7 +810,7 @@
         209.60000000000002,
         31.0
       ],
-      "volume_mm3": 12115.258858960948,
+      "volume_mm3": 12332.218858960961,
       "transform": {
         "face": null,
         "placement": "local_min_XYZ_zero",
@@ -903,13 +903,13 @@
       "files": {
         "step": {
           "path": "pa12/body-bottom-right.step",
-          "sha256": "a62959ba1eceee06b3df7b591b291a427ae3187e733274e081a046fe4067d003",
-          "bytes": 198969
+          "sha256": "972255191511e2b9daf420da3d5bcd6875459e24abbf4fa9802885500ce23870",
+          "bytes": 227208
         },
         "stl": {
           "path": "pa12/body-bottom-right.stl",
-          "sha256": "a9c550a1bfe1da6e30ab738aeb02d90ff11fdbb60fea1c3ca0eec86832164477",
-          "bytes": 159884
+          "sha256": "fc61bf75028a249e3f82841e16c64f72d0f4a7bde47bb551a43e404ce638f55e",
+          "bytes": 161484
         }
       },
       "checks": {
@@ -922,7 +922,7 @@
             "volume_match": true
           },
           "bbox_error_mm": 2.842170943040401e-14,
-          "volume_error_mm3": 9.094947017729282e-12,
+          "volume_error_mm3": 5.4569682106375694e-12,
           "dimensions_mm": [
             31.1,
             209.6,
@@ -938,17 +938,17 @@
           "watertight": true,
           "winding_consistent": true,
           "positive_volume": true,
-          "vertices": 1592,
-          "triangles": 3196,
+          "vertices": 1608,
+          "triangles": 3228,
           "bbox_error_mm": 6.1035156022626325e-06,
-          "volume_error_mm3": 0.04692887769670051,
-          "cad_volume_mm3": 12115.258858960948,
+          "volume_error_mm3": 0.04703492628141248,
+          "cad_volume_mm3": 12332.218858960961,
           "edge_incidence_histogram": {
-            "2": 4794
+            "2": 4842
           }
         }
       },
-      "note": "外側から水平に押し当てる。外皮3mm＋底面の折り返し3mm。内側へ回る形状なし。",
+      "note": "外側から水平に押し当てる。外皮3mm＋底面の折り返し3mm。底板は折り返しとリブ（0.8mm）の間の溝に入り、壁板はリブに載る。",
       "production_approved": false
     },
     {
@@ -1114,7 +1114,7 @@
         209.60000000000002,
         31.0
       ],
-      "volume_mm3": 12115.258858960959,
+      "volume_mm3": 12332.218858960945,
       "transform": {
         "face": null,
         "placement": "local_min_XYZ_zero",
@@ -1207,13 +1207,13 @@
       "files": {
         "step": {
           "path": "pa12/body-bottom-left.step",
-          "sha256": "f81d84096296565ef9dfa17e5a1f57f545a9386a0108a26966995819e52eec9b",
-          "bytes": 199864
+          "sha256": "6ea14aeb0c4c43c6c072fe9bc35331d24abfb6aa8dae183ca4ea49985211ff81",
+          "bytes": 228086
         },
         "stl": {
           "path": "pa12/body-bottom-left.stl",
-          "sha256": "e2bee706dbbb449625822f1ccfec1dc44a1887cb975cfdecc7567d20f1c5e64b",
-          "bytes": 159884
+          "sha256": "6cc745052b15235e9071543f60d42da89c3026ed68db355a6954a54972acce16",
+          "bytes": 161484
         }
       },
       "checks": {
@@ -1226,7 +1226,7 @@
             "volume_match": true
           },
           "bbox_error_mm": 2.842170943040401e-14,
-          "volume_error_mm3": 1.8189894035458565e-11,
+          "volume_error_mm3": 3.092281986027956e-11,
           "dimensions_mm": [
             31.1,
             209.6,
@@ -1242,17 +1242,17 @@
           "watertight": true,
           "winding_consistent": true,
           "positive_volume": true,
-          "vertices": 1592,
-          "triangles": 3196,
+          "vertices": 1608,
+          "triangles": 3228,
           "bbox_error_mm": 6.1035156022626325e-06,
-          "volume_error_mm3": 0.0469359103935858,
-          "cad_volume_mm3": 12115.258858960959,
+          "volume_error_mm3": 0.04698016089605517,
+          "cad_volume_mm3": 12332.218858960945,
           "edge_incidence_histogram": {
-            "2": 4794
+            "2": 4842
           }
         }
       },
-      "note": "外側から水平に押し当てる。外皮3mm＋底面の折り返し3mm。内側へ回る形状なし。",
+      "note": "外側から水平に押し当てる。外皮3mm＋底面の折り返し3mm。底板は折り返しとリブ（0.8mm）の間の溝に入り、壁板はリブに載る。",
       "production_approved": false
     },
     {
@@ -1266,7 +1266,7 @@
         84.9,
         95.0
       ],
-      "volume_mm3": 20045.493972645767,
+      "volume_mm3": 20861.60591654693,
       "transform": {
         "face": null,
         "placement": "local_min_XYZ_zero",
@@ -1359,13 +1359,13 @@
       "files": {
         "step": {
           "path": "pa12/body-corner--1--1.step",
-          "sha256": "be11b840b6274ff132d7752d21c695a9128c7f6d258c39a6f9fa30c824caf228",
-          "bytes": 526183
+          "sha256": "b4250f6f470616ca975fc06758706698b721ffcb57eddcc11ebd416cc42d7255",
+          "bytes": 606570
         },
         "stl": {
           "path": "pa12/body-corner--1--1.stl",
-          "sha256": "760bae809919b4bb3cfa01811a9f10bd3e9722b5525aadfac71ff7f254840fd1",
-          "bytes": 451284
+          "sha256": "cfad4617cd6014c14913b1f3402ba055613848b93f3666748acbcd14461f3097",
+          "bytes": 443684
         }
       },
       "checks": {
@@ -1378,7 +1378,7 @@
             "volume_match": true
           },
           "bbox_error_mm": 2.842170943040401e-14,
-          "volume_error_mm3": 4.729372449219227e-11,
+          "volume_error_mm3": 1.0186340659856796e-10,
           "dimensions_mm": [
             68.1,
             84.9,
@@ -1394,17 +1394,17 @@
           "watertight": true,
           "winding_consistent": true,
           "positive_volume": true,
-          "vertices": 4494,
-          "triangles": 9024,
+          "vertices": 4416,
+          "triangles": 8872,
           "bbox_error_mm": 1.5258789289873675e-06,
-          "volume_error_mm3": 0.1699849394899502,
-          "cad_volume_mm3": 20045.493972645767,
+          "volume_error_mm3": 0.1702988720498979,
+          "cad_volume_mm3": 20861.60591654693,
           "edge_incidence_histogram": {
-            "2": 13536
+            "2": 13308
           }
         }
       },
-      "note": "外側だけを覆う一体シェル（外皮3mm）。角へ水平に押し当てて4本のネジで固定。板の隙間を通る壁・内側の耳はなし。",
+      "note": "外皮3mmの一体シェル。側板の端を溝（内側の壁0.8mm）で挟み、側板に沿って差し込む。底板は折り返しとリブの間の溝へ。前後板はリブの上、2つの角の突条の間に収まる。",
       "production_approved": false
     },
     {
@@ -1418,7 +1418,7 @@
         84.9,
         95.0
       ],
-      "volume_mm3": 20045.49397264579,
+      "volume_mm3": 20861.60591654697,
       "transform": {
         "face": null,
         "placement": "local_min_XYZ_zero",
@@ -1511,13 +1511,13 @@
       "files": {
         "step": {
           "path": "pa12/body-corner--1-1.step",
-          "sha256": "d209825c1a38f46b2999e9334cc7ae4a772b7c16c0b95a7293c763aee9fb1b3a",
-          "bytes": 525960
+          "sha256": "601b4d8cd406dcc77bbc8b4bb6f5cdb532fd73565e0f23ac5e5ac7ac6879d9d9",
+          "bytes": 604942
         },
         "stl": {
           "path": "pa12/body-corner--1-1.stl",
-          "sha256": "c6eacaedb8d7e4cec7a96b1a3e24cca031a02cfdc4035e31e50702f9f36818cb",
-          "bytes": 451284
+          "sha256": "01962cd794c3eaf7ed8450340a418b0024d28f58a390334eb3ddfc1335b34f7a",
+          "bytes": 443684
         }
       },
       "checks": {
@@ -1530,7 +1530,7 @@
             "volume_match": true
           },
           "bbox_error_mm": 2.842170943040401e-14,
-          "volume_error_mm3": 7.639755494892597e-11,
+          "volume_error_mm3": 9.458744898438454e-11,
           "dimensions_mm": [
             68.1,
             84.9,
@@ -1546,17 +1546,17 @@
           "watertight": true,
           "winding_consistent": true,
           "positive_volume": true,
-          "vertices": 4494,
-          "triangles": 9024,
+          "vertices": 4416,
+          "triangles": 8872,
           "bbox_error_mm": 1.5258789289873675e-06,
-          "volume_error_mm3": 0.1698300172101881,
-          "cad_volume_mm3": 20045.49397264579,
+          "volume_error_mm3": 0.17015230276592774,
+          "cad_volume_mm3": 20861.60591654697,
           "edge_incidence_histogram": {
-            "2": 13536
+            "2": 13308
           }
         }
       },
-      "note": "外側だけを覆う一体シェル（外皮3mm）。角へ水平に押し当てて4本のネジで固定。板の隙間を通る壁・内側の耳はなし。",
+      "note": "外皮3mmの一体シェル。側板の端を溝（内側の壁0.8mm）で挟み、側板に沿って差し込む。底板は折り返しとリブの間の溝へ。前後板はリブの上、2つの角の突条の間に収まる。",
       "production_approved": false
     },
     {
@@ -1570,7 +1570,7 @@
         84.9,
         95.0
       ],
-      "volume_mm3": 20045.49397264576,
+      "volume_mm3": 20861.60591654697,
       "transform": {
         "face": null,
         "placement": "local_min_XYZ_zero",
@@ -1663,13 +1663,13 @@
       "files": {
         "step": {
           "path": "pa12/body-corner-1--1.step",
-          "sha256": "b1a18291e59c4ac6e36339a7d10f8dbbd070bd04543b209f708e71343e48b4b4",
-          "bytes": 525198
+          "sha256": "f91f543451d20f41799070faae3f39febf4389a4dd9fceda2edf4098c4d9493e",
+          "bytes": 605864
         },
         "stl": {
           "path": "pa12/body-corner-1--1.stl",
-          "sha256": "7b6de9cdce66fc4ce688e1746c77c71757dc08467bea9bfa14b2428ca81d6f2f",
-          "bytes": 451284
+          "sha256": "c113f1d53d3338a4d581cbd00e639ba760c1680a78e6004c6d7f82dc1cfe4ee8",
+          "bytes": 443684
         }
       },
       "checks": {
@@ -1682,7 +1682,7 @@
             "volume_match": true
           },
           "bbox_error_mm": 0.0,
-          "volume_error_mm3": 3.637978807091713e-12,
+          "volume_error_mm3": 4.3655745685100555e-11,
           "dimensions_mm": [
             68.1,
             84.9,
@@ -1698,17 +1698,17 @@
           "watertight": true,
           "winding_consistent": true,
           "positive_volume": true,
-          "vertices": 4494,
-          "triangles": 9024,
+          "vertices": 4416,
+          "triangles": 8872,
           "bbox_error_mm": 1.5258789005656581e-06,
-          "volume_error_mm3": 0.16905344929546118,
-          "cad_volume_mm3": 20045.49397264576,
+          "volume_error_mm3": 0.1714834559315932,
+          "cad_volume_mm3": 20861.60591654697,
           "edge_incidence_histogram": {
-            "2": 13536
+            "2": 13308
           }
         }
       },
-      "note": "外側だけを覆う一体シェル（外皮3mm）。角へ水平に押し当てて4本のネジで固定。板の隙間を通る壁・内側の耳はなし。",
+      "note": "外皮3mmの一体シェル。側板の端を溝（内側の壁0.8mm）で挟み、側板に沿って差し込む。底板は折り返しとリブの間の溝へ。前後板はリブの上、2つの角の突条の間に収まる。",
       "production_approved": false
     },
     {
@@ -1722,7 +1722,7 @@
         84.9,
         95.0
       ],
-      "volume_mm3": 20045.49397264576,
+      "volume_mm3": 20861.605916547,
       "transform": {
         "face": null,
         "placement": "local_min_XYZ_zero",
@@ -1815,13 +1815,13 @@
       "files": {
         "step": {
           "path": "pa12/body-corner-1-1.step",
-          "sha256": "270717e07f06ed1a7f01bc9ce02ec91b410ce144cd72569e1ce05cf2d9c88fef",
-          "bytes": 525164
+          "sha256": "f3acf8152a7fb908ad45a10f152b2ebb0cfa00721752000ce0feb567c1599f86",
+          "bytes": 604123
         },
         "stl": {
           "path": "pa12/body-corner-1-1.stl",
-          "sha256": "03b4569100fe6081c9c40e59608a81a6c4961b0e7af79779246a6069911c7957",
-          "bytes": 451284
+          "sha256": "24d84172c9fb68e6d5ca60532dba8ad9caa8c0d557f13109b3203983d60dd84e",
+          "bytes": 443684
         }
       },
       "checks": {
@@ -1834,7 +1834,7 @@
             "volume_match": true
           },
           "bbox_error_mm": 0.0,
-          "volume_error_mm3": 2.1827872842550278e-11,
+          "volume_error_mm3": 3.2741809263825417e-11,
           "dimensions_mm": [
             68.1,
             84.9,
@@ -1850,17 +1850,17 @@
           "watertight": true,
           "winding_consistent": true,
           "positive_volume": true,
-          "vertices": 4494,
-          "triangles": 9024,
+          "vertices": 4416,
+          "triangles": 8872,
           "bbox_error_mm": 1.5258789005656581e-06,
-          "volume_error_mm3": 0.168898527030251,
-          "cad_volume_mm3": 20045.49397264576,
+          "volume_error_mm3": 0.17133688685134985,
+          "cad_volume_mm3": 20861.605916547,
           "edge_incidence_histogram": {
-            "2": 13536
+            "2": 13308
           }
         }
       },
-      "note": "外側だけを覆う一体シェル（外皮3mm）。角へ水平に押し当てて4本のネジで固定。板の隙間を通る壁・内側の耳はなし。",
+      "note": "外皮3mmの一体シェル。側板の端を溝（内側の壁0.8mm）で挟み、側板に沿って差し込む。底板は折り返しとリブの間の溝へ。前後板はリブの上、2つの角の突条の間に収まる。",
       "production_approved": false
     },
     {
@@ -4543,16 +4543,16 @@
       "material": "black ASA home-print",
       "dimensions_mm": [
         20.0,
-        28.0,
+        26.5,
         26.5
       ],
-      "volume_mm3": 910.5237344124898,
+      "volume_mm3": 880.52373441249,
       "transform": {
         "face": null,
         "placement": "local_min_XYZ_zero",
         "oriented_local_minimum_before_translation_mm": [
           -69.5,
-          -167.0,
+          -165.5,
           1.4999999999999998
         ],
         "source_to_oriented_local_4x4": [
@@ -4592,7 +4592,7 @@
             0.0,
             1.0,
             0.0,
-            -167.0
+            -165.5
           ],
           [
             0.0,
@@ -4618,7 +4618,7 @@
             0.0,
             1.0,
             0.0,
-            167.0
+            165.5
           ],
           [
             0.0,
@@ -4639,12 +4639,12 @@
       "files": {
         "step": {
           "path": "home-print/liner-station.step",
-          "sha256": "4540161175eddbc0118819e358fd24df895f599c69f1b20d6646fd597c49f4b3",
-          "bytes": 86933
+          "sha256": "5e5ec6aa716130dae7daa6badfb3ee0daaa2c2ffb4459ee86f7f69c838330663",
+          "bytes": 86533
         },
         "stl": {
           "path": "home-print/liner-station.stl",
-          "sha256": "ffbe80920826647646e10f34adb8e79938471df7c7fe5f3ce886b5de0a61012d",
+          "sha256": "31cd2168313fcdd23a15a36cec124b921f1656c8cf96c2d5a0287b99516a920b",
           "bytes": 81484
         }
       },
@@ -4658,10 +4658,10 @@
             "volume_match": true
           },
           "bbox_error_mm": 1.173430596516255e-29,
-          "volume_error_mm3": 9.094947017729282e-13,
+          "volume_error_mm3": 7.958078640513122e-13,
           "dimensions_mm": [
             20.0,
-            28.0,
+            26.5,
             26.5
           ],
           "local_min_mm": [
@@ -4677,14 +4677,14 @@
           "vertices": 812,
           "triangles": 1628,
           "bbox_error_mm": 9.489415987208333e-20,
-          "volume_error_mm3": 0.016549952317632233,
-          "cad_volume_mm3": 910.5237344124898,
+          "volume_error_mm3": 0.0165499460429146,
+          "cad_volume_mm3": 880.52373441249,
           "edge_incidence_histogram": {
             "2": 2442
           }
         }
       },
-      "note": "L字金具と板の間に敷く独立部品。底側の脚が壁板の下へ入り、板間1mmを決める。 8個とも同一形状（縦角用は上下反転で左右兼用）。",
+      "note": "L字金具と板の間に敷く独立部品。位置決めの役目はなく、敷くだけ。 8個とも同一形状（縦角用は上下反転で左右兼用）。",
       "production_approved": false
     },
     {
@@ -4695,16 +4695,16 @@
       "material": "black ASA home-print",
       "dimensions_mm": [
         24.5,
-        26.0,
+        24.5,
         18.0
       ],
-      "volume_mm3": 728.795474239948,
+      "volume_mm3": 704.4954742399482,
       "transform": {
         "face": null,
         "placement": "local_min_XYZ_zero",
         "oriented_local_minimum_before_translation_mm": [
           -113.2,
-          -167.0,
+          -165.5,
           27.5
         ],
         "source_to_oriented_local_4x4": [
@@ -4744,7 +4744,7 @@
             0.0,
             1.0,
             0.0,
-            -167.0
+            -165.5
           ],
           [
             0.0,
@@ -4770,7 +4770,7 @@
             0.0,
             1.0,
             0.0,
-            167.0
+            165.5
           ],
           [
             0.0,
@@ -4791,13 +4791,13 @@
       "files": {
         "step": {
           "path": "home-print/liner-corner.step",
-          "sha256": "d2740c4d0e27efeeac26ae2f475a1b570ef6c510d1928e8e5a0c3b88c9decfe4",
-          "bytes": 123839
+          "sha256": "def3db7c889c6f59cc7d37e9adf3b622f255222745b7c4bf84e9be77130ae3c7",
+          "bytes": 116673
         },
         "stl": {
           "path": "home-print/liner-corner.stl",
-          "sha256": "95b75fbd6aa98b6f2c955da3bde35282b5e6a61c090d60018ce467457b2958c3",
-          "bytes": 85884
+          "sha256": "97f664545a8a2dc4d6a9c60a2f08f2ffb2cba28e0ddc6f52474983fca597b327",
+          "bytes": 85484
         }
       },
       "checks": {
@@ -4813,7 +4813,7 @@
           "volume_error_mm3": 7.503331289626658e-12,
           "dimensions_mm": [
             24.5,
-            26.0,
+            24.5,
             18.0
           ],
           "local_min_mm": [
@@ -4826,17 +4826,17 @@
           "watertight": true,
           "winding_consistent": true,
           "positive_volume": true,
-          "vertices": 856,
-          "triangles": 1716,
+          "vertices": 852,
+          "triangles": 1708,
           "bbox_error_mm": 0.0,
-          "volume_error_mm3": 0.016249515274012083,
-          "cad_volume_mm3": 728.795474239948,
+          "volume_error_mm3": 0.01625016277512259,
+          "cad_volume_mm3": 704.4954742399482,
           "edge_incidence_histogram": {
-            "2": 2574
+            "2": 2562
           }
         }
       },
-      "note": "縦角のL字金具と板の間に敷く独立部品。側板側の舌が前後板の端との隙間1mmを決める。 8個とも同一形状（縦角用は上下反転で左右兼用）。",
+      "note": "縦角のL字金具と板の間に敷く独立部品。位置決めの役目はなく、敷くだけ。 8個とも同一形状（縦角用は上下反転で左右兼用）。",
       "production_approved": false
     },
     {

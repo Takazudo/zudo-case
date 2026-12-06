@@ -1,4 +1,4 @@
-"""7U40 R12 body: outside-only printed shells, half-lap station joints, loose liners.
+"""7U40 R12 body: thick outside shells with panel grooves, half-lap station joints, loose liners.
 
 Geometry in assembly coordinates, millimetres. Original R10 inputs are read-only.
 """
@@ -69,11 +69,17 @@ def panel_shape(f):
     return s.clean()
 
 # ---------------------------------------------------------------------------
-# R12 printed guards.  Every piece is an OUTSIDE shell: nothing printed passes
-# through the 1 mm sheet-edge gaps, so each piece goes on with one straight
-# push and the screws do the holding.  Station joints are flush half-laps
-# (two equal leaves inside the skin); the corner leaf lies under the span leaf, so
-# the build order is "four corners first, eight spans afterwards".
+# R12 printed guards.  Every piece goes on with one straight push and the
+# screws do the holding.  Station joints are flush half-laps (two equal leaves
+# inside the skin); the corner leaf lies under the span leaf, so the build
+# order is "four corners first, eight spans afterwards".
+#
+# Grooves (user decision 2026-12-06: the R11-04 panel grooves were convenient
+# in the real build): the guards, not the liners, set the sheet spacing.  A
+# 0.8 mm rib fills the floor-to-wall gap under every bottom guard, and each
+# corner guard grips its side-sheet end with a 0.8 mm inner wall.  That wall
+# is thin enough to pass the 1 mm gap at the front/back sheet end, so a
+# corner guard slides on along the side sheet (Y) and nothing is trapped.
 # ---------------------------------------------------------------------------
 N0,N1=GAP,GAP+SKIN            # outer skin, face-normal range
 LEAF=SKIN/2                   # half-lap leaf
@@ -84,6 +90,23 @@ EAR_LOW=64.0                  # lower end of the upper station plaque
 PAD_TOP=28.0                  # upper end of the lower station plaque
 TOP_HOLE_V=UPPER_Z             # upper screw axis, unchanged from R11-04
 FENCE=(-GAP-T-WALL,-GAP-T)    # inside top fence, lid datum (-2.6 .. -1.6)
+_C=(EDGE_GAP-P['guard']['gap_rib'])/2
+RIB_V=(T+_C,T+EDGE_GAP-_C)    # rib in the floor-to-wall gap (Z 1.6 .. 2.4)
+_C=(EDGE_GAP-P['guard']['groove_wall'])/2
+FIN_N=(-T-EDGE_GAP+_C,-T-_C)  # groove wall inside a side sheet; also clears the gap at a front/back sheet end
+GROOVE_FROM=10.5              # groove walls start this far outside a station centre, clear of liner and ear
+
+def gap_rib(u0,u1):
+    """Rib under a wall sheet: the floor edge sits below it, the wall stands on it."""
+    return box(u0,u1,*RIB_V,-T,N0+.5)
+
+def side_groove(j,kind):
+    """Inner walls of a corner guard's side-sheet groove, +u end, side faces only."""
+    end=D/2+N0+.5
+    if kind=='top':return [box(j+GROOVE_FROM,end,H-COVER,H,*FIN_N)]
+    return [box(j+GROOVE_FROM,end,RIB_V[0],T+EDGE_GAP+COVER,*FIN_N),      # low wall inside the sheet
+            box(j+GROOVE_FROM,D/2,*RIB_V,FIN_N[0],-T),                   # joins it to the rib under the sheet
+            box(YM+GAP,end,RIB_V[0],H,*FIN_N)]                           # ridge in the gap at the front/back sheet end
 
 def top_profile(u0,u1,fence):
     ss=[box(u0,u1,H-COVER,H+1,N0,N1),box(u0,u1,H,H+1,FENCE[0],N1)]
@@ -138,9 +161,9 @@ def corner_bottom_end(j):
     return _bottom_slots(s,j)
 
 def station_liner(u):
-    """Loose t1 L liner under a wall/floor bracket; its floor leg carries the wall."""
+    """Loose t1 L liner under a wall/floor bracket: a plain pad, it enters no sheet gap."""
     wall=rr(u-10,u+10,T,PAD_TOP,-T-1,-T,1.5).cut(slot(u,14,LENGTH,SW,-T-2,-T+1,90))
-    floor=floor_block(u-10,u+10,T,T+1,-28,2).intersect(box(u-11,u+11,T,T+1,-29,0)).cut(floor_slot(u,T,T+1))
+    floor=floor_block(u-10,u+10,T,T+1,-28,2).intersect(box(u-11,u+11,T,T+1,-29,-T)).cut(floor_slot(u,T,T+1))
     return fuse([wall,floor])
 
 def body_nylon():
@@ -150,18 +173,20 @@ def body_nylon():
         j=jstation(f);a=width(f)/2+N1
         for kind in ('top','bottom'):
             end=span_top_end(j) if kind=='top' else span_bottom_end(j)
-            base=top_profile(-(j-10),j-10,True) if kind=='top' else bottom_profile(-(j-10),j-10)
+            base=top_profile(-(j-10),j-10,True) if kind=='top' else fuse([bottom_profile(-(j-10),j-10),gap_rib(-(j-10),j-10)])
             s=world(fuse([base,end,mirror_u(end)]),f)
             if kind=='bottom':s=s.cut(floor_clear)
             push=[0,0,1] if kind=='top' else list(FACES[f][3])
             out.append(part(f'body-{kind}-{f}',s.clean(),FACES[f][4]+(' 上辺中央' if kind=='top' else ' 下辺中央'),'span',
                 note=(f'上から真下へ押し込む。外皮{SKIN:g}mm。端は外側の重ね耳＋内側の耳。上端のネジ穴は丸穴Ø5.5。' if kind=='top'
-                      else f'外側から水平に押し当てる。外皮{SKIN:g}mm＋底面の折り返し{LIP:g}mm。内側へ回る形状なし。'),
+                      else f'外側から水平に押し当てる。外皮{SKIN:g}mm＋底面の折り返し{LIP:g}mm。底板は折り返しとリブ（0.8mm）の間の溝に入り、壁板はリブに載る。'),
                 explode=[v*1.2 for v in push],face=f,kind=kind,install_direction=[-v for v in push]))
             for sign in (-1,1):
                 arm=top_profile(j+10,a,False) if kind=='top' else bottom_profile(j+10,a)
                 e=corner_top_end(j) if kind=='top' else corner_bottom_end(j)
-                s=fuse([arm,e])
+                extra=[] if kind=='top' else [gap_rib(j-10+SEAM,width(f)/2)]
+                if f in ('right','left'):extra+=side_groove(j,kind)
+                s=fuse([arm,e]+extra)
                 if sign<0:s=mirror_u(s)
                 corner[corner_key(f,sign)].append(world(s,f))
     for sx in (-1,1):
@@ -180,17 +205,17 @@ def body_nylon():
             s=fuse(ss)
             for f in FACES:s=s.cut(world(panel_blank(f),f))
             out.append(part(f'body-corner-{sx}-{sy}',s.clean(),f'コーナーガード {sx:+}/{sy:+}','corner',
-                note=f'外側だけを覆う一体シェル（外皮{SKIN:g}mm）。角へ水平に押し当てて4本のネジで固定。板の隙間を通る壁・内側の耳はなし。',
-                explode=[sx*1.2,sy*1.2,0],sx=sx,sy=sy,install_direction=[-sx,-sy,0]))
+                note=f'外皮{SKIN:g}mmの一体シェル。側板の端を溝（内側の壁0.8mm）で挟み、側板に沿って差し込む。底板は折り返しとリブの間の溝へ。前後板はリブの上、2つの角の突条の間に収まる。',
+                explode=[0,sy*1.6,0],sx=sx,sy=sy,install_direction=[0,-sy,0]))
     return out
 
 def liner_items():
-    """Sixteen loose t1 liners: the inside protective layer and the gap gauge."""
+    """Sixteen loose t1 liners: the inside protective layer under the brackets."""
     out=[]
     for f in ('front','back','right','left'):
         for k,u in enumerate(stations(f)):
             out.append(part(f'liner-{f}-{k}',world(station_liner(u),f),'L字ライナー（壁＋底）t1','liner','liner',
-                note='L字金具と板の間に敷く独立部品。底側の脚が壁板の下へ入り、板間1mmを決める。',
+                note='L字金具と板の間に敷く独立部品。位置決めの役目はなく、敷くだけ。',
                 explode=normal_explode(f,-.5),face=f,liner_kind='station',material='black ASA home-print'))
     for sx in (-1,1):
         for sy in (-1,1):
@@ -206,12 +231,8 @@ def liner_items():
                     edge=XM if f in ('front','back') else YM
                     na,nb=sorted((sg*(edge-1.5),sg*edge))
                     ss += [world(pad,f),world(box(na,nb,r['vc']-9,r['vc']+9,-T-1,-T),f)]
-                    if f==fs:
-                        # Tongue through the sheet-edge gap: 0.9 mm in the 1.0 mm gap.
-                        ta,tb=sorted((sg*YM,sg*D/2))
-                        ss.append(world(box(ta,tb,r['vc']-9,r['vc']+9,-T-.9,-T),f))
                 out.append(part(f'liner-corner-{sx}-{sy}-{k}',fuse(ss),'L字ライナー（縦角）t1','liner','liner',
-                    note='縦角のL字金具と板の間に敷く独立部品。側板側の舌が前後板の端との隙間1mmを決める。',
+                    note='縦角のL字金具と板の間に敷く独立部品。位置決めの役目はなく、敷くだけ。',
                     explode=[-sx*.5,-sy*.5,0],sx=sx,sy=sy,liner_kind='corner',material='black ASA home-print'))
     return out
 
@@ -309,7 +330,7 @@ def build_body():
                            for f,uv in {'floor':(0,0),'front':(0,45),'back':(0,45),'left':(65,26),'right':(65,26)}.items()]
     meta=dict(hole_table=[r for f in FACES for r in panel_rows(f)],hardware_stacks=stacks,
               nylon_parts=12,liner_parts=16,body_fastener_sites=len(stacks),panel_edge_gap_mm=1,
-              outer_skin_mm=SKIN,half_lap_leaf_mm=LEAF,liner_gap_tongue_mm=.9,
+              outer_skin_mm=SKIN,half_lap_leaf_mm=LEAF,gap_rib_mm=P['guard']['gap_rib'],groove_wall_mm=P['guard']['groove_wall'],
               upper_printed_round_hole_mm=SW,upper_printed_round_holes=sum(r['printed_hole']=='round' for r in stacks),
               screw_lengths_mm={f'{l:g}':sum(r['length_mm']==l for r in stacks) for l in sorted({r['length_mm'] for r in stacks})},
               removed_side_slots=[dict(face=f,u=s*126.5,v=11.5) for f in ('left','right') for s in(-1,1)],

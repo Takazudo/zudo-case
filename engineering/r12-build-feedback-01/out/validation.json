@@ -8,7 +8,8 @@
     "all_40_nuts_seated": true,
     "eight_upper_holes_are_round_in_sheet_and_print": true,
     "every_screw_reaches_the_end_of_its_nut": true,
-    "printed_guards_stay_outside_the_cavity": true,
+    "inside_printed_features_are_only_the_declared_groove_walls": true,
+    "all_eight_sheet_gaps_are_set_by_printed_ribs_not_liners": true,
     "floor_and_lid_sheets_identical_to_r11_04": true,
     "four_wall_sheets_differ_from_r11_04_only_by_the_round_upper_holes": true,
     "four_lid_middles_identical_to_r11_04": true,
@@ -48,7 +49,7 @@
     "lid_plate_bolt_holes": 8,
     "upper_printed_round_holes": 8
   },
-  "pairwise_intersection_tests": 772,
+  "pairwise_intersection_tests": 756,
   "collisions": [],
   "screw_stacks": [
     {
@@ -2466,77 +2467,191 @@
       "passed": true
     }
   ],
-  "outside_only": [
+  "inside_features": [
     {
       "id": "body-top-front",
+      "rule": "upper fence and ears only",
       "volume_inside_cavity_mm3": 1514.7519945850318,
       "lowest_inside_z_mm": 64.0,
+      "volume_outside_the_rule_mm3": 0.0,
       "passed": true
     },
     {
       "id": "body-bottom-front",
+      "rule": "nothing inside",
       "volume_inside_cavity_mm3": 0.0,
       "lowest_inside_z_mm": null,
+      "volume_outside_the_rule_mm3": 0.0,
       "passed": true
     },
     {
       "id": "body-top-back",
+      "rule": "upper fence and ears only",
       "volume_inside_cavity_mm3": 1514.7519945850315,
       "lowest_inside_z_mm": 64.0,
+      "volume_outside_the_rule_mm3": 0.0,
       "passed": true
     },
     {
       "id": "body-bottom-back",
+      "rule": "nothing inside",
       "volume_inside_cavity_mm3": 0.0,
       "lowest_inside_z_mm": null,
+      "volume_outside_the_rule_mm3": 0.0,
       "passed": true
     },
     {
       "id": "body-top-right",
+      "rule": "upper fence and ears only",
       "volume_inside_cavity_mm3": 1869.7519945850318,
       "lowest_inside_z_mm": 64.0,
+      "volume_outside_the_rule_mm3": 0.0,
       "passed": true
     },
     {
       "id": "body-bottom-right",
+      "rule": "nothing inside",
       "volume_inside_cavity_mm3": 0.0,
       "lowest_inside_z_mm": null,
+      "volume_outside_the_rule_mm3": 0.0,
       "passed": true
     },
     {
       "id": "body-top-left",
+      "rule": "upper fence and ears only",
       "volume_inside_cavity_mm3": 1869.7519945850318,
       "lowest_inside_z_mm": 64.0,
+      "volume_outside_the_rule_mm3": 0.0,
       "passed": true
     },
     {
       "id": "body-bottom-left",
+      "rule": "nothing inside",
       "volume_inside_cavity_mm3": 0.0,
       "lowest_inside_z_mm": null,
+      "volume_outside_the_rule_mm3": 0.0,
       "passed": true
     },
     {
       "id": "body-corner--1--1",
-      "volume_inside_cavity_mm3": 0.0,
-      "lowest_inside_z_mm": null,
+      "rule": "side-sheet groove walls only",
+      "volume_inside_cavity_mm3": 528.0000000000238,
+      "lowest_inside_z_mm": 1.5999999999999996,
+      "volume_outside_the_rule_mm3": 0.0,
       "passed": true
     },
     {
       "id": "body-corner--1-1",
-      "volume_inside_cavity_mm3": 0.0,
-      "lowest_inside_z_mm": null,
+      "rule": "side-sheet groove walls only",
+      "volume_inside_cavity_mm3": 528.0000000000238,
+      "lowest_inside_z_mm": 1.5999999999999996,
+      "volume_outside_the_rule_mm3": 0.0,
       "passed": true
     },
     {
       "id": "body-corner-1--1",
-      "volume_inside_cavity_mm3": 0.0,
-      "lowest_inside_z_mm": null,
+      "rule": "side-sheet groove walls only",
+      "volume_inside_cavity_mm3": 528.0000000000236,
+      "lowest_inside_z_mm": 1.5999999999999996,
+      "volume_outside_the_rule_mm3": 0.0,
       "passed": true
     },
     {
       "id": "body-corner-1-1",
-      "volume_inside_cavity_mm3": 0.0,
-      "lowest_inside_z_mm": null,
+      "rule": "side-sheet groove walls only",
+      "volume_inside_cavity_mm3": 528.0000000000236,
+      "lowest_inside_z_mm": 1.5999999999999996,
+      "volume_outside_the_rule_mm3": 0.0,
+      "passed": true
+    }
+  ],
+  "sheet_gap_setters": [
+    {
+      "gap": "floor-to-front",
+      "set_by": [
+        "body-bottom-front",
+        "body-corner--1--1",
+        "body-corner-1--1"
+      ],
+      "printed_volume_in_gap_mm3": 268.8,
+      "gap_length_mm": 224.4,
+      "liner_volume_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "gap": "floor-to-back",
+      "set_by": [
+        "body-bottom-back",
+        "body-corner--1-1",
+        "body-corner-1-1"
+      ],
+      "printed_volume_in_gap_mm3": 268.8,
+      "gap_length_mm": 224.4,
+      "liner_volume_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "gap": "floor-to-right",
+      "set_by": [
+        "body-bottom-right",
+        "body-corner-1--1",
+        "body-corner-1-1"
+      ],
+      "printed_volume_in_gap_mm3": 400.32,
+      "gap_length_mm": 334.0,
+      "liner_volume_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "gap": "floor-to-left",
+      "set_by": [
+        "body-bottom-left",
+        "body-corner--1--1",
+        "body-corner--1-1"
+      ],
+      "printed_volume_in_gap_mm3": 400.32,
+      "gap_length_mm": 334.0,
+      "liner_volume_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "gap": "side-to-end--1--1",
+      "set_by": [
+        "body-corner--1--1"
+      ],
+      "printed_volume_in_gap_mm3": 99.92000000000166,
+      "gap_length_mm": 88.5,
+      "liner_volume_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "gap": "side-to-end--1-1",
+      "set_by": [
+        "body-corner--1-1"
+      ],
+      "printed_volume_in_gap_mm3": 99.92000000000166,
+      "gap_length_mm": 88.5,
+      "liner_volume_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "gap": "side-to-end-1--1",
+      "set_by": [
+        "body-corner-1--1"
+      ],
+      "printed_volume_in_gap_mm3": 99.92000000000166,
+      "gap_length_mm": 88.5,
+      "liner_volume_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "gap": "side-to-end-1-1",
+      "set_by": [
+        "body-corner-1-1"
+      ],
+      "printed_volume_in_gap_mm3": 99.92000000000166,
+      "gap_length_mm": 88.5,
+      "liner_volume_mm3": 0.0,
       "passed": true
     }
   ],

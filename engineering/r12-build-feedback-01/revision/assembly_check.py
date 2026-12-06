@@ -100,17 +100,17 @@ def check_assembly(parts, travel=40.0, lid_travel=40.0):
         steps.append(dict(step=step, label=label, note=note, already_installed=len(installed) - len(movers),
                           moves=rows, passed=all(r['clear'] for r in rows)))
 
-    run(1, 'corner guards', group(lambda p: p['cat'] == 'corner'), lambda p: [p['sx'], p['sy'], 0],
-        'Each corner shell is pushed horizontally onto the standing walls and the floor corner.')
+    run(1, 'corner guards', group(lambda p: p['cat'] == 'corner'), lambda p: [0, p['sy'], 0],
+        'Each corner guard slides along the side sheet onto its end. Checked against all five sheets standing, which also covers the guard-first order.')
     run(1, 'corner liners', group(lambda p: p['cat'] == 'liner' and p.get('liner_kind') == 'corner'),
-        lambda p: [0, -p['sy'], 0], 'Each liner slides along the side wall into the corner; its tongue enters the sheet gap.')
+        lambda p: [0, -p['sy'], 0], 'Each liner is laid into the corner along the side wall.')
     run(1, 'corner brackets', group(lambda p: p['id'].startswith('bracket-corner-')),
         lambda p: [-c for c in corner_of(p)] + [0], 'Brackets are set against the liners from inside.')
     installed += fasteners(('corner',))
     run(2, 'bottom spans', group(lambda p: p['cat'] == 'span' and p.get('kind') == 'bottom'), normal,
         'Each bottom span is pushed horizontally against its wall; its leaves cover the corner leaves.')
     run(2, 'station liners', group(lambda p: p['cat'] == 'liner' and p.get('liner_kind') == 'station'),
-        lambda p: [-c for c in normal(p)], 'Each liner slides outward on the floor until its toe is under the wall.')
+        lambda p: [-c for c in normal(p)], 'Each liner slides outward on the floor until its pad meets the wall.')
     run(2, 'station brackets', group(lambda p: p['cat'] == 'brackets' and not p['id'].startswith('bracket-corner-')),
         lambda p: [-c for c in FACES[p['id'].split('-')[1]][3]], 'Brackets are set on the liners from inside.')
     installed += fasteners(('lower', 'floor-front', 'floor-side'))
@@ -122,6 +122,8 @@ def check_assembly(parts, travel=40.0, lid_travel=40.0):
     controls = []
     for id, vector, why in (
             ('body-top-right', [1, 0, 0], 'the inside fence is behind the wall'),
+            ('body-corner-1-1', [1, 0, 0], 'the groove wall is behind the side sheet'),
+            ('body-corner-1-1', [1, 1, 0], 'the old diagonal direction no longer works with the groove'),
             ('body-bottom-right', [0, 0, 1], 'the lip is under the floor'),
             ('body-corner-1-1', [0, 0, 1], 'the lip is under the floor'),
             ('body-corner-1-1', [0, 0, -1], 'the cap is over the walls')):
@@ -129,6 +131,22 @@ def check_assembly(parts, travel=40.0, lid_travel=40.0):
         hits, prisms, tests = sweep_clear([ids[id]], _unit(vector, travel), fixed, boxes)
         controls.append(dict(part=id, withdraw_direction=vector, expected='blocked', reason=why,
                              obstacles=[h['obstacle'] for h in hits], blocked=bool(hits)))
+    # Guard-first order: the sheets go into the grooves of guards that are already in place.
+    corners = group(lambda p: p['cat'] == 'corner')
+    insertions = []
+    for sx in (-1, 1):
+        side = 'panel-right' if sx > 0 else 'panel-left'
+        movers = [ids[side]] + [p for p in corners if p['sx'] == sx]
+        hits, prisms, tests = sweep_clear(movers, [sx * travel, 0, 0], [ids['panel-floor']], boxes)
+        insertions.append(dict(step='floor into the side grooves', moving=[p['id'] for p in movers], fixed=['panel-floor'],
+                               withdraw_vector_mm=[sx * travel, 0, 0], obstacles=hits, clear=not hits,
+                               note='A side sheet with its two corner guards meets the floor edge sideways; the floor enters between lip and rib.'))
+    for face, sy in (('front', -1), ('back', 1)):
+        fixed = [ids['panel-floor'], ids['panel-left'], ids['panel-right']] + corners
+        hits, prisms, tests = sweep_clear([ids['panel-' + face]], [0, -sy * travel, 0], fixed, boxes)
+        insertions.append(dict(step=face + ' sheet from inside', moving=['panel-' + face], fixed=[p['id'] for p in fixed],
+                               withdraw_vector_mm=[0, -sy * travel, 0], obstacles=hits, clear=not hits,
+                               note='The sheet is moved outward onto the rib, under the caps and between the two ridges.'))
     # Lid: the whole lid lifts straight up past the finished body and the rail frame.
     lid = group(lambda p: p['cat'].startswith('lid'))
     body = [p for p in parts if not p['cat'].startswith('lid')] + reference
@@ -136,7 +154,7 @@ def check_assembly(parts, travel=40.0, lid_travel=40.0):
     lid_report = dict(moving_components=len(lid), withdraw_vector_mm=[0, 0, lid_travel], face_prisms=prisms,
                       boolean_tests=tests, fixed_components=len(body), obstacles=hits, clear=not hits,
                       note='All 57 lid components lift together. The six rail meshes are represented by their enclosing boxes.')
-    return dict(passed=all(s['passed'] for s in steps) and lid_report['clear'] and all(c['blocked'] for c in controls), travel_mm=travel,
+    return dict(passed=all(s['passed'] for s in steps) and all(r['clear'] for r in insertions) and lid_report['clear'] and all(c['blocked'] for c in controls), travel_mm=travel,
                 method='Continuous swept envelope: solid plus the prism of every non-parallel face along the travel vector; positive-volume intersection above 1e-5 mm3 counts as a hit.',
-                steps=steps, lid_lift=lid_report, negative_controls=controls, seconds=round(time.time() - start, 1),
+                steps=steps, sheet_insertions=insertions, lid_lift=lid_report, negative_controls=controls, seconds=round(time.time() - start, 1),
                 scope='Nominal rigid CAD and pure translation in the stated order. Not a tolerance study, tool-access check or physical assembly trial.')
