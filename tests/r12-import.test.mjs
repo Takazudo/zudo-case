@@ -31,6 +31,37 @@ test('package roles and member counts', async () => {
     'home-print/round-washer.step', 'home-print/round-washer.stl']);
 });
 
+test('body-only pack contains exactly the six representative models, each for two positions', async () => {
+  const order = json(R12_DIR + '/pa12-body-order.json');
+  const manifest = json(R12_DIR + '/out/parts-manifest.json');
+  const body = new Map(manifest.parts.filter(p => p.category === 'pa12' && p.id.startsWith('body-')).map(p => [p.id, p]));
+  const entries = new Map((await readZip(read(
+    'public/downloads/candidate/R12-BUILD-FEEDBACK-01-pa12-body.zip',
+  ))).map(e => [e.name, e.data]));
+  const guide = entries.get('START-HERE.md').toString('utf8');
+  assert.equal(order.revision, manifest.revision);
+  assert.equal(order.rotation_degrees_about_z, 180);
+  assert.equal(order.groups.length, 6);
+  const seen = [];
+  const expected = ['START-HERE.md'];
+  for (const {model, positions, quantity, step_sha256} of order.groups) {
+    assert.equal(quantity, 2);
+    assert.equal(positions.length, 2);
+    assert.equal(positions[0], model);
+    seen.push(...positions);
+    assert.deepEqual(step_sha256, Object.fromEntries(positions.map(p => [p, body.get(p).files.step.sha256])));
+    for (const ext of ['step', 'stl']) {
+      const name = `R12-01-${model}.${ext}`;
+      expected.push(name);
+      assert.equal(sha256(entries.get(name)), body.get(model).files[ext].sha256, name);
+    }
+    assert.ok(guide.includes(positions.map(p => `R12-01-${p}.step`).join(' / ')));
+  }
+  assert.deepEqual(seen.sort(), [...body.keys()].sort());
+  assert.deepEqual([...entries.keys()].sort(), expected.sort());
+  assert.match(guide, /蓋・アルミ板・家庭印刷部品は含みません/);
+});
+
 test('public packages equal the generated ones and carry no private detail', async () => {
   const m = json(R12_DIR + '/packages-manifest.json');
   for (const pkg of m.packages) {
@@ -83,6 +114,7 @@ test('sync is idempotent and writes only the active 7U40 selection and its own a
       const c = doc[POINTER_KEY];
       assert.equal(c.revision, 'R12-BUILD-FEEDBACK-01');
       assert.equal(c.production_approved, false);
+      assert.equal(c.packages['pa12-body'], '/downloads/candidate/R12-BUILD-FEEDBACK-01-pa12-body.zip');
       assert.deepEqual(c.quantities, {aluminum: 6, pa12: 20, pa12_body: 12, pa12_lid: 8, liner_models: 2, liner_instances: 16, washer_models: 1, washer_instances: 64, l_brackets: 16});
       assert.deepEqual(c.sheet_cutouts, {body_slots: 32, body_upper_round_holes: 8, rail_round_holes: 10, lid_round_holes: 8, total: 58});
       assert.deepEqual(c.body_screws, {positions: 40, by_length_mm: {12: 40}, nuts_by_height_mm: {'2.7': 32, 4: 8}});

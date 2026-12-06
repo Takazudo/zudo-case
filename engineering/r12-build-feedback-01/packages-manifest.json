@@ -16,14 +16,14 @@
       "path": null,
       "public_path": "public/downloads/candidate/R12-BUILD-FEEDBACK-01-source.zip",
       "url": "/downloads/candidate/R12-BUILD-FEEDBACK-01-source.zip",
-      "bytes": 2373772,
-      "sha256": "1c7d285c8369a1648551fb2aaf58699aea13e93bdbbd232f6f256fb0410bee75",
+      "bytes": 2375872,
+      "sha256": "58cf1b5dbb0eb2586712444571b0b2b9b2a3ced3356a649375f85d65a74a073b",
       "root": "zudo-case-r12-01/",
       "members": [
         {
           "name": "zudo-case-r12-01/README.md",
           "source": "README.md",
-          "sha256": "67253d8aa61800bb4a50bafbbae4e230394920512092b605e700af1a3e36633f"
+          "sha256": "dae9ea88a244614211dd93301d1c44d32378016f128af81b06c6698a97b889d7"
         },
         {
           "name": "zudo-case-r12-01/build.py",
@@ -381,9 +381,14 @@
           "sha256": "daede3f4b21b3207b2fba5be9dffe53ab53824bc30d166ca94616bf1b6f50f0c"
         },
         {
+          "name": "zudo-case-r12-01/pa12-body-order.json",
+          "source": "pa12-body-order.json",
+          "sha256": "1ee946f4f56d1372abbd422372818e1b6ff1cf103f783e141a9b2b0d3c3d0a6a"
+        },
+        {
           "name": "zudo-case-r12-01/package.py",
           "source": "package.py",
-          "sha256": "b7dc415834382d7b13fdb6f670b0560e4414ed4a24d9471844cd9662da15f6c0"
+          "sha256": "3b9d4c28ec410c73a695fa46c713723146daa1e56b3f2ffb23fda2ff63047efc"
         },
         {
           "name": "zudo-case-r12-01/parameters.json",
@@ -659,6 +664,81 @@
           "name": "pa12/lid-middle-right.stl",
           "source": "out/pa12/lid-middle-right.stl",
           "sha256": "75d11d7d66c6381009a5378c420b806becb416dc01f440cc2a6953c35d0d52ad"
+        }
+      ]
+    },
+    {
+      "role": "pa12-body",
+      "path": "packages/R12-BUILD-FEEDBACK-01-pa12-body.zip",
+      "public_path": "public/downloads/candidate/R12-BUILD-FEEDBACK-01-pa12-body.zip",
+      "url": "/downloads/candidate/R12-BUILD-FEEDBACK-01-pa12-body.zip",
+      "bytes": 709434,
+      "sha256": "3621aab3c0a8cf7efc24d1985e951a4952dec0fb7b16c87440d07a6a81dd064e",
+      "members": [
+        {
+          "name": "R12-01-body-bottom-front.step",
+          "source": "out/pa12/body-bottom-front.step",
+          "sha256": "10d46f680261f092f0536f7fc1198cf1f21a572ea98dd0bf691e3182ee2fc17b"
+        },
+        {
+          "name": "R12-01-body-bottom-front.stl",
+          "source": "out/pa12/body-bottom-front.stl",
+          "sha256": "74f94451827244873aa2c26177acd68fc510ab4d61748452e717d8eceacf5f8c"
+        },
+        {
+          "name": "R12-01-body-bottom-left.step",
+          "source": "out/pa12/body-bottom-left.step",
+          "sha256": "6ea14aeb0c4c43c6c072fe9bc35331d24abfb6aa8dae183ca4ea49985211ff81"
+        },
+        {
+          "name": "R12-01-body-bottom-left.stl",
+          "source": "out/pa12/body-bottom-left.stl",
+          "sha256": "6cc745052b15235e9071543f60d42da89c3026ed68db355a6954a54972acce16"
+        },
+        {
+          "name": "R12-01-body-corner--1--1.step",
+          "source": "out/pa12/body-corner--1--1.step",
+          "sha256": "b4250f6f470616ca975fc06758706698b721ffcb57eddcc11ebd416cc42d7255"
+        },
+        {
+          "name": "R12-01-body-corner--1--1.stl",
+          "source": "out/pa12/body-corner--1--1.stl",
+          "sha256": "cfad4617cd6014c14913b1f3402ba055613848b93f3666748acbcd14461f3097"
+        },
+        {
+          "name": "R12-01-body-corner--1-1.step",
+          "source": "out/pa12/body-corner--1-1.step",
+          "sha256": "601b4d8cd406dcc77bbc8b4bb6f5cdb532fd73565e0f23ac5e5ac7ac6879d9d9"
+        },
+        {
+          "name": "R12-01-body-corner--1-1.stl",
+          "source": "out/pa12/body-corner--1-1.stl",
+          "sha256": "01962cd794c3eaf7ed8450340a418b0024d28f58a390334eb3ddfc1335b34f7a"
+        },
+        {
+          "name": "R12-01-body-top-front.step",
+          "source": "out/pa12/body-top-front.step",
+          "sha256": "3d78f302c2f8936c087934659243a19da38b1fb87c89726b11126a368ba6b3b9"
+        },
+        {
+          "name": "R12-01-body-top-front.stl",
+          "source": "out/pa12/body-top-front.stl",
+          "sha256": "5b9817d51c4a7c28025d6aa5d3b81321716714a931da3c5d3b8cb205c9b6d1ff"
+        },
+        {
+          "name": "R12-01-body-top-left.step",
+          "source": "out/pa12/body-top-left.step",
+          "sha256": "22db8b0b208839c74946615ae1eccc5865b5c08c980f0dd6887b39521bbe810b"
+        },
+        {
+          "name": "R12-01-body-top-left.stl",
+          "source": "out/pa12/body-top-left.stl",
+          "sha256": "05f848d0afee1f488aa9519d47d22052c297bfd558249b25391aade6622eb81f"
+        },
+        {
+          "name": "START-HERE.md",
+          "source": "package.py (generated text)",
+          "sha256": "f36eb98f0e38f82fd2ddf4d47a0d6940587b5ba9a0e783ef8b3821e84edf12cd"
         }
       ]
     },

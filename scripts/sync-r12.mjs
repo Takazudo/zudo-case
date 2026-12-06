@@ -14,7 +14,7 @@ export const POINTER_FILES = ['project/release-state.json'];
 export const POINTER_KEY = 'current_metal_7u40_candidate';
 export const ARTIFACT_LEDGER = 'project/artifact-manifest.json';
 const FIT_TEST_ORDER_PACKET = 'public/downloads/candidate/fit-test-order-pack-DRAFT.zip';
-export const ROLES = ['source', 'pa12', 'aluminum', 'home-print'];
+export const ROLES = ['source', 'pa12', 'pa12-body', 'aluminum', 'home-print'];
 // Private account details that a published copy must not carry (mailbox links, a private storage path).
 export const PRIVATE_DETAIL = /mail\.google\.com\/mail|codex-artifacts\//;
 const PUBLIC_DIR = 'public/downloads/candidate';
