@@ -13,6 +13,7 @@ import {checkR12Contract, deriveR12Facts, R12_DIR, R12_REVISION, R12_PREVIEW} fr
 export const POINTER_FILES = ['project/release-state.json'];
 export const POINTER_KEY = 'current_metal_7u40_candidate';
 export const ARTIFACT_LEDGER = 'project/artifact-manifest.json';
+const FIT_TEST_ORDER_PACKET = 'public/downloads/candidate/fit-test-order-pack-DRAFT.zip';
 export const ROLES = ['source', 'pa12', 'aluminum', 'home-print'];
 // Private account details that a published copy must not carry (mailbox links, a private storage path).
 export const PRIVATE_DETAIL = /mail\.google\.com\/mail|codex-artifacts\//;
@@ -156,7 +157,9 @@ export async function runSync({root, check}) {
   else {
     const first = ledger.files.findIndex(e => mine(e.path));
     const rest = ledger.files.filter(e => !mine(e.path));
-    const at = first < 0 ? rest.length : ledger.files.slice(0, first).filter(e => !mine(e.path)).length;
+    // prepare-fit-test-order.py requires its own record to stay the last entry, so new entries go in front of it.
+    const tail = rest.length && rest.at(-1).path === FIT_TEST_ORDER_PACKET ? rest.length - 1 : rest.length;
+    const at = first < 0 ? tail : ledger.files.slice(0, first).filter(e => !mine(e.path)).length;
     rest.splice(at, 0, ...entries);
     put(ARTIFACT_LEDGER, Buffer.from(encode({...ledger, files: rest})));
   }
