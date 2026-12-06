@@ -669,227 +669,31 @@
       "clearance_method": "distance between disjoint enclosing boxes"
     },
     {
-      "part": "shaft-front-2",
-      "reference": "rail-1",
-      "reference_method": "conservative bounding box",
-      "clearance_lower_bound_mm": 0.8231797578125111,
-      "clearance_method": "distance between disjoint enclosing boxes"
-    },
-    {
-      "part": "shaft-front-3",
-      "reference": "rail-1",
-      "reference_method": "conservative bounding box",
-      "clearance_lower_bound_mm": 0.8231797578125111,
-      "clearance_method": "distance between disjoint enclosing boxes"
-    },
-    {
-      "part": "shaft-front-4",
-      "reference": "fixer--1",
-      "reference_method": "exact original nominal CAD",
-      "clearance_lower_bound_mm": 0.6227719999999977,
-      "clearance_method": "distance between disjoint enclosing boxes"
-    },
-    {
-      "part": "shaft-front-5",
-      "reference": "fixer-1",
-      "reference_method": "exact original nominal CAD",
-      "clearance_lower_bound_mm": 0.6227719999999977,
-      "clearance_method": "distance between disjoint enclosing boxes"
-    },
-    {
-      "part": "shaft-front-6",
-      "reference": "fixer--1",
-      "reference_method": "exact original nominal CAD",
-      "clearance_lower_bound_mm": 0.6227719999999977,
-      "clearance_method": "distance between disjoint enclosing boxes"
-    },
-    {
-      "part": "shaft-front-6",
-      "reference": "padder--1-row0",
-      "reference_method": "exact original nominal CAD",
-      "clearance_lower_bound_mm": 0.6227719999999977,
-      "clearance_method": "distance between disjoint enclosing boxes"
-    },
-    {
-      "part": "shaft-front-7",
-      "reference": "fixer-1",
-      "reference_method": "exact original nominal CAD",
-      "clearance_lower_bound_mm": 0.6227719999999977,
-      "clearance_method": "distance between disjoint enclosing boxes"
-    },
-    {
-      "part": "shaft-front-7",
-      "reference": "padder-1-row0",
-      "reference_method": "exact original nominal CAD",
-      "clearance_lower_bound_mm": 0.6227719999999977,
-      "clearance_method": "distance between disjoint enclosing boxes"
-    },
-    {
-      "part": "shaft-back-2",
-      "reference": "rail-6",
-      "reference_method": "conservative bounding box",
-      "clearance_lower_bound_mm": 0.823181757812506,
-      "clearance_method": "distance between disjoint enclosing boxes"
-    },
-    {
-      "part": "shaft-back-3",
-      "reference": "rail-6",
-      "reference_method": "conservative bounding box",
-      "clearance_lower_bound_mm": 0.823181757812506,
-      "clearance_method": "distance between disjoint enclosing boxes"
-    },
-    {
-      "part": "shaft-back-4",
-      "reference": "fixer-1",
-      "reference_method": "exact original nominal CAD",
-      "clearance_lower_bound_mm": 0.6227719999999977,
-      "clearance_method": "distance between disjoint enclosing boxes"
-    },
-    {
-      "part": "shaft-back-5",
-      "reference": "fixer--1",
-      "reference_method": "exact original nominal CAD",
-      "clearance_lower_bound_mm": 0.6227719999999977,
-      "clearance_method": "distance between disjoint enclosing boxes"
-    },
-    {
-      "part": "shaft-back-6",
-      "reference": "fixer-1",
-      "reference_method": "exact original nominal CAD",
-      "clearance_lower_bound_mm": 0.6227719999999977,
-      "clearance_method": "distance between disjoint enclosing boxes"
-    },
-    {
-      "part": "shaft-back-6",
-      "reference": "padder-1-row2",
-      "reference_method": "exact original nominal CAD",
-      "clearance_lower_bound_mm": 0.6328980000000115,
-      "clearance_method": "distance between disjoint enclosing boxes"
-    },
-    {
-      "part": "shaft-back-7",
-      "reference": "fixer--1",
-      "reference_method": "exact original nominal CAD",
-      "clearance_lower_bound_mm": 0.6227719999999977,
-      "clearance_method": "distance between disjoint enclosing boxes"
-    },
-    {
-      "part": "shaft-back-7",
-      "reference": "padder--1-row2",
-      "reference_method": "exact original nominal CAD",
-      "clearance_lower_bound_mm": 0.6328980000000115,
-      "clearance_method": "distance between disjoint enclosing boxes"
-    },
-    {
-      "part": "shaft-right-2",
-      "reference": "fixer-1",
-      "reference_method": "exact original nominal CAD",
-      "clearance_lower_bound_mm": 0.5000000000000142,
-      "clearance_method": "distance between disjoint enclosing boxes"
-    },
-    {
-      "part": "shaft-right-3",
-      "reference": "fixer-1",
-      "reference_method": "exact original nominal CAD",
-      "clearance_lower_bound_mm": 0.5000000000000142,
-      "clearance_method": "distance between disjoint enclosing boxes"
-    },
-    {
-      "part": "shaft-right-4",
-      "reference": "fixer-1",
-      "reference_method": "exact original nominal CAD",
-      "clearance_lower_bound_mm": 0.5000000000000142,
-      "clearance_method": "distance between disjoint enclosing boxes"
-    },
-    {
-      "part": "shaft-right-5",
-      "reference": "fixer-1",
-      "reference_method": "exact original nominal CAD",
-      "clearance_lower_bound_mm": 0.5000000000000142,
-      "clearance_method": "distance between disjoint enclosing boxes"
-    },
-    {
-      "part": "shaft-right-6",
-      "reference": "fixer-1",
-      "reference_method": "exact original nominal CAD",
-      "clearance_lower_bound_mm": 0.5000000000000142,
-      "clearance_method": "distance between disjoint enclosing boxes"
-    },
-    {
       "part": "nut-right-6",
       "reference": "rail-end-bolt-1-1",
       "reference_method": "exact original nominal CAD",
-      "clearance_lower_bound_mm": 0.386175346482986,
-      "clearance_method": "distance between disjoint enclosing boxes"
-    },
-    {
-      "part": "shaft-right-7",
-      "reference": "fixer-1",
-      "reference_method": "exact original nominal CAD",
-      "clearance_lower_bound_mm": 0.5000000000000142,
+      "clearance_lower_bound_mm": 0.9793525403200009,
       "clearance_method": "distance between disjoint enclosing boxes"
     },
     {
       "part": "nut-right-7",
       "reference": "rail-end-bolt-1-6",
       "reference_method": "exact original nominal CAD",
-      "clearance_lower_bound_mm": 0.3861773464829952,
-      "clearance_method": "distance between disjoint enclosing boxes"
-    },
-    {
-      "part": "shaft-left-2",
-      "reference": "fixer--1",
-      "reference_method": "exact original nominal CAD",
-      "clearance_lower_bound_mm": 0.5000000000000142,
-      "clearance_method": "distance between disjoint enclosing boxes"
-    },
-    {
-      "part": "shaft-left-3",
-      "reference": "fixer--1",
-      "reference_method": "exact original nominal CAD",
-      "clearance_lower_bound_mm": 0.5000000000000142,
-      "clearance_method": "distance between disjoint enclosing boxes"
-    },
-    {
-      "part": "shaft-left-4",
-      "reference": "fixer--1",
-      "reference_method": "exact original nominal CAD",
-      "clearance_lower_bound_mm": 0.5000000000000142,
-      "clearance_method": "distance between disjoint enclosing boxes"
-    },
-    {
-      "part": "shaft-left-5",
-      "reference": "fixer--1",
-      "reference_method": "exact original nominal CAD",
-      "clearance_lower_bound_mm": 0.5000000000000142,
-      "clearance_method": "distance between disjoint enclosing boxes"
-    },
-    {
-      "part": "shaft-left-6",
-      "reference": "fixer--1",
-      "reference_method": "exact original nominal CAD",
-      "clearance_lower_bound_mm": 0.5000000000000142,
+      "clearance_lower_bound_mm": 0.9793533289557105,
       "clearance_method": "distance between disjoint enclosing boxes"
     },
     {
       "part": "nut-left-6",
       "reference": "rail-end-bolt--1-6",
       "reference_method": "exact original nominal CAD",
-      "clearance_lower_bound_mm": 0.3861773464829952,
-      "clearance_method": "distance between disjoint enclosing boxes"
-    },
-    {
-      "part": "shaft-left-7",
-      "reference": "fixer--1",
-      "reference_method": "exact original nominal CAD",
-      "clearance_lower_bound_mm": 0.5000000000000142,
+      "clearance_lower_bound_mm": 0.9793533289557105,
       "clearance_method": "distance between disjoint enclosing boxes"
     },
     {
       "part": "nut-left-7",
       "reference": "rail-end-bolt--1-1",
       "reference_method": "exact original nominal CAD",
-      "clearance_lower_bound_mm": 0.386175346482986,
+      "clearance_lower_bound_mm": 0.9793525403200009,
       "clearance_method": "distance between disjoint enclosing boxes"
     },
     {
@@ -1036,150 +840,150 @@
         "a": "nut-front-4",
         "b": "nut-left-5",
         "nut_intersection_mm3": 0.0,
-        "nut_clearance_mm": 1.3000000000000114,
+        "nut_clearance_mm": 1.8384776310850295,
         "full_rotation_envelope_intersection_mm3": 0.0,
-        "full_rotation_envelope_clearance_mm": 0.681197846483002
+        "full_rotation_envelope_clearance_mm": 0.9633592331555969
       },
       {
         "kind": "vertical-corner",
         "a": "nut-front-6",
         "b": "nut-left-7",
         "nut_intersection_mm3": 0.0,
-        "nut_clearance_mm": 1.3000000000000114,
+        "nut_clearance_mm": 1.8384776310850295,
         "full_rotation_envelope_intersection_mm3": 0.0,
-        "full_rotation_envelope_clearance_mm": 0.681197846483002
+        "full_rotation_envelope_clearance_mm": 0.9633592331555969
       },
       {
         "kind": "vertical-corner",
         "a": "nut-back-5",
         "b": "nut-left-4",
         "nut_intersection_mm3": 0.0,
-        "nut_clearance_mm": 1.3000000000000114,
+        "nut_clearance_mm": 1.8384776310850295,
         "full_rotation_envelope_intersection_mm3": 0.0,
-        "full_rotation_envelope_clearance_mm": 0.681197846483002
+        "full_rotation_envelope_clearance_mm": 0.9633592331555969
       },
       {
         "kind": "vertical-corner",
         "a": "nut-back-7",
         "b": "nut-left-6",
         "nut_intersection_mm3": 0.0,
-        "nut_clearance_mm": 1.3000000000000114,
+        "nut_clearance_mm": 1.8384776310850295,
         "full_rotation_envelope_intersection_mm3": 0.0,
-        "full_rotation_envelope_clearance_mm": 0.681197846483002
+        "full_rotation_envelope_clearance_mm": 0.9633592331555969
       },
       {
         "kind": "vertical-corner",
         "a": "nut-front-5",
         "b": "nut-right-4",
         "nut_intersection_mm3": 0.0,
-        "nut_clearance_mm": 1.3000000000000114,
+        "nut_clearance_mm": 1.8384776310850295,
         "full_rotation_envelope_intersection_mm3": 0.0,
-        "full_rotation_envelope_clearance_mm": 0.681197846483002
+        "full_rotation_envelope_clearance_mm": 0.9633592331555969
       },
       {
         "kind": "vertical-corner",
         "a": "nut-front-7",
         "b": "nut-right-6",
         "nut_intersection_mm3": 0.0,
-        "nut_clearance_mm": 1.3000000000000114,
+        "nut_clearance_mm": 1.8384776310850295,
         "full_rotation_envelope_intersection_mm3": 0.0,
-        "full_rotation_envelope_clearance_mm": 0.681197846483002
+        "full_rotation_envelope_clearance_mm": 0.9633592331555969
       },
       {
         "kind": "vertical-corner",
         "a": "nut-back-4",
         "b": "nut-right-5",
         "nut_intersection_mm3": 0.0,
-        "nut_clearance_mm": 1.3000000000000114,
+        "nut_clearance_mm": 1.8384776310850295,
         "full_rotation_envelope_intersection_mm3": 0.0,
-        "full_rotation_envelope_clearance_mm": 0.681197846483002
+        "full_rotation_envelope_clearance_mm": 0.9633592331555969
       },
       {
         "kind": "vertical-corner",
         "a": "nut-back-6",
         "b": "nut-right-7",
         "nut_intersection_mm3": 0.0,
-        "nut_clearance_mm": 1.3000000000000114,
+        "nut_clearance_mm": 1.8384776310850295,
         "full_rotation_envelope_intersection_mm3": 0.0,
-        "full_rotation_envelope_clearance_mm": 0.681197846483002
+        "full_rotation_envelope_clearance_mm": 0.9633592331555969
       },
       {
         "kind": "wall-floor",
         "a": "nut-front-0",
         "b": "nut-floor-2",
         "nut_intersection_mm3": 0.0,
-        "nut_clearance_mm": 1.2999999999999998,
+        "nut_clearance_mm": 1.8384776310850315,
         "full_rotation_envelope_intersection_mm3": 0.0,
-        "full_rotation_envelope_clearance_mm": 0.6811978464829904
+        "full_rotation_envelope_clearance_mm": 0.9633592331555987
       },
       {
         "kind": "wall-floor",
         "a": "nut-front-1",
         "b": "nut-floor-3",
         "nut_intersection_mm3": 0.0,
-        "nut_clearance_mm": 1.2999999999999998,
+        "nut_clearance_mm": 1.8384776310850315,
         "full_rotation_envelope_intersection_mm3": 0.0,
-        "full_rotation_envelope_clearance_mm": 0.6811978464829904
+        "full_rotation_envelope_clearance_mm": 0.9633592331555987
       },
       {
         "kind": "wall-floor",
         "a": "nut-back-0",
         "b": "nut-floor-1",
         "nut_intersection_mm3": 0.0,
-        "nut_clearance_mm": 1.2999999999999998,
+        "nut_clearance_mm": 1.8384776310850315,
         "full_rotation_envelope_intersection_mm3": 0.0,
-        "full_rotation_envelope_clearance_mm": 0.6811978464829904
+        "full_rotation_envelope_clearance_mm": 0.9633592331555987
       },
       {
         "kind": "wall-floor",
         "a": "nut-back-1",
         "b": "nut-floor-0",
         "nut_intersection_mm3": 0.0,
-        "nut_clearance_mm": 1.2999999999999998,
+        "nut_clearance_mm": 1.8384776310850315,
         "full_rotation_envelope_intersection_mm3": 0.0,
-        "full_rotation_envelope_clearance_mm": 0.6811978464829904
+        "full_rotation_envelope_clearance_mm": 0.9633592331555987
       },
       {
         "kind": "wall-floor",
         "a": "nut-right-0",
         "b": "nut-floor-7",
         "nut_intersection_mm3": 0.0,
-        "nut_clearance_mm": 1.2999999999999998,
+        "nut_clearance_mm": 1.467661577494301,
         "full_rotation_envelope_intersection_mm3": 0.0,
-        "full_rotation_envelope_clearance_mm": 0.6811978464829904
+        "full_rotation_envelope_clearance_mm": 0.9633592331555887
       },
       {
         "kind": "wall-floor",
         "a": "nut-right-1",
         "b": "nut-floor-6",
         "nut_intersection_mm3": 0.0,
-        "nut_clearance_mm": 1.2999999999999998,
+        "nut_clearance_mm": 1.467661577494301,
         "full_rotation_envelope_intersection_mm3": 0.0,
-        "full_rotation_envelope_clearance_mm": 0.6811978464829904
+        "full_rotation_envelope_clearance_mm": 0.9633592331555887
       },
       {
         "kind": "wall-floor",
         "a": "nut-left-0",
         "b": "nut-floor-4",
         "nut_intersection_mm3": 0.0,
-        "nut_clearance_mm": 1.2999999999999998,
+        "nut_clearance_mm": 1.467661577494301,
         "full_rotation_envelope_intersection_mm3": 0.0,
-        "full_rotation_envelope_clearance_mm": 0.6811978464829904
+        "full_rotation_envelope_clearance_mm": 0.9633592331555887
       },
       {
         "kind": "wall-floor",
         "a": "nut-left-1",
         "b": "nut-floor-5",
         "nut_intersection_mm3": 0.0,
-        "nut_clearance_mm": 1.2999999999999998,
+        "nut_clearance_mm": 1.467661577494301,
         "full_rotation_envelope_intersection_mm3": 0.0,
-        "full_rotation_envelope_clearance_mm": 0.6811978464829904
+        "full_rotation_envelope_clearance_mm": 0.9633592331555887
       }
     ],
     "all_nut_pairs_have_positive_clearance": true,
     "all_full_rotation_envelopes_have_positive_clearance": true,
-    "minimum_nut_clearance_mm": 1.2999999999999998,
-    "minimum_full_rotation_clearance_mm": 0.6811978464829904,
+    "minimum_nut_clearance_mm": 1.467661577494301,
+    "minimum_full_rotation_clearance_mm": 0.9633592331555887,
     "hypothetical_tool_checks": [
       {
         "pair_kind": "vertical-corner",
@@ -1188,7 +992,7 @@
         "hypothetical_tool_diameter_mm": 10,
         "inward_extension_beyond_nut_mm": 1,
         "intersection_mm3": 0.0,
-        "clearance_mm": 0.30000000000001137
+        "clearance_mm": 0.4242640687119345
       },
       {
         "pair_kind": "vertical-corner",
@@ -1197,7 +1001,7 @@
         "hypothetical_tool_diameter_mm": 10,
         "inward_extension_beyond_nut_mm": 1,
         "intersection_mm3": 0.0,
-        "clearance_mm": 0.30000000000001137
+        "clearance_mm": 0.4242640687119345
       },
       {
         "pair_kind": "vertical-corner",
@@ -1205,8 +1009,8 @@
         "other_nut": "nut-left-5",
         "hypothetical_tool_diameter_mm": 10,
         "inward_extension_beyond_nut_mm": 2,
-        "intersection_mm3": 2.7404133871618237,
-        "clearance_mm": 0.0
+        "intersection_mm3": 0.0,
+        "clearance_mm": 0.29999999999999716
       },
       {
         "pair_kind": "vertical-corner",
@@ -1223,8 +1027,8 @@
         "other_nut": "nut-left-5",
         "hypothetical_tool_diameter_mm": 10,
         "inward_extension_beyond_nut_mm": 5,
-        "intersection_mm3": 7.93522756492319,
-        "clearance_mm": 0.0
+        "intersection_mm3": 0.0,
+        "clearance_mm": 0.29999999999999716
       },
       {
         "pair_kind": "vertical-corner",
@@ -1250,8 +1054,8 @@
         "other_nut": "nut-front-4",
         "hypothetical_tool_diameter_mm": 12,
         "inward_extension_beyond_nut_mm": 1,
-        "intersection_mm3": 2.6203795306595237,
-        "clearance_mm": 0.0
+        "intersection_mm3": 0.0,
+        "clearance_mm": 0.29999999999999716
       },
       {
         "pair_kind": "vertical-corner",
@@ -1259,7 +1063,7 @@
         "other_nut": "nut-left-5",
         "hypothetical_tool_diameter_mm": 12,
         "inward_extension_beyond_nut_mm": 2,
-        "intersection_mm3": 6.394390740286351,
+        "intersection_mm3": 1.823508659103471,
         "clearance_mm": 0.0
       },
       {
@@ -1268,7 +1072,7 @@
         "other_nut": "nut-front-4",
         "hypothetical_tool_diameter_mm": 12,
         "inward_extension_beyond_nut_mm": 2,
-        "intersection_mm3": 4.601855122292537,
+        "intersection_mm3": 1.823508659103286,
         "clearance_mm": 0.0
       },
       {
@@ -1277,7 +1081,7 @@
         "other_nut": "nut-left-5",
         "hypothetical_tool_diameter_mm": 12,
         "inward_extension_beyond_nut_mm": 5,
-        "intersection_mm3": 25.071482869377206,
+        "intersection_mm3": 5.012087786287094,
         "clearance_mm": 0.0
       },
       {
@@ -1286,7 +1090,7 @@
         "other_nut": "nut-front-4",
         "hypothetical_tool_diameter_mm": 12,
         "inward_extension_beyond_nut_mm": 5,
-        "intersection_mm3": 5.10180104601405,
+        "intersection_mm3": 5.012077209837462,
         "clearance_mm": 0.0
       },
       {
@@ -1296,6 +1100,24 @@
         "hypothetical_tool_diameter_mm": 10,
         "inward_extension_beyond_nut_mm": 1,
         "intersection_mm3": 0.0,
+        "clearance_mm": 0.42426406871193645
+      },
+      {
+        "pair_kind": "wall-floor",
+        "tool_at": "nut-floor-2",
+        "other_nut": "nut-front-0",
+        "hypothetical_tool_diameter_mm": 10,
+        "inward_extension_beyond_nut_mm": 1,
+        "intersection_mm3": 0.0,
+        "clearance_mm": 0.42426406871193706
+      },
+      {
+        "pair_kind": "wall-floor",
+        "tool_at": "nut-front-0",
+        "other_nut": "nut-floor-2",
+        "hypothetical_tool_diameter_mm": 10,
+        "inward_extension_beyond_nut_mm": 2,
+        "intersection_mm3": 0.0,
         "clearance_mm": 0.2999999999999998
       },
       {
@@ -1303,6 +1125,42 @@
         "tool_at": "nut-floor-2",
         "other_nut": "nut-front-0",
         "hypothetical_tool_diameter_mm": 10,
+        "inward_extension_beyond_nut_mm": 2,
+        "intersection_mm3": 0.0,
+        "clearance_mm": 0.30000000000001137
+      },
+      {
+        "pair_kind": "wall-floor",
+        "tool_at": "nut-front-0",
+        "other_nut": "nut-floor-2",
+        "hypothetical_tool_diameter_mm": 10,
+        "inward_extension_beyond_nut_mm": 5,
+        "intersection_mm3": 0.0,
+        "clearance_mm": 0.2999999999999998
+      },
+      {
+        "pair_kind": "wall-floor",
+        "tool_at": "nut-floor-2",
+        "other_nut": "nut-front-0",
+        "hypothetical_tool_diameter_mm": 10,
+        "inward_extension_beyond_nut_mm": 5,
+        "intersection_mm3": 0.0,
+        "clearance_mm": 0.30000000000001137
+      },
+      {
+        "pair_kind": "wall-floor",
+        "tool_at": "nut-front-0",
+        "other_nut": "nut-floor-2",
+        "hypothetical_tool_diameter_mm": 12,
+        "inward_extension_beyond_nut_mm": 1,
+        "intersection_mm3": 0.0,
+        "clearance_mm": 0.30000000000001137
+      },
+      {
+        "pair_kind": "wall-floor",
+        "tool_at": "nut-floor-2",
+        "other_nut": "nut-front-0",
+        "hypothetical_tool_diameter_mm": 12,
         "inward_extension_beyond_nut_mm": 1,
         "intersection_mm3": 0.0,
         "clearance_mm": 0.3000000000000007
@@ -1311,63 +1169,9 @@
         "pair_kind": "wall-floor",
         "tool_at": "nut-front-0",
         "other_nut": "nut-floor-2",
-        "hypothetical_tool_diameter_mm": 10,
-        "inward_extension_beyond_nut_mm": 2,
-        "intersection_mm3": 0.0,
-        "clearance_mm": 0.2999999999999998
-      },
-      {
-        "pair_kind": "wall-floor",
-        "tool_at": "nut-floor-2",
-        "other_nut": "nut-front-0",
-        "hypothetical_tool_diameter_mm": 10,
-        "inward_extension_beyond_nut_mm": 2,
-        "intersection_mm3": 2.7404133871610323,
-        "clearance_mm": 0.0
-      },
-      {
-        "pair_kind": "wall-floor",
-        "tool_at": "nut-front-0",
-        "other_nut": "nut-floor-2",
-        "hypothetical_tool_diameter_mm": 10,
-        "inward_extension_beyond_nut_mm": 5,
-        "intersection_mm3": 0.0,
-        "clearance_mm": 0.2999999999999998
-      },
-      {
-        "pair_kind": "wall-floor",
-        "tool_at": "nut-floor-2",
-        "other_nut": "nut-front-0",
-        "hypothetical_tool_diameter_mm": 10,
-        "inward_extension_beyond_nut_mm": 5,
-        "intersection_mm3": 7.935223487026251,
-        "clearance_mm": 0.0
-      },
-      {
-        "pair_kind": "wall-floor",
-        "tool_at": "nut-front-0",
-        "other_nut": "nut-floor-2",
-        "hypothetical_tool_diameter_mm": 12,
-        "inward_extension_beyond_nut_mm": 1,
-        "intersection_mm3": 2.6203795306598043,
-        "clearance_mm": 0.0
-      },
-      {
-        "pair_kind": "wall-floor",
-        "tool_at": "nut-floor-2",
-        "other_nut": "nut-front-0",
-        "hypothetical_tool_diameter_mm": 12,
-        "inward_extension_beyond_nut_mm": 1,
-        "intersection_mm3": 0.0,
-        "clearance_mm": 0.3000000000000007
-      },
-      {
-        "pair_kind": "wall-floor",
-        "tool_at": "nut-front-0",
-        "other_nut": "nut-floor-2",
         "hypothetical_tool_diameter_mm": 12,
         "inward_extension_beyond_nut_mm": 2,
-        "intersection_mm3": 4.601855227183096,
+        "intersection_mm3": 1.8235086591034848,
         "clearance_mm": 0.0
       },
       {
@@ -1376,7 +1180,7 @@
         "other_nut": "nut-front-0",
         "hypothetical_tool_diameter_mm": 12,
         "inward_extension_beyond_nut_mm": 2,
-        "intersection_mm3": 6.394390740285713,
+        "intersection_mm3": 1.8235086591032863,
         "clearance_mm": 0.0
       },
       {
@@ -1385,7 +1189,7 @@
         "other_nut": "nut-floor-2",
         "hypothetical_tool_diameter_mm": 12,
         "inward_extension_beyond_nut_mm": 5,
-        "intersection_mm3": 5.101787558398565,
+        "intersection_mm3": 5.012077096578394,
         "clearance_mm": 0.0
       },
       {
@@ -1394,7 +1198,7 @@
         "other_nut": "nut-front-0",
         "hypothetical_tool_diameter_mm": 12,
         "inward_extension_beyond_nut_mm": 5,
-        "intersection_mm3": 25.07147472248792,
+        "intersection_mm3": 5.012077209837287,
         "clearance_mm": 0.0
       }
     ],

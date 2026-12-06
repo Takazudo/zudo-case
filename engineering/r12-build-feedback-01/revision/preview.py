@@ -182,10 +182,12 @@ def make_preview(parts, body_meta, lid_meta, out):
     parameters=dict(P)
     parameters['viewer_rows']=[
         ['本体外形','229.4 × 334 × 91 mm'],['板厚','1.5 mm'],
-        ['本体 / 蓋の3DP部品','12 / 8'],['外皮の厚さ','2.0 mm（R11-04は1.0 mm）'],
-        ['継ぎ目の重ね','1 + 1 mm（外面と面一）'],['上端の樹脂穴','丸穴 Ø5.5 × 8箇所'],
-        ['L字ライナー','t1 × 16個（独立部品）'],['丸ワッシャー','Ø15 / Ø5 / t1 mm × 64'],
-        ['アルミ板','R11-04から変更なし'],
+        ['本体 / 蓋の3DP部品','12 / 8'],['外皮の厚さ',f"{P['guard']['skin']:g} mm（R11-04は1.0 mm）"],
+        ['継ぎ目の重ね',f"{P['guard']['lap_leaf']:g} + {P['guard']['lap_leaf']:g} mm（外面と面一）"],
+        ['上端の穴','板も樹脂も丸穴 Ø5.5 × 8箇所'],
+        ['本体のネジ','M5×12 × 40（金具の32箇所は薄ナット）'],
+        ['L字ライナー','t1 × 16個（自宅印刷）'],['丸ワッシャー','Ø15 / Ø5 / t1 mm × 64（自宅印刷）'],
+        ['アルミ板','壁4枚の上端だけ変更 / 底板・蓋板は同一'],
     ]
     data=dict(revision=P['revision'],parameters=parameters,meshes=meshes,scenes=scenes,
               body_metadata=body_meta,lid_metadata=lid_meta,

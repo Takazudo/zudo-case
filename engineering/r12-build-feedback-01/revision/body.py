@@ -10,6 +10,7 @@ from .core import *
 JX=P['joint_stations']['front_back_x'][1]
 JY=P['joint_stations']['side_y'][1]
 ZS=[36.5,P['hardware']['upper_corner_axis_z']]
+UPPER_Z=P['joint_stations']['upper_axis_z']
 MOUNT_Z=68.1894265
 MOUNT_Y=[u-157.377228 for u in [22.8453565,90.111288,157.37722,224.6431425,291.873764]]
 LENGTH=P['slots']['new_length']; SW=P['slots']['width']
@@ -45,13 +46,12 @@ def panel_rows(f):
     else:
         short=f in ('front','back')
         rows=[hole(f,u,11.5,90,'lower','relocated' if not short and u else 'retained') for u in stations(f)]
-        rows += [hole(f,u,80.,90,'upper','new') for u in (-jstation(f),jstation(f))]
+        # Upper stations have no L bracket to chase (user decision 2026-12-06): round hole on the screw axis.
+        rows += [hole(f,u,UPPER_Z,None,'upper','round') for u in (-jstation(f),jstation(f))]
         edge=XM-10 if short else YM-10
         rows += [hole(f,s*edge,z,0,'corner','relocated' if z>60 else 'retained') for z in ZS for s in (-1,1)]
         if not short:rows += [hole(f,a if f=='right' else -a,MOUNT_Z,None,'rail') for a in MOUNT_Y]
-    # R11-03 retains the R11-02 sheet profiles without dedicated hanging holes.
-    # The ten original round rail
-    # mounting holes remain; anodizing fixtures for slot-only sheets are unconfirmed.
+    # No dedicated hanging holes; anodizing fixtures for the sheets are unconfirmed.
     for k,r in enumerate(rows):r['id']=f'{f}-{k}'
     return rows
 
@@ -72,7 +72,7 @@ def panel_shape(f):
 # R12 printed guards.  Every piece is an OUTSIDE shell: nothing printed passes
 # through the 1 mm sheet-edge gaps, so each piece goes on with one straight
 # push and the screws do the holding.  Station joints are flush half-laps
-# (1 + 1 mm inside a 2 mm skin); the corner leaf lies under the span leaf, so
+# (two equal leaves inside the skin); the corner leaf lies under the span leaf, so
 # the build order is "four corners first, eight spans afterwards".
 # ---------------------------------------------------------------------------
 N0,N1=GAP,GAP+SKIN            # outer skin, face-normal range
@@ -82,7 +82,7 @@ COVER=P['guard']['cover']
 SHOULDER=P['guard']['station_shoulder']
 EAR_LOW=64.0                  # lower end of the upper station plaque
 PAD_TOP=28.0                  # upper end of the lower station plaque
-TOP_HOLE_V=77.5               # upper screw axis, unchanged from R11-04
+TOP_HOLE_V=UPPER_Z             # upper screw axis, unchanged from R11-04
 FENCE=(-GAP-T-WALL,-GAP-T)    # inside top fence, lid datum (-2.6 .. -1.6)
 
 def top_profile(u0,u1,fence):
@@ -155,8 +155,8 @@ def body_nylon():
             if kind=='bottom':s=s.cut(floor_clear)
             push=[0,0,1] if kind=='top' else list(FACES[f][3])
             out.append(part(f'body-{kind}-{f}',s.clean(),FACES[f][4]+(' 上辺中央' if kind=='top' else ' 下辺中央'),'span',
-                note=('上から真下へ押し込む。端は外側の重ね耳＋内側の耳。上端のネジ穴は丸穴Ø5.5。' if kind=='top'
-                      else '外側から水平に押し当てる。外皮2mm＋底面の折り返し。内側へ回る形状なし。'),
+                note=(f'上から真下へ押し込む。外皮{SKIN:g}mm。端は外側の重ね耳＋内側の耳。上端のネジ穴は丸穴Ø5.5。' if kind=='top'
+                      else f'外側から水平に押し当てる。外皮{SKIN:g}mm＋底面の折り返し{LIP:g}mm。内側へ回る形状なし。'),
                 explode=[v*1.2 for v in push],face=f,kind=kind,install_direction=[-v for v in push]))
             for sign in (-1,1):
                 arm=top_profile(j+10,a,False) if kind=='top' else bottom_profile(j+10,a)
@@ -180,7 +180,7 @@ def body_nylon():
             s=fuse(ss)
             for f in FACES:s=s.cut(world(panel_blank(f),f))
             out.append(part(f'body-corner-{sx}-{sy}',s.clean(),f'コーナーガード {sx:+}/{sy:+}','corner',
-                note='外側だけを覆う一体シェル（外皮2mm）。角へ水平に押し当てて4本のネジで固定。板の隙間を通る壁・内側の耳はなし。',
+                note=f'外側だけを覆う一体シェル（外皮{SKIN:g}mm）。角へ水平に押し当てて4本のネジで固定。板の隙間を通る壁・内側の耳はなし。',
                 explode=[sx*1.2,sy*1.2,0],sx=sx,sy=sy,install_direction=[-sx,-sy,0]))
     return out
 
@@ -191,7 +191,7 @@ def liner_items():
         for k,u in enumerate(stations(f)):
             out.append(part(f'liner-{f}-{k}',world(station_liner(u),f),'L字ライナー（壁＋底）t1','liner','liner',
                 note='L字金具と板の間に敷く独立部品。底側の脚が壁板の下へ入り、板間1mmを決める。',
-                explode=normal_explode(f,-.5),face=f,liner_kind='station',material='black ASA home-print candidate'))
+                explode=normal_explode(f,-.5),face=f,liner_kind='station',material='black ASA home-print'))
     for sx in (-1,1):
         for sy in (-1,1):
             fs='right' if sx>0 else 'left';ff='back' if sy>0 else 'front'
@@ -212,7 +212,7 @@ def liner_items():
                         ss.append(world(box(ta,tb,r['vc']-9,r['vc']+9,-T-.9,-T),f))
                 out.append(part(f'liner-corner-{sx}-{sy}-{k}',fuse(ss),'L字ライナー（縦角）t1','liner','liner',
                     note='縦角のL字金具と板の間に敷く独立部品。側板側の舌が前後板の端との隙間1mmを決める。',
-                    explode=[-sx*.5,-sy*.5,0],sx=sx,sy=sy,liner_kind='corner',material='black ASA home-print candidate'))
+                    explode=[-sx*.5,-sy*.5,0],sx=sx,sy=sy,liner_kind='corner',material='black ASA home-print'))
     return out
 
 def bracket_items():
@@ -251,22 +251,23 @@ def body_fasteners():
                 if r['angle']==0:u-=math.copysign(1,u)
                 else:v-=math.copysign(1,v)
             upper=kind=='upper';corner=kind=='corner'
-            ear=2
-            nut_h=P['hardware']['thin_nut_height'] if f=='floor' or corner and f in ('front','back') else P['hardware']['nut_height']
-            length=12
+            ear=SKIN
+            # 3 mm skin + M5x12: only a thin nut is fully engaged on a bracket. Longer screws hit the rail frame at the side corners.
+            nut_h=P['hardware']['nut_height'] if upper else P['hardware']['thin_nut_height']
+            length=P['hardware']['body_screw_length']
             inner_seat=-3.5 if upper else -4.5
             # At bracketed sites, the old inner washer is integral with its
             # nylon connector. The eight top sites retain their inside washers.
             # No retained bracket, screw, nut or outside washer moves.
             items=[('washer-out',roundwasher(u,v,ear,ear+1),'外側丸ワッシャー Ø15 / Ø5 / t1','washer','washer'),
                    ('head',head(u,v,ear+1,ear+2.4),'外側M5ねじ頭','hardware','fastener'),
-                   ('shaft',disk(u,v,ear+1-length,ear+1,2.5),'M5ねじ軸','hardware','fastener'),
+                   ('shaft',disk(u,v,ear+1-length,ear+1,2.5),f'M5×{length:g} ねじ軸','hardware','fastener'),
                    ('nut',hexprism(u,v,inner_seat-nut_h,inner_seat,8,30 if corner else 0,2.5),f'内側M5ナット / h{nut_h:g}候補','hardware','fastener')]
             if upper:items.append(('washer-in',roundwasher(u,v,-3.5,-2.5),'上端の内側丸ワッシャー Ø15 / Ø5 / t1','washer','washer'))
             for tag,s,name,cat,role in items:
                 multiplier=1.5 if tag in ('head','washer-out') else -.7 if tag in ('nut','washer-in') else 0
                 out.append(part(f'{tag}-{r["id"]}',world(s,f),name,cat,role,
-                    note=f'{FACES[f][4]} / {kind}。M5×{length}、ナット高さ{nut_h}mmは形状確認用。ナットはケース内側。',
+                    note=f'{FACES[f][4]} / {kind}。M5×{length:g}、ナット高さ{nut_h}mmは形状確認用。ナットはケース内側。',
                     explode=normal_explode(f,multiplier),face=f,kind=kind,fastener_site=r['id']))
             if upper:inner_owner='body-top-'+f
             elif kind=='lower':inner_owner=f'liner-{f}-{stations(f).index(r["u"])}'
@@ -283,14 +284,14 @@ def body_fasteners():
                 projection_mm=inner_seat-nut_h-(ear+1-length),nut_side='inside',
                 inner_layer_owner=inner_owner,inner_layer_n=[-2.5,-1.5],
                 inner_layer_thickness_mm=1.0,inner_layer='top span ear + loose washer' if upper else 'loose L liner',
-                printed_hole='round' if upper else 'slot'))
+                printed_hole='round' if upper else 'slot',sheet_hole='round' if upper else 'slot'))
     return out,stacks
 
 def build_body():
     out=[]
     for f in FACES:
         out.append(part('panel-'+f,world(panel_shape(f),f),FACES[f][4]+' / A5052 t1.5','panels','metal',
-                        note='R11-04のアルミ板と同一。'+('前後板幅224.4mm／壁下端Z2.5mm。' if f in ('front','back') else '壁下端Z2.5mm。上端の長穴は樹脂の丸穴に隠れる。' if f!='floor' else '外形229.4×334mm。'),
+                        note=('R11-04と同一。外形229.4×334mm。' if f=='floor' else 'R11-04から上端2箇所を丸穴Ø5.5へ変更。'+('前後板幅224.4mm／壁下端Z2.5mm。' if f in ('front','back') else '壁下端Z2.5mm。')),
                         explode=normal_explode(f,1.8),face=f))
     out += body_nylon()
     out += liner_items()
@@ -298,8 +299,8 @@ def build_body():
     fasteners,stacks=body_fasteners();out+=fasteners
     for sx in (-1,1):
         for sy in (-1,1):
-            s=disk(sx*(W/2-20),sy*(D/2-20),-6,0,5)
-            out.append(part(f'foot-{sx}-{sy}',s,'仮ゴム脚 h6mm','guide','foot',note='底面重ね耳2＋座金1＋低頭1.4mmを避ける高さ6mmの仮設定。',explode=[0,0,-1]))
+            s=disk(sx*(W/2-20),sy*(D/2-20),-P['feet']['height'],0,P['feet']['diameter']/2)
+            out.append(part(f'foot-{sx}-{sy}',s,f"仮ゴム脚 h{P['feet']['height']:g}mm",'guide','foot',note=f"底面の折り返し{LIP:g}＋座金1＋低頭1.4mmを避ける高さ{P['feet']['height']:g}mmの仮設定。",explode=[0,0,-1]))
     removed_center_slots=[]
     if not P['joint_stations']['side_existing_center_retained']:
         removed_center_slots=[hole(f,0.,11.5,90,'lower','removed') for f in ('left','right')]
@@ -310,6 +311,7 @@ def build_body():
               nylon_parts=12,liner_parts=16,body_fastener_sites=len(stacks),panel_edge_gap_mm=1,
               outer_skin_mm=SKIN,half_lap_leaf_mm=LEAF,liner_gap_tongue_mm=.9,
               upper_printed_round_hole_mm=SW,upper_printed_round_holes=sum(r['printed_hole']=='round' for r in stacks),
+              screw_lengths_mm={f'{l:g}':sum(r['length_mm']==l for r in stacks) for l in sorted({r['length_mm'] for r in stacks})},
               removed_side_slots=[dict(face=f,u=s*126.5,v=11.5) for f in ('left','right') for s in(-1,1)],
               removed_center_slots=removed_center_slots,removed_hanging_holes=removed_hanging_holes,
               dedicated_hanging_hole_count=0,side_lower_clamp_spacing_mm=2*JY,

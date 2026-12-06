@@ -74,3 +74,15 @@ M3補助固定・回転ロック・スライドロックは最終案に含めな
 
 これに対する設計提案が `engineering/r12-build-feedback-01/`（R12-BUILD-FEEDBACK-01）。提案であり、現行の指定は R11-BUILD-FEEDBACK-04 のまま。採用はユーザー判断。
 
+
+### 2026-12-06 追記 / R12 提案への回答
+
+R12-BUILD-FEEDBACK-01 の最初のプレビューを見た上でのユーザー判断。
+
+- ネジの長さは制約にしない。「screw lengths do not need to be cared. it's just what I buy for the proper length screws」。
+- 金属ケースは試作なので、アルミ板は変更してよい。「this product is prototype, so we can update the metal board here」。
+- 長い部品は、今回は2分割せず一体のまま試す。2分割案は後の試作で検討する候補として GitHub issue に残す（Takazudo/zudo-case#159）。
+- アルミ板の上端の長穴も丸穴にする。次回の発注はその板で行う。「update the top edge tall holes into circle holes ... we'll order with it next time」。
+- ワッシャーは発注しない（自宅印刷のまま）。L字ライナーも自宅で印刷する。内側だけに入る部品で、外観の品質は不要。
+
+これを受けて R12-BUILD-FEEDBACK-01 を更新した（外皮3 mm、壁4枚の上端8箇所を丸穴、ライナーは自宅印刷）。ネジを長くする案はCAD上で試し、側板の縦角・上段でレール側のPCBに当たるため採らず、M5×12のまま金具側のナットを薄ナットにした。これは設計側の選択で、ユーザーの確認は未了。

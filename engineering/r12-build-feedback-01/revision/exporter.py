@@ -1,4 +1,4 @@
-"""Export the R12 printed-part models without changing assembled geometry.
+"""Export the R12 part models without changing assembled geometry.
 
 PA12 parts keep their assembly orientation and are translated to XYZ minima 0.
 The five body sheets use the inverse core.FACES rigid transform, then minima 0;
@@ -105,18 +105,19 @@ def _file(path, root):
 
 
 def export_parts(parts, body_meta, lid_meta, out_path):
-    """Write the 20 PA12 models, the two liner models and the round washer.
+    """Write the 20 PA12 models, six sheets, two liner models and the washer.
 
-    The six aluminum sheets are NOT exported: validation proves them identical
-    to the R11-04 files, which remain the only sheet files.  Returns the
-    manifest also saved as parts-manifest.json.
+    The floor and lid sheets are geometrically identical to R11-04 (see
+    validation.json); the four wall sheets carry the round upper holes.
+    Returns the manifest also saved as parts-manifest.json.
     """
     out = Path(out_path)
     out.mkdir(parents=True, exist_ok=True)
     nylon = [p for p in parts if p.get('role') == 'nylon' and p.get('cat') in ('corner', 'span', 'lidFrame')]
     liners = [p for p in parts if p.get('cat') == 'liner']
-    if len(nylon) != 20 or len(liners) != 16:
-        raise ValueError(f'Expected 20 PA12 + 16 liners, received {len(nylon)} + {len(liners)}')
+    metal = [p for p in parts if p.get('role') == 'metal' and p.get('cat') in ('panels', 'lidMetal')]
+    if len(nylon) != 20 or len(liners) != 16 or len(metal) != 6:
+        raise ValueError(f'Expected 20 PA12 + 16 liners + 6 sheets, received {len(nylon)} + {len(liners)} + {len(metal)}')
     models = []
     for kind, id, name in (('station', 'liner-station', 'L字ライナー（壁＋底）t1'), ('corner', 'liner-corner', 'L字ライナー（縦角）t1')):
         same = [p for p in liners if p['liner_kind'] == kind]
@@ -131,11 +132,15 @@ def export_parts(parts, body_meta, lid_meta, out_path):
                   shape=roundwasher(0, 0, 0, 1), role='washer', cat='washer',
                   material='black ASA from user geometry reference', quantity=washer_quantity,
                   note='R11-04と同じ形状・同じ枚数。')
-    selected = [(p, 'pa12') for p in nylon] + [(p, 'home-print') for p in models] + [(washer, 'home-print')]
+    selected = ([(p, 'pa12') for p in nylon] + [(p, 'aluminum') for p in metal]
+                + [(p, 'home-print') for p in models] + [(washer, 'home-print')])
     records = []
     for source, directory in selected:
         id = source['id']
-        shape, local_min, transform = _normalized(source['shape'])
+        face = source.get('face') if directory == 'aluminum' and id != 'lid-plate' else None
+        if directory == 'aluminum' and id != 'lid-plate' and face not in FACES:
+            raise ValueError(f'Missing body sheet face transform: {id}')
+        shape, local_min, transform = _normalized(source['shape'], face)
         bb = io.bounds(shape)
         step_path = out / directory / (id + '.step')
         stl_path = out / directory / (id + '.stl')
@@ -143,27 +148,56 @@ def export_parts(parts, body_meta, lid_meta, out_path):
         step_check = _step_readback(step_path, shape)
         io.stl(shape, stl_path)
         stl_check = io.inspect_stl(stl_path, shape)
-        records.append(dict(id=id, name=source.get('name', id), category=directory,
-                            quantity=source.get('quantity', 1),
-                            material=source.get('material', 'PA12-HP black candidate'),
-                            dimensions_mm=bb['size'], volume_mm3=shape.Volume(), transform=transform,
-                            files=dict(step=_file(step_path, out), stl=_file(stl_path, out)),
-                            checks=dict(step=step_check, stl=stl_check),
-                            note=source.get('note', ''), production_approved=False))
+        files = dict(step=_file(step_path, out), stl=_file(stl_path, out))
+        checks = dict(step=step_check, stl=stl_check)
+        holes, slots, radius = [], [], 0.0
+        if directory == 'aluminum':
+            if id == 'lid-plate':
+                holes = [(x - local_min[0], y - local_min[1], lid_meta['plate_hole_diameter_mm'])
+                         for x, y in lid_meta['plate_holes_xy']]
+                radius = lid_meta['plate_corner_radius_mm']
+            else:
+                for r in body_meta['hole_table']:
+                    if r['face'] != face:
+                        continue
+                    x, y = r['uc'] - local_min[0], r['vc'] - local_min[1]
+                    if r['angle'] is None:
+                        holes.append((x, y, r['width']))
+                    else:
+                        slots.append((x, y, r['length'], r['width'], r['angle']))
+            dxf_path = out / directory / (id + '.dxf')
+            io.dxf(dxf_path, bb['size'][0], bb['size'][1], holes=holes, slots=slots, radius=radius)
+            checks['dxf'] = _dxf_readback(dxf_path, shape, bb['size'][2], holes, slots, radius)
+            files['dxf'] = _file(dxf_path, out)
+        record = dict(id=id, name=source.get('name', id), category=directory,
+                      quantity=source.get('quantity', 1),
+                      material=source.get('material', 'PA12-HP black candidate' if directory == 'pa12'
+                                          else 'A5052 black anodized candidate'),
+                      dimensions_mm=bb['size'], volume_mm3=shape.Volume(), transform=transform,
+                      files=files, checks=checks, note=source.get('note', ''), production_approved=False)
+        if directory == 'aluminum':
+            record['flat_pattern'] = dict(thickness_mm=bb['size'][2], corner_radius_mm=radius,
+                                          round_holes_xy_d_mm=holes, slots_xy_length_width_angle_mm=slots)
+            record['changed_from_r11_04'] = id not in ('panel-floor', 'lid-plate')
+        records.append(record)
     pa12 = [r for r in records if r['category'] == 'pa12']
     body = sum(r['volume_mm3'] for r in pa12 if r['id'].startswith('body-'))
     lid = sum(r['volume_mm3'] for r in pa12 if r['id'].startswith('lid-'))
     manifest = dict(
         revision=P['revision'], model=P['model'], units='mm', production_approved=False,
         status='DESIGN_PROPOSAL_NOT_PHYSICALLY_VERIFIED',
-        counts=dict(nylon_parts=len(nylon), liner_models=len(models), liner_instances=len(liners),
+        counts=dict(nylon_parts=len(nylon), sheetmetal_parts=len(metal), liner_models=len(models), liner_instances=len(liners),
                     washer_models=1, washer_instances=washer_quantity, part_models=len(records),
                     files=dict(Counter(k for r in records for k in r['files']))),
         pa12_volume_cm3=dict(body=body / 1000, lid=lid / 1000, total=(body + lid) / 1000),
         longest_pa12_dimension_mm=max(max(r['dimensions_mm']) for r in pa12),
-        aluminum='Not exported. The six sheets are identical to engineering/r11-build-feedback-04/source/out/aluminum (see validation.json).',
+        aluminum='Floor and lid sheets are geometrically identical to R11-04; the four wall sheets change only at the eight upper holes (slot -> round 5.5 mm). See validation.json.',
+        body_screws=dict(positions=len(body_meta['hardware_stacks']), by_length_mm=body_meta['screw_lengths_mm'],
+                         nuts_by_height_mm=dict(Counter(f"{s['nut_height_mm']:g}" for s in body_meta['hardware_stacks'])),
+                         rule=P['hardware']['thin_nut_locations'], limit=P['hardware']['longer_screw_limit']),
+        home_print='Liners and washers are home-printed black ASA (user decision 2026-12-06); they are not part of a supplier order.',
         parts=records,
-        validation=dict(passed=True, description='Every exported STEP read back; every STL is closed, positively oriented and CAD-consistent.'),
+        validation=dict(passed=True, description='Every exported STEP read back; every STL is closed, positively oriented and CAD-consistent; every saved DXF extruded and compared with the sheet CAD.'),
         notes=[
             'Each recorded rigid transform restores the exact assembly placement.',
             'Local placement is a file datum, not a printer setup or validated print orientation.',
