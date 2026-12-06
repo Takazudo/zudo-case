@@ -26,7 +26,7 @@ sidebar_position: 20
 | 区分 | 読者と作業・含む内容 | 含めない内容・隣との境界 |
 |---|---|---|
 | `overview/` | ケースを選ぶ人の入口、系列をまたぐ短い状態要約、共通の用語 | 版別の印刷手順・数量・詳しい設計根拠は各系列へ。全体案内からリンクする |
-| `metal-case/` | 金属ケースを準備する人の３機種の現行版（7U40はR11-BUILD-FEEDBACK-04、3U60・7U60はR6本体＋R8載せ蓋の基準）、見積、発注前確認、金属台帳保守 | R10・R9以前の7U40候補と旧手順は`archive/metal-case/`。zudo-block-v2-7U40HPや10BOX-v2の仕様は含めない。「10BOX式の載せ蓋」という方式名だけで10BOX-v2へ分類しない |
+| `metal-case/` | 金属ケースを準備する人の３機種の現行版（7U40はR12-BUILD-FEEDBACK-01、3U60・7U60はR6本体＋R8載せ蓋の基準）、見積、発注前確認、金属台帳保守 | R11-04・R10・R9以前の7U40候補と旧手順は`archive/metal-case/`。zudo-block-v2-7U40HPや10BOX-v2の仕様は含めない。「10BOX式の載せ蓋」という方式名だけで10BOX-v2へ分類しない |
 | `printed-5mm/` | zudo-block-v2-7U40HP（7U40HP・5mm板の家庭印刷ケース）の最新版だけの設計・3Dプレビュー・印刷ファイル・組立・通気孔。内部IDとURLは`printed-5mm`のまま | 旧版のページ・プレビュー・ファイルは公開しない（最新版のみ）。独立した二段3U60HPの10BOX-v2、金属の数量・発注記録は含めない |
 | `tenbox-v2/` | 二段3U60HPの独立10BOX-v2。最新版だけの3Dプレビュー、印刷、組立、ファイル、設計根拠と検証限界 | 10BOX-v2全体が試作・改良中。旧版のページ・プレビュー・ファイルは公開しない（最新版のみ）。zudo-block-v2-7U40HPの改訂ではない |
 | `two-way/` | 2トレーの検討を読む人のTW-01作業版（A/B/Cはどれも現行の比較対象）と、その入力であるF5原資料の参照 | 製造用CADや単トレーの蓋仕様を置き換えない。F5は競合する現行版ではない |
@@ -83,8 +83,9 @@ sidebar_position: 20
 | 対象 | 編集元・再生成コマンド |
 |---|---|
 | 旧URL互換ページ・文書所有表 | `project/doc-routes.json` → `node scripts/sync-doc-routes.mjs` |
-| 金属３機種・比較・BOMの現行ページと旧7U40表のアーカイブ | `project/current-spec.json`（7U40はR11の台帳） → `node scripts/sync-reference-tables.mjs` |
-| 金属7U40 R11-04の取込み・公開コピー・現行指定 | `engineering/r11-build-feedback-04/` → `node scripts/sync-r11.mjs` |
+| 金属３機種・比較・BOMの現行ページと旧7U40表のアーカイブ | `project/current-spec.json`（7U40は`project/release-state.json`の`current_metal_7u40_candidate`が指すR12の出力マニフェスト） → `node scripts/sync-reference-tables.mjs` |
+| 金属7U40 R12-01の配布ZIPの公開コピー・現行指定`current_metal_7u40_candidate`・`project/artifact-manifest.json`のR12分 | `engineering/r12-build-feedback-01/` → `node scripts/sync-r12.mjs` |
+| 金属7U40 R11-04の取込みと公開コピー（アーカイブ） | `engineering/r11-build-feedback-04/` → `node scripts/sync-r11.mjs`。保存した内容の照合用で、台帳には書き込まない |
 | 金属R9の版・ファイル表（アーカイブ） | 対応する台帳 → `node scripts/sync-r9-doc-table.mjs` |
 | 金属R10のZIP・座金表（アーカイブ）と旧来の`current_fullset_candidate`（R10の記録） | 対応する一式台帳 → `node scripts/sync-fullset.mjs`。現行指定`current_metal_7u40_candidate`には書き込まない |
 | zudo-block-v2-7U40HP・10BOX-v2の台帳・完全な印刷セット・3Dプレビューの組立データ | `engineering/printed-5mm/current/`・`engineering/tenbox-v2/current/` → `python3 scripts/build-current-cases.py` |
@@ -101,6 +102,7 @@ pnpm check:docs
 pnpm check:doc-routes
 pnpm test:doc-structure
 pnpm check:tables
+pnpm check:r12
 pnpm check:r11
 pnpm check:assets
 pnpm test:setup

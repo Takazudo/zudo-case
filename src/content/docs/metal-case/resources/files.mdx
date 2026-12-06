@@ -1,6 +1,6 @@
 ---
 title: "版別ファイルとダウンロード"
-description: "7U40 R11と、3U60・7U60のR6/R8参照データの現行ファイル一覧。"
+description: "7U40 R12と、3U60・7U60のR6/R8参照データの現行ファイル一覧。"
 sidebar_position: 30
 ---
 
@@ -10,23 +10,25 @@ sidebar_position: 30
 
 | 機種 | データ | 保存場所／リンク | 用途 |
 |---|---|---|---|
-| 7U40 | **R11-BUILD-FEEDBACK-04** 一式 | [設計とダウンロード](../design/r11-build-feedback-04.mdx#ダウンロード)、<PreviewLink path="/previews/r11-build-feedback-04.html">プレビュー</PreviewLink>、`engineering/r11-build-feedback-04/` | 設計レビュー、業者確認と注文判断の対象 |
+| 7U40 | **R12-BUILD-FEEDBACK-01** 一式 | [設計とダウンロード](../design/r12-build-feedback-01.mdx#ダウンロード)、<PreviewLink path="/previews/r12-build-feedback-01.html">プレビュー</PreviewLink>、`engineering/r12-build-feedback-01/` | 設計レビュー、業者確認と注文判断の対象 |
 | 3U60・7U60 | R6本体CADと元形状 | `engineering/r6-body/`、<PreviewLink path="/previews/r6-body.html">R6プレビュー</PreviewLink> | 本体・レール・ガードの基準 |
 | 3U60・7U60 | R8単一HTML | <PreviewLink path="/previews/r8-simple-lid.html">プレビュー</PreviewLink> | 載せ蓋の採用意図の確認 |
 | 3U60・7U60 | R8編集ソース | `engineering/r8-preview/` | 載せ蓋の再CAD化の参考 |
 | 全機種 | 現行の選択と仕様台帳 | `project/current-selection.json`、`project/current-spec.json`、`project/release-state.json` | 現行版、共通値、機種寸法、データ状態 |
 | 全機種 | 承認ファイル | `engineering/release/` | **承認ファイルなし（注意書きのREADMEのみ）** |
 
-R6・R8のプレビューは7U40の表示から始まりますが、その7U40は置き換わった形状です。7U40にはR11のファイルだけを使います。
+R6・R8のプレビューは7U40の表示から始まりますが、その7U40は置き換わった形状です。7U40にはR12のファイルだけを使います。
 
-### 7U40 R11のZIP
+### 7U40 R12のZIP
 
 | 用途 | ZIP |
 |---|---|
-| 元データ一式（受け取ったソースと出力。個人的な情報だけ一般的な表現に置換） | <PreviewLink path="/downloads/candidate/R11-BUILD-FEEDBACK-04-source.zip">source</PreviewLink> |
-| PA12 20個 | <PreviewLink path="/downloads/candidate/R11-BUILD-FEEDBACK-04-pa12.zip">pa12</PreviewLink> |
-| アルミ板6枚 | <PreviewLink path="/downloads/candidate/R11-BUILD-FEEDBACK-04-aluminum.zip">aluminum</PreviewLink> |
-| 家庭印刷の丸座金（1モデル、使用数64） | <PreviewLink path="/downloads/candidate/R11-BUILD-FEEDBACK-04-home-print.zip">home-print</PreviewLink> |
+| 元データ一式（編集できるCADソースと出力・検査記録） | <PreviewLink path="/downloads/candidate/R12-BUILD-FEEDBACK-01-source.zip">source</PreviewLink> |
+| PA12 20個（STEP/STL） | <PreviewLink path="/downloads/candidate/R12-BUILD-FEEDBACK-01-pa12.zip">pa12</PreviewLink> |
+| アルミ板6枚（STEP/STL/DXFと穴位置の一覧`panel-hole-map.csv`） | <PreviewLink path="/downloads/candidate/R12-BUILD-FEEDBACK-01-aluminum.zip">aluminum</PreviewLink> |
+| 家庭印刷のL字ライナー（2モデル、各8個）と丸座金（1モデル、使用数64） | <PreviewLink path="/downloads/candidate/R12-BUILD-FEEDBACK-01-home-print.zip">home-print</PreviewLink> |
+
+各ZIPの`START-HERE.md`が数量と版の入口です。元データの再構築には`engineering/r11-build-feedback-04/source/reference/`の基準入力も必要です。
 
 ## R6・本体ガード
 
