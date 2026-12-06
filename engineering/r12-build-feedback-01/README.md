@@ -1,8 +1,8 @@
-# R12-BUILD-FEEDBACK-01 — 板が溝に収まり、ネジで留めるだけの本体ガード（設計提案）
+# R12-BUILD-FEEDBACK-01 — 板が溝に収まり、ネジで留めるだけの本体ガード
 
-R11-BUILD-FEEDBACK-04 の現物を組んだ結果（2026-12-06のユーザー報告と、その後の回答。`project/source-notes/user-decisions.md`）への **設計提案** です。7U40 金属ケースだけが対象です。ユーザーは次回の発注をこの内容で行う意向ですが、文書上の **現行の指定は R11-BUILD-FEEDBACK-04 のまま** です（`project/current-selection.json` は変更していません）。製造承認ではありません（`production_approved=false`、状態 `DESIGN_PROPOSAL_NOT_PHYSICALLY_VERIFIED`）。価格は未見積、業者へのアップロード・見積依頼・発注は行っていません。
+R11-BUILD-FEEDBACK-04 の現物を組んだ結果（2026-12-06のユーザー報告と、その後の回答。`project/source-notes/user-decisions.md`）を反映した改訂で、7U40 金属ケースの **現行の設計候補** です（2026-12-06のユーザー判断で `project/current-selection.json` の指定を R11-BUILD-FEEDBACK-04 から切り替え）。7U40 だけが対象で、他機種・他系統へは適用しません。**製造承認ではありません**（`production_approved=false`、状態 `CAD_REVIEW_CANDIDATE_NOT_PHYSICALLY_VERIFIED`）。価格は未見積、業者へのアップロード・見積依頼・発注は行っていません。
 
-プレビュー: `/previews/r12-build-feedback-01.html`（`public/previews/r12-build-feedback-01.html`、`build.py` が出力する `preview.html` と同一）。
+公開先: プレビュー `/previews/r12-build-feedback-01.html`（`build.py` が出力する `preview.html` と同一。ハッシュは `out/preview-manifest.json`）、ダウンロード `/downloads/candidate/R12-BUILD-FEEDBACK-01-{source,pa12,aluminum,home-print}.zip`。
 
 ## 変えたもの・変えていないもの
 
@@ -66,12 +66,15 @@ R11-04 の現物では、板を収める溝が組立の助けになりました�
 | `out/pa12/` | PA12 20個の STEP/STL。 |
 | `out/aluminum/` | 板6枚の STEP/STL/DXF。壁4枚が上端の丸穴に変わった新しい形状。底板と蓋板は R11-04 と同一形状。 |
 | `out/home-print/` | 自宅で印刷するL字ライナー2種（各8個）と丸ワッシャー（64枚）の STEP/STL。業者への発注対象ではない。 |
-| `out/parts-manifest.json` | 寸法・体積・ハッシュ・読み戻し検査。 |
+| `out/parts-manifest.json` | 寸法・体積・ハッシュ・読み戻し検査、穴・座金・ネジの集計。 |
+| `out/panel-hole-map.csv` | 板6枚の穴58個の位置（各板の展開図、左下が原点）。 |
 | `out/validation.json` | ソリッド、重なり、数量、ネジ40箇所の積層とナットへの掛かり、上端の丸穴（板と樹脂）、内側に入る形状が溝の壁だけであること、板の隙間8箇所がリブ・突条で決まること、R11-04 との差分。 |
 | `out/assembly-path-check.json` | 上の組立順での直線移動の連続掃引、底板と前後板を溝へ入れる動き、蓋の真上への取り外し。 |
 | `out/reference-clearance.json` | 元レール一式66点との干渉確認。 |
+| `package.py` | `out/` から役割別の配布用ZIPを、このフォルダー全体から元データZIPを決定的に作る（Python 3 標準ライブラリのみ）。 |
+| `packages/`・`packages-manifest.json` | `R12-BUILD-FEEDBACK-01-{pa12,aluminum,home-print}.zip` と、各ZIPの SHA-256・メンバー・元ファイルの対応。 |
 
-`validation.json` は、底板と蓋板が `engineering/r11-build-feedback-04/source/out/aluminum/` と同一形状であること、壁4枚の差が上端の長穴2箇所を丸穴に埋めた分（1枚あたり165 mm³の追加、削除なし）だけであることを確認しています。発注用のZIPはまだ作っていません。R10/R11 の入力（`r10-parameters.json`、`source-frame.json` など）は複製せず、`../r11-build-feedback-04/source/reference/` から直接読みます。
+`validation.json` は、底板と蓋板が `engineering/r11-build-feedback-04/source/out/aluminum/` と同一形状であること、壁4枚の差が上端の長穴2箇所を丸穴に埋めた分（1枚あたり165 mm³の追加、削除なし）だけであることを確認しています。R10/R11 の入力（`r10-parameters.json`、`source-frame.json` など）は複製せず、`../r11-build-feedback-04/source/reference/` から直接読みます。
 
 ## 再構築
 
@@ -84,7 +87,16 @@ python3 build.py --preview-only      # プレビューだけ（約20秒）
 cp out/preview.html ../../public/previews/r12-build-feedback-01.html
 ```
 
-`out/preview.html` はコミットせず、公開コピーだけを置いています。
+`out/preview.html` はコミットせず、公開コピーだけを置いています。形状や出力を変えたら、続けてパッケージと台帳を更新します。
+
+```sh
+python3 engineering/r12-build-feedback-01/package.py   # ZIPとpackages-manifest.json（同じ入力からは同じバイト列）
+pnpm sync:r12     # 公開コピー、release-state の current_metal_7u40_candidate、artifact-manifest のR12分
+pnpm check:r12    # 契約値・ハッシュ・パッケージ・プレビュー・台帳の検査（書き込みなし）
+pnpm test:r12
+```
+
+`scripts/lib/r12-contract.mjs` は出力のJSON/CSVから数量・穴・体積・外形・R11-04 との差分を読み、受け入れた値と照合します。データとハッシュの一致確認で、機械設計の妥当性検証ではありません。
 
 ## 根拠の範囲
 

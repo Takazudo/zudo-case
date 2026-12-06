@@ -204,10 +204,12 @@ def make_preview(parts, body_meta, lid_meta, out):
     raw=json.dumps(data,ensure_ascii=False,separators=(',',':'))
     html=(ROOT/'revision/viewer.html').read_text()
     assert html.count('__MODEL__')==1
-    (out/'preview.html').write_text(html.replace('__MODEL__',raw.replace('</','<\\/')),encoding='utf-8')
+    page=html.replace('__MODEL__',raw.replace('</','<\\/')).encode('utf-8')
+    (out/'preview.html').write_bytes(page)
     report=dict(scene_parts={k:len(v) for k,v in scenes.items()},mesh_count=len(meshes),
                 triangles=sum(len(m['i'])//3 for m in meshes.values()),scene_json_bytes=len(raw.encode()),
                 source_frame_meshes_unchanged=all(meshes[k]==m for k,m in reference['meshes'].items()),
+                preview_html=dict(bytes=len(page),sha256=hashlib.sha256(page).hexdigest()),
                 prototype='CAD-derived mesh viewer; cropped scenes are inspection sections, not additional physical parts')
-    (out/'preview-manifest.json').write_text(json.dumps(report,indent=2))
+    (out/'preview-manifest.json').write_text(json.dumps(report,indent=2)+'\n')
     return report

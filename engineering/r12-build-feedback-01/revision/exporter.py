@@ -180,12 +180,32 @@ def export_parts(parts, body_meta, lid_meta, out_path):
                                           round_holes_xy_d_mm=holes, slots_xy_length_width_angle_mm=slots)
             record['changed_from_r11_04'] = id not in ('panel-floor', 'lid-plate')
         records.append(record)
+    wid = [p['id'] for p in parts if p.get('role') == 'washer']
+    washers = dict(body_outside=sum(i.startswith('washer-out-') for i in wid),
+                   body_upper_inside=sum(i.startswith('washer-in-') for i in wid))
+    washers['lid_wall'] = len(wid) - sum(washers.values())
+    rows = ['panel_id,shape,x_mm,y_mm,total_length_mm,width_or_diameter_mm,angle_deg']
+    per_sheet = {}
+    for r in records:
+        if r['category'] != 'aluminum':
+            continue
+        fp = r['flat_pattern']
+        per_sheet[r['id']] = dict(slot=len(fp['slots_xy_length_width_angle_mm']), round=len(fp['round_holes_xy_d_mm']))
+        rows += [f"{r['id']},slot,{x:.3f},{y:.3f},{l:g},{w:g},{a:g}" for x, y, l, w, a in fp['slots_xy_length_width_angle_mm']]
+        rows += [f"{r['id']},round,{x:.3f},{y:.3f},{d:g},{d:g}," for x, y, d in fp['round_holes_xy_d_mm']]
+    hole_map = out / 'panel-hole-map.csv'
+    hole_map.write_text('\n'.join(rows) + '\n', encoding='utf-8')
+    body_round = sum(v['round'] for k, v in per_sheet.items() if k != 'lid-plate')
+    upper = P['expected_counts']['body_round_upper_holes']
+    cutouts = dict(body_slots=sum(v['slot'] for v in per_sheet.values()), body_upper_round_holes=upper,
+                   rail_round_holes=body_round - upper, lid_round_holes=per_sheet['lid-plate']['round'],
+                   total=sum(v['slot'] + v['round'] for v in per_sheet.values()), per_sheet=per_sheet)
     pa12 = [r for r in records if r['category'] == 'pa12']
     body = sum(r['volume_mm3'] for r in pa12 if r['id'].startswith('body-'))
     lid = sum(r['volume_mm3'] for r in pa12 if r['id'].startswith('lid-'))
     manifest = dict(
         revision=P['revision'], model=P['model'], units='mm', production_approved=False,
-        status='DESIGN_PROPOSAL_NOT_PHYSICALLY_VERIFIED',
+        status='CAD_REVIEW_CANDIDATE_NOT_PHYSICALLY_VERIFIED',
         counts=dict(nylon_parts=len(nylon), sheetmetal_parts=len(metal), liner_models=len(models), liner_instances=len(liners),
                     washer_models=1, washer_instances=washer_quantity, part_models=len(records),
                     files=dict(Counter(k for r in records for k in r['files']))),
@@ -196,6 +216,7 @@ def export_parts(parts, body_meta, lid_meta, out_path):
                          nuts_by_height_mm=dict(Counter(f"{s['nut_height_mm']:g}" for s in body_meta['hardware_stacks'])),
                          rule=P['hardware']['thin_nut_locations'], limit=P['hardware']['longer_screw_limit']),
         home_print='Liners and washers are home-printed black ASA (user decision 2026-12-06); they are not part of a supplier order.',
+        washers=washers, lid_fasteners=lid_meta['counts'], sheet_cutouts=cutouts, hole_map=_file(hole_map, out),
         parts=records,
         validation=dict(passed=True, description='Every exported STEP read back; every STL is closed, positively oriented and CAD-consistent; every saved DXF extruded and compared with the sheet CAD.'),
         notes=[

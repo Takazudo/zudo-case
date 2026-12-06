@@ -3,7 +3,7 @@
   "model": "7u40",
   "units": "mm",
   "production_approved": false,
-  "status": "DESIGN_PROPOSAL_NOT_PHYSICALLY_VERIFIED",
+  "status": "CAD_REVIEW_CANDIDATE_NOT_PHYSICALLY_VERIFIED",
   "counts": {
     "nylon_parts": 20,
     "sheetmetal_parts": 6,
@@ -38,6 +38,57 @@
     "limit": "A longer screw is not usable at the upper side-wall corner sites: M5x16 there intersects the rail frame fixer/padder PCBs in the reference check. Thin nuts keep one screw length for all 40 sites."
   },
   "home_print": "Liners and washers are home-printed black ASA (user decision 2026-12-06); they are not part of a supplier order.",
+  "washers": {
+    "body_outside": 40,
+    "body_upper_inside": 8,
+    "lid_wall": 16
+  },
+  "lid_fasteners": {
+    "nylon": 8,
+    "aluminum": 1,
+    "vertical_screws": 8,
+    "horizontal_screws": 8,
+    "nuts": 16,
+    "round_washers": 16
+  },
+  "sheet_cutouts": {
+    "body_slots": 32,
+    "body_upper_round_holes": 8,
+    "rail_round_holes": 10,
+    "lid_round_holes": 8,
+    "total": 58,
+    "per_sheet": {
+      "panel-front": {
+        "slot": 6,
+        "round": 2
+      },
+      "panel-back": {
+        "slot": 6,
+        "round": 2
+      },
+      "panel-right": {
+        "slot": 6,
+        "round": 7
+      },
+      "panel-left": {
+        "slot": 6,
+        "round": 7
+      },
+      "panel-floor": {
+        "slot": 8,
+        "round": 0
+      },
+      "lid-plate": {
+        "slot": 0,
+        "round": 8
+      }
+    }
+  },
+  "hole_map": {
+    "path": "panel-hole-map.csv",
+    "sha256": "ce27dd12f86eac2003ee0b57169561eae89b96ba1cbe2552fb46b291f6ebb65b",
+    "bytes": 2491
+  },
   "parts": [
     {
       "id": "body-top-front",
