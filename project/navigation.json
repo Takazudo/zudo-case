@@ -7,8 +7,8 @@
   },
   {
     "path": "archive/metal-case/design/index.mdx",
-    "title": "7U40の旧候補（R10・R9系）",
-    "description": "7U40のR10-FULLSET-01とR9系の未承認候補。R11-BUILD-FEEDBACK-04に置き換わった記録。",
+    "title": "7U40の旧候補（R11・R10・R9系）",
+    "description": "7U40のR11-BUILD-FEEDBACK-04・R10-FULLSET-01とR9系の未承認候補。R12-BUILD-FEEDBACK-01に置き換わった記録。",
     "sidebar_position": 10,
     "search_exclude": true
   },
@@ -17,6 +17,13 @@
     "title": "R10・7U40一式の試作準備",
     "description": "固定耳付きt1ガード、溝1.70mm、M5載せ蓋と家庭用ASA座金を1台分にまとめる。",
     "sidebar_position": 10,
+    "search_exclude": true
+  },
+  {
+    "path": "archive/metal-case/design/r11-build-feedback-04.mdx",
+    "title": "7U40 R11-BUILD-FEEDBACK-04",
+    "description": "R12-BUILD-FEEDBACK-01に置き換わった7U40の設計レビュー候補。部品を注文して実際に組んだ版。重ね合わせ接合、15.5×5.5mm長穴、OD15座金64個、四辺の内側ガイド付き載せ蓋。",
+    "sidebar_position": 5,
     "search_exclude": true
   },
   {
@@ -64,7 +71,7 @@
   {
     "path": "archive/metal-case/index.mdx",
     "title": "金属ケースのアーカイブ",
-    "description": "7U40のR10一式・R9系候補、旧7U40表、試験片の発注準備と記録、旧価格記録、旧版のファイル、R1〜R9の判断と変更履歴。",
+    "description": "7U40のR11-04・R10一式・R9系候補、旧7U40表、試験片の発注準備と記録、旧価格記録、旧版のファイル、R1〜R9の判断と変更履歴。",
     "sidebar_position": 10
   },
   {
@@ -98,21 +105,21 @@
   {
     "path": "archive/metal-case/models/7u40-r6-r9.mdx",
     "title": "旧7U40表（R6基準・R9候補）",
-    "description": "R11-04に置き換わった7U40のR6基準の寸法・数量、R9-FITFIX-01候補、旧３機種比較とBOMの7U40列。",
+    "description": "現行版に置き換わった7U40のR6基準の寸法・数量、R9-FITFIX-01候補、旧３機種比較とBOMの7U40列。",
     "sidebar_position": 10,
     "search_exclude": true
   },
   {
     "path": "archive/metal-case/models/index.mdx",
     "title": "7U40の旧表",
-    "description": "R11-BUILD-FEEDBACK-04に置き換わった7U40のR6基準・R9候補の寸法と数量の表。",
+    "description": "R12-BUILD-FEEDBACK-01に置き換わった7U40のR6基準・R9候補の寸法と数量の表。",
     "sidebar_position": 15,
     "search_exclude": true
   },
   {
     "path": "archive/metal-case/resources/files.mdx",
     "title": "旧版のファイル一覧",
-    "description": "7U40のR10・R9系・R6の旧データ、試験片の見積用セット、不採用のR7ロック蓋と比較モデルのリンク。",
+    "description": "7U40のR11-04・R10・R9系・R6の旧データ、試験片の見積用セット、不採用のR7ロック蓋と比較モデルのリンク。",
     "sidebar_position": 10,
     "search_exclude": true
   },
@@ -353,7 +360,7 @@
   {
     "path": "metal-case/design/brackets-slots.mdx",
     "title": "ブラケットと公差吸収用の長穴",
-    "description": "穴位置を厳密に合わせるのではなく、長穴で調整して締める。7U40は15.5×5.5mmの長穴40か所。",
+    "description": "穴位置を厳密に合わせるのではなく、長穴で調整して締める。7U40は15.5×5.5mmの長穴32か所と上端の丸穴8か所。",
     "sidebar_position": 30
   },
   {
@@ -371,12 +378,12 @@
   {
     "path": "metal-case/design/guards.mdx",
     "title": "薄型PA12ガード",
-    "description": "本体の強度は金属へ任せ、黒PA12は端の被覆・位置決め・意匠に絞る。7U40はR11の本体12個、3U60・7U60はR6の薄型ガード。",
+    "description": "本体の強度は金属へ任せ、黒PA12は端の被覆・位置決め・意匠に絞る。7U40はR12の外皮3.0mmの溝付きガード12個、3U60・7U60はR6の薄型ガード。",
     "sidebar_position": 40
   },
   {
     "path": "metal-case/design/history/index.mdx",
-    "title": "7U40の旧候補（R10・R9系）（移動済み）",
+    "title": "7U40の旧候補（R11・R10・R9系）（移動済み）",
     "description": "旧URLの互換ページ。正式なページは/docs/archive/metal-case/design/。",
     "sidebar_position": 999,
     "unlisted": true
@@ -405,13 +412,13 @@
   {
     "path": "metal-case/design/index.mdx",
     "title": "設計",
-    "description": "7U40の現行候補R11-BUILD-FEEDBACK-04と、平板・レール・長穴・ガード・載せ蓋・締結の設計。",
+    "description": "7U40の現行候補R12-BUILD-FEEDBACK-01と、平板・レール・長穴・ガード・載せ蓋・締結の設計。",
     "sidebar_position": 50
   },
   {
     "path": "metal-case/design/lid-bands.mdx",
     "title": "10BOX式の載せ蓋と外周バンド",
-    "description": "可動ロックを持たせず、位置決めと運搬時の保持を分ける。7U40はR11の四辺ガイド、3U60・7U60はR8の前後段差。",
+    "description": "可動ロックを持たせず、位置決めと運搬時の保持を分ける。7U40はR12の四辺ガイド、3U60・7U60はR8の前後段差。",
     "sidebar_position": 50
   },
   {
@@ -423,14 +430,21 @@
   },
   {
     "path": "metal-case/design/r11-build-feedback-04.mdx",
-    "title": "7U40 R11-BUILD-FEEDBACK-04",
-    "description": "7U40金属ケースの現行の設計レビュー候補。重ね合わせ接合、15.5×5.5mm長穴、OD15座金64個、四辺の内側ガイド付き載せ蓋。製造承認ではない。",
+    "title": "7U40 R11-BUILD-FEEDBACK-04（移動済み）",
+    "description": "旧URLの互換ページ。正式なページは/docs/archive/metal-case/design/r11-build-feedback-04/。",
+    "sidebar_position": 999,
+    "unlisted": true
+  },
+  {
+    "path": "metal-case/design/r12-build-feedback-01.mdx",
+    "title": "7U40 R12-BUILD-FEEDBACK-01",
+    "description": "7U40金属ケースの現行の設計レビュー候補。R11-04を実際に組んだ結果を反映し、外皮3mmの溝付きガード、上端の丸穴、M5×12を40本、四辺の内側ガイド付き載せ蓋。製造承認ではない。",
     "sidebar_position": 5
   },
   {
     "path": "metal-case/design/rail-stack.mdx",
     "title": "実レール・PCB・8mmスペーサー",
-    "description": "幅を決める積層と、締付長の積層を混同しない。３機種共通で、7U40のR11も元のレール・PCB・8mmスペーサーを変えていない。",
+    "description": "幅を決める積層と、締付長の積層を混同しない。３機種共通で、7U40のR12も元のレール・PCB・8mmスペーサーを変えていない。",
     "sidebar_position": 20
   },
   {
@@ -457,7 +471,7 @@
   {
     "path": "metal-case/index.mdx",
     "title": "金属ケース",
-    "description": "アルミ平板とPA12部品の単トレーケース３機種。7U40はR11-BUILD-FEEDBACK-04、3U60・7U60はR6本体＋R8載せ蓋の基準。",
+    "description": "アルミ平板とPA12部品の単トレーケース３機種。7U40はR12-BUILD-FEEDBACK-01、3U60・7U60はR6本体＋R8載せ蓋の基準。",
     "sidebar_position": 20
   },
   {
@@ -469,7 +483,7 @@
   {
     "path": "metal-case/manufacturing/aluminum-order.mdx",
     "title": "アルミ板の見積・発注条件",
-    "description": "黒アルマイトまで材料込みで比較し、長穴と仕上げを図面へ結び付ける。7U40はR11の6枚、3U60・7U60はR6の相談用データ。",
+    "description": "黒アルマイトまで材料込みで比較し、長穴と仕上げを図面へ結び付ける。7U40はR12の6枚、3U60・7U60はR6の相談用データ。",
     "sidebar_position": 20
   },
   {
@@ -514,13 +528,13 @@
   {
     "path": "metal-case/manufacturing/index.mdx",
     "title": "製作・見積",
-    "description": "BOM、アルミと樹脂の発注条件、価格の扱い、調達先。7U40はR11-BUILD-FEEDBACK-04のファイルが入口。",
+    "description": "BOM、アルミと樹脂の発注条件、価格の扱い、調達先。7U40はR12-BUILD-FEEDBACK-01のファイルが入口。",
     "sidebar_position": 60
   },
   {
     "path": "metal-case/manufacturing/print-order.mdx",
     "title": "JLC3DP用STLの投入と数量",
-    "description": "7U40はR11のPA12 20個、3U60・7U60はR6の本体ガード。STLは1個分なので数量を注文画面で合わせる。",
+    "description": "7U40はR12のPA12 20個、3U60・7U60はR6の本体ガード。STLは1個分なので数量を注文画面で合わせる。",
     "sidebar_position": 30
   },
   {
@@ -532,7 +546,7 @@
   {
     "path": "metal-case/models/7u40.mdx",
     "title": "7U40・40HP",
-    "description": "7U40の現行設計候補R11-BUILD-FEEDBACK-04の寸法と数量。製造承認ではない。",
+    "description": "7U40の現行設計候補R12-BUILD-FEEDBACK-01の寸法と数量。製造承認ではない。",
     "sidebar_position": 20
   },
   {
@@ -550,13 +564,13 @@
   {
     "path": "metal-case/models/index.mdx",
     "title": "３機種の仕様",
-    "description": "金属ケース３機種の機種ごとの現行版の寸法・数量。7U40はR11-BUILD-FEEDBACK-04、3U60・7U60はR6本体＋R8載せ蓋の基準。",
+    "description": "金属ケース３機種の機種ごとの現行版の寸法・数量。7U40はR12-BUILD-FEEDBACK-01、3U60・7U60はR6本体＋R8載せ蓋の基準。",
     "sidebar_position": 40
   },
   {
     "path": "metal-case/next-steps.mdx",
     "title": "金属ケースの次工程",
-    "description": "7U40はR11-BUILD-FEEDBACK-04の業者確認と注文判断、到着後の一式評価。3U60・7U60はR6/R8から未着手。",
+    "description": "7U40はR11-04を組んだ結果を反映したR12-BUILD-FEEDBACK-01の業者確認と注文判断、到着後の一式評価。3U60・7U60はR6/R8から未着手。",
     "sidebar_position": 20
   },
   {
@@ -568,25 +582,25 @@
   {
     "path": "metal-case/resources/current-preview.mdx",
     "title": "現行のプレビュー",
-    "description": "7U40はR11-BUILD-FEEDBACK-04、3U60・7U60はR8載せ蓋の3Dプレビュー。",
+    "description": "7U40はR12-BUILD-FEEDBACK-01、3U60・7U60はR8載せ蓋の3Dプレビュー。",
     "sidebar_position": 10
   },
   {
     "path": "metal-case/resources/engineering.mdx",
     "title": "CADの再生成とソースデータ",
-    "description": "7U40 R11の受領ソースと再構築、3U60・7U60のR6本体とR8プレビュー。生成環境と文書台帳を分ける。",
+    "description": "7U40 R12の編集できるCADソースと再構築、3U60・7U60のR6本体とR8プレビュー。生成環境と文書台帳を分ける。",
     "sidebar_position": 40
   },
   {
     "path": "metal-case/resources/files.mdx",
     "title": "版別ファイルとダウンロード",
-    "description": "7U40 R11と、3U60・7U60のR6/R8参照データの現行ファイル一覧。",
+    "description": "7U40 R12と、3U60・7U60のR6/R8参照データの現行ファイル一覧。",
     "sidebar_position": 30
   },
   {
     "path": "metal-case/resources/index.mdx",
     "title": "データとプレビュー",
-    "description": "7U40 R11の現行プレビュー、3U60・7U60のR6/R8プレビュー、ファイル、CADの再生成、出典。",
+    "description": "7U40 R12の現行プレビュー、3U60・7U60のR6/R8プレビュー、ファイル、CADの再生成、出典。",
     "sidebar_position": 80
   },
   {
@@ -610,7 +624,7 @@
   {
     "path": "metal-case/verification/assemble-test.mdx",
     "title": "組立・蓋・持ち運びの確認",
-    "description": "実モジュールを入れた完成構成で確認するための計画。7U40はR11の一式で行う。",
+    "description": "実モジュールを入れた完成構成で確認するための計画。7U40はR12の一式で行う。",
     "sidebar_position": 30
   },
   {

@@ -12,18 +12,21 @@ sidebar_position: 85
 
 | 機種 | 指定 | 台帳 |
 |---|---|---|
-| 7U40 | R11-BUILD-FEEDBACK-04 | `project/release-state.json`の`current_metal_7u40_candidate` |
+| 7U40 | R12-BUILD-FEEDBACK-01 | `project/release-state.json`の`current_metal_7u40_candidate` |
 | 3U60・7U60 | R6本体＋R8載せ蓋の基準 | `project/current-spec.json`の`models.3u60`・`models.7u60` |
 
-7U40の取込み・公開コピー・現行指定は`engineering/r11-build-feedback-04/`から生成します。
+7U40のパッケージ・公開コピー・現行指定は`engineering/r12-build-feedback-01/`から生成します。
 
 ```sh
-pnpm sync:r11    # 公開コピーと current_metal_7u40_candidate を更新
-pnpm check:r11   # 受領メンバー・manifest・パッケージ・公開コピー・台帳ポインターを検査（書き込みなし）
-pnpm test:r11
+python3 engineering/r12-build-feedback-01/package.py   # out/ から役割別ZIPと packages-manifest.json を作る
+pnpm sync:r12    # 公開コピー、current_metal_7u40_candidate、artifact-manifest のR12分を更新
+pnpm check:r12   # 契約値・ハッシュ・パッケージ・プレビュー・台帳を検査（書き込みなし）
+pnpm test:r12
 ```
 
-`engineering/r11-build-feedback-04/source/`は受領物で変更しません。形状を変える場合は新しい版として取り込み、`current-selection.json`の指定を変えます。
+`current_metal_7u40_candidate`へ書き込むのは`scripts/sync-r12.mjs`です。数量・穴・体積・外形・R11-04との差分は、`scripts/lib/r12-contract.mjs`がCADの出力（JSON・CSV）から読み、受け入れた値と照合します。`engineering/r12-build-feedback-01/`は編集できるCADソースで、形状を変えたら、そのフォルダーで`python3 build.py --verify`を実行して出力を作り直してから上の手順を実行します（プレビューの公開コピーを含む手順は同フォルダーの`README.md`）。別の版を現行にする場合は`current-selection.json`の指定を変えます。
+
+置き換わったR11-BUILD-FEEDBACK-04は、`engineering/r11-build-feedback-04/`に取込みを残しています。`source/`は受領物で変更しません（R12のビルドが`source/reference/`の基準入力を読みます）。`pnpm check:r11`（`scripts/sync-r11.mjs`）はこの取込みと公開コピーを検査するだけで、台帳へは書き込みません。
 
 ### 旧来のキーは履歴の契約のまま
 
@@ -35,13 +38,13 @@ pnpm test:r11
 | `release-state.json`の`candidate_revision`・`current_body_geometry` | 旧7U40候補（R9-FITFIX-01）。`current_body_geometry`の文字列の7U40部分も当時の記録 |
 | `release-state.json`の`current_lid_manufacturing` | 旧来の蓋候補指定（R9-FITFIX-01の蓋板・枠） |
 | `release-state.json`の`warning`・`candidate_files`・`lid_revision_candidates` | R9期の注意書きと候補ファイル一覧（R9-FITFIX-01・R9-LID-M5-01）。注意書きの「unapproved 7u40 candidate」も当時の記録 |
-| `release-state.json`の`current_design` | R6本体＋R8載せ蓋の基準。3U60・7U60では現行の基準だが、7U40の現行はR11-04 |
+| `release-state.json`の`current_design` | R6本体＋R8載せ蓋の基準。3U60・7U60では現行の基準だが、7U40の現行はR12-01 |
 
 R10・R9の表を作る生成スクリプト（`scripts/sync-fullset.mjs`、`scripts/sync-r9-doc-table.mjs`）は[アーカイブ](../archive/metal-case/index.mdx)のページへ書き込みます。`current_metal_7u40_candidate`には書き込みません。
 
 ## 数字の更新
 
-金属ケースの機種別ページ、比較表、BOMは`project/current-spec.json`（7U40はR11の台帳を参照）から生成します。
+金属ケースの機種別ページ、比較表、BOMは`project/current-spec.json`から生成します。7U40の値は、`current_metal_7u40_candidate`が指すR12の部品manifestと検証記録を`scripts/sync-reference-tables.mjs`が読みます。
 
 ```sh
 node scripts/sync-reference-tables.mjs

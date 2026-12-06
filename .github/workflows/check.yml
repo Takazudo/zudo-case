@@ -47,6 +47,8 @@ jobs:
       - run: pnpm test:fullset
       - run: pnpm check:r11
       - run: pnpm test:r11
+      - run: pnpm check:r12
+      - run: pnpm test:r12
       - run: pnpm check:lid-m5
       - run: pnpm check:fit-test-order
       - run: node --test tests/order-map.test.mjs

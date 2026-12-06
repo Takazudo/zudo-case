@@ -1,18 +1,18 @@
 ---
 title: "現行のプレビュー"
-description: "7U40はR11-BUILD-FEEDBACK-04、3U60・7U60はR8載せ蓋の3Dプレビュー。"
+description: "7U40はR12-BUILD-FEEDBACK-01、3U60・7U60はR8載せ蓋の3Dプレビュー。"
 sidebar_position: 10
 ---
 
 金属ケースの現行のプレビューです。zudo-block-v2-7U40HPは[3Dプレビュー](../../printed-5mm/preview.mdx)、10BOX-v2は[3Dプレビュー](../../tenbox-v2/preview.mdx)、2WAYは[TW-01 ワークベンチ](../../two-way/preview.mdx)を参照してください。
 
-## 7U40：R11-BUILD-FEEDBACK-04
+## 7U40：R12-BUILD-FEEDBACK-01
 
-<PreviewLink path="/previews/r11-build-feedback-04.html">R11-BUILD-FEEDBACK-04のプレビューを別タブで開く</PreviewLink>
+<PreviewLink path="/previews/r12-build-feedback-01.html">R12-BUILD-FEEDBACK-01のプレビューを別タブで開く</PreviewLink>
 
-<PreviewFrame path="/previews/r11-build-feedback-04.html" title="7U40 R11-BUILD-FEEDBACK-04 一式" />
+<PreviewFrame path="/previews/r12-build-feedback-01.html" title="7U40 R12-BUILD-FEEDBACK-01 一式" />
 
-設計の内容とファイルは[R11-BUILD-FEEDBACK-04](../design/r11-build-feedback-04.mdx)にあります。
+設計の内容とファイルは[R12-BUILD-FEEDBACK-01](../design/r12-build-feedback-01.mdx)にあります。
 
 ## 3U60・7U60：R8載せ蓋
 
@@ -20,22 +20,22 @@ sidebar_position: 10
 
 <PreviewFrame path="/previews/r8-simple-lid.html" title="R8 載せ蓋と外周バンド（3U60・7U60の基準）" />
 
-:::warning[7U40はR11を見る]
+:::warning[7U40はR12を見る]
 
-R8のプレビューは**7U40の表示から始まります**。画面上の「ケースを選択」で「3U / 60HP」または「3U＋3U＋1U / 60HP」に切り替えてください。R8に表示される7U40は置き換わった形状で、現行の7U40は[R11-BUILD-FEEDBACK-04](../design/r11-build-feedback-04.mdx)です。
+R8のプレビューは**7U40の表示から始まります**。画面上の「ケースを選択」で「3U / 60HP」または「3U＋3U＋1U / 60HP」に切り替えてください。R8に表示される7U40は置き換わった形状で、現行の7U40は[R12-BUILD-FEEDBACK-01](../design/r12-build-feedback-01.mdx)です。
 
 :::
 
 ## 操作する
 
-どちらも元の単一HTMLをプレビュー用サイトで配信しています。埋め込み枠が狭い場合は別タブで確認します。左ドラッグで回転、右ドラッグで移動、ホイール（スクロール）で拡大します。
+どちらも単一HTMLをプレビュー用サイトで配信しています。埋め込み枠が狭い場合は別タブで確認します。左ドラッグで回転、右ドラッグで移動、ホイール（スクロール）で拡大します。
 
-- R11：13のビューを切り替えられます。パネル・金具・元のレール類の表示を切り替えてすき間を確認できます。CADのメッシュと描画処理を埋め込んでいます。
+- R12：18のビューを切り替えられます。パネル・ガード・金具・元のレール類の表示を切り替えてすき間を確認できます。CADのメッシュと描画処理を埋め込んでいます。
 - R8：約4.7MB。WebGL2とDecompressionStreamに対応するブラウザーが必要です。持ち上げスライダー、天板/外板の透過、差し込み部の色分け、断面の拡大、ノブ25mmの仮領域が使えます。
 
 ## 表示の意味
 
-R11の分解表示の距離は説明用で、詳細ビューの断面は表示上の境界です。追加の製作上の継ぎ目ではありません。「蓋・四辺の内側ガイド」は蓋の枠8個を下から、「側面ガイドのはまり」は側面ガイドと本体上部の接合部の関係を示します。プレビューの描画確認はJSDOMとCPU canvasによるもので、実ブラウザーでの確認ではありません。
+R12の分解表示の距離は説明用で、詳細ビューの断面は表示上の境界です。追加の製作上の継ぎ目ではありません。「組立の手順1〜3」は組む順番を、「溝」と断面のビューは板がガードのどこに収まるかを示します。組立表示には元のレール・PCB・取付部品66点を含みます。プレビューの確認はChromium（Playwright）での18ビューの読み込みとコンソールエラーなしまでで、現物の確認ではありません。
 
 R8の「日常」はバンドなしの載せ蓋、「運搬」は外周バンド２本、「使用中」は蓋を真上へ外した状態です。バンドの解除や締付力のシミュレーションはなく、バックル、弾性、重なり、天板のたわみは模式化していません。クリックで部品名を確認できますが、その表示形状が発注用CADであるという意味ではありません。
 

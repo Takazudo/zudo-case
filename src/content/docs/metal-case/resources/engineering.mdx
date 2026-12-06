@@ -1,40 +1,42 @@
 ---
 title: "CADの再生成とソースデータ"
-description: "7U40 R11の受領ソースと再構築、3U60・7U60のR6本体とR8プレビュー。生成環境と文書台帳を分ける。"
+description: "7U40 R12の編集できるCADソースと再構築、3U60・7U60のR6本体とR8プレビュー。生成環境と文書台帳を分ける。"
 sidebar_position: 40
 ---
 
-## R11-BUILD-FEEDBACK-04（7U40）
+## R12-BUILD-FEEDBACK-01（7U40）
 
-`engineering/r11-build-feedback-04/`に7U40の現行候補を置いています。
+`engineering/r12-build-feedback-01/`に7U40の現行候補を置いています。受け取ったアーカイブの展開ではなく、このリポジトリで編集して生成するCADソースです。
 
 | パス | 内容 |
 |---|---|
-| `source/` | 受け取った編集可能なソースと出力を、そのまま展開したもの。**変更しない** |
-| `source/out/` | 現行の出力（STEP/STL/DXF、`parts-manifest.json`、`validation.json`、`preview.html`など）。実物を作るときはここから |
-| `source/reference/` | 比較用の履歴入力。製造には使わない |
-| `source/research/` | 価格と吊り穴の調査記録。価格はすべて未見積 |
-| `package.py`・`packages/` | `source/out/`から配布用ZIP（PA12・アルミ・家庭印刷）を決定的に作る |
+| `parameters.json`・`build.py`・`revision/` | 編集できるCADソース。形状、検査、プレビューをここから生成する |
+| `out/` | 現行の出力（STEP/STL/DXF、`parts-manifest.json`、`panel-hole-map.csv`、`validation.json`、組立経路と元レール一式との干渉の検査記録）。実物を作るときはここから |
+| `package.py`・`packages/`・`packages-manifest.json` | `out/`から配布用ZIP（PA12・アルミ・家庭印刷）を、フォルダー全体から元データZIPを決定的に作る。各ZIPのSHA-256とメンバーの記録 |
+| `engineering/r11-build-feedback-04/source/reference/` | R10・R11の基準入力。複製せずここから直接読むので、再構築に必要。**変更しない** |
+
+CADの再構築（CadQuery 2.7.0、NumPy 2.3.5、ezdxf 1.4.5）は改訂フォルダーの中で実行します。
+
+```sh
+cd engineering/r12-build-feedback-01
+python3 build.py --verify
+cp out/preview.html ../../public/previews/r12-build-feedback-01.html
+```
+
+`python3 build.py --verify`は検査・書き出し・プレビューをまとめて行います。`python3 build.py --preview-only`は製造用の書き出しなしでプレビューだけを作ります。`out/preview.html`はコミットせず、公開コピーだけを置きます。
 
 配布ZIPを作り直し、公開コピーと台帳の指定を更新するときは次を実行します。
 
 ```sh
-python3 engineering/r11-build-feedback-04/package.py
-pnpm sync:r11
-pnpm check:r11
+python3 engineering/r12-build-feedback-01/package.py
+pnpm sync:r12
+pnpm check:r12
+pnpm test:r12
 ```
 
-CADの再構築（CadQuery 2.7、NumPy、ezdxf）は、**改訂ディレクトリ全体を別の場所へコピーし、そのコピーの中で**実行します。`source/`自体は上書きしません。
+これらのコマンドはアップロード・発注・印刷を行いません。`pnpm check:r12`は数量・穴・体積・外形とハッシュを受け入れた値と照合するだけで、機械設計の妥当性や現物の確認ではありません。形状を変えた場合は新しい版として扱い、保存済みの報告を最新とみなしません。
 
-```sh
-cp -a engineering/r11-build-feedback-04/source /tmp/r11-04-rebuild
-cd /tmp/r11-04-rebuild
-python3 build.py --verify
-python3 revision/review_followup.py
-python3 research/build_pricing_audit.py
-```
-
-`python3 build.py --preview-only`は製造用の書き出しなしでプレビューだけを作ります。これらのコマンドはアップロード・発注・印刷を行いません。形状を変えた場合は新しい版として扱い、保存済みの報告を最新とみなしません。
+前の版R11-BUILD-FEEDBACK-04の`engineering/r11-build-feedback-04/`は、受け取ったソースと出力を当時のまま保存したフォルダーです。R12が基準入力を読むので、移動・編集しません。`pnpm check:r11`は保存した内容の照合だけを行い、台帳へは書き込みません。
 
 ## R6本体
 

@@ -202,12 +202,12 @@ def exercise_archive(page, width):
     checks.append(f"{width} archive landing links only the metal-case archive")
     visit(page, "/docs/archive/metal-case/design/r10-fullset-01/")
     check(f"{width} archived R10 page shows the archive banner", page.locator("text=アーカイブ（履歴）").count() > 0)
-    check(f"{width} archived R10 page points to current R11", page.locator('main a[href*="/docs/metal-case/design/r11-build-feedback-04"]').count() > 0)
-    for current in ["/docs/metal-case/design/r11-build-feedback-04/", "/docs/printed-5mm/ventilation/"]:
+    check(f"{width} archived R10 page points to current R12", page.locator('main a[href*="/docs/metal-case/design/r12-build-feedback-01"]').count() > 0)
+    for current in ["/docs/metal-case/design/r12-build-feedback-01/", "/docs/printed-5mm/ventilation/"]:
         visit(page, current)
         pager = page.locator("[data-doc-pager] a[href]").evaluate_all("links => links.map(a => new URL(a.href).pathname)")
         check(f"{width} {current} prev/next stays out of the archive", not any(href.startswith("/docs/archive") for href in pager))
-    page.screenshot(path=str(OUT / f"current-r11-{width}.png"), full_page=True)
+    page.screenshot(path=str(OUT / f"current-r12-{width}.png"), full_page=True)
 
 
 def exercise_search(page):

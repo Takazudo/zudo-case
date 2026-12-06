@@ -1,6 +1,6 @@
 # R11-BUILD-FEEDBACK-04 — 7U40 蓋の四辺内側ガイド
 
-7U40 金属ケースの **現行の設計レビュー候補** です。R10-FULLSET-01（`7u40-t1-groove1p70-m5`、基準コミット `b7a9e3cd1fba3a12fa8a625ab4f0f43d4a06674a`）を基に、R11-BUILD-FEEDBACK-03 と比較した改訂で、蓋の内側位置決めスカートを前後に加えて左右にも延ばしました。**製造承認ではありません**（`production_approved=false`、状態 `CAD_REVIEW_CANDIDATE_NOT_PHYSICALLY_VERIFIED`）。他機種・他系統へは適用しません。
+7U40 金属ケースの **2026-12-06 まで現行だった設計レビュー候補** です。ユーザーが部品を注文して実際に組んだ版で、その結果を反映した R12-BUILD-FEEDBACK-01（`engineering/r12-build-feedback-01/`）に置き換わりました。このフォルダーは当時の記録として保存し、R12 の再構築が `source/reference/` を基準入力として読みます。R10-FULLSET-01（`7u40-t1-groove1p70-m5`、基準コミット `b7a9e3cd1fba3a12fa8a625ab4f0f43d4a06674a`）を基に、R11-BUILD-FEEDBACK-03 と比較した改訂で、蓋の内側位置決めスカートを前後に加えて左右にも延ばしました。**製造承認ではありません**（`production_approved=false`、状態 `CAD_REVIEW_CANDIDATE_NOT_PHYSICALLY_VERIFIED`）。他機種・他系統へは適用しません。
 
 - PA12 20個（本体12＋蓋8、各1個）、アルミ板6枚、家庭印刷の丸ワッシャー1モデル（使用64個 = 本体外側40＋本体上部内側8＋蓋壁16）。
 - 板の機能穴58個 = 本体長穴40（15.5 × 5.5 mm）＋レール丸穴10＋蓋丸穴8。専用の吊り穴はなし。
@@ -24,7 +24,7 @@
 ## 検証
 
 ```sh
-pnpm check:r11   # 受領メンバー・parts-manifest・パッケージ・公開コピー・契約値・台帳ポインターを検査（書き込みなし）
+pnpm check:r11   # 受領メンバー・parts-manifest・パッケージ・公開コピー・契約値を検査（書き込みなし）
 pnpm test:r11    # 契約・パッケージ数・冪等性・改ざん検出のテスト
 pnpm check:assets
 ```
@@ -38,7 +38,7 @@ python3 engineering/r11-build-feedback-04/package.py
 pnpm sync:r11
 ```
 
-同じ入力からは同じバイト列のZIPになります（固定時刻 2026-11-22 00:00:00、固定権限、名前順、ZIP_DEFLATED）。`pnpm sync:r11` は公開コピーと `project/release-state.json` の `current_metal_7u40_candidate`（7U40の現行選択）だけを更新します。旧来の `current_fullset_candidate`（R10記録）と `project/current-spec.json` は変更しません。
+同じ入力からは同じバイト列のZIPになります（固定時刻 2026-11-22 00:00:00、固定権限、名前順、ZIP_DEFLATED）。`pnpm sync:r11` は公開コピーだけを更新し、台帳には書き込みません。`project/release-state.json` の `current_metal_7u40_candidate`（7U40の現行選択）は `pnpm sync:r12` が持ちます。
 
 ## CAD の再構築（取り込み時は実行していません）
 

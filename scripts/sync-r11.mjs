@@ -1,16 +1,12 @@
-// Verify the imported R11-BUILD-FEEDBACK-04 revision and synchronize its public copies and
-// the active 7U40 selection `current_metal_7u40_candidate` in project/release-state.json.
-// `--check` verifies without writing and fails on any drift. Only that key is ever written.
-// The legacy `current_fullset_candidate` (R10-FULLSET-01, owned by sync-fullset.mjs and
-// asserted by preserved family verifiers) and project/current-spec.json (hashed by the
-// R9 package manifest) are deliberately left untouched.
+// Verify the imported R11-BUILD-FEEDBACK-04 revision (superseded by R12-BUILD-FEEDBACK-01 on
+// 2026-12-06 and kept as the record of the set that was built) and keep its public copies in
+// place. `--check` verifies without writing and fails on any drift. No ledger is written here:
+// the active 7U40 selection `current_metal_7u40_candidate` is owned by sync-r12.mjs.
 import {readFileSync, writeFileSync, readdirSync, mkdirSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {checkR11Contract, deriveR11Facts, readZip, sha256, R11_DIR, R11_SOURCE, R11_REVISION} from './lib/r11-contract.mjs';
+import {checkR11Contract, readZip, sha256, R11_DIR, R11_SOURCE, R11_REVISION} from './lib/r11-contract.mjs';
 
-export const POINTER_FILES = ['project/release-state.json'];
-export const POINTER_KEY = 'current_metal_7u40_candidate';
 // Private account details that the published source copy must not carry (mailbox links, the private storage path).
 export const PRIVATE_DETAIL = /mail\.google\.com\/mail|codex-artifacts\//;
 const URL_DIR = '/downloads/candidate';
@@ -109,36 +105,6 @@ export async function verifySourceZip(root, receipt, pkgManifest) {
   return errors;
 }
 
-export function buildPointer(root, receipt, pkgManifest) {
-  const f = deriveR11Facts(root);
-  const url = role => pkgManifest.packages.find(p => p.role === role).url;
-  const priceStatuses = [...new Set(f.auditCsv.map(r => r.price_status))];
-  return {
-    revision: f.revision,
-    model: f.model,
-    base_revision: f.base_revision,
-    status: f.status,
-    production_approved: f.production_approved,
-    source: R11_DIR + '/',
-    received_archive: {sha256: receipt.received_archive.sha256, bytes: receipt.received_archive.bytes},
-    manifest_path: R11_SOURCE + '/out/parts-manifest.json',
-    manifest_sha256: sha256(f.manifestBytes),
-    preview: '/previews/r11-build-feedback-04.html',
-    packages: {source: url('source'), pa12: url('pa12'), aluminum: url('aluminum'), 'home-print': url('home-print')},
-    quantities: {
-      aluminum: f.counts.aluminum, pa12: f.counts.pa12, pa12_body: f.counts.pa12_body, pa12_lid: f.counts.pa12_lid,
-      washer_models: f.counts.washer_models, washer_instances: f.washer_instances, l_brackets: f.l_brackets,
-    },
-    sheet_cutouts: f.sheet_cutouts,
-    body_slot_mm: f.body_slot_mm,
-    pa12_volume_cm3: f.pa12_volume_cm3,
-    prices: {current_total_jpy: f.audit.total_price, status: priceStatuses.length === 1 ? priceStatuses[0] : 'mixed'},
-    current_doc: 'metal-case/design/r11-build-feedback-04.mdx',
-  };
-}
-
-const encode = x => JSON.stringify(x, null, 2) + '\n';
-
 // Returns {errors, changed}. In check mode nothing is written.
 export async function runSync({root, check}) {
   const errors = [];
@@ -165,19 +131,6 @@ export async function runSync({root, check}) {
   };
   for (const c of copies) put(c.target, read(c.source));
 
-  const pointer = buildPointer(root, receipt, pkgManifest);
-  for (const p of POINTER_FILES) {
-    const doc = JSON.parse(read(p));
-    let next = doc;
-    if (Object.hasOwn(doc, POINTER_KEY)) next[POINTER_KEY] = pointer;
-    else {
-      // Insert the active selection right after the legacy R10 pointer, keeping all other keys.
-      next = {};
-      for (const [k, v] of Object.entries(doc)) { next[k] = v; if (k === 'current_fullset_candidate') next[POINTER_KEY] = pointer; }
-      if (!Object.hasOwn(next, POINTER_KEY)) next[POINTER_KEY] = pointer;
-    }
-    put(p, Buffer.from(encode(next)));
-  }
   return {errors, changed};
 }
 

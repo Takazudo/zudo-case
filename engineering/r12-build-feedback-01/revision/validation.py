@@ -1,0 +1,233 @@
+"""Nominal-CAD checks for the R12 proposal: solids, overlaps, counts, the
+screw stacks, the groove and gap rules and the exact difference from R11-04.
+
+Everything here is exact BRep geometry on nominal dimensions.  It is not a
+physical fit, print-quality, strength or tightening test.
+"""
+from __future__ import annotations
+
+import hashlib
+import math
+from pathlib import Path
+
+import cadquery as cq
+
+from .core import ROOT, P, W, D, H, T, XM, YM, SKIN, FACES, box, bounds, disk, world
+from .lid import validate_lid
+
+R11 = ROOT.parent / 'r11-build-feedback-04' / 'source' / 'out'
+EPS = 1e-6
+VOL = 1e-5
+
+
+def _digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def _flat(shape, face=None):
+    """Same local placement as the R11-04 exporter: face frame, minima at zero."""
+    if face:
+        frame = cq.Plane(origin=FACES[face][0], xDir=FACES[face][1], normal=FACES[face][3]).location
+        shape = shape.moved(frame.inverse)
+    b = bounds(shape)
+    return shape.translate((-b[0], -b[1], -b[2]))
+
+
+def _compare_with_r11(part, directory, face=None):
+    path = R11 / directory / (part['id'] + '.step')
+    old = cq.importers.importStep(str(path)).val()
+    new = _flat(part['shape'], face)
+    added, removed = new.cut(old).Volume(), old.cut(new).Volume()
+    return dict(id=part['id'], r11_04_file=str(path.relative_to(ROOT.parent)), r11_04_sha256=_digest(path),
+                added_volume_mm3=added, removed_volume_mm3=removed,
+                identical=added < 1e-4 and removed < 1e-4)
+
+
+def _stack(site, parts, boxes):
+    """Layer sequence under the washer at one screw, beside the hole or slot.
+
+    Two Ø2 probe rods run parallel to the screw, 4.5 mm off its axis across the
+    slot direction, from the nut seat to the screw head.  Every layer must fill
+    both rods completely and the layers must meet without gap or overlap.
+    """
+    f = site['face']
+    u, v = site['bolt_axis_uv']
+    upper = site['kind'] == 'upper'
+    n0, n1 = (-3.5 if upper else -4.5), site['bearing_n']
+    across_u = site['slot_angle'] == 90
+    rods = []
+    for s in (-1, 1):
+        du, dv = (4.5 * s, 0) if across_u else (0, 4.5 * s)
+        rods.append(world(disk(u + du, v + dv, n0, n1, 1.0), f))
+    normal = FACES[f][3]
+    axis = next(k for k in range(3) if normal[k])
+    offset = sum(FACES[f][0][k] * normal[k] for k in range(3))
+    found = {}
+    for p in parts:
+        pb = boxes[p['id']]
+        for rod in rods:
+            rb = bounds(rod)
+            if any(min(pb[k + 3], rb[k + 3]) - max(pb[k], rb[k]) <= EPS for k in range(3)):
+                continue
+            # One part can contribute two layers (a top span's outer and inner ear).
+            for piece in p['shape'].intersect(rod).Solids():
+                if piece.Volume() <= VOL:
+                    continue
+                cb = bounds(piece)
+                lo, hi = sorted((cb[axis] * normal[axis] - offset, cb[axis + 3] * normal[axis] - offset))
+                key = (p['id'], round(lo, 6) + 0.0, round(hi, 6) + 0.0)
+                found[key] = found.get(key, 0.0) + piece.Volume()
+    layers = [dict(part=id, n_mm=[lo, hi], fills_both_rods=abs(volume - 2 * math.pi * (hi - lo)) < 1e-3)
+              for (id, lo, hi), volume in found.items()]
+    layers.sort(key=lambda r: -r['n_mm'][1])
+    contiguous = (bool(layers) and abs(layers[0]['n_mm'][1] - n1) < EPS and abs(layers[-1]['n_mm'][0] - n0) < EPS
+                  and all(abs(a['n_mm'][0] - b['n_mm'][1]) < EPS for a, b in zip(layers, layers[1:])))
+    return dict(site=site['id'], face=f, kind=site['kind'], layers=layers,
+                passed=contiguous and all(r['fills_both_rods'] for r in layers))
+
+
+def _round_hole_checks(body_meta, ids):
+    """Upper stations: sheet and printed layers have a Ø5.5 hole, solid beside it."""
+    rows = []
+    for site in body_meta['hardware_stacks']:
+        if site['kind'] != 'upper':
+            continue
+        f = site['face']
+        u, v = site['bolt_axis_uv']
+        bore = world(disk(u, v, -2.5, SKIN, P['slots']['upper_round_hole_diameter'] / 2 - .01), f)
+        beyond = [world(disk(u, v + s * 5.5, -2.5, SKIN, 1.0), f) for s in (-1, 1)]
+        layers = [p for p in ids.values() if p['cat'] in ('corner', 'span')] + [ids['panel-' + f]]
+        in_bore = sum(p['shape'].intersect(bore).Volume() for p in layers)
+        solid = sum(p['shape'].intersect(b).Volume() for p in layers for b in beyond)
+        # Two Ø2 rods through the inside ear (1), the sheet (T) and the skin; where the slot ends used to be.
+        expected = 2 * math.pi * (1.0 + T + SKIN)
+        rows.append(dict(site=site['id'], sheet_and_printed_volume_in_bore_mm3=in_bore,
+                         volume_beside_bore_mm3=solid, expected_beside_bore_mm3=expected,
+                         passed=in_bore < VOL and abs(solid - expected) < 1e-3))
+    return rows
+
+
+def _inside_features(parts):
+    """What the printed guards put inside the cavity: only the declared groove walls."""
+    cavity = box(-XM, XM, -YM, YM, T, H)
+    cover = P['guard']['cover']
+    gap = P['locators']['panel_edge_gap']
+    # Corner guards: a wall within 1 mm of a side sheet, at the bottom or the top edge only.
+    layer = box(-XM, XM, -YM, YM, T, H).cut(box(-XM + gap, XM - gap, -YM - 1, YM + 1, T - 1, H + 1))
+    middle = box(-XM, XM, -YM, YM, T + gap + cover + EPS, H - cover - EPS)
+    rows = []
+    for p in parts:
+        if p['cat'] not in ('corner', 'span'):
+            continue
+        inside = p['shape'].intersect(cavity)
+        volume = inside.Volume()
+        lowest = bounds(inside)[2] if volume > VOL else None
+        if p['cat'] == 'corner':
+            stray = inside.cut(layer).Volume() + inside.intersect(middle).Volume() if volume > VOL else 0.0
+            passed, rule = volume > VOL and stray < VOL, 'side-sheet groove walls only'
+        elif p.get('kind') == 'top':
+            stray = 0.0
+            passed, rule = lowest is not None and lowest >= 64 - EPS, 'upper fence and ears only'
+        else:
+            stray = volume
+            passed, rule = volume < VOL, 'nothing inside'
+        rows.append(dict(id=p['id'], rule=rule, volume_inside_cavity_mm3=volume, lowest_inside_z_mm=lowest,
+                         volume_outside_the_rule_mm3=stray, passed=passed))
+    return rows
+
+
+def _gap_setters(parts):
+    """The sheet gaps are set by printed ribs and ridges, never by a liner."""
+    gap = P['locators']['panel_edge_gap']
+    printed = [p for p in parts if p['cat'] in ('corner', 'span')]
+    liners = [p for p in parts if p['cat'] == 'liner']
+    rows = []
+    def row(id, region, length):
+        inside = [(p['id'], p['shape'].intersect(region).Volume()) for p in printed]
+        owners = sorted(i for i, v in inside if v > VOL)
+        liner = sum(p['shape'].intersect(region).Volume() for p in liners)
+        rows.append(dict(gap=id, set_by=owners, printed_volume_in_gap_mm3=sum(v for _, v in inside), gap_length_mm=length,
+                         liner_volume_mm3=liner, passed=bool(owners) and liner < VOL))
+    for f in ('front', 'back', 'right', 'left'):
+        half = (XM - gap) if f in ('front', 'back') else D / 2
+        row('floor-to-' + f, world(box(-half, half, T, T + gap, -T, 0), f), 2 * half)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            xs, ys = sorted((sx * (XM - gap), sx * XM)), sorted((sy * YM, sy * D / 2))
+            row(f'side-to-end-{sx}-{sy}', box(*xs, *ys, T + gap, H), H - T - gap)
+    return rows
+
+
+def validate_all(parts, body_meta, lid_meta):
+    ids = {p['id']: p for p in parts}
+    boxes = {p['id']: bounds(p['shape']) for p in parts}
+    collisions, tested = [], 0
+    for i, a in enumerate(parts):
+        for b in parts[i + 1:]:
+            ba, bc = boxes[a['id']], boxes[b['id']]
+            if any(min(ba[k + 3], bc[k + 3]) - max(ba[k], bc[k]) <= 1e-5 for k in range(3)):
+                continue
+            tested += 1
+            v = a['shape'].intersect(b['shape']).Volume()
+            if v > VOL:
+                collisions.append(dict(a=a['id'], b=b['id'], volume_mm3=v))
+    table = {r['id']: r for r in body_meta['hole_table']}
+    sites = [dict(s, slot_angle=table[s['id']]['angle']) for s in body_meta['hardware_stacks']]
+    stacks = [_stack(s, parts, boxes) for s in sites]
+    nuts = []
+    for s in sites:
+        nut = ids['nut-' + s['id']]['shape']
+        seat = ids['washer-in-' + s['id']] if s['kind'] == 'upper' else None
+        if seat is None:
+            seat = min((p for p in parts if p['cat'] == 'brackets'), key=lambda p: nut.distance(p['shape']))
+        nuts.append(dict(site=s['id'], seat=seat['id'], gap_mm=nut.distance(seat['shape'])))
+    rounds = _round_hole_checks(body_meta, ids)
+    inside = _inside_features(parts)
+    gaps = _gap_setters(parts)
+    panels = [_compare_with_r11(ids['panel-' + f], 'aluminum', f) for f in FACES]
+    panels.append(_compare_with_r11(ids['lid-plate'], 'aluminum'))
+    walls = [r for r in panels if r['id'] not in ('panel-floor', 'lid-plate')]
+    kept = [r for r in panels if r['id'] in ('panel-floor', 'lid-plate')]
+    # A 15.5 x 5.5 slot filled back to a Ø5.5 hole adds (15.5 - 5.5) x 5.5 x T per hole, two per wall.
+    slot_to_round = 2 * (P['slots']['new_length'] - P['slots']['width']) * P['slots']['width'] * T
+    lid_frames = [_compare_with_r11(p, 'pa12') for p in parts if p['cat'] == 'lidFrame']
+    middles = [r for r in lid_frames if 'middle' in r['id']]
+    corners = [r for r in lid_frames if 'corner' in r['id']]
+    lid = validate_lid([p for p in parts if p['cat'].startswith('lid')], lid_meta)
+    expected = P['expected_counts']
+    counts = dict(
+        new_components=len(parts), body_screw_sites=len(sites),
+        body_slots=sum(r['angle'] is not None for r in body_meta['hole_table']),
+        body_round_rail_holes=sum(r['kind'] == 'rail' for r in body_meta['hole_table']),
+        body_round_upper_holes=sum(r['kind'] == 'upper' and r['angle'] is None for r in body_meta['hole_table']),
+        body_thin_nuts=sum(s['nut_height_mm'] == P['hardware']['thin_nut_height'] for s in sites),
+        body_other_nuts=sum(s['nut_height_mm'] == P['hardware']['nut_height'] for s in sites),
+        body_brackets=sum(p['cat'] == 'brackets' for p in parts),
+        body_nylon_parts=sum(p['cat'] in ('corner', 'span') for p in parts),
+        body_liners=sum(p['cat'] == 'liner' for p in parts),
+        lid_nylon_parts=sum(p['cat'] == 'lidFrame' for p in parts),
+        loose_washers=sum(p.get('role') == 'washer' for p in parts),
+        lid_plate_bolt_holes=len(lid_meta['plate_holes_xy']),
+        upper_printed_round_holes=body_meta['upper_printed_round_holes'])
+    checks = dict(
+        every_component_valid_single_solid=all(p['shape'].isValid() and len(p['shape'].Solids()) == 1 for p in parts),
+        no_component_positive_overlap=not collisions,
+        all_expected_counts_match=all(counts[k] == expected[k] for k in counts),
+        all_40_screw_stacks_solid_and_contiguous=len(stacks) == 40 and all(r['passed'] for r in stacks),
+        all_40_nuts_seated=len(nuts) == 40 and all(r['gap_mm'] < EPS for r in nuts),
+        eight_upper_holes_are_round_in_sheet_and_print=len(rounds) == 8 and all(r['passed'] for r in rounds),
+        every_screw_reaches_the_end_of_its_nut=all(s['projection_mm'] >= -EPS for s in sites),
+        inside_printed_features_are_only_the_declared_groove_walls=all(r['passed'] for r in inside),
+        all_eight_sheet_gaps_are_set_by_printed_ribs_not_liners=len(gaps) == 8 and all(r['passed'] for r in gaps),
+        floor_and_lid_sheets_identical_to_r11_04=len(kept) == 2 and all(r['identical'] for r in kept),
+        four_wall_sheets_differ_from_r11_04_only_by_the_round_upper_holes=len(walls) == 4 and all(
+            r['removed_volume_mm3'] < 1e-4 and abs(r['added_volume_mm3'] - slot_to_round) < 1e-3 for r in walls),
+        four_lid_middles_identical_to_r11_04=len(middles) == 4 and all(r['identical'] for r in middles),
+        four_lid_corners_only_lose_material=len(corners) == 4 and all(r['added_volume_mm3'] < 1e-4 and r['removed_volume_mm3'] > 1 for r in corners),
+        lid_checks_pass=lid['passed'])
+    return dict(passed=all(checks.values()), checks=checks, component_count=len(parts), counts=counts,
+                expected_counts={k: expected[k] for k in counts}, pairwise_intersection_tests=tested,
+                collisions=collisions, screw_stacks=stacks,
+                screw_projection_beyond_nut_mm={s['id']: round(s['projection_mm'], 4) for s in sites}, nut_seats=nuts, upper_round_holes=rounds,
+                inside_features=inside, sheet_gap_setters=gaps, aluminum_vs_r11_04=panels, lid_frames_vs_r11_04=lid_frames, lid=lid,
+                scope='Nominal CAD geometry only. Assembly motions and original-frame clearance are separate reports; no physical, load, fatigue or print-process test.')

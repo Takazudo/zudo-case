@@ -1,0 +1,3224 @@
+{
+  "passed": true,
+  "checks": {
+    "every_component_valid_single_solid": true,
+    "no_component_positive_overlap": true,
+    "all_expected_counts_match": true,
+    "all_40_screw_stacks_solid_and_contiguous": true,
+    "all_40_nuts_seated": true,
+    "eight_upper_holes_are_round_in_sheet_and_print": true,
+    "every_screw_reaches_the_end_of_its_nut": true,
+    "inside_printed_features_are_only_the_declared_groove_walls": true,
+    "all_eight_sheet_gaps_are_set_by_printed_ribs_not_liners": true,
+    "floor_and_lid_sheets_identical_to_r11_04": true,
+    "four_wall_sheets_differ_from_r11_04_only_by_the_round_upper_holes": true,
+    "four_lid_middles_identical_to_r11_04": true,
+    "four_lid_corners_only_lose_material": true,
+    "lid_checks_pass": true
+  },
+  "component_count": 278,
+  "counts": {
+    "new_components": 278,
+    "body_screw_sites": 40,
+    "body_slots": 32,
+    "body_round_rail_holes": 10,
+    "body_round_upper_holes": 8,
+    "body_thin_nuts": 32,
+    "body_other_nuts": 8,
+    "body_brackets": 16,
+    "body_nylon_parts": 12,
+    "body_liners": 16,
+    "lid_nylon_parts": 8,
+    "loose_washers": 64,
+    "lid_plate_bolt_holes": 8,
+    "upper_printed_round_holes": 8
+  },
+  "expected_counts": {
+    "new_components": 278,
+    "body_screw_sites": 40,
+    "body_slots": 32,
+    "body_round_rail_holes": 10,
+    "body_round_upper_holes": 8,
+    "body_thin_nuts": 32,
+    "body_other_nuts": 8,
+    "body_brackets": 16,
+    "body_nylon_parts": 12,
+    "body_liners": 16,
+    "lid_nylon_parts": 8,
+    "loose_washers": 64,
+    "lid_plate_bolt_holes": 8,
+    "upper_printed_round_holes": 8
+  },
+  "pairwise_intersection_tests": 756,
+  "collisions": [],
+  "screw_stacks": [
+    {
+      "site": "front-0",
+      "face": "front",
+      "kind": "lower",
+      "layers": [
+        {
+          "part": "washer-out-front-0",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-bottom-front",
+          "n_mm": [
+            1.5,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner--1--1",
+          "n_mm": [
+            0.0,
+            1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-front",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "liner-front-0",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "bracket-front-0",
+          "n_mm": [
+            -4.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "front-1",
+      "face": "front",
+      "kind": "lower",
+      "layers": [
+        {
+          "part": "washer-out-front-1",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-bottom-front",
+          "n_mm": [
+            1.5,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner-1--1",
+          "n_mm": [
+            0.0,
+            1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-front",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "liner-front-1",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "bracket-front-1",
+          "n_mm": [
+            -4.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "front-2",
+      "face": "front",
+      "kind": "upper",
+      "layers": [
+        {
+          "part": "washer-out-front-2",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-top-front",
+          "n_mm": [
+            1.5,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner--1--1",
+          "n_mm": [
+            0.0,
+            1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-front",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-top-front",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "washer-in-front-2",
+          "n_mm": [
+            -3.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "front-3",
+      "face": "front",
+      "kind": "upper",
+      "layers": [
+        {
+          "part": "washer-out-front-3",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-top-front",
+          "n_mm": [
+            1.5,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner-1--1",
+          "n_mm": [
+            0.0,
+            1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-front",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-top-front",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "washer-in-front-3",
+          "n_mm": [
+            -3.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "front-4",
+      "face": "front",
+      "kind": "corner",
+      "layers": [
+        {
+          "part": "washer-out-front-4",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner--1--1",
+          "n_mm": [
+            0.0,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-front",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "liner-corner--1--1-0",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "bracket-corner--1--1-0",
+          "n_mm": [
+            -4.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "front-5",
+      "face": "front",
+      "kind": "corner",
+      "layers": [
+        {
+          "part": "washer-out-front-5",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner-1--1",
+          "n_mm": [
+            0.0,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-front",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "liner-corner-1--1-0",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "bracket-corner-1--1-0",
+          "n_mm": [
+            -4.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "front-6",
+      "face": "front",
+      "kind": "corner",
+      "layers": [
+        {
+          "part": "washer-out-front-6",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner--1--1",
+          "n_mm": [
+            0.0,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-front",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "liner-corner--1--1-1",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "bracket-corner--1--1-1",
+          "n_mm": [
+            -4.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "front-7",
+      "face": "front",
+      "kind": "corner",
+      "layers": [
+        {
+          "part": "washer-out-front-7",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner-1--1",
+          "n_mm": [
+            0.0,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-front",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "liner-corner-1--1-1",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "bracket-corner-1--1-1",
+          "n_mm": [
+            -4.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "back-0",
+      "face": "back",
+      "kind": "lower",
+      "layers": [
+        {
+          "part": "washer-out-back-0",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-bottom-back",
+          "n_mm": [
+            1.5,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner-1-1",
+          "n_mm": [
+            0.0,
+            1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-back",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "liner-back-0",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "bracket-back-0",
+          "n_mm": [
+            -4.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "back-1",
+      "face": "back",
+      "kind": "lower",
+      "layers": [
+        {
+          "part": "washer-out-back-1",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-bottom-back",
+          "n_mm": [
+            1.5,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner--1-1",
+          "n_mm": [
+            0.0,
+            1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-back",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "liner-back-1",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "bracket-back-1",
+          "n_mm": [
+            -4.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "back-2",
+      "face": "back",
+      "kind": "upper",
+      "layers": [
+        {
+          "part": "washer-out-back-2",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-top-back",
+          "n_mm": [
+            1.5,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner-1-1",
+          "n_mm": [
+            0.0,
+            1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-back",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-top-back",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "washer-in-back-2",
+          "n_mm": [
+            -3.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "back-3",
+      "face": "back",
+      "kind": "upper",
+      "layers": [
+        {
+          "part": "washer-out-back-3",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-top-back",
+          "n_mm": [
+            1.5,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner--1-1",
+          "n_mm": [
+            0.0,
+            1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-back",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-top-back",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "washer-in-back-3",
+          "n_mm": [
+            -3.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "back-4",
+      "face": "back",
+      "kind": "corner",
+      "layers": [
+        {
+          "part": "washer-out-back-4",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner-1-1",
+          "n_mm": [
+            0.0,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-back",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "liner-corner-1-1-0",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "bracket-corner-1-1-0",
+          "n_mm": [
+            -4.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "back-5",
+      "face": "back",
+      "kind": "corner",
+      "layers": [
+        {
+          "part": "washer-out-back-5",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner--1-1",
+          "n_mm": [
+            0.0,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-back",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "liner-corner--1-1-0",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "bracket-corner--1-1-0",
+          "n_mm": [
+            -4.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "back-6",
+      "face": "back",
+      "kind": "corner",
+      "layers": [
+        {
+          "part": "washer-out-back-6",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner-1-1",
+          "n_mm": [
+            0.0,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-back",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "liner-corner-1-1-1",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "bracket-corner-1-1-1",
+          "n_mm": [
+            -4.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "back-7",
+      "face": "back",
+      "kind": "corner",
+      "layers": [
+        {
+          "part": "washer-out-back-7",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner--1-1",
+          "n_mm": [
+            0.0,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-back",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "liner-corner--1-1-1",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "bracket-corner--1-1-1",
+          "n_mm": [
+            -4.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "right-0",
+      "face": "right",
+      "kind": "lower",
+      "layers": [
+        {
+          "part": "washer-out-right-0",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-bottom-right",
+          "n_mm": [
+            1.5,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner-1--1",
+          "n_mm": [
+            0.0,
+            1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-right",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "liner-right-0",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "bracket-right-0",
+          "n_mm": [
+            -4.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "right-1",
+      "face": "right",
+      "kind": "lower",
+      "layers": [
+        {
+          "part": "washer-out-right-1",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-bottom-right",
+          "n_mm": [
+            1.5,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner-1-1",
+          "n_mm": [
+            0.0,
+            1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-right",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "liner-right-1",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "bracket-right-1",
+          "n_mm": [
+            -4.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "right-2",
+      "face": "right",
+      "kind": "upper",
+      "layers": [
+        {
+          "part": "washer-out-right-2",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-top-right",
+          "n_mm": [
+            1.5,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner-1--1",
+          "n_mm": [
+            0.0,
+            1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-right",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-top-right",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "washer-in-right-2",
+          "n_mm": [
+            -3.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "right-3",
+      "face": "right",
+      "kind": "upper",
+      "layers": [
+        {
+          "part": "washer-out-right-3",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-top-right",
+          "n_mm": [
+            1.5,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner-1-1",
+          "n_mm": [
+            0.0,
+            1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-right",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-top-right",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "washer-in-right-3",
+          "n_mm": [
+            -3.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "right-4",
+      "face": "right",
+      "kind": "corner",
+      "layers": [
+        {
+          "part": "washer-out-right-4",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner-1--1",
+          "n_mm": [
+            0.0,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-right",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "liner-corner-1--1-0",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "bracket-corner-1--1-0",
+          "n_mm": [
+            -4.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "right-5",
+      "face": "right",
+      "kind": "corner",
+      "layers": [
+        {
+          "part": "washer-out-right-5",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner-1-1",
+          "n_mm": [
+            0.0,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-right",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "liner-corner-1-1-0",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "bracket-corner-1-1-0",
+          "n_mm": [
+            -4.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "right-6",
+      "face": "right",
+      "kind": "corner",
+      "layers": [
+        {
+          "part": "washer-out-right-6",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner-1--1",
+          "n_mm": [
+            0.0,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-right",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "liner-corner-1--1-1",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "bracket-corner-1--1-1",
+          "n_mm": [
+            -4.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "right-7",
+      "face": "right",
+      "kind": "corner",
+      "layers": [
+        {
+          "part": "washer-out-right-7",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner-1-1",
+          "n_mm": [
+            0.0,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-right",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "liner-corner-1-1-1",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "bracket-corner-1-1-1",
+          "n_mm": [
+            -4.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "left-0",
+      "face": "left",
+      "kind": "lower",
+      "layers": [
+        {
+          "part": "washer-out-left-0",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-bottom-left",
+          "n_mm": [
+            1.5,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner--1-1",
+          "n_mm": [
+            0.0,
+            1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-left",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "liner-left-0",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "bracket-left-0",
+          "n_mm": [
+            -4.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "left-1",
+      "face": "left",
+      "kind": "lower",
+      "layers": [
+        {
+          "part": "washer-out-left-1",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-bottom-left",
+          "n_mm": [
+            1.5,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner--1--1",
+          "n_mm": [
+            0.0,
+            1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-left",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "liner-left-1",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "bracket-left-1",
+          "n_mm": [
+            -4.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "left-2",
+      "face": "left",
+      "kind": "upper",
+      "layers": [
+        {
+          "part": "washer-out-left-2",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-top-left",
+          "n_mm": [
+            1.5,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner--1-1",
+          "n_mm": [
+            0.0,
+            1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-left",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-top-left",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "washer-in-left-2",
+          "n_mm": [
+            -3.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "left-3",
+      "face": "left",
+      "kind": "upper",
+      "layers": [
+        {
+          "part": "washer-out-left-3",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-top-left",
+          "n_mm": [
+            1.5,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner--1--1",
+          "n_mm": [
+            0.0,
+            1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-left",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-top-left",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "washer-in-left-3",
+          "n_mm": [
+            -3.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "left-4",
+      "face": "left",
+      "kind": "corner",
+      "layers": [
+        {
+          "part": "washer-out-left-4",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner--1-1",
+          "n_mm": [
+            0.0,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-left",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "liner-corner--1-1-0",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "bracket-corner--1-1-0",
+          "n_mm": [
+            -4.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "left-5",
+      "face": "left",
+      "kind": "corner",
+      "layers": [
+        {
+          "part": "washer-out-left-5",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner--1--1",
+          "n_mm": [
+            0.0,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-left",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "liner-corner--1--1-0",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "bracket-corner--1--1-0",
+          "n_mm": [
+            -4.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "left-6",
+      "face": "left",
+      "kind": "corner",
+      "layers": [
+        {
+          "part": "washer-out-left-6",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner--1-1",
+          "n_mm": [
+            0.0,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-left",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "liner-corner--1-1-1",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "bracket-corner--1-1-1",
+          "n_mm": [
+            -4.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "left-7",
+      "face": "left",
+      "kind": "corner",
+      "layers": [
+        {
+          "part": "washer-out-left-7",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner--1--1",
+          "n_mm": [
+            0.0,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-left",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "liner-corner--1--1-1",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "bracket-corner--1--1-1",
+          "n_mm": [
+            -4.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "floor-0",
+      "face": "floor",
+      "kind": "floor-front",
+      "layers": [
+        {
+          "part": "washer-out-floor-0",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-bottom-back",
+          "n_mm": [
+            1.5,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner--1-1",
+          "n_mm": [
+            0.0,
+            1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-floor",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "liner-back-1",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "bracket-back-1",
+          "n_mm": [
+            -4.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "floor-1",
+      "face": "floor",
+      "kind": "floor-front",
+      "layers": [
+        {
+          "part": "washer-out-floor-1",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-bottom-back",
+          "n_mm": [
+            1.5,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner-1-1",
+          "n_mm": [
+            0.0,
+            1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-floor",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "liner-back-0",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "bracket-back-0",
+          "n_mm": [
+            -4.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "floor-2",
+      "face": "floor",
+      "kind": "floor-front",
+      "layers": [
+        {
+          "part": "washer-out-floor-2",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-bottom-front",
+          "n_mm": [
+            1.5,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner--1--1",
+          "n_mm": [
+            0.0,
+            1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-floor",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "liner-front-0",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "bracket-front-0",
+          "n_mm": [
+            -4.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "floor-3",
+      "face": "floor",
+      "kind": "floor-front",
+      "layers": [
+        {
+          "part": "washer-out-floor-3",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-bottom-front",
+          "n_mm": [
+            1.5,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner-1--1",
+          "n_mm": [
+            0.0,
+            1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-floor",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "liner-front-1",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "bracket-front-1",
+          "n_mm": [
+            -4.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "floor-4",
+      "face": "floor",
+      "kind": "floor-side",
+      "layers": [
+        {
+          "part": "washer-out-floor-4",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-bottom-left",
+          "n_mm": [
+            1.5,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner--1-1",
+          "n_mm": [
+            0.0,
+            1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-floor",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "liner-left-0",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "bracket-left-0",
+          "n_mm": [
+            -4.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "floor-5",
+      "face": "floor",
+      "kind": "floor-side",
+      "layers": [
+        {
+          "part": "washer-out-floor-5",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-bottom-left",
+          "n_mm": [
+            1.5,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner--1--1",
+          "n_mm": [
+            0.0,
+            1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-floor",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "liner-left-1",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "bracket-left-1",
+          "n_mm": [
+            -4.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "floor-6",
+      "face": "floor",
+      "kind": "floor-side",
+      "layers": [
+        {
+          "part": "washer-out-floor-6",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-bottom-right",
+          "n_mm": [
+            1.5,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner-1-1",
+          "n_mm": [
+            0.0,
+            1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-floor",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "liner-right-1",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "bracket-right-1",
+          "n_mm": [
+            -4.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "site": "floor-7",
+      "face": "floor",
+      "kind": "floor-side",
+      "layers": [
+        {
+          "part": "washer-out-floor-7",
+          "n_mm": [
+            3.0,
+            4.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-bottom-right",
+          "n_mm": [
+            1.5,
+            3.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "body-corner-1--1",
+          "n_mm": [
+            0.0,
+            1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "panel-floor",
+          "n_mm": [
+            -1.5,
+            0.0
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "liner-right-0",
+          "n_mm": [
+            -2.5,
+            -1.5
+          ],
+          "fills_both_rods": true
+        },
+        {
+          "part": "bracket-right-0",
+          "n_mm": [
+            -4.5,
+            -2.5
+          ],
+          "fills_both_rods": true
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "screw_projection_beyond_nut_mm": {
+    "front-0": 0.8,
+    "front-1": 0.8,
+    "front-2": 0.5,
+    "front-3": 0.5,
+    "front-4": 0.8,
+    "front-5": 0.8,
+    "front-6": 0.8,
+    "front-7": 0.8,
+    "back-0": 0.8,
+    "back-1": 0.8,
+    "back-2": 0.5,
+    "back-3": 0.5,
+    "back-4": 0.8,
+    "back-5": 0.8,
+    "back-6": 0.8,
+    "back-7": 0.8,
+    "right-0": 0.8,
+    "right-1": 0.8,
+    "right-2": 0.5,
+    "right-3": 0.5,
+    "right-4": 0.8,
+    "right-5": 0.8,
+    "right-6": 0.8,
+    "right-7": 0.8,
+    "left-0": 0.8,
+    "left-1": 0.8,
+    "left-2": 0.5,
+    "left-3": 0.5,
+    "left-4": 0.8,
+    "left-5": 0.8,
+    "left-6": 0.8,
+    "left-7": 0.8,
+    "floor-0": 0.8,
+    "floor-1": 0.8,
+    "floor-2": 0.8,
+    "floor-3": 0.8,
+    "floor-4": 0.8,
+    "floor-5": 0.8,
+    "floor-6": 0.8,
+    "floor-7": 0.8
+  },
+  "nut_seats": [
+    {
+      "site": "front-0",
+      "seat": "bracket-front-0",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "front-1",
+      "seat": "bracket-front-1",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "front-2",
+      "seat": "washer-in-front-2",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "front-3",
+      "seat": "washer-in-front-3",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "front-4",
+      "seat": "bracket-corner--1--1-0",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "front-5",
+      "seat": "bracket-corner-1--1-0",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "front-6",
+      "seat": "bracket-corner--1--1-1",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "front-7",
+      "seat": "bracket-corner-1--1-1",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "back-0",
+      "seat": "bracket-back-0",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "back-1",
+      "seat": "bracket-back-1",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "back-2",
+      "seat": "washer-in-back-2",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "back-3",
+      "seat": "washer-in-back-3",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "back-4",
+      "seat": "bracket-corner-1-1-0",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "back-5",
+      "seat": "bracket-corner--1-1-0",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "back-6",
+      "seat": "bracket-corner-1-1-1",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "back-7",
+      "seat": "bracket-corner--1-1-1",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "right-0",
+      "seat": "bracket-right-0",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "right-1",
+      "seat": "bracket-right-1",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "right-2",
+      "seat": "washer-in-right-2",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "right-3",
+      "seat": "washer-in-right-3",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "right-4",
+      "seat": "bracket-corner-1--1-0",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "right-5",
+      "seat": "bracket-corner-1-1-0",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "right-6",
+      "seat": "bracket-corner-1--1-1",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "right-7",
+      "seat": "bracket-corner-1-1-1",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "left-0",
+      "seat": "bracket-left-0",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "left-1",
+      "seat": "bracket-left-1",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "left-2",
+      "seat": "washer-in-left-2",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "left-3",
+      "seat": "washer-in-left-3",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "left-4",
+      "seat": "bracket-corner--1-1-0",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "left-5",
+      "seat": "bracket-corner--1--1-0",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "left-6",
+      "seat": "bracket-corner--1-1-1",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "left-7",
+      "seat": "bracket-corner--1--1-1",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "floor-0",
+      "seat": "bracket-back-1",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "floor-1",
+      "seat": "bracket-back-0",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "floor-2",
+      "seat": "bracket-front-0",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "floor-3",
+      "seat": "bracket-front-1",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "floor-4",
+      "seat": "bracket-left-0",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "floor-5",
+      "seat": "bracket-left-1",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "floor-6",
+      "seat": "bracket-right-1",
+      "gap_mm": 0.0
+    },
+    {
+      "site": "floor-7",
+      "seat": "bracket-right-0",
+      "gap_mm": 0.0
+    }
+  ],
+  "upper_round_holes": [
+    {
+      "site": "front-2",
+      "sheet_and_printed_volume_in_bore_mm3": 0.0,
+      "volume_beside_bore_mm3": 34.55751918948771,
+      "expected_beside_bore_mm3": 34.55751918948772,
+      "passed": true
+    },
+    {
+      "site": "front-3",
+      "sheet_and_printed_volume_in_bore_mm3": 0.0,
+      "volume_beside_bore_mm3": 34.55751918948772,
+      "expected_beside_bore_mm3": 34.55751918948772,
+      "passed": true
+    },
+    {
+      "site": "back-2",
+      "sheet_and_printed_volume_in_bore_mm3": 0.0,
+      "volume_beside_bore_mm3": 34.55751918948771,
+      "expected_beside_bore_mm3": 34.55751918948772,
+      "passed": true
+    },
+    {
+      "site": "back-3",
+      "sheet_and_printed_volume_in_bore_mm3": 0.0,
+      "volume_beside_bore_mm3": 34.55751918948772,
+      "expected_beside_bore_mm3": 34.55751918948772,
+      "passed": true
+    },
+    {
+      "site": "right-2",
+      "sheet_and_printed_volume_in_bore_mm3": 0.0,
+      "volume_beside_bore_mm3": 34.55751918948775,
+      "expected_beside_bore_mm3": 34.55751918948772,
+      "passed": true
+    },
+    {
+      "site": "right-3",
+      "sheet_and_printed_volume_in_bore_mm3": 0.0,
+      "volume_beside_bore_mm3": 34.55751918948772,
+      "expected_beside_bore_mm3": 34.55751918948772,
+      "passed": true
+    },
+    {
+      "site": "left-2",
+      "sheet_and_printed_volume_in_bore_mm3": 0.0,
+      "volume_beside_bore_mm3": 34.55751918948775,
+      "expected_beside_bore_mm3": 34.55751918948772,
+      "passed": true
+    },
+    {
+      "site": "left-3",
+      "sheet_and_printed_volume_in_bore_mm3": 0.0,
+      "volume_beside_bore_mm3": 34.55751918948772,
+      "expected_beside_bore_mm3": 34.55751918948772,
+      "passed": true
+    }
+  ],
+  "inside_features": [
+    {
+      "id": "body-top-front",
+      "rule": "upper fence and ears only",
+      "volume_inside_cavity_mm3": 1514.7519945850318,
+      "lowest_inside_z_mm": 64.0,
+      "volume_outside_the_rule_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "id": "body-bottom-front",
+      "rule": "nothing inside",
+      "volume_inside_cavity_mm3": 0.0,
+      "lowest_inside_z_mm": null,
+      "volume_outside_the_rule_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "id": "body-top-back",
+      "rule": "upper fence and ears only",
+      "volume_inside_cavity_mm3": 1514.7519945850315,
+      "lowest_inside_z_mm": 64.0,
+      "volume_outside_the_rule_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "id": "body-bottom-back",
+      "rule": "nothing inside",
+      "volume_inside_cavity_mm3": 0.0,
+      "lowest_inside_z_mm": null,
+      "volume_outside_the_rule_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "id": "body-top-right",
+      "rule": "upper fence and ears only",
+      "volume_inside_cavity_mm3": 1869.7519945850318,
+      "lowest_inside_z_mm": 64.0,
+      "volume_outside_the_rule_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "id": "body-bottom-right",
+      "rule": "nothing inside",
+      "volume_inside_cavity_mm3": 0.0,
+      "lowest_inside_z_mm": null,
+      "volume_outside_the_rule_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "id": "body-top-left",
+      "rule": "upper fence and ears only",
+      "volume_inside_cavity_mm3": 1869.7519945850318,
+      "lowest_inside_z_mm": 64.0,
+      "volume_outside_the_rule_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "id": "body-bottom-left",
+      "rule": "nothing inside",
+      "volume_inside_cavity_mm3": 0.0,
+      "lowest_inside_z_mm": null,
+      "volume_outside_the_rule_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "id": "body-corner--1--1",
+      "rule": "side-sheet groove walls only",
+      "volume_inside_cavity_mm3": 528.0000000000238,
+      "lowest_inside_z_mm": 1.5999999999999996,
+      "volume_outside_the_rule_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "id": "body-corner--1-1",
+      "rule": "side-sheet groove walls only",
+      "volume_inside_cavity_mm3": 528.0000000000238,
+      "lowest_inside_z_mm": 1.5999999999999996,
+      "volume_outside_the_rule_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "id": "body-corner-1--1",
+      "rule": "side-sheet groove walls only",
+      "volume_inside_cavity_mm3": 528.0000000000236,
+      "lowest_inside_z_mm": 1.5999999999999996,
+      "volume_outside_the_rule_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "id": "body-corner-1-1",
+      "rule": "side-sheet groove walls only",
+      "volume_inside_cavity_mm3": 528.0000000000236,
+      "lowest_inside_z_mm": 1.5999999999999996,
+      "volume_outside_the_rule_mm3": 0.0,
+      "passed": true
+    }
+  ],
+  "sheet_gap_setters": [
+    {
+      "gap": "floor-to-front",
+      "set_by": [
+        "body-bottom-front",
+        "body-corner--1--1",
+        "body-corner-1--1"
+      ],
+      "printed_volume_in_gap_mm3": 268.8,
+      "gap_length_mm": 224.4,
+      "liner_volume_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "gap": "floor-to-back",
+      "set_by": [
+        "body-bottom-back",
+        "body-corner--1-1",
+        "body-corner-1-1"
+      ],
+      "printed_volume_in_gap_mm3": 268.8,
+      "gap_length_mm": 224.4,
+      "liner_volume_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "gap": "floor-to-right",
+      "set_by": [
+        "body-bottom-right",
+        "body-corner-1--1",
+        "body-corner-1-1"
+      ],
+      "printed_volume_in_gap_mm3": 400.32,
+      "gap_length_mm": 334.0,
+      "liner_volume_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "gap": "floor-to-left",
+      "set_by": [
+        "body-bottom-left",
+        "body-corner--1--1",
+        "body-corner--1-1"
+      ],
+      "printed_volume_in_gap_mm3": 400.32,
+      "gap_length_mm": 334.0,
+      "liner_volume_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "gap": "side-to-end--1--1",
+      "set_by": [
+        "body-corner--1--1"
+      ],
+      "printed_volume_in_gap_mm3": 99.92000000000166,
+      "gap_length_mm": 88.5,
+      "liner_volume_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "gap": "side-to-end--1-1",
+      "set_by": [
+        "body-corner--1-1"
+      ],
+      "printed_volume_in_gap_mm3": 99.92000000000166,
+      "gap_length_mm": 88.5,
+      "liner_volume_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "gap": "side-to-end-1--1",
+      "set_by": [
+        "body-corner-1--1"
+      ],
+      "printed_volume_in_gap_mm3": 99.92000000000166,
+      "gap_length_mm": 88.5,
+      "liner_volume_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "gap": "side-to-end-1-1",
+      "set_by": [
+        "body-corner-1-1"
+      ],
+      "printed_volume_in_gap_mm3": 99.92000000000166,
+      "gap_length_mm": 88.5,
+      "liner_volume_mm3": 0.0,
+      "passed": true
+    }
+  ],
+  "aluminum_vs_r11_04": [
+    {
+      "id": "panel-front",
+      "r11_04_file": "r11-build-feedback-04/source/out/aluminum/panel-front.step",
+      "r11_04_sha256": "b57b6b76469d39f86293980e22fceb8b6d8814b520429f8cb451007ce001361c",
+      "added_volume_mm3": 165.0000000000032,
+      "removed_volume_mm3": 0.0,
+      "identical": false
+    },
+    {
+      "id": "panel-back",
+      "r11_04_file": "r11-build-feedback-04/source/out/aluminum/panel-back.step",
+      "r11_04_sha256": "b57b6b76469d39f86293980e22fceb8b6d8814b520429f8cb451007ce001361c",
+      "added_volume_mm3": 165.0000000000032,
+      "removed_volume_mm3": 0.0,
+      "identical": false
+    },
+    {
+      "id": "panel-right",
+      "r11_04_file": "r11-build-feedback-04/source/out/aluminum/panel-right.step",
+      "r11_04_sha256": "d96f38a979ff756914ad21db0e3732a55c65bd3656a5dcba10b02949948f93ff",
+      "added_volume_mm3": 165.00000000000358,
+      "removed_volume_mm3": 0.0,
+      "identical": false
+    },
+    {
+      "id": "panel-left",
+      "r11_04_file": "r11-build-feedback-04/source/out/aluminum/panel-left.step",
+      "r11_04_sha256": "04021964b12ac1e8a40c1ef95e7ba5643ad3bb7894e0809fd552f6fe55260018",
+      "added_volume_mm3": 165.00000000000358,
+      "removed_volume_mm3": 0.0,
+      "identical": false
+    },
+    {
+      "id": "panel-floor",
+      "r11_04_file": "r11-build-feedback-04/source/out/aluminum/panel-floor.step",
+      "r11_04_sha256": "bb898321b6aa0382db4c60d06c3c641924af0becb7de68c7eab001f1e8242867",
+      "added_volume_mm3": 0.0,
+      "removed_volume_mm3": 0.0,
+      "identical": true
+    },
+    {
+      "id": "lid-plate",
+      "r11_04_file": "r11-build-feedback-04/source/out/aluminum/lid-plate.step",
+      "r11_04_sha256": "3efcff6478552b1a8f90330532e5e0263043a9786fdb738c0d167f9ea8c254d2",
+      "added_volume_mm3": 0.0,
+      "removed_volume_mm3": 0.0,
+      "identical": true
+    }
+  ],
+  "lid_frames_vs_r11_04": [
+    {
+      "id": "lid-corner-fl",
+      "r11_04_file": "r11-build-feedback-04/source/out/pa12/lid-corner-fl.step",
+      "r11_04_sha256": "eab2d765c9c2b660ca2c481d682538abcb48416b3b9d0a31f0240b8b19dd8e95",
+      "added_volume_mm3": 0.0,
+      "removed_volume_mm3": 38.85000000000024,
+      "identical": false
+    },
+    {
+      "id": "lid-corner-fr",
+      "r11_04_file": "r11-build-feedback-04/source/out/pa12/lid-corner-fr.step",
+      "r11_04_sha256": "1600cd71c2aa17bf40bb15b0b03a0364e8a42240bb70271856de725cef8f4f6a",
+      "added_volume_mm3": 0.0,
+      "removed_volume_mm3": 38.850000000000094,
+      "identical": false
+    },
+    {
+      "id": "lid-corner-br",
+      "r11_04_file": "r11-build-feedback-04/source/out/pa12/lid-corner-br.step",
+      "r11_04_sha256": "21887173787b94afe1dce6d58f2148f903821ba9c772ef1e7217d2aa9ae8e56b",
+      "added_volume_mm3": 0.0,
+      "removed_volume_mm3": 38.850000000000044,
+      "identical": false
+    },
+    {
+      "id": "lid-corner-bl",
+      "r11_04_file": "r11-build-feedback-04/source/out/pa12/lid-corner-bl.step",
+      "r11_04_sha256": "01e39904ce927ebfc6ec7b5ccb88a44507ffba6bdf6e6557e878400f398f758c",
+      "added_volume_mm3": 0.0,
+      "removed_volume_mm3": 38.85000000000001,
+      "identical": false
+    },
+    {
+      "id": "lid-middle-front",
+      "r11_04_file": "r11-build-feedback-04/source/out/pa12/lid-middle-front.step",
+      "r11_04_sha256": "4596acb3eb16196ab6895123d623111625e1d3013a09c44002417bad10ae80f7",
+      "added_volume_mm3": 0.0,
+      "removed_volume_mm3": 0.0,
+      "identical": true
+    },
+    {
+      "id": "lid-middle-right",
+      "r11_04_file": "r11-build-feedback-04/source/out/pa12/lid-middle-right.step",
+      "r11_04_sha256": "2aeb62f1f9a18e1dd639aa355ce670f070554904dc01eb402f32b0dec451a24d",
+      "added_volume_mm3": 0.0,
+      "removed_volume_mm3": 0.0,
+      "identical": true
+    },
+    {
+      "id": "lid-middle-back",
+      "r11_04_file": "r11-build-feedback-04/source/out/pa12/lid-middle-back.step",
+      "r11_04_sha256": "70a5c9d3a6ceb922f3a2f4e400681b01098ed602bfc700cf676f8a7d861a01ef",
+      "added_volume_mm3": 0.0,
+      "removed_volume_mm3": 0.0,
+      "identical": true
+    },
+    {
+      "id": "lid-middle-left",
+      "r11_04_file": "r11-build-feedback-04/source/out/pa12/lid-middle-left.step",
+      "r11_04_sha256": "e329839b51a49affda0b65230b08369e3815470eb76e1337bbec27a52c54f32f",
+      "added_volume_mm3": 0.0,
+      "removed_volume_mm3": 0.0,
+      "identical": true
+    }
+  ],
+  "lid": {
+    "passed": true,
+    "checks": {
+      "one_valid_solid_each": true,
+      "eight_connected_frame_pieces": true,
+      "no_pairwise_positive_overlap": true,
+      "each_joint_has_shared_bearing_contact": true,
+      "every_fastener_has_bearing_contact": true,
+      "plate_outline_and_eight_bolt_holes_preserved_after_hanging_hole_removal": true,
+      "inside_hardware_reliefs_clear": true
+    },
+    "collisions": [],
+    "joint_contacts": [
+      {
+        "joint": "lid-joint-front-fl",
+        "shared_contact_area_mm2": 810.7334111144544,
+        "separation_mm": 0.0,
+        "overlap_volume_mm3": 0.0
+      },
+      {
+        "joint": "lid-joint-front-fr",
+        "shared_contact_area_mm2": 810.7334111144544,
+        "separation_mm": 0.0,
+        "overlap_volume_mm3": 0.0
+      },
+      {
+        "joint": "lid-joint-right-fr",
+        "shared_contact_area_mm2": 810.7334111144543,
+        "separation_mm": 0.0,
+        "overlap_volume_mm3": 0.0
+      },
+      {
+        "joint": "lid-joint-right-br",
+        "shared_contact_area_mm2": 810.7334111144543,
+        "separation_mm": 0.0,
+        "overlap_volume_mm3": 0.0
+      },
+      {
+        "joint": "lid-joint-back-br",
+        "shared_contact_area_mm2": 810.7334111144543,
+        "separation_mm": 0.0,
+        "overlap_volume_mm3": 0.0
+      },
+      {
+        "joint": "lid-joint-back-bl",
+        "shared_contact_area_mm2": 810.7334111144543,
+        "separation_mm": 0.0,
+        "overlap_volume_mm3": 0.0
+      },
+      {
+        "joint": "lid-joint-left-bl",
+        "shared_contact_area_mm2": 810.7334111144544,
+        "separation_mm": 0.0,
+        "overlap_volume_mm3": 0.0
+      },
+      {
+        "joint": "lid-joint-left-fl",
+        "shared_contact_area_mm2": 810.7334111144544,
+        "separation_mm": 0.0,
+        "overlap_volume_mm3": 0.0
+      }
+    ],
+    "fastener_bearing": [
+      {
+        "a": "lid-joint-front-fl-plate-screw",
+        "b": "lid-plate",
+        "shared_contact_area_mm2": 54.78152189697202
+      },
+      {
+        "a": "lid-joint-front-fl-plate-nut",
+        "b": "lid-middle-front",
+        "shared_contact_area_mm2": 31.667331399431287
+      },
+      {
+        "a": "lid-joint-front-fl-wall-screw",
+        "b": "lid-joint-front-fl-wall-washer-outer",
+        "shared_contact_area_mm2": 93.46238144429638
+      },
+      {
+        "a": "lid-joint-front-fl-wall-washer-outer",
+        "b": "lid-corner-fl",
+        "shared_contact_area_mm2": 152.95629232165308
+      },
+      {
+        "a": "lid-joint-front-fl-wall-washer-inner",
+        "b": "lid-middle-front",
+        "shared_contact_area_mm2": 152.95629232165308
+      },
+      {
+        "a": "lid-joint-front-fl-wall-nut",
+        "b": "lid-joint-front-fl-wall-washer-inner",
+        "shared_contact_area_mm2": 35.790671757267894
+      },
+      {
+        "a": "lid-joint-front-fr-plate-screw",
+        "b": "lid-plate",
+        "shared_contact_area_mm2": 54.78152189697202
+      },
+      {
+        "a": "lid-joint-front-fr-plate-nut",
+        "b": "lid-middle-front",
+        "shared_contact_area_mm2": 31.66733139943129
+      },
+      {
+        "a": "lid-joint-front-fr-wall-screw",
+        "b": "lid-joint-front-fr-wall-washer-outer",
+        "shared_contact_area_mm2": 93.46238144429638
+      },
+      {
+        "a": "lid-joint-front-fr-wall-washer-outer",
+        "b": "lid-corner-fr",
+        "shared_contact_area_mm2": 152.95629232165308
+      },
+      {
+        "a": "lid-joint-front-fr-wall-washer-inner",
+        "b": "lid-middle-front",
+        "shared_contact_area_mm2": 152.95629232165308
+      },
+      {
+        "a": "lid-joint-front-fr-wall-nut",
+        "b": "lid-joint-front-fr-wall-washer-inner",
+        "shared_contact_area_mm2": 35.79067175726789
+      },
+      {
+        "a": "lid-joint-right-fr-plate-screw",
+        "b": "lid-plate",
+        "shared_contact_area_mm2": 54.78152189697202
+      },
+      {
+        "a": "lid-joint-right-fr-plate-nut",
+        "b": "lid-middle-right",
+        "shared_contact_area_mm2": 31.667331399431305
+      },
+      {
+        "a": "lid-joint-right-fr-wall-screw",
+        "b": "lid-joint-right-fr-wall-washer-outer",
+        "shared_contact_area_mm2": 93.46238144429638
+      },
+      {
+        "a": "lid-joint-right-fr-wall-washer-outer",
+        "b": "lid-corner-fr",
+        "shared_contact_area_mm2": 152.95629232165308
+      },
+      {
+        "a": "lid-joint-right-fr-wall-washer-inner",
+        "b": "lid-middle-right",
+        "shared_contact_area_mm2": 152.95629232165308
+      },
+      {
+        "a": "lid-joint-right-fr-wall-nut",
+        "b": "lid-joint-right-fr-wall-washer-inner",
+        "shared_contact_area_mm2": 35.79067175726791
+      },
+      {
+        "a": "lid-joint-right-br-plate-screw",
+        "b": "lid-plate",
+        "shared_contact_area_mm2": 54.78152189697202
+      },
+      {
+        "a": "lid-joint-right-br-plate-nut",
+        "b": "lid-middle-right",
+        "shared_contact_area_mm2": 31.667331399431305
+      },
+      {
+        "a": "lid-joint-right-br-wall-screw",
+        "b": "lid-joint-right-br-wall-washer-outer",
+        "shared_contact_area_mm2": 93.46238144429638
+      },
+      {
+        "a": "lid-joint-right-br-wall-washer-outer",
+        "b": "lid-corner-br",
+        "shared_contact_area_mm2": 152.95629232165308
+      },
+      {
+        "a": "lid-joint-right-br-wall-washer-inner",
+        "b": "lid-middle-right",
+        "shared_contact_area_mm2": 152.95629232165308
+      },
+      {
+        "a": "lid-joint-right-br-wall-nut",
+        "b": "lid-joint-right-br-wall-washer-inner",
+        "shared_contact_area_mm2": 35.79067175726791
+      },
+      {
+        "a": "lid-joint-back-br-plate-screw",
+        "b": "lid-plate",
+        "shared_contact_area_mm2": 54.78152189697202
+      },
+      {
+        "a": "lid-joint-back-br-plate-nut",
+        "b": "lid-middle-back",
+        "shared_contact_area_mm2": 31.66733139943129
+      },
+      {
+        "a": "lid-joint-back-br-wall-screw",
+        "b": "lid-joint-back-br-wall-washer-outer",
+        "shared_contact_area_mm2": 93.46238144429638
+      },
+      {
+        "a": "lid-joint-back-br-wall-washer-outer",
+        "b": "lid-corner-br",
+        "shared_contact_area_mm2": 152.95629232165308
+      },
+      {
+        "a": "lid-joint-back-br-wall-washer-inner",
+        "b": "lid-middle-back",
+        "shared_contact_area_mm2": 152.95629232165308
+      },
+      {
+        "a": "lid-joint-back-br-wall-nut",
+        "b": "lid-joint-back-br-wall-washer-inner",
+        "shared_contact_area_mm2": 35.790671757267894
+      },
+      {
+        "a": "lid-joint-back-bl-plate-screw",
+        "b": "lid-plate",
+        "shared_contact_area_mm2": 54.78152189697202
+      },
+      {
+        "a": "lid-joint-back-bl-plate-nut",
+        "b": "lid-middle-back",
+        "shared_contact_area_mm2": 31.667331399431287
+      },
+      {
+        "a": "lid-joint-back-bl-wall-screw",
+        "b": "lid-joint-back-bl-wall-washer-outer",
+        "shared_contact_area_mm2": 93.46238144429638
+      },
+      {
+        "a": "lid-joint-back-bl-wall-washer-outer",
+        "b": "lid-corner-bl",
+        "shared_contact_area_mm2": 152.95629232165308
+      },
+      {
+        "a": "lid-joint-back-bl-wall-washer-inner",
+        "b": "lid-middle-back",
+        "shared_contact_area_mm2": 152.95629232165308
+      },
+      {
+        "a": "lid-joint-back-bl-wall-nut",
+        "b": "lid-joint-back-bl-wall-washer-inner",
+        "shared_contact_area_mm2": 35.79067175726789
+      },
+      {
+        "a": "lid-joint-left-bl-plate-screw",
+        "b": "lid-plate",
+        "shared_contact_area_mm2": 54.78152189697202
+      },
+      {
+        "a": "lid-joint-left-bl-plate-nut",
+        "b": "lid-middle-left",
+        "shared_contact_area_mm2": 31.667331399431305
+      },
+      {
+        "a": "lid-joint-left-bl-wall-screw",
+        "b": "lid-joint-left-bl-wall-washer-outer",
+        "shared_contact_area_mm2": 93.46238144429638
+      },
+      {
+        "a": "lid-joint-left-bl-wall-washer-outer",
+        "b": "lid-corner-bl",
+        "shared_contact_area_mm2": 152.95629232165308
+      },
+      {
+        "a": "lid-joint-left-bl-wall-washer-inner",
+        "b": "lid-middle-left",
+        "shared_contact_area_mm2": 152.95629232165308
+      },
+      {
+        "a": "lid-joint-left-bl-wall-nut",
+        "b": "lid-joint-left-bl-wall-washer-inner",
+        "shared_contact_area_mm2": 35.79067175726791
+      },
+      {
+        "a": "lid-joint-left-fl-plate-screw",
+        "b": "lid-plate",
+        "shared_contact_area_mm2": 54.78152189697202
+      },
+      {
+        "a": "lid-joint-left-fl-plate-nut",
+        "b": "lid-middle-left",
+        "shared_contact_area_mm2": 31.667331399431305
+      },
+      {
+        "a": "lid-joint-left-fl-wall-screw",
+        "b": "lid-joint-left-fl-wall-washer-outer",
+        "shared_contact_area_mm2": 93.46238144429638
+      },
+      {
+        "a": "lid-joint-left-fl-wall-washer-outer",
+        "b": "lid-corner-fl",
+        "shared_contact_area_mm2": 152.95629232165308
+      },
+      {
+        "a": "lid-joint-left-fl-wall-washer-inner",
+        "b": "lid-middle-left",
+        "shared_contact_area_mm2": 152.95629232165308
+      },
+      {
+        "a": "lid-joint-left-fl-wall-nut",
+        "b": "lid-joint-left-fl-wall-washer-inner",
+        "shared_contact_area_mm2": 35.79067175726791
+      }
+    ],
+    "plate_reference": {
+      "passed": true,
+      "checks": {
+        "reference_hanging_hole_is_central_diameter4": true,
+        "reference_hanging_hole_was_empty": true,
+        "candidate_hanging_hole_is_filled": true,
+        "reference_fill_adds_only_central_hole_volume": true,
+        "plate_matches_filled_r10_reference": true,
+        "exactly_eight_bolt_holes_remain": true,
+        "all_original_bolt_holes_clear": true
+      },
+      "raw_r10_symmetric_difference_mm3": 18.849555921538748,
+      "filled_r10_symmetric_difference_mm3": 0.0,
+      "central_hole_fill_volume_mm3": 18.849555921551655,
+      "remaining_void_count": 8,
+      "bolt_hole_checks": [
+        {
+          "xy_mm": [
+            -34.739999999999995,
+            -160.5
+          ],
+          "diameter_mm": 5.5,
+          "original_occupied_volume_mm3": 0.0,
+          "revised_occupied_volume_mm3": 0.0
+        },
+        {
+          "xy_mm": [
+            34.739999999999995,
+            -160.5
+          ],
+          "diameter_mm": 5.5,
+          "original_occupied_volume_mm3": 0.0,
+          "revised_occupied_volume_mm3": 0.0
+        },
+        {
+          "xy_mm": [
+            108.2,
+            -84.05
+          ],
+          "diameter_mm": 5.5,
+          "original_occupied_volume_mm3": 0.0,
+          "revised_occupied_volume_mm3": 0.0
+        },
+        {
+          "xy_mm": [
+            108.2,
+            84.05
+          ],
+          "diameter_mm": 5.5,
+          "original_occupied_volume_mm3": 0.0,
+          "revised_occupied_volume_mm3": 0.0
+        },
+        {
+          "xy_mm": [
+            34.739999999999995,
+            160.5
+          ],
+          "diameter_mm": 5.5,
+          "original_occupied_volume_mm3": 0.0,
+          "revised_occupied_volume_mm3": 0.0
+        },
+        {
+          "xy_mm": [
+            -34.739999999999995,
+            160.5
+          ],
+          "diameter_mm": 5.5,
+          "original_occupied_volume_mm3": 0.0,
+          "revised_occupied_volume_mm3": 0.0
+        },
+        {
+          "xy_mm": [
+            -108.2,
+            84.05
+          ],
+          "diameter_mm": 5.5,
+          "original_occupied_volume_mm3": 0.0,
+          "revised_occupied_volume_mm3": 0.0
+        },
+        {
+          "xy_mm": [
+            -108.2,
+            -84.05
+          ],
+          "diameter_mm": 5.5,
+          "original_occupied_volume_mm3": 0.0,
+          "revised_occupied_volume_mm3": 0.0
+        }
+      ],
+      "old_plate_source": "r11-build-feedback-04/source/reference/r10-lid-plate.step",
+      "old_plate_sha256": "c0c15c80674483747a90ec493c93492064d1d6016a2bb982786846eb02831213",
+      "scope": "R10 outline and eight bolt holes preserved after filling only the dedicated centre diameter4 hole; the full original plate shape is not claimed unchanged."
+    },
+    "locator_relief_checks": [
+      {
+        "face": "front",
+        "center_x_mm": -59.5,
+        "center_y_mm": -163.70000000000002,
+        "occupied_volume_mm3": 0.0
+      },
+      {
+        "face": "front",
+        "center_x_mm": 59.5,
+        "center_y_mm": -163.70000000000002,
+        "occupied_volume_mm3": 0.0
+      },
+      {
+        "face": "right",
+        "center_x_mm": 111.4,
+        "center_y_mm": -95.0,
+        "occupied_volume_mm3": 0.0
+      },
+      {
+        "face": "right",
+        "center_x_mm": 111.4,
+        "center_y_mm": 95.0,
+        "occupied_volume_mm3": 0.0
+      },
+      {
+        "face": "back",
+        "center_x_mm": 59.5,
+        "center_y_mm": 163.70000000000002,
+        "occupied_volume_mm3": 0.0
+      },
+      {
+        "face": "back",
+        "center_x_mm": -59.5,
+        "center_y_mm": 163.70000000000002,
+        "occupied_volume_mm3": 0.0
+      },
+      {
+        "face": "left",
+        "center_x_mm": -111.4,
+        "center_y_mm": 95.0,
+        "occupied_volume_mm3": 0.0
+      },
+      {
+        "face": "left",
+        "center_x_mm": -111.4,
+        "center_y_mm": -95.0,
+        "occupied_volume_mm3": 0.0
+      }
+    ],
+    "scope": "Exact lid geometry and local contact only; no body integration, native slicing or physical testing."
+  },
+  "scope": "Nominal CAD geometry only. Assembly motions and original-frame clearance are separate reports; no physical, load, fatigue or print-process test."
+}

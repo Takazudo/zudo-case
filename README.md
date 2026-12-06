@@ -6,7 +6,7 @@
 
 | 系列 | 現行の位置づけ | 入口 |
 |---|---|---|
-| 金属ケース | 3U60・7U40・7U60。7U40はR11-BUILD-FEEDBACK-04（CADレビュー候補、現物未検証・価格未見積・未発注）、3U60・7U60はR6本体＋R8載せ蓋の基準 | [metal-case](src/content/docs/metal-case/index.mdx) |
+| 金属ケース | 3U60・7U40・7U60。7U40はR12-BUILD-FEEDBACK-01（CADレビュー候補、現物未検証・価格未見積・未発注。前の版R11-04を組んだ結果を反映）、3U60・7U60はR6本体＋R8載せ蓋の基準 | [metal-case](src/content/docs/metal-case/index.mdx) |
 | zudo-block-v2-7U40HP | 7U40HP・5mm板の家庭印刷ケース。現行P7-PRINTED-5MM-BOTTOM-TABS-R01（前後板・底板の下側タブ）。最新版だけを公開 | [printed-5mm](src/content/docs/printed-5mm/index.mdx)・[3Dプレビュー](src/content/docs/printed-5mm/preview.mdx) |
 | 10BOX-v2 | 二段3U60HPの独立系列。**現行版は10BOX-V2-FEEDBACK-R02**（底板の張り出し・側板の帯・蓋の窓・蓋を20mm高く）。10BOX-v2全体として試作・改良を継続中。最新版だけを公開 | [tenbox-v2](src/content/docs/tenbox-v2/index.mdx)・[印刷ファイル](src/content/docs/tenbox-v2/print-files.mdx) |
 | 2WAY | TW-01が作業版（A/B/Cはどれも現行の比較対象）、F5はその入力の不変の原資料。製造用CADではない | [two-way](src/content/docs/two-way/index.mdx) |
