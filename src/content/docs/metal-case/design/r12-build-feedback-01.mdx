@@ -61,11 +61,12 @@ CADのメッシュと描画処理を埋め込んだ単一HTMLです。左ドラ�
 | 用途 | ファイル | 内容 |
 |---|---|---|
 | 元データ一式 | <PreviewLink path="/downloads/candidate/R12-BUILD-FEEDBACK-01-source.zip">R12-BUILD-FEEDBACK-01-source.zip</PreviewLink> | 編集できるCADソース（`build.py`・`parameters.json`・`revision/`）と出力・検査記録の一式 |
-| PA12部品 | <PreviewLink path="/downloads/candidate/R12-BUILD-FEEDBACK-01-pa12.zip">R12-BUILD-FEEDBACK-01-pa12.zip</PreviewLink> | 20個分のSTEP/STL |
+| 本体ガードのみ | <PreviewLink path="/downloads/candidate/R12-BUILD-FEEDBACK-01-pa12-body.zip">R12-BUILD-FEEDBACK-01-pa12-body.zip</PreviewLink> | 6形状×各2個。蓋なし |
+| PA12部品（本体＋蓋、位置別） | <PreviewLink path="/downloads/candidate/R12-BUILD-FEEDBACK-01-pa12.zip">R12-BUILD-FEEDBACK-01-pa12.zip</PreviewLink> | 20個分の位置別STEP/STL |
 | アルミ板 | <PreviewLink path="/downloads/candidate/R12-BUILD-FEEDBACK-01-aluminum.zip">R12-BUILD-FEEDBACK-01-aluminum.zip</PreviewLink> | 6枚分のSTEP/STL/DXFと穴位置の一覧（`panel-hole-map.csv`） |
 | 家庭印刷 | <PreviewLink path="/downloads/candidate/R12-BUILD-FEEDBACK-01-home-print.zip">R12-BUILD-FEEDBACK-01-home-print.zip</PreviewLink> | L字ライナー2モデル（各8個）と丸座金1モデル（使用数64） |
 
-各ZIPの`START-HERE.md`が数量と版の入口です。STLは部品1個分です。STEPとDXFは同じ板の別形式なので、数量を二重に数えません。PA12の出力は組立姿勢のまま最小XYZを0へ移したファイル基準で、検証済みの造形姿勢ではありません。どのZIPにもプリンター設定は入っていません。元データの再構築には、R10・R11の基準入力を持つ`engineering/r11-build-feedback-04/source/reference/`も必要です。
+各ZIPの`START-HERE.md`が数量と版の入口です。本体用ZIPは180°回転で一致する組だけ共通化し、鏡像の角は分けています。STLは部品1個分です。STEPとDXFは同じ板の別形式なので、数量を二重に数えません。PA12の出力は組立姿勢のまま最小XYZを0へ移したファイル基準で、検証済みの造形姿勢ではありません。どのZIPにもプリンター設定は入っていません。元データの再構築には、R10・R11の基準入力を持つ`engineering/r11-build-feedback-04/source/reference/`も必要です。
 
 ## 本体の構造
 

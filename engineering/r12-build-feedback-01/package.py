@@ -79,6 +79,46 @@ R11-04 との違い: 本体の12個はすべて新しい形状です。蓋の中
 """
 
 
+def pa12_body_package(manifest):
+    """Guard the geometry evidence against changes to either STEP in a pair."""
+    order = json.loads((HERE / 'pa12-body-order.json').read_text(encoding='utf-8'))
+    if order['revision'] != REVISION or order['rotation_degrees_about_z'] != 180:
+        raise SystemExit('Unexpected PA12 body equivalence revision or transform')
+    body = {p['id']: p for p in manifest['parts'] if p['category'] == 'pa12' and p['id'].startswith('body-')}
+    groups = order['groups']
+    positions = [p for g in groups for p in g['positions']]
+    if len(groups) != 6 or sorted(positions) != sorted(body):
+        raise SystemExit('PA12 body groups must cover each body position exactly once')
+    files, rows = [], []
+    for g in groups:
+        ids = g['positions']
+        model = g['model']
+        if len(ids) != 2 or model != ids[0] or g['quantity'] != 2 or g['step_sha256'] != {
+            p: body[p]['files']['step']['sha256'] for p in ids
+        }:
+            raise SystemExit('Recheck the STEP equivalence for ' + model)
+        name = 'R12-01-' + model
+        for ext in ('step', 'stl'):
+            files.append((name + '.' + ext, body[model]['files'][ext]['path']))
+        remark = ' / '.join('R12-01-' + p + '.step' for p in ids)
+        rows.append(f"| `{name}.step` / `.stl` | 2 | {body[ids[0]]['name']}／{body[ids[1]]['name']} | `{remark}` |")
+    text = "\n".join(rows)
+    return ('pa12-body', files, f"""# {REVISION} — 本体ガードのみ（6形状×各2個）
+
+{NOT_APPROVED}
+
+- **本体12個 = 6形状×各2個**。蓋・アルミ板・家庭印刷部品は含みません。
+- 1行につき STEP または STL の**片方**を選び、数量2で指定します。全形状を一度ずつアップロードします。
+- 材料候補: MJF **PA12-HP、黒染め**。下表の Remark は購入者が組立位置を確認するためのファイル名で、加工指示ではありません。
+- 2つの位置はZ軸周りの180°回転で同じ形になります。鏡像になるコーナー2種は統合しません。元データと全位置別一式は保持しています。
+- 約210mmの長い4部品の反り、薄いリブの造形性、実物の嵌合は未確認です。発注・製造の承認を示すものではありません。
+
+| 入稿ファイル | 数量 | 組立位置 | Remark（STEPファイル名のみ） |
+|---|---:|---|---|
+{text}
+""")
+
+
 def aluminum_text(manifest):
     sheets = [p for p in manifest['parts'] if p['category'] == 'aluminum']
     c = manifest['sheet_cutouts']
@@ -141,6 +181,7 @@ def package_specs(manifest):
     files = lambda cat: [(r['path'], r['path']) for p in manifest['parts'] if p['category'] == cat for r in p['files'].values()]
     return [
         ('pa12', files('pa12'), pa12_text(manifest)),
+        pa12_body_package(manifest),
         ('aluminum', files('aluminum') + [('panel-hole-map.csv', manifest['hole_map']['path'])], aluminum_text(manifest)),
         ('home-print', files('home-print'), home_text(manifest)),
     ]

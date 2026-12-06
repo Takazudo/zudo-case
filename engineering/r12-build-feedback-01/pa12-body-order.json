@@ -1,0 +1,78 @@
+{
+  "revision": "R12-BUILD-FEEDBACK-01",
+  "rotation_degrees_about_z": 180,
+  "groups": [
+    {
+      "model": "body-bottom-front",
+      "positions": [
+        "body-bottom-front",
+        "body-bottom-back"
+      ],
+      "quantity": 2,
+      "step_sha256": {
+        "body-bottom-front": "10d46f680261f092f0536f7fc1198cf1f21a572ea98dd0bf691e3182ee2fc17b",
+        "body-bottom-back": "fa78e1b50b0d6b204416390287be38fb936ecac13e8e459210e7ca8d840ec86c"
+      }
+    },
+    {
+      "model": "body-bottom-left",
+      "positions": [
+        "body-bottom-left",
+        "body-bottom-right"
+      ],
+      "quantity": 2,
+      "step_sha256": {
+        "body-bottom-left": "6ea14aeb0c4c43c6c072fe9bc35331d24abfb6aa8dae183ca4ea49985211ff81",
+        "body-bottom-right": "972255191511e2b9daf420da3d5bcd6875459e24abbf4fa9802885500ce23870"
+      }
+    },
+    {
+      "model": "body-corner--1--1",
+      "positions": [
+        "body-corner--1--1",
+        "body-corner-1-1"
+      ],
+      "quantity": 2,
+      "step_sha256": {
+        "body-corner--1--1": "b4250f6f470616ca975fc06758706698b721ffcb57eddcc11ebd416cc42d7255",
+        "body-corner-1-1": "f3acf8152a7fb908ad45a10f152b2ebb0cfa00721752000ce0feb567c1599f86"
+      }
+    },
+    {
+      "model": "body-corner--1-1",
+      "positions": [
+        "body-corner--1-1",
+        "body-corner-1--1"
+      ],
+      "quantity": 2,
+      "step_sha256": {
+        "body-corner--1-1": "601b4d8cd406dcc77bbc8b4bb6f5cdb532fd73565e0f23ac5e5ac7ac6879d9d9",
+        "body-corner-1--1": "f91f543451d20f41799070faae3f39febf4389a4dd9fceda2edf4098c4d9493e"
+      }
+    },
+    {
+      "model": "body-top-front",
+      "positions": [
+        "body-top-front",
+        "body-top-back"
+      ],
+      "quantity": 2,
+      "step_sha256": {
+        "body-top-front": "3d78f302c2f8936c087934659243a19da38b1fb87c89726b11126a368ba6b3b9",
+        "body-top-back": "8717523daf88440675abaaeb8fdebe3057a795c7f4fec84b3abf6a64293a1480"
+      }
+    },
+    {
+      "model": "body-top-left",
+      "positions": [
+        "body-top-left",
+        "body-top-right"
+      ],
+      "quantity": 2,
+      "step_sha256": {
+        "body-top-left": "22db8b0b208839c74946615ae1eccc5865b5c08c980f0dd6887b39521bbe810b",
+        "body-top-right": "318767ef62968f8e3c55fd76bd40ecd36b3b0860bfd603510dce71d687ed6bd0"
+      }
+    }
+  ]
+}
