@@ -1,10 +1,17 @@
 ---
 title: "7U40 R11-BUILD-FEEDBACK-04"
-description: "7U40金属ケースの現行の設計レビュー候補。重ね合わせ接合、15.5×5.5mm長穴、OD15座金64個、四辺の内側ガイド付き載せ蓋。製造承認ではない。"
+description: "R12-BUILD-FEEDBACK-01に置き換わった7U40の設計レビュー候補。部品を注文して実際に組んだ版。重ね合わせ接合、15.5×5.5mm長穴、OD15座金64個、四辺の内側ガイド付き載せ蓋。"
 sidebar_position: 5
+search_exclude: true
 ---
 
-**7U40の現行の設計レビュー候補です。** 状態は`CAD_REVIEW_CANDIDATE_NOT_PHYSICALLY_VERIFIED`、`production_approved`は`false`です。公称CAD上の検査を通った候補で、現物の嵌合・強度・耐久・運搬は確認していません。3U60・7U60には適用しません（両機種はR6本体＋R8載せ蓋の基準のままです）。
+:::warning[アーカイブ（履歴）]
+
+R11-BUILD-FEEDBACK-04は2026-12-06にR12-BUILD-FEEDBACK-01へ置き換わりました。R11-04は部品を注文して実際に組んだ版で、組立で分かった問題とその対応は現行ページにまとめています。現在の作業には [現行のR12-01設計候補](../../../metal-case/design/r12-build-feedback-01.mdx) を使ってください。このページは当時の記録として保存しています。本文の「現行」は当時の状態です。
+
+:::
+
+**2026-12-06まで7U40の現行だった設計レビュー候補です。** 状態は`CAD_REVIEW_CANDIDATE_NOT_PHYSICALLY_VERIFIED`、`production_approved`は`false`です。公称CAD上の検査を通った候補で、現物の嵌合・強度・耐久・運搬は確認していません。3U60・7U60には適用しません（両機種はR6本体＋R8載せ蓋の基準のままです）。
 
 現行の設計として選ぶこと（`project/current-selection.json`）、この文書を受け入れること、製造を承認することは別々の判断です。業者へのCADアップロード、見積依頼、問い合わせ、発注、支払いは行っていません。
 
@@ -27,7 +34,7 @@ sidebar_position: 5
 | 左・右 | 334 × 88.5 × 1.5 | 2 |
 | 蓋 | 227.4 × 332 × 1.5、角R3 | 1 |
 
-元の204mmレール、PCBのfixer/padderの形状と配置、8mmスペーサー、レール取付穴は変えていません（[実レール・PCB・8mmスペーサー](./rail-stack.mdx)）。
+元の204mmレール、PCBのfixer/padderの形状と配置、8mmスペーサー、レール取付穴は変えていません（[実レール・PCB・8mmスペーサー](../../../metal-case/design/rail-stack.mdx)）。
 
 ## プレビュー
 
@@ -129,10 +136,10 @@ STLは部品1個分です。STEPとDXFは同じ板の別形式なので、数量
 | 本体の組立経路 | R11-03から引き継いだ検査。16段階・828位置の離散サンプルで、連続的な証明ではない。ブラケット・締結材・レール・蓋は含まない |
 | プレビューの確認 | JSDOMとCPU canvasによる13ビュー・17状態の描画。実ブラウザーでの確認ではない |
 
-`production_approved`は`false`です。`project/open-issues.json`のG01〜G11は未完了のままで、`engineering/release/`には承認ファイルがありません（注意書きのREADMEのみ。[発注前ゲート](../verification/before-order.mdx)）。
+`production_approved`は`false`です。`project/open-issues.json`のG01〜G11は未完了のままで、`engineering/release/`には承認ファイルがありません（注意書きのREADMEのみ。[発注前ゲート](../../../metal-case/verification/before-order.mdx)）。
 
 ## 価格と業者の状態
 
-現行の価格はすべて未見積（`null`）です。業者の250mmの大型部品判定に対する日付付きの確認は、最安の価格帯になることの証明ではありません。過去の版の価格はこの形状の価格ではありません。費用の扱いは[見積と未取得費用](../manufacturing/costs.mdx)を参照してください。
+現行の価格はすべて未見積（`null`）です。業者の250mmの大型部品判定に対する日付付きの確認は、最安の価格帯になることの証明ではありません。過去の版の価格はこの形状の価格ではありません。費用の扱いは[見積と未取得費用](../../../metal-case/manufacturing/costs.mdx)を参照してください。
 
-R10・R9系の旧候補の記録は[金属ケースのアーカイブ](../../archive/metal-case/index.mdx)にあります。現行の作業には不要です。
+R10・R9系の旧候補の記録は[金属ケースのアーカイブ](../index.mdx)にあります。

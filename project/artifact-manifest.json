@@ -2237,7 +2237,7 @@
     {
       "path": "engineering/r9-prototype-01/out/outputs-manifest.json",
       "bytes": 193223,
-      "sha256": "cb4b1af6e5b63dbbb49aee883c9e28ba9a6f0bc56f514fee2407c0370e3945c3",
+      "sha256": "81a4d71e0cd7fc7bd4cbf35bb603150ea0393326f488b53a80161f7d3b7888b9",
       "status": "candidate-not-approved"
     },
     {
@@ -5680,8 +5680,8 @@
     },
     {
       "path": "engineering/r11-build-feedback-04/README.md",
-      "bytes": 6627,
-      "sha256": "78b65450a017f52ad38fa17e3774af239456ec959fc5b9cc20be8daa71a9c554",
+      "bytes": 6905,
+      "sha256": "9585d7708b8864681a3f60d96db4a89742bc55a33e3b739947bf0881c536fb62",
       "status": "candidate-not-approved"
     },
     {
@@ -5761,6 +5761,582 @@
       "bytes": 159266,
       "sha256": "6d9b4e21cc915d75525734cfbafb84cfea9bf37a921c4b0d35757d2519e5591f",
       "status": "quote-only-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/README.md",
+      "bytes": 11492,
+      "sha256": "67253d8aa61800bb4a50bafbbae4e230394920512092b605e700af1a3e36633f",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/build.py",
+      "bytes": 3109,
+      "sha256": "b8acf008d88329b01285f8c79c392f3907d77d86cf35ca494791e062dd4be59f",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/aluminum/lid-plate.dxf",
+      "bytes": 16790,
+      "sha256": "b3fde11a10f212042dfa69b8d01fb9594c2134ea3598f86230ef01f760d1c050",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/aluminum/lid-plate.step",
+      "bytes": 61600,
+      "sha256": "9f45eff4c5da38e9b0fe2a3f778ec4928cfec727b1b42915c03ae54bb8860e78",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/aluminum/lid-plate.stl",
+      "bytes": 229484,
+      "sha256": "17f34a52264c7d48721580801dd9b8898475dc3a44659ebdf203be2a1e65f714",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/aluminum/panel-back.dxf",
+      "bytes": 18903,
+      "sha256": "cee4196436ddcf6f5068b028ff5f0e5265d4b8bac55cde5e55a93f50c20ba57b",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/aluminum/panel-back.step",
+      "bytes": 123219,
+      "sha256": "68d8738e541eb1ace124d44198d9d25353d3caa615e5b62e94f9253c7534ff1b",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/aluminum/panel-back.stl",
+      "bytes": 206284,
+      "sha256": "f6ae6859b23c35231e461f89a5d1111ec69d91877e9e45c97a55b5f7341250f2",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/aluminum/panel-floor.dxf",
+      "bytes": 19702,
+      "sha256": "535a561383f09c168f967d228e5597ee47caf15beb98dc5e90f6b934242887f3",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/aluminum/panel-floor.step",
+      "bytes": 149849,
+      "sha256": "9a313380f3ed58c99345ebda696ff38e1e4c392bd0f12834fc4151352f171997",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/aluminum/panel-floor.stl",
+      "bytes": 207084,
+      "sha256": "b038783697d5176c6af01ed62c7afc187beacbe903d0ebab6c405e39e649c6db",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/aluminum/panel-front.dxf",
+      "bytes": 18903,
+      "sha256": "cee4196436ddcf6f5068b028ff5f0e5265d4b8bac55cde5e55a93f50c20ba57b",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/aluminum/panel-front.step",
+      "bytes": 123219,
+      "sha256": "68d8738e541eb1ace124d44198d9d25353d3caa615e5b62e94f9253c7534ff1b",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/aluminum/panel-front.stl",
+      "bytes": 206284,
+      "sha256": "f6ae6859b23c35231e461f89a5d1111ec69d91877e9e45c97a55b5f7341250f2",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/aluminum/panel-left.dxf",
+      "bytes": 19484,
+      "sha256": "2de8c61d331d4740c21ce3d184074031bc15844a51358151220c23079acea149",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/aluminum/panel-left.step",
+      "bytes": 142539,
+      "sha256": "e053a2dc0c5a2c07adbc28ddc2fe0c034a71495e7f07474c5aa2aa9a2301b4f4",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/aluminum/panel-left.stl",
+      "bytes": 333284,
+      "sha256": "1ade9c70a92e847d60f30bf90b9ceefef6fe31c25bc7e553c9bc9f3f264992de",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/aluminum/panel-right.dxf",
+      "bytes": 19470,
+      "sha256": "ccf5192b46ddb354c6f52eb81749a361d161a0920fb90cc5916e9ed595664fa0",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/aluminum/panel-right.step",
+      "bytes": 142539,
+      "sha256": "01506865e359f5245e21b725b6c4232f693cb17f79b31ba4aa5d27695971ab3c",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/aluminum/panel-right.stl",
+      "bytes": 333284,
+      "sha256": "b5358752e7b3f72805803490d575ab032d5ead3c1f47ec787c7098195f14f20d",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/assembly-path-check.json",
+      "bytes": 25078,
+      "sha256": "d2e27bef81b7a49ff4172e534b0956e78a149c3ecfa4dc6984bf7865b9531eb6",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/home-print/liner-corner.step",
+      "bytes": 116673,
+      "sha256": "def3db7c889c6f59cc7d37e9adf3b622f255222745b7c4bf84e9be77130ae3c7",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/home-print/liner-corner.stl",
+      "bytes": 85484,
+      "sha256": "97f664545a8a2dc4d6a9c60a2f08f2ffb2cba28e0ddc6f52474983fca597b327",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/home-print/liner-station.step",
+      "bytes": 86533,
+      "sha256": "5e5ec6aa716130dae7daa6badfb3ee0daaa2c2ffb4459ee86f7f69c838330663",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/home-print/liner-station.stl",
+      "bytes": 81484,
+      "sha256": "31cd2168313fcdd23a15a36cec124b921f1656c8cf96c2d5a0287b99516a920b",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/home-print/round-washer.step",
+      "bytes": 9182,
+      "sha256": "510d62ae2aeeeb8522c9fe9bb867a4b0e531d15ba0e3db60aafbe958744d61ba",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/home-print/round-washer.stl",
+      "bytes": 50484,
+      "sha256": "3d552b911fd2140854af7f9c7444ea9df2975a26750a169f8247ad9346535b9f",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/body-bottom-back.step",
+      "bytes": 227277,
+      "sha256": "fa78e1b50b0d6b204416390287be38fb936ecac13e8e459210e7ca8d840ec86c",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/body-bottom-back.stl",
+      "bytes": 161484,
+      "sha256": "1302894bb983ccbcab108e18b0a46cd56ae88d8df8e1773a4495338d5edc8326",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/body-bottom-front.step",
+      "bytes": 227651,
+      "sha256": "10d46f680261f092f0536f7fc1198cf1f21a572ea98dd0bf691e3182ee2fc17b",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/body-bottom-front.stl",
+      "bytes": 161484,
+      "sha256": "74f94451827244873aa2c26177acd68fc510ab4d61748452e717d8eceacf5f8c",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/body-bottom-left.step",
+      "bytes": 228086,
+      "sha256": "6ea14aeb0c4c43c6c072fe9bc35331d24abfb6aa8dae183ca4ea49985211ff81",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/body-bottom-left.stl",
+      "bytes": 161484,
+      "sha256": "6cc745052b15235e9071543f60d42da89c3026ed68db355a6954a54972acce16",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/body-bottom-right.step",
+      "bytes": 227208,
+      "sha256": "972255191511e2b9daf420da3d5bcd6875459e24abbf4fa9802885500ce23870",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/body-bottom-right.stl",
+      "bytes": 161484,
+      "sha256": "fc61bf75028a249e3f82841e16c64f72d0f4a7bde47bb551a43e404ce638f55e",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/body-corner--1--1.step",
+      "bytes": 606570,
+      "sha256": "b4250f6f470616ca975fc06758706698b721ffcb57eddcc11ebd416cc42d7255",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/body-corner--1--1.stl",
+      "bytes": 443684,
+      "sha256": "cfad4617cd6014c14913b1f3402ba055613848b93f3666748acbcd14461f3097",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/body-corner--1-1.step",
+      "bytes": 604942,
+      "sha256": "601b4d8cd406dcc77bbc8b4bb6f5cdb532fd73565e0f23ac5e5ac7ac6879d9d9",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/body-corner--1-1.stl",
+      "bytes": 443684,
+      "sha256": "01962cd794c3eaf7ed8450340a418b0024d28f58a390334eb3ddfc1335b34f7a",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/body-corner-1--1.step",
+      "bytes": 605864,
+      "sha256": "f91f543451d20f41799070faae3f39febf4389a4dd9fceda2edf4098c4d9493e",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/body-corner-1--1.stl",
+      "bytes": 443684,
+      "sha256": "c113f1d53d3338a4d581cbd00e639ba760c1680a78e6004c6d7f82dc1cfe4ee8",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/body-corner-1-1.step",
+      "bytes": 604123,
+      "sha256": "f3acf8152a7fb908ad45a10f152b2ebb0cfa00721752000ce0feb567c1599f86",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/body-corner-1-1.stl",
+      "bytes": 443684,
+      "sha256": "24d84172c9fb68e6d5ca60532dba8ad9caa8c0d557f13109b3203983d60dd84e",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/body-top-back.step",
+      "bytes": 169797,
+      "sha256": "8717523daf88440675abaaeb8fdebe3057a795c7f4fec84b3abf6a64293a1480",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/body-top-back.stl",
+      "bytes": 159284,
+      "sha256": "b827aea294658e9d73068ac3fdd87256ed7a2ede1b1078e751fb4d4607b34801",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/body-top-front.step",
+      "bytes": 169552,
+      "sha256": "3d78f302c2f8936c087934659243a19da38b1fb87c89726b11126a368ba6b3b9",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/body-top-front.stl",
+      "bytes": 159284,
+      "sha256": "5b9817d51c4a7c28025d6aa5d3b81321716714a931da3c5d3b8cb205c9b6d1ff",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/body-top-left.step",
+      "bytes": 169986,
+      "sha256": "22db8b0b208839c74946615ae1eccc5865b5c08c980f0dd6887b39521bbe810b",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/body-top-left.stl",
+      "bytes": 159284,
+      "sha256": "05f848d0afee1f488aa9519d47d22052c297bfd558249b25391aade6622eb81f",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/body-top-right.step",
+      "bytes": 170208,
+      "sha256": "318767ef62968f8e3c55fd76bd40ecd36b3b0860bfd603510dce71d687ed6bd0",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/body-top-right.stl",
+      "bytes": 159284,
+      "sha256": "ffff8fbd4e6eedf2279291427eaa05f537290b29b7a476046d5ed66fe0f815a7",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/lid-corner-bl.step",
+      "bytes": 152124,
+      "sha256": "46b437041a471ad9f10f0e53fca4342286163a3bb49e6422b232843e626b9c0d",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/lid-corner-bl.stl",
+      "bytes": 108884,
+      "sha256": "8ba2e00637a88d747c7f727cf361740ef3fb81672c9f3ed694ccf2e893cb9039",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/lid-corner-br.step",
+      "bytes": 151857,
+      "sha256": "7a2ab38e3d006c198f0da8d58af4a88086a63de4a15f5784b43b01abbebb722c",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/lid-corner-br.stl",
+      "bytes": 108884,
+      "sha256": "5f13ccfabe48835f497df424b417b9fbfcac0168dc3ae1356513a6e05651d62d",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/lid-corner-fl.step",
+      "bytes": 150936,
+      "sha256": "eb2aadddb2a8bdd46c020e58036882a1385b409a71c0d3068ed4d3b41f0c079e",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/lid-corner-fl.stl",
+      "bytes": 108884,
+      "sha256": "b7d61238fbd3c605defb589ecf7b49c34d9572b29d8a63360e87e45901cb3584",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/lid-corner-fr.step",
+      "bytes": 149879,
+      "sha256": "c50407c1245e4a7b142887467ad6dba7605140e9ff85dd06e85ac02a26bee935",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/lid-corner-fr.stl",
+      "bytes": 108884,
+      "sha256": "fbb3428c981fcc364358504b59c2caa964f84b80f0e187d43ee8594fdb5b05e6",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/lid-middle-back.step",
+      "bytes": 117933,
+      "sha256": "e784d0672adbbece74bea6828a47a9d0ce4aca4a3952d05644fa417bf7148321",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/lid-middle-back.stl",
+      "bytes": 107084,
+      "sha256": "cb11ff798d38592fa3acc8f36db66c2c6080c4d125ca48eb1ca6a08632e45f30",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/lid-middle-front.step",
+      "bytes": 115720,
+      "sha256": "6bf012dcabfc742a97e196344f377777ac05882a86f49f9213a373a286f346e9",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/lid-middle-front.stl",
+      "bytes": 107084,
+      "sha256": "118f069574f20edec4725cec77c08b02ac8ccc0b23341a57464c250ca44e6c5e",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/lid-middle-left.step",
+      "bytes": 117945,
+      "sha256": "8292baa2a34c9a623f6f0db6a9582e618f127bee9f943a3b6bcfdc03ba1c8838",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/lid-middle-left.stl",
+      "bytes": 107084,
+      "sha256": "c6c62aa2d92cef6181a89c1731753af6fc6968a61fa83819b74f20cc9b7fd713",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/lid-middle-right.step",
+      "bytes": 117965,
+      "sha256": "05a5cf15462a40ada45cc1db9b465464571b1d8f7f607a7b5c9abf0fbfa81b01",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/pa12/lid-middle-right.stl",
+      "bytes": 107084,
+      "sha256": "75d11d7d66c6381009a5378c420b806becb416dc01f440cc2a6953c35d0d52ad",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/panel-hole-map.csv",
+      "bytes": 2491,
+      "sha256": "ce27dd12f86eac2003ee0b57169561eae89b96ba1cbe2552fb46b291f6ebb65b",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/parts-manifest.json",
+      "bytes": 116015,
+      "sha256": "f3c6437069fca7fa7ad0fdbabe0384bf10183d1f627ae8510b820e574cb5c697",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/preview-manifest.json",
+      "bytes": 708,
+      "sha256": "921a0bce00cc79eb5e717f15067790c10e4f96dbd6d4f40dbcd7cf5a0c960aef",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/reference-clearance.json",
+      "bytes": 41015,
+      "sha256": "e1b400c8c50b61444845384fb05762f4c8e72e24b1a927b6afe6d754bb57bdcc",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/out/validation.json",
+      "bytes": 71947,
+      "sha256": "daede3f4b21b3207b2fba5be9dffe53ab53824bc30d166ca94616bf1b6f50f0c",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/package.py",
+      "bytes": 11788,
+      "sha256": "2fa8d7031b1c25ed3b65b803951a095b639e2abcd777ef86c0c47918e8551add",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/packages-manifest.json",
+      "bytes": 34930,
+      "sha256": "ab57841019b6e932a8a32ed70ff8f31b232feb64eddd00d99fb2fe2e8bb9eb0a",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/packages/R12-BUILD-FEEDBACK-01-aluminum.zip",
+      "bytes": 441404,
+      "sha256": "75f8648bd305d452e7d102949f5d5172f52488f6c5531a038e66d15bff98f4e6",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/packages/R12-BUILD-FEEDBACK-01-home-print.zip",
+      "bytes": 82813,
+      "sha256": "decd143a91bac8244e074ed7922b4d7c23fa75b95202a16838fc4b8d21f96241",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/packages/R12-BUILD-FEEDBACK-01-pa12.zip",
+      "bytes": 1748323,
+      "sha256": "5098d3cf20b2ff543011a6accdff7bba55ef046e137436bb05a235dfa18f91a4",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/parameters.json",
+      "bytes": 8126,
+      "sha256": "8b07fca973f678884afc598716416f07fb56f893880845ac38a50ca0f5b24d8f",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/requirements.txt",
+      "bytes": 42,
+      "sha256": "08d1d27be095a36d6e4e727ed000f660971c48ef0df15990157e677e6daab6c0",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/revision/assembly_check.py",
+      "bytes": 9247,
+      "sha256": "351efc62127059a6ce2c652dfbeeac721b3847c30e2b2de81abd4e11e972ee10",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/revision/body.py",
+      "bytes": 20554,
+      "sha256": "4726fa64089fb6968c787e2c1c437fea62c950b1abe5b20f50a023efcd4319c4",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/revision/core.py",
+      "bytes": 3177,
+      "sha256": "d830a1caa40f1ded92bb6f7a821159549f67928b091b9f778f177ac4911a10e1",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/revision/export_io.py",
+      "bytes": 6575,
+      "sha256": "f66c9ab2c97eabe61d195881027ed9822d876d1c7b06da2ba0dbc6b6c7ff4be0",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/revision/exporter.py",
+      "bytes": 14269,
+      "sha256": "8ba6738e100c9194ee68525f87114250689bdb6857316a27b101e88d4cfdebdf",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/revision/lid.py",
+      "bytes": 24272,
+      "sha256": "f45441b0a9e12c9f96d97eb64dab2d0bd1df81324499a8426bea5f849beb32d1",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/revision/preview.py",
+      "bytes": 11454,
+      "sha256": "4c59d44940cd750adadf8b54996efadb7a30298d413cd0edd9ad57e8114c2e17",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/revision/reference_check.py",
+      "bytes": 14446,
+      "sha256": "90f13305a77ef7fa3226263a635d0aec2930505d72e11150d1cac92647ab26ff",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/revision/validation.py",
+      "bytes": 12850,
+      "sha256": "5c8f74c0ed5169cdf0e9fb8348eec31469300d43f96a0d2b948ec1c46a3e07a6",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "engineering/r12-build-feedback-01/revision/viewer.html",
+      "bytes": 76341,
+      "sha256": "32f520624d2ccde0b353db0542df69e7e7747bf177054c6026d0aa374a384fe2",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "public/previews/r12-build-feedback-01.html",
+      "bytes": 8031555,
+      "sha256": "ea1fb1b60477d2327aae9a234aa44ff5b511d405dda2ebb8ad10e15c43708302",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "public/downloads/candidate/R12-BUILD-FEEDBACK-01-source.zip",
+      "bytes": 2373763,
+      "sha256": "0dabd29912f94e9b49a193f69d59b8cef070150d06d1aba6aa156b2568d6ca13",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "public/downloads/candidate/R12-BUILD-FEEDBACK-01-pa12.zip",
+      "bytes": 1748323,
+      "sha256": "5098d3cf20b2ff543011a6accdff7bba55ef046e137436bb05a235dfa18f91a4",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "public/downloads/candidate/R12-BUILD-FEEDBACK-01-aluminum.zip",
+      "bytes": 441404,
+      "sha256": "75f8648bd305d452e7d102949f5d5172f52488f6c5531a038e66d15bff98f4e6",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "public/downloads/candidate/R12-BUILD-FEEDBACK-01-home-print.zip",
+      "bytes": 82813,
+      "sha256": "decd143a91bac8244e074ed7922b4d7c23fa75b95202a16838fc4b8d21f96241",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "public/images/metal-case/r12-build-feedback-01/build-step-1.png",
+      "bytes": 72016,
+      "sha256": "a736ab9b6ba369fa2a246770c7b5cbcf177ad2b6720a9b2559728b8f36723081",
+      "status": "candidate-not-approved"
+    },
+    {
+      "path": "public/images/metal-case/r12-build-feedback-01/groove.png",
+      "bytes": 42450,
+      "sha256": "1557d5d4dca510b751fb0fd8fbd8ad35032552af2769166cadd12e1ce10d80c1",
+      "status": "candidate-not-approved"
     }
   ]
 }

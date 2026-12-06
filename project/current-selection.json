@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "snapshot": "2026-11-29",
+  "snapshot": "2026-12-06",
   "note": "文書のライフサイクルと現行版の選択。系列・機種・用途ごとに現行版を指定する。数値・形状・数量は各系列の台帳（registry）が持ち、この表は複製しない。現行の指定は製造承認ではない（production_approved はすべて false）。最大の版番号や新しい日付で自動選択しない。",
   "lifecycle": {
     "current_owners": ["overview", "metal-case", "printed-5mm", "tenbox-v2", "two-way", "shared", "development"],
@@ -15,14 +15,14 @@
       "project": "metal-case",
       "model": "7u40",
       "purpose": "design-candidate",
-      "revision": "R11-BUILD-FEEDBACK-04",
+      "revision": "R12-BUILD-FEEDBACK-01",
       "label": "金属ケース 7U40",
       "registry": { "file": "project/release-state.json", "key": "current_metal_7u40_candidate" },
-      "current_doc": "metal-case/design/r11-build-feedback-04.mdx",
-      "preview": { "path": "/previews/r11-build-feedback-04.html", "label": "R11-BUILD-FEEDBACK-04 一式（現行の設計候補）" },
+      "current_doc": "metal-case/design/r12-build-feedback-01.mdx",
+      "preview": { "path": "/previews/r12-build-feedback-01.html", "label": "R12-BUILD-FEEDBACK-01 一式（現行の設計候補）" },
       "archive_doc": "archive/metal-case/index.mdx",
       "legacy_ledger_note": "release-state/current-spec current_fullset_candidate, and release-state warning, current_design (7U40 part), candidate_revision, candidate_files, lid_revision_candidates, current_body_geometry and current_lid_manufacturing keep their historical R10/R9 contracts and are not the current 7U40 selection.",
-      "superseded": ["R10-FULLSET-01", "R9-LID-M5-01", "R9-FITFIX-01", "R9-PROTOTYPE-01", "R8/R7/R6 7U40 material"],
+      "superseded": ["R11-BUILD-FEEDBACK-04", "R10-FULLSET-01", "R9-LID-M5-01", "R9-FITFIX-01", "R9-PROTOTYPE-01", "R8/R7/R6 7U40 material"],
       "production_approved": false
     },
     {

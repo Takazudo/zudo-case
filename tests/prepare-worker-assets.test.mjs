@@ -173,14 +173,14 @@ test("preview host landing page lists only each project's current preview from t
   const { loadSelection, renderPreviewIndex } = await import("../scripts/prepare-worker-assets.mjs");
   const selection = await loadSelection();
   const html = renderPreviewIndex(selection);
-  for (const current of ["/previews/r11-build-feedback-04.html", "/previews/r8-simple-lid.html", "/previews/viewer/zudo-block-v2-7u40hp/", "/previews/viewer/tenbox-v2/", "/previews/two-way/tw-01.html"])
+  for (const current of ["/previews/r12-build-feedback-01.html", "/previews/r8-simple-lid.html", "/previews/viewer/zudo-block-v2-7u40hp/", "/previews/viewer/tenbox-v2/", "/previews/two-way/tw-01.html"])
     assert.ok(html.includes(`href="${current}"`), current);
-  for (const old of ["r10-fullset-01", "r9-prototype-01", "r9-fitfix-01", "r9-lid-m5-01", "printed-5mm-p", "r6-body", "tenbox-v2-r", "LEDGE"])
+  for (const old of ["r11-build-feedback-04", "r10-fullset-01", "r9-prototype-01", "r9-fitfix-01", "r9-lid-m5-01", "printed-5mm-p", "r6-body", "tenbox-v2-r", "LEDGE"])
     assert.ok(!html.includes(old), old);
   assert.ok(html.includes("https://zudo-case.zudolab.dev/docs/archive/"));
   assert.ok(html.includes("zudo-block-v2-7U40HP・10BOX-v2は最新版だけを公開します"));
   const metal7u40 = selection.selections.find((s) => s.project === "metal-case" && s.model === "7u40");
-  assert.equal(metal7u40.revision, "R11-BUILD-FEEDBACK-04");
+  assert.equal(metal7u40.revision, "R12-BUILD-FEEDBACK-01");
   const tenbox = selection.selections.find((s) => s.project === "tenbox-v2");
   assert.equal(tenbox.revision, "10BOX-V2-FEEDBACK-R02");
   assert.deepEqual(tenbox.registry, {file: "project/tenbox-v2/current.json", key: "current_revision"});

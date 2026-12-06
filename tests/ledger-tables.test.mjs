@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { ARCHIVE_7U40, loadR11Inputs, renderReferencePages } from "../scripts/sync-reference-tables.mjs";
+import { ARCHIVE_7U40, loadCurrent7u40Inputs, renderReferencePages } from "../scripts/sync-reference-tables.mjs";
 
 const repoRoot = fileURLToPath(new URL("../", import.meta.url));
 const scriptPath = path.join(repoRoot, "scripts/sync-reference-tables.mjs");
@@ -20,16 +20,16 @@ async function makeFixture(t) {
   await copyFile(scriptPath, path.join(scriptDir, "sync-reference-tables.mjs"));
   await mkdir(path.join(root, "project"), { recursive: true });
   await copyFile(specPath, path.join(root, "project/current-spec.json"));
-  // The current 7U40 tables come from the active R11 selection and its imported outputs.
-  const r11 = await loadR11Inputs(repoRoot);
-  const out = path.posix.dirname(r11.pointer.manifest_path);
-  for (const rel of ["project/release-state.json", r11.pointer.manifest_path, `${out}/validation.json`, `${out}/scene.json`, `${path.posix.dirname(out)}/parameters.json`]) {
+  // The current 7U40 tables come from the active 7U40 selection and its outputs.
+  const current = await loadCurrent7u40Inputs(repoRoot);
+  const out = path.posix.dirname(current.pointer.manifest_path);
+  for (const rel of ["project/release-state.json", current.pointer.manifest_path, `${out}/validation.json`, `${path.posix.dirname(out)}/parameters.json`]) {
     await mkdir(path.dirname(path.join(root, rel)), { recursive: true });
     await copyFile(path.join(repoRoot, rel), path.join(root, rel));
   }
 
   const spec = JSON.parse(await readFile(specPath, "utf8"));
-  const pages = renderReferencePages(spec, r11);
+  const pages = renderReferencePages(spec, current);
   for (const { rel } of pages) {
     const destination = path.join(root, rel);
     await mkdir(path.dirname(destination), { recursive: true });
@@ -79,7 +79,7 @@ test("a ledger-only change fails --check and names affected pages", async t => {
   spec.models["7u40"].metal_mm[0] += 10;
   await writeFile(fixtureSpecPath, `${JSON.stringify(spec, null, 2)}\n`);
 
-  // The legacy R6 7U40 values now feed only the archive page; the current 7U40 tables follow R11.
+  // The legacy R6 7U40 values now feed only the archive page; the current 7U40 tables follow the active selection.
   const result = runCli(root, "--check");
   assert.equal(result.status, 1);
   assert.ok(result.stderr.includes(ARCHIVE_7U40), result.stderr);
@@ -93,7 +93,7 @@ test("a ledger-only change fails --check and names affected pages", async t => {
   assert.match(current.stderr, /src\/content\/docs\/metal-case\/models\/comparison\.mdx/);
 });
 
-test("an R11 manifest change fails --check on the current 7U40 table", async t => {
+test("a current 7U40 manifest change fails --check on the current 7U40 table", async t => {
   const { root } = await makeFixture(t);
   const pointer = JSON.parse(await readFile(path.join(root, "project/release-state.json"), "utf8")).current_metal_7u40_candidate;
   const manifestPath = path.join(root, pointer.manifest_path);
@@ -106,7 +106,7 @@ test("an R11 manifest change fails --check on the current 7U40 table", async t =
   assert.match(result.stderr, /src\/content\/docs\/metal-case\/models\/7u40\.mdx/);
 });
 
-test("R11 envelope and washer data reach the 7U40 table, comparison and BOM", async t => {
+test("current 7U40 envelope and washer data reach the 7U40 table, comparison and BOM", async t => {
   const { root } = await makeFixture(t);
   const pointer = JSON.parse(await readFile(path.join(root, "project/release-state.json"), "utf8")).current_metal_7u40_candidate;
   const out = path.posix.dirname(pointer.manifest_path);
@@ -119,16 +119,17 @@ test("R11 envelope and washer data reach the 7U40 table, comparison and BOM", as
   for (const rel of ["models/7u40.mdx", "models/comparison.mdx"]) assert.ok(envelope.stderr.includes(`src/content/docs/metal-case/${rel}`), envelope.stderr);
 
   const { root: other } = await makeFixture(t);
-  const scenePath = path.join(other, out, "scene.json");
-  const scene = JSON.parse(await readFile(scenePath, "utf8"));
-  scene.lid_metadata.counts.round_washers += 1;
-  await writeFile(scenePath, JSON.stringify(scene));
+  const manifestPath = path.join(other, pointer.manifest_path);
+  const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
+  manifest.washers.lid_wall += 1;
+  manifest.lid_fasteners.round_washers += 1;
+  await writeFile(manifestPath, JSON.stringify(manifest));
   const washer = runCli(other, "--check");
   assert.equal(washer.status, 1);
   for (const rel of ["models/7u40.mdx", "manufacturing/bom.mdx"]) assert.ok(washer.stderr.includes(`src/content/docs/metal-case/${rel}`), washer.stderr);
 });
 
-test("an R11 revision or approval drift is refused instead of rendered", async t => {
+test("a 7U40 revision or approval drift is refused instead of rendered", async t => {
   const { root } = await makeFixture(t);
   const pointer = JSON.parse(await readFile(path.join(root, "project/release-state.json"), "utf8")).current_metal_7u40_candidate;
   const manifestPath = path.join(root, pointer.manifest_path);
