@@ -54,6 +54,10 @@ jobs:
       - run: pnpm check:images
       - run: pnpm prepare:worker-assets
       - run: node --test tests/worker-assets.test.mjs tests/worker-assets-deployment.test.mjs
+      - name: Install the locked documentation deployment CLI
+        run: pnpm --dir tools/cf-docs install --frozen-lockfile
+      - name: Verify documentation deployment assets without credentials
+        run: pnpm check:docs-deploy
       - name: Deploy previews and downloads
         run: pnpm deploy:preview
         env:

@@ -49,7 +49,7 @@ pnpm create zudo-doc zudo-case-doc-site --lang ja --no-i18n --no-git --no-instal
 
 2026-09-24のChrome 146.0.7680.153でdesktop 1440×900、narrow 390×844を確認した。41文書ルートと8カテゴリが両幅で表示され、narrowでは横はみ出しがなかった。検索・テーマ・画像・R8/R6プレビューの操作も確認済み。経路別の結果、非空ダウンロード、画面記録はリポジトリの`project/browser-validation.md`にまとめる。ビルドやブラウザーの表示確認は、嵌合・強度・運搬などの現物試験を代替しない。
 
-Cloudflareでは`zudo-case.zudolab.dev`を文書・Asset Viewer・根拠ファイルに、`zudo-case-preview.zudolab.dev`を単体プレビュー・参照/旧版ZIPに使う。`pnpm build`後に`pnpm prepare:worker-assets`を実行して２つの配信フォルダーを作る。GitHub Actionsは`main`へのpushでプレビュー、文書の順にデプロイする。ただし最終コミットメッセージに`[skip deploy]`があるpushはデプロイジョブをスキップする。`[skip ci]`とは異なり検査は維持する。文書更新そのものをデプロイの許可とは扱わない。`noindex`は有効にしているが、アクセス制御ではない。旧ソースZIPや見積画像もURLを知る人は閲覧できる。
+Cloudflareでは`zudo-case.zudolab.dev`を文書・Asset Viewer・根拠ファイルに、`zudo-case-preview.zudolab.dev`を単体プレビュー・参照/旧版ZIPに使う。`pnpm build`後に`pnpm prepare:worker-assets`を実行して２つの配信フォルダーを作る。GitHub Actionsは`main`へのpushでプレビュー、文書の順にデプロイする。文書Workerだけを固定版のCloudflare CLI（`cf`）で配信し、配信前にファイルの一致を検証する。プレビュー・ダウンロードWorkerは引き続き専用のWrangler設定で配信する。ただし最終コミットメッセージに`[skip deploy]`があるpushはデプロイジョブをスキップする。`[skip ci]`とは異なり検査は維持する。文書更新そのものをデプロイの許可とは扱わない。`noindex`は有効にしているが、アクセス制御ではない。旧ソースZIPや見積画像もURLを知る人は閲覧できる。
 
 このセットはルートパス配信を想定。サブパス配信に変える場合は、iframeと画像/ダウンロードのURLも確認する。
 
