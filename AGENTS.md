@@ -33,7 +33,7 @@ These rules apply to the metal family only. The interlocking-tab prohibition doe
 
 ### Source precedence and status (general order; metal examples)
 
-1. Explicit user decisions and confirmed measurements: `project/source-notes/user-decisions.md`.
+1. Explicit user decisions and confirmed measurements: `project/source-notes/user-decisions.md` through R12 (pinned by the R9 manifest), then `project/source-notes/user-decisions-r13.md` for R13.
 2. Saved source STL / KiCad + pinned source commits.
 3. Versioned generated CAD and its manifests.
 4. Schematic preview, old commentary, or estimates — do not promote these into measured or tested facts.
