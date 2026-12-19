@@ -11,7 +11,9 @@ export function resolvePreviewOrigin({ dev = false, override = '' } = {}) {
 }
 
 export function previewUrl(path, origin) {
-  if (!/^\/(?:previews|downloads)\/[A-Za-z0-9_./-]+$/.test(path) || path.includes('..'))
+  const file = /^\/(?:previews|downloads)\/[A-Za-z0-9_./-]+$/.test(path);
+  const view = /^\/previews\/[A-Za-z0-9_./-]+\.html#[A-Za-z0-9_-]+$/.test(path);
+  if ((!file && !view) || path.includes('..'))
     throw new Error(`Invalid preview asset path: ${path}`);
   return `${origin}${path}`;
 }
