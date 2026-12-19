@@ -76,6 +76,18 @@ test('public packages equal the generated ones and carry no private detail', asy
     assert.ok(source.some(e => e.name === 'zudo-case-r13-01/' + need), need);
 });
 
+test('the preview and the installation guide agree on which nuts face out', () => {
+  const html = read(R13_PREVIEW).toString('utf8');
+  const model = JSON.parse(html.split('<script id="model-data" type="application/json">')[1].split('</script>')[0]);
+  const sites = model.body_metadata.hardware_stacks;
+  assert.equal(sites.length, 42);
+  assert.equal(sites.filter(s => s.nut_side === 'outside').length, 16);
+  for (const s of sites) assert.equal(s.nut_side, s.kind === 'corner' ? 'outside' : 'inside', s.id);
+  assert.match(html, /縦角とレール枠は外側、ほかは内側/);
+  const guide = read('src/content/docs/metal-case/design/fasteners-feet.mdx').toString('utf8');
+  assert.match(guide, /縦角とレール枠のナットを外側に置きます/);
+});
+
 test('the published preview is the build recorded in the preview manifest', () => {
   assert.deepEqual(verifyPreview(root, deriveR13Facts(root)), []);
   const facts = deriveR13Facts(root);

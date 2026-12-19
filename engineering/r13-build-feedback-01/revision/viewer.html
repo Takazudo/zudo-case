@@ -752,7 +752,7 @@
       }
       function renderDimensions() {
         const rows = ((DATA.parameters || {}).viewer_rows || []).slice();
-        rows.push(['本体のナット', '内側'], ['レール固定ナット', '外側']);
+        rows.push(['ナットの位置', '縦角とレール枠は外側、ほかは内側']);
         const root = $('dimensions'); root.replaceChildren();
         for (const row of rows) { const label = document.createElement('span'), value = document.createElement('b'); label.textContent = row[0]; value.textContent = row[1]; root.append(label, value); }
       }
