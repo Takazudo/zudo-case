@@ -192,6 +192,25 @@ def exercise_downloads(page):
         check(f"retired {url} is absent (404, no HTML fallback)", response.status == 404)
 
 
+def exercise_metal_7u40(page, width):
+    # Use the deployable standalone file so all scenes are exercised with
+    # either docs origin, including the WebGL path in headless Chromium.
+    preview = ROOT / "public/previews/r13-build-feedback-01.html"
+    page.goto(preview.as_uri() + "#top")
+    page.wait_for_function("window.study && window.study.frames > 0")
+    check(f"{width} R13 upper screw deep link", page.evaluate("study.scene") == "top")
+    scenes = page.locator("#tabs button[data-view]").evaluate_all("buttons => buttons.map(b => b.dataset.view)")
+    check(f"{width} R13 views", len(scenes) == 19 and {"longspan", "rail", "foot", "washers"} <= set(scenes))
+    for key in scenes:
+        page.locator(f'#tabs button[data-view="{key}"]').click()
+        check(f"{width} R13 {key} mesh view", page.evaluate(
+            "key => study.scene === key && study.visibleParts.length > 0 && !document.getElementById('fail').textContent", key))
+    page.evaluate("study.setView('washers')")
+    check(f"{width} R13 bracket washers", page.evaluate("study.parts.filter(p => p.cat === 'washer').length") == 32)
+    page.evaluate("study.setView('foot')")
+    page.screenshot(path=str(OUT / f"r13-foot-{width}.png"))
+
+
 def exercise_archive(page, width):
     visit(page, "/docs/archive/")
     expect(page.locator('main a[href^="/docs/archive/metal-case"]').first).to_be_visible()
@@ -202,12 +221,12 @@ def exercise_archive(page, width):
     checks.append(f"{width} archive landing links only the metal-case archive")
     visit(page, "/docs/archive/metal-case/design/r10-fullset-01/")
     check(f"{width} archived R10 page shows the archive banner", page.locator("text=アーカイブ（履歴）").count() > 0)
-    check(f"{width} archived R10 page points to current R12", page.locator('main a[href*="/docs/metal-case/design/r12-build-feedback-01"]').count() > 0)
-    for current in ["/docs/metal-case/design/r12-build-feedback-01/", "/docs/printed-5mm/ventilation/"]:
+    check(f"{width} archived R10 page points to current R13", page.locator('main a[href*="/docs/metal-case/design/r13-build-feedback-01"]').count() > 0)
+    for current in ["/docs/metal-case/design/r13-build-feedback-01/", "/docs/printed-5mm/ventilation/"]:
         visit(page, current)
         pager = page.locator("[data-doc-pager] a[href]").evaluate_all("links => links.map(a => new URL(a.href).pathname)")
         check(f"{width} {current} prev/next stays out of the archive", not any(href.startswith("/docs/archive") for href in pager))
-    page.screenshot(path=str(OUT / f"current-r12-{width}.png"), full_page=True)
+    page.screenshot(path=str(OUT / f"current-r13-{width}.png"), full_page=True)
 
 
 def exercise_search(page):
@@ -251,6 +270,7 @@ def main():
                 context = browser.new_context(viewport={"width": width, "height": 1000})
                 page = context.new_page()
                 page.on("pageerror", lambda error: errors.append(str(error)))
+                exercise_metal_7u40(page, width)
                 exercise_printed(page, width)
                 exercise_sections(page, width)
                 exercise_origin(page, width)

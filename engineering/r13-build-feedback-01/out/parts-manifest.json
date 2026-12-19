@@ -1,0 +1,6723 @@
+{
+  "revision": "R13-BUILD-FEEDBACK-01",
+  "model": "7u40",
+  "units": "mm",
+  "production_approved": false,
+  "status": "CAD_REVIEW_CANDIDATE_NOT_PHYSICALLY_VERIFIED",
+  "counts": {
+    "nylon_parts": 24,
+    "sheetmetal_parts": 6,
+    "liner_models": 0,
+    "liner_instances": 0,
+    "washer_models": 1,
+    "washer_instances": 94,
+    "part_models": 31,
+    "files": {
+      "step": 31,
+      "stl": 31,
+      "dxf": 6
+    }
+  },
+  "pa12_volume_cm3": {
+    "body": 158.25898173523095,
+    "lid": 120.05500186674686,
+    "total": 278.31398360197784
+  },
+  "longest_pa12_dimension_mm": 188.1,
+  "aluminum": "32 body slots shortened 7 mm at the edge; two new side lower round holes. Lid identical to R12. See validation.json.",
+  "body_screws": {
+    "positions": 42,
+    "by_length_mm": {
+      "8": 6,
+      "13": 4,
+      "14": 32
+    },
+    "nuts_by_height_mm": {
+      "5": 36,
+      "4": 6
+    },
+    "rule": "Ordinary M5 on four side upper guard stations and two new lower centers only. Nylon insert lock nuts elsewhere.",
+    "by_nut_type": {
+      "nylon-lock": 36,
+      "normal": 6
+    },
+    "stacks": [
+      {
+        "id": "front-0",
+        "face": "front",
+        "kind": "lower",
+        "bolt_axis_uv": [
+          -59.5,
+          17.5
+        ],
+        "axis_xyz": [
+          -59.5,
+          -167.0,
+          17.5
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 14.0,
+        "inner_seat": -4.5,
+        "nut_n": [
+          -9.5,
+          -4.5
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": false,
+        "bracket_washer": true,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "inside",
+        "inner_layer_owner": "washer-bracket-front-0",
+        "printed_hole": "slot",
+        "sheet_hole": "slot"
+      },
+      {
+        "id": "front-1",
+        "face": "front",
+        "kind": "lower",
+        "bolt_axis_uv": [
+          59.5,
+          17.5
+        ],
+        "axis_xyz": [
+          59.5,
+          -167.0,
+          17.5
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 14.0,
+        "inner_seat": -4.5,
+        "nut_n": [
+          -9.5,
+          -4.5
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": false,
+        "bracket_washer": true,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "inside",
+        "inner_layer_owner": "washer-bracket-front-1",
+        "printed_hole": "slot",
+        "sheet_hole": "slot"
+      },
+      {
+        "id": "front-2",
+        "face": "front",
+        "kind": "upper",
+        "bolt_axis_uv": [
+          -59.5,
+          77.5
+        ],
+        "axis_xyz": [
+          -59.5,
+          -167.0,
+          77.5
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 13.0,
+        "inner_seat": -3.5,
+        "nut_n": [
+          -8.5,
+          -3.5
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": true,
+        "bracket_washer": false,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "inside",
+        "inner_layer_owner": "body-top-front",
+        "printed_hole": "round",
+        "sheet_hole": "round"
+      },
+      {
+        "id": "front-3",
+        "face": "front",
+        "kind": "upper",
+        "bolt_axis_uv": [
+          59.5,
+          77.5
+        ],
+        "axis_xyz": [
+          59.5,
+          -167.0,
+          77.5
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 13.0,
+        "inner_seat": -3.5,
+        "nut_n": [
+          -8.5,
+          -3.5
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": true,
+        "bracket_washer": false,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "inside",
+        "inner_layer_owner": "body-top-front",
+        "printed_hole": "round",
+        "sheet_hole": "round"
+      },
+      {
+        "id": "front-4",
+        "face": "front",
+        "kind": "corner",
+        "bolt_axis_uv": [
+          -97.2,
+          36.5
+        ],
+        "axis_xyz": [
+          -97.2,
+          -167.0,
+          36.5
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 14.0,
+        "inner_seat": -4.5,
+        "nut_n": [
+          4.0,
+          9.0
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": false,
+        "bracket_washer": true,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "outside",
+        "inner_layer_owner": "washer-bracket-front-4",
+        "printed_hole": "slot",
+        "sheet_hole": "slot"
+      },
+      {
+        "id": "front-5",
+        "face": "front",
+        "kind": "corner",
+        "bolt_axis_uv": [
+          97.2,
+          36.5
+        ],
+        "axis_xyz": [
+          97.2,
+          -167.0,
+          36.5
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 14.0,
+        "inner_seat": -4.5,
+        "nut_n": [
+          4.0,
+          9.0
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": false,
+        "bracket_washer": true,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "outside",
+        "inner_layer_owner": "washer-bracket-front-5",
+        "printed_hole": "slot",
+        "sheet_hole": "slot"
+      },
+      {
+        "id": "front-6",
+        "face": "front",
+        "kind": "corner",
+        "bolt_axis_uv": [
+          -97.2,
+          65.0
+        ],
+        "axis_xyz": [
+          -97.2,
+          -167.0,
+          65.0
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 14.0,
+        "inner_seat": -4.5,
+        "nut_n": [
+          4.0,
+          9.0
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": false,
+        "bracket_washer": true,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "outside",
+        "inner_layer_owner": "washer-bracket-front-6",
+        "printed_hole": "slot",
+        "sheet_hole": "slot"
+      },
+      {
+        "id": "front-7",
+        "face": "front",
+        "kind": "corner",
+        "bolt_axis_uv": [
+          97.2,
+          65.0
+        ],
+        "axis_xyz": [
+          97.2,
+          -167.0,
+          65.0
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 14.0,
+        "inner_seat": -4.5,
+        "nut_n": [
+          4.0,
+          9.0
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": false,
+        "bracket_washer": true,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "outside",
+        "inner_layer_owner": "washer-bracket-front-7",
+        "printed_hole": "slot",
+        "sheet_hole": "slot"
+      },
+      {
+        "id": "back-0",
+        "face": "back",
+        "kind": "lower",
+        "bolt_axis_uv": [
+          -59.5,
+          17.5
+        ],
+        "axis_xyz": [
+          59.5,
+          167.0,
+          17.5
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 14.0,
+        "inner_seat": -4.5,
+        "nut_n": [
+          -9.5,
+          -4.5
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": false,
+        "bracket_washer": true,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "inside",
+        "inner_layer_owner": "washer-bracket-back-0",
+        "printed_hole": "slot",
+        "sheet_hole": "slot"
+      },
+      {
+        "id": "back-1",
+        "face": "back",
+        "kind": "lower",
+        "bolt_axis_uv": [
+          59.5,
+          17.5
+        ],
+        "axis_xyz": [
+          -59.5,
+          167.0,
+          17.5
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 14.0,
+        "inner_seat": -4.5,
+        "nut_n": [
+          -9.5,
+          -4.5
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": false,
+        "bracket_washer": true,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "inside",
+        "inner_layer_owner": "washer-bracket-back-1",
+        "printed_hole": "slot",
+        "sheet_hole": "slot"
+      },
+      {
+        "id": "back-2",
+        "face": "back",
+        "kind": "upper",
+        "bolt_axis_uv": [
+          -59.5,
+          77.5
+        ],
+        "axis_xyz": [
+          59.5,
+          167.0,
+          77.5
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 13.0,
+        "inner_seat": -3.5,
+        "nut_n": [
+          -8.5,
+          -3.5
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": true,
+        "bracket_washer": false,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "inside",
+        "inner_layer_owner": "body-top-back",
+        "printed_hole": "round",
+        "sheet_hole": "round"
+      },
+      {
+        "id": "back-3",
+        "face": "back",
+        "kind": "upper",
+        "bolt_axis_uv": [
+          59.5,
+          77.5
+        ],
+        "axis_xyz": [
+          -59.5,
+          167.0,
+          77.5
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 13.0,
+        "inner_seat": -3.5,
+        "nut_n": [
+          -8.5,
+          -3.5
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": true,
+        "bracket_washer": false,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "inside",
+        "inner_layer_owner": "body-top-back",
+        "printed_hole": "round",
+        "sheet_hole": "round"
+      },
+      {
+        "id": "back-4",
+        "face": "back",
+        "kind": "corner",
+        "bolt_axis_uv": [
+          -97.2,
+          36.5
+        ],
+        "axis_xyz": [
+          97.2,
+          167.0,
+          36.5
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 14.0,
+        "inner_seat": -4.5,
+        "nut_n": [
+          4.0,
+          9.0
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": false,
+        "bracket_washer": true,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "outside",
+        "inner_layer_owner": "washer-bracket-back-4",
+        "printed_hole": "slot",
+        "sheet_hole": "slot"
+      },
+      {
+        "id": "back-5",
+        "face": "back",
+        "kind": "corner",
+        "bolt_axis_uv": [
+          97.2,
+          36.5
+        ],
+        "axis_xyz": [
+          -97.2,
+          167.0,
+          36.5
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 14.0,
+        "inner_seat": -4.5,
+        "nut_n": [
+          4.0,
+          9.0
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": false,
+        "bracket_washer": true,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "outside",
+        "inner_layer_owner": "washer-bracket-back-5",
+        "printed_hole": "slot",
+        "sheet_hole": "slot"
+      },
+      {
+        "id": "back-6",
+        "face": "back",
+        "kind": "corner",
+        "bolt_axis_uv": [
+          -97.2,
+          65.0
+        ],
+        "axis_xyz": [
+          97.2,
+          167.0,
+          65.0
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 14.0,
+        "inner_seat": -4.5,
+        "nut_n": [
+          4.0,
+          9.0
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": false,
+        "bracket_washer": true,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "outside",
+        "inner_layer_owner": "washer-bracket-back-6",
+        "printed_hole": "slot",
+        "sheet_hole": "slot"
+      },
+      {
+        "id": "back-7",
+        "face": "back",
+        "kind": "corner",
+        "bolt_axis_uv": [
+          97.2,
+          65.0
+        ],
+        "axis_xyz": [
+          -97.2,
+          167.0,
+          65.0
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 14.0,
+        "inner_seat": -4.5,
+        "nut_n": [
+          4.0,
+          9.0
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": false,
+        "bracket_washer": true,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "outside",
+        "inner_layer_owner": "washer-bracket-back-7",
+        "printed_hole": "slot",
+        "sheet_hole": "slot"
+      },
+      {
+        "id": "right-0",
+        "face": "right",
+        "kind": "lower",
+        "bolt_axis_uv": [
+          -95.0,
+          17.5
+        ],
+        "axis_xyz": [
+          114.7,
+          -95.0,
+          17.5
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 14.0,
+        "inner_seat": -4.5,
+        "nut_n": [
+          -9.5,
+          -4.5
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": false,
+        "bracket_washer": true,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "inside",
+        "inner_layer_owner": "washer-bracket-right-0",
+        "printed_hole": "slot",
+        "sheet_hole": "slot"
+      },
+      {
+        "id": "right-1",
+        "face": "right",
+        "kind": "lower",
+        "bolt_axis_uv": [
+          95.0,
+          17.5
+        ],
+        "axis_xyz": [
+          114.7,
+          95.0,
+          17.5
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 14.0,
+        "inner_seat": -4.5,
+        "nut_n": [
+          -9.5,
+          -4.5
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": false,
+        "bracket_washer": true,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "inside",
+        "inner_layer_owner": "washer-bracket-right-1",
+        "printed_hole": "slot",
+        "sheet_hole": "slot"
+      },
+      {
+        "id": "right-2",
+        "face": "right",
+        "kind": "upper",
+        "bolt_axis_uv": [
+          -95.0,
+          77.5
+        ],
+        "axis_xyz": [
+          114.7,
+          -95.0,
+          77.5
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 8.0,
+        "inner_seat": -2.5,
+        "nut_n": [
+          -6.5,
+          -2.5
+        ],
+        "nut_height_mm": 4.0,
+        "nut_type": "normal",
+        "inside_washer": false,
+        "bracket_washer": false,
+        "nominal_overlap_mm": 1.5,
+        "projection_mm": -2.5,
+        "nut_side": "inside",
+        "inner_layer_owner": "body-top-right-under",
+        "printed_hole": "round",
+        "sheet_hole": "round"
+      },
+      {
+        "id": "right-3",
+        "face": "right",
+        "kind": "upper",
+        "bolt_axis_uv": [
+          95.0,
+          77.5
+        ],
+        "axis_xyz": [
+          114.7,
+          95.0,
+          77.5
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 8.0,
+        "inner_seat": -2.5,
+        "nut_n": [
+          -6.5,
+          -2.5
+        ],
+        "nut_height_mm": 4.0,
+        "nut_type": "normal",
+        "inside_washer": false,
+        "bracket_washer": false,
+        "nominal_overlap_mm": 1.5,
+        "projection_mm": -2.5,
+        "nut_side": "inside",
+        "inner_layer_owner": "body-top-right-over",
+        "printed_hole": "round",
+        "sheet_hole": "round"
+      },
+      {
+        "id": "right-4",
+        "face": "right",
+        "kind": "corner",
+        "bolt_axis_uv": [
+          -149.5,
+          36.5
+        ],
+        "axis_xyz": [
+          114.7,
+          -149.5,
+          36.5
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 14.0,
+        "inner_seat": -4.5,
+        "nut_n": [
+          4.0,
+          9.0
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": false,
+        "bracket_washer": true,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "outside",
+        "inner_layer_owner": "washer-bracket-right-4",
+        "printed_hole": "slot",
+        "sheet_hole": "slot"
+      },
+      {
+        "id": "right-5",
+        "face": "right",
+        "kind": "corner",
+        "bolt_axis_uv": [
+          149.5,
+          36.5
+        ],
+        "axis_xyz": [
+          114.7,
+          149.5,
+          36.5
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 14.0,
+        "inner_seat": -4.5,
+        "nut_n": [
+          4.0,
+          9.0
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": false,
+        "bracket_washer": true,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "outside",
+        "inner_layer_owner": "washer-bracket-right-5",
+        "printed_hole": "slot",
+        "sheet_hole": "slot"
+      },
+      {
+        "id": "right-6",
+        "face": "right",
+        "kind": "corner",
+        "bolt_axis_uv": [
+          -149.5,
+          65.0
+        ],
+        "axis_xyz": [
+          114.7,
+          -149.5,
+          65.0
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 14.0,
+        "inner_seat": -4.5,
+        "nut_n": [
+          4.0,
+          9.0
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": false,
+        "bracket_washer": true,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "outside",
+        "inner_layer_owner": "washer-bracket-right-6",
+        "printed_hole": "slot",
+        "sheet_hole": "slot"
+      },
+      {
+        "id": "right-7",
+        "face": "right",
+        "kind": "corner",
+        "bolt_axis_uv": [
+          149.5,
+          65.0
+        ],
+        "axis_xyz": [
+          114.7,
+          149.5,
+          65.0
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 14.0,
+        "inner_seat": -4.5,
+        "nut_n": [
+          4.0,
+          9.0
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": false,
+        "bracket_washer": true,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "outside",
+        "inner_layer_owner": "washer-bracket-right-7",
+        "printed_hole": "slot",
+        "sheet_hole": "slot"
+      },
+      {
+        "id": "right-13",
+        "face": "right",
+        "kind": "center",
+        "bolt_axis_uv": [
+          0.0,
+          17.5
+        ],
+        "axis_xyz": [
+          114.7,
+          0.0,
+          17.5
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 8.0,
+        "inner_seat": -1.5,
+        "nut_n": [
+          -5.5,
+          -1.5
+        ],
+        "nut_height_mm": 4.0,
+        "nut_type": "normal",
+        "inside_washer": false,
+        "bracket_washer": false,
+        "nominal_overlap_mm": 2.5,
+        "projection_mm": -1.5,
+        "nut_side": "inside",
+        "inner_layer_owner": "panel-right",
+        "printed_hole": "round",
+        "sheet_hole": "round"
+      },
+      {
+        "id": "left-0",
+        "face": "left",
+        "kind": "lower",
+        "bolt_axis_uv": [
+          -95.0,
+          17.5
+        ],
+        "axis_xyz": [
+          -114.7,
+          95.0,
+          17.5
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 14.0,
+        "inner_seat": -4.5,
+        "nut_n": [
+          -9.5,
+          -4.5
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": false,
+        "bracket_washer": true,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "inside",
+        "inner_layer_owner": "washer-bracket-left-0",
+        "printed_hole": "slot",
+        "sheet_hole": "slot"
+      },
+      {
+        "id": "left-1",
+        "face": "left",
+        "kind": "lower",
+        "bolt_axis_uv": [
+          95.0,
+          17.5
+        ],
+        "axis_xyz": [
+          -114.7,
+          -95.0,
+          17.5
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 14.0,
+        "inner_seat": -4.5,
+        "nut_n": [
+          -9.5,
+          -4.5
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": false,
+        "bracket_washer": true,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "inside",
+        "inner_layer_owner": "washer-bracket-left-1",
+        "printed_hole": "slot",
+        "sheet_hole": "slot"
+      },
+      {
+        "id": "left-2",
+        "face": "left",
+        "kind": "upper",
+        "bolt_axis_uv": [
+          -95.0,
+          77.5
+        ],
+        "axis_xyz": [
+          -114.7,
+          95.0,
+          77.5
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 8.0,
+        "inner_seat": -2.5,
+        "nut_n": [
+          -6.5,
+          -2.5
+        ],
+        "nut_height_mm": 4.0,
+        "nut_type": "normal",
+        "inside_washer": false,
+        "bracket_washer": false,
+        "nominal_overlap_mm": 1.5,
+        "projection_mm": -2.5,
+        "nut_side": "inside",
+        "inner_layer_owner": "body-top-left-under",
+        "printed_hole": "round",
+        "sheet_hole": "round"
+      },
+      {
+        "id": "left-3",
+        "face": "left",
+        "kind": "upper",
+        "bolt_axis_uv": [
+          95.0,
+          77.5
+        ],
+        "axis_xyz": [
+          -114.7,
+          -95.0,
+          77.5
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 8.0,
+        "inner_seat": -2.5,
+        "nut_n": [
+          -6.5,
+          -2.5
+        ],
+        "nut_height_mm": 4.0,
+        "nut_type": "normal",
+        "inside_washer": false,
+        "bracket_washer": false,
+        "nominal_overlap_mm": 1.5,
+        "projection_mm": -2.5,
+        "nut_side": "inside",
+        "inner_layer_owner": "body-top-left-over",
+        "printed_hole": "round",
+        "sheet_hole": "round"
+      },
+      {
+        "id": "left-4",
+        "face": "left",
+        "kind": "corner",
+        "bolt_axis_uv": [
+          -149.5,
+          36.5
+        ],
+        "axis_xyz": [
+          -114.7,
+          149.5,
+          36.5
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 14.0,
+        "inner_seat": -4.5,
+        "nut_n": [
+          4.0,
+          9.0
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": false,
+        "bracket_washer": true,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "outside",
+        "inner_layer_owner": "washer-bracket-left-4",
+        "printed_hole": "slot",
+        "sheet_hole": "slot"
+      },
+      {
+        "id": "left-5",
+        "face": "left",
+        "kind": "corner",
+        "bolt_axis_uv": [
+          149.5,
+          36.5
+        ],
+        "axis_xyz": [
+          -114.7,
+          -149.5,
+          36.5
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 14.0,
+        "inner_seat": -4.5,
+        "nut_n": [
+          4.0,
+          9.0
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": false,
+        "bracket_washer": true,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "outside",
+        "inner_layer_owner": "washer-bracket-left-5",
+        "printed_hole": "slot",
+        "sheet_hole": "slot"
+      },
+      {
+        "id": "left-6",
+        "face": "left",
+        "kind": "corner",
+        "bolt_axis_uv": [
+          -149.5,
+          65.0
+        ],
+        "axis_xyz": [
+          -114.7,
+          149.5,
+          65.0
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 14.0,
+        "inner_seat": -4.5,
+        "nut_n": [
+          4.0,
+          9.0
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": false,
+        "bracket_washer": true,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "outside",
+        "inner_layer_owner": "washer-bracket-left-6",
+        "printed_hole": "slot",
+        "sheet_hole": "slot"
+      },
+      {
+        "id": "left-7",
+        "face": "left",
+        "kind": "corner",
+        "bolt_axis_uv": [
+          149.5,
+          65.0
+        ],
+        "axis_xyz": [
+          -114.7,
+          -149.5,
+          65.0
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 14.0,
+        "inner_seat": -4.5,
+        "nut_n": [
+          4.0,
+          9.0
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": false,
+        "bracket_washer": true,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "outside",
+        "inner_layer_owner": "washer-bracket-left-7",
+        "printed_hole": "slot",
+        "sheet_hole": "slot"
+      },
+      {
+        "id": "left-13",
+        "face": "left",
+        "kind": "center",
+        "bolt_axis_uv": [
+          0.0,
+          17.5
+        ],
+        "axis_xyz": [
+          -114.7,
+          0.0,
+          17.5
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 8.0,
+        "inner_seat": -1.5,
+        "nut_n": [
+          -5.5,
+          -1.5
+        ],
+        "nut_height_mm": 4.0,
+        "nut_type": "normal",
+        "inside_washer": false,
+        "bracket_washer": false,
+        "nominal_overlap_mm": 2.5,
+        "projection_mm": -1.5,
+        "nut_side": "inside",
+        "inner_layer_owner": "panel-left",
+        "printed_hole": "round",
+        "sheet_hole": "round"
+      },
+      {
+        "id": "floor-0",
+        "face": "floor",
+        "kind": "floor-front",
+        "bolt_axis_uv": [
+          -59.5,
+          -149.5
+        ],
+        "axis_xyz": [
+          -59.5,
+          149.5,
+          0.0
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 14.0,
+        "inner_seat": -4.5,
+        "nut_n": [
+          -9.5,
+          -4.5
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": false,
+        "bracket_washer": true,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "inside",
+        "inner_layer_owner": "washer-bracket-floor-0",
+        "printed_hole": "slot",
+        "sheet_hole": "slot"
+      },
+      {
+        "id": "floor-1",
+        "face": "floor",
+        "kind": "floor-front",
+        "bolt_axis_uv": [
+          59.5,
+          -149.5
+        ],
+        "axis_xyz": [
+          59.5,
+          149.5,
+          0.0
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 14.0,
+        "inner_seat": -4.5,
+        "nut_n": [
+          -9.5,
+          -4.5
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": false,
+        "bracket_washer": true,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "inside",
+        "inner_layer_owner": "washer-bracket-floor-1",
+        "printed_hole": "slot",
+        "sheet_hole": "slot"
+      },
+      {
+        "id": "floor-2",
+        "face": "floor",
+        "kind": "floor-front",
+        "bolt_axis_uv": [
+          -59.5,
+          149.5
+        ],
+        "axis_xyz": [
+          -59.5,
+          -149.5,
+          0.0
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 14.0,
+        "inner_seat": -4.5,
+        "nut_n": [
+          -9.5,
+          -4.5
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": false,
+        "bracket_washer": true,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "inside",
+        "inner_layer_owner": "washer-bracket-floor-2",
+        "printed_hole": "slot",
+        "sheet_hole": "slot"
+      },
+      {
+        "id": "floor-3",
+        "face": "floor",
+        "kind": "floor-front",
+        "bolt_axis_uv": [
+          59.5,
+          149.5
+        ],
+        "axis_xyz": [
+          59.5,
+          -149.5,
+          0.0
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 14.0,
+        "inner_seat": -4.5,
+        "nut_n": [
+          -9.5,
+          -4.5
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": false,
+        "bracket_washer": true,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "inside",
+        "inner_layer_owner": "washer-bracket-floor-3",
+        "printed_hole": "slot",
+        "sheet_hole": "slot"
+      },
+      {
+        "id": "floor-4",
+        "face": "floor",
+        "kind": "floor-side",
+        "bolt_axis_uv": [
+          -97.2,
+          -95.0
+        ],
+        "axis_xyz": [
+          -97.2,
+          95.0,
+          0.0
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 14.0,
+        "inner_seat": -4.5,
+        "nut_n": [
+          -9.5,
+          -4.5
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": false,
+        "bracket_washer": true,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "inside",
+        "inner_layer_owner": "washer-bracket-floor-4",
+        "printed_hole": "slot",
+        "sheet_hole": "slot"
+      },
+      {
+        "id": "floor-5",
+        "face": "floor",
+        "kind": "floor-side",
+        "bolt_axis_uv": [
+          -97.2,
+          95.0
+        ],
+        "axis_xyz": [
+          -97.2,
+          -95.0,
+          0.0
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 14.0,
+        "inner_seat": -4.5,
+        "nut_n": [
+          -9.5,
+          -4.5
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": false,
+        "bracket_washer": true,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "inside",
+        "inner_layer_owner": "washer-bracket-floor-5",
+        "printed_hole": "slot",
+        "sheet_hole": "slot"
+      },
+      {
+        "id": "floor-6",
+        "face": "floor",
+        "kind": "floor-side",
+        "bolt_axis_uv": [
+          97.2,
+          -95.0
+        ],
+        "axis_xyz": [
+          97.2,
+          95.0,
+          0.0
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 14.0,
+        "inner_seat": -4.5,
+        "nut_n": [
+          -9.5,
+          -4.5
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": false,
+        "bracket_washer": true,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "inside",
+        "inner_layer_owner": "washer-bracket-floor-6",
+        "printed_hole": "slot",
+        "sheet_hole": "slot"
+      },
+      {
+        "id": "floor-7",
+        "face": "floor",
+        "kind": "floor-side",
+        "bolt_axis_uv": [
+          97.2,
+          95.0
+        ],
+        "axis_xyz": [
+          97.2,
+          -95.0,
+          0.0
+        ],
+        "ear_mm": 3.0,
+        "bearing_n": 4.0,
+        "length_mm": 14.0,
+        "inner_seat": -4.5,
+        "nut_n": [
+          -9.5,
+          -4.5
+        ],
+        "nut_height_mm": 5.0,
+        "nut_type": "nylon-lock",
+        "inside_washer": false,
+        "bracket_washer": true,
+        "nominal_overlap_mm": 5.0,
+        "projection_mm": 0.5,
+        "nut_side": "inside",
+        "inner_layer_owner": "washer-bracket-floor-7",
+        "printed_hole": "slot",
+        "sheet_hole": "slot"
+      }
+    ],
+    "physical_engagement_verified": false
+  },
+  "home_print": "Round washers are home-printed black ASA (user decision 2026-12-06); they are not part of a supplier order.",
+  "washers": {
+    "body_outside": 42,
+    "bracket_inside": 32,
+    "body_upper_inside": 4,
+    "lid_wall": 16
+  },
+  "lid_fasteners": {
+    "nylon": 8,
+    "aluminum": 1,
+    "vertical_screws": 8,
+    "horizontal_screws": 8,
+    "nuts": 16,
+    "round_washers": 16
+  },
+  "sheet_cutouts": {
+    "body_slots": 32,
+    "body_upper_round_holes": 8,
+    "side_lower_centers": 2,
+    "rail_round_holes": 10,
+    "lid_round_holes": 8,
+    "total": 60,
+    "per_sheet": {
+      "panel-front": {
+        "slot": 6,
+        "round": 2
+      },
+      "panel-back": {
+        "slot": 6,
+        "round": 2
+      },
+      "panel-right": {
+        "slot": 6,
+        "round": 8
+      },
+      "panel-left": {
+        "slot": 6,
+        "round": 8
+      },
+      "panel-floor": {
+        "slot": 8,
+        "round": 0
+      },
+      "lid-plate": {
+        "slot": 0,
+        "round": 8
+      }
+    }
+  },
+  "hole_map": {
+    "path": "panel-hole-map.csv",
+    "sha256": "b104339ea7ad0ace2eab472936bb37234b41d098f6a5e9e99288c3825d9e3c36",
+    "bytes": 2542
+  },
+  "parts": [
+    {
+      "id": "body-top-front",
+      "name": "前板 上辺",
+      "category": "pa12",
+      "quantity": 1,
+      "material": "PA12-HP black candidate",
+      "dimensions_mm": [
+        138.6,
+        5.7000000000000055,
+        25.0
+      ],
+      "volume_mm3": 5476.991424065511,
+      "transform": {
+        "face": null,
+        "placement": "local_min_XYZ_zero",
+        "oriented_local_minimum_before_translation_mm": [
+          -69.3,
+          -170.1,
+          67.0
+        ],
+        "source_to_oriented_local_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "export_to_assembly_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -69.3
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -170.1
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            67.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "assembly_to_export_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            69.3
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            170.1
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -67.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roundtrip_symmetric_difference_mm3": 0.0,
+        "orientation_note": "Assembly orientation preserved; not a validated print orientation."
+      },
+      "files": {
+        "step": {
+          "path": "pa12/body-top-front.step",
+          "sha256": "e55540e6e080b063f18ab8e7ed1fce7406fe10dfc367f3fc83a031204b0ee289",
+          "bytes": 169550
+        },
+        "stl": {
+          "path": "pa12/body-top-front.stl",
+          "sha256": "b561ea6f31490181c970c0d7a7b119d79f762c33ed9be7d93dd51f7923641599",
+          "bytes": 159284
+        }
+      },
+      "checks": {
+        "step": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "dimensions_match": true,
+            "volume_match": true
+          },
+          "bbox_error_mm": 2.220446049250313e-14,
+          "volume_error_mm3": 6.366462912410498e-12,
+          "dimensions_mm": [
+            138.6,
+            5.7,
+            25.0
+          ],
+          "local_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "stl": {
+          "watertight": true,
+          "winding_consistent": true,
+          "positive_volume": true,
+          "vertices": 1586,
+          "triangles": 3184,
+          "bbox_error_mm": 6.103515630684342e-06,
+          "volume_error_mm3": 0.04023845401570725,
+          "cad_volume_mm3": 5476.991424065511,
+          "edge_incidence_histogram": {
+            "2": 4776
+          }
+        }
+      },
+      "note": "上から真下へ。前後の辺は一体。",
+      "production_approved": false
+    },
+    {
+      "id": "body-bottom-front",
+      "name": "前板 下辺",
+      "category": "pa12",
+      "quantity": 1,
+      "material": "PA12-HP black candidate",
+      "dimensions_mm": [
+        138.6,
+        28.1,
+        28.0
+      ],
+      "volume_mm3": 8649.138858960949,
+      "transform": {
+        "face": null,
+        "placement": "local_min_XYZ_zero",
+        "oriented_local_minimum_before_translation_mm": [
+          -69.3,
+          -170.1,
+          -3.0000000000000004
+        ],
+        "source_to_oriented_local_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "export_to_assembly_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -69.3
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -170.1
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -3.0000000000000004
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "assembly_to_export_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            69.3
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            170.1
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            3.0000000000000004
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roundtrip_symmetric_difference_mm3": 0.0,
+        "orientation_note": "Assembly orientation preserved; not a validated print orientation."
+      },
+      "files": {
+        "step": {
+          "path": "pa12/body-bottom-front.step",
+          "sha256": "d4d67d8ad938f8a02dea1372aad5ff43b9e19ed387e61369caf667a8784ebe75",
+          "bytes": 227784
+        },
+        "stl": {
+          "path": "pa12/body-bottom-front.stl",
+          "sha256": "0384403e4dd4dd8c74a3210a238be521b4826d5a2a1c9496f35ac8a5a2e229c5",
+          "bytes": 161484
+        }
+      },
+      "checks": {
+        "step": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "dimensions_match": true,
+            "volume_match": true
+          },
+          "bbox_error_mm": 2.3092638912203256e-14,
+          "volume_error_mm3": 0.0,
+          "dimensions_mm": [
+            138.6,
+            28.1,
+            28.0
+          ],
+          "local_min_mm": [
+            0.0,
+            0.0,
+            1.3877787807822498e-16
+          ]
+        },
+        "stl": {
+          "watertight": true,
+          "winding_consistent": true,
+          "positive_volume": true,
+          "vertices": 1608,
+          "triangles": 3228,
+          "bbox_error_mm": 6.103515630684342e-06,
+          "volume_error_mm3": 0.046846744380673044,
+          "cad_volume_mm3": 8649.138858960949,
+          "edge_incidence_histogram": {
+            "2": 4842
+          }
+        }
+      },
+      "note": "外側から水平に。前後の辺は一体。",
+      "production_approved": false
+    },
+    {
+      "id": "body-top-back",
+      "name": "後板 上辺",
+      "category": "pa12",
+      "quantity": 1,
+      "material": "PA12-HP black candidate",
+      "dimensions_mm": [
+        138.6,
+        5.7000000000000055,
+        25.0
+      ],
+      "volume_mm3": 5476.991424065509,
+      "transform": {
+        "face": null,
+        "placement": "local_min_XYZ_zero",
+        "oriented_local_minimum_before_translation_mm": [
+          -69.3,
+          164.4,
+          67.0
+        ],
+        "source_to_oriented_local_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "export_to_assembly_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -69.3
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            164.4
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            67.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "assembly_to_export_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            69.3
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -164.4
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -67.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roundtrip_symmetric_difference_mm3": 0.0,
+        "orientation_note": "Assembly orientation preserved; not a validated print orientation."
+      },
+      "files": {
+        "step": {
+          "path": "pa12/body-top-back.step",
+          "sha256": "33295b8a133fa1de6c6e3839abdd645c5244dad78949aaaa959e536855ceffb0",
+          "bytes": 169795
+        },
+        "stl": {
+          "path": "pa12/body-top-back.stl",
+          "sha256": "a1cf591e2262fd126c4ced7dbae97fa9546b6956af553538a7cbcab4d033b5af",
+          "bytes": 159284
+        }
+      },
+      "checks": {
+        "step": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "dimensions_match": true,
+            "volume_match": true
+          },
+          "bbox_error_mm": 2.842170943040401e-14,
+          "volume_error_mm3": 6.366462912410498e-12,
+          "dimensions_mm": [
+            138.6,
+            5.7,
+            25.0
+          ],
+          "local_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "stl": {
+          "watertight": true,
+          "winding_consistent": true,
+          "positive_volume": true,
+          "vertices": 1586,
+          "triangles": 3184,
+          "bbox_error_mm": 6.103515630684342e-06,
+          "volume_error_mm3": 0.04014841617663478,
+          "cad_volume_mm3": 5476.991424065509,
+          "edge_incidence_histogram": {
+            "2": 4776
+          }
+        }
+      },
+      "note": "上から真下へ。前後の辺は一体。",
+      "production_approved": false
+    },
+    {
+      "id": "body-bottom-back",
+      "name": "後板 下辺",
+      "category": "pa12",
+      "quantity": 1,
+      "material": "PA12-HP black candidate",
+      "dimensions_mm": [
+        138.6,
+        28.1,
+        28.0
+      ],
+      "volume_mm3": 8649.138858960963,
+      "transform": {
+        "face": null,
+        "placement": "local_min_XYZ_zero",
+        "oriented_local_minimum_before_translation_mm": [
+          -69.3,
+          142.0,
+          -3.0000000000000004
+        ],
+        "source_to_oriented_local_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "export_to_assembly_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -69.3
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            142.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -3.0000000000000004
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "assembly_to_export_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            69.3
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -142.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            3.0000000000000004
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roundtrip_symmetric_difference_mm3": 0.0,
+        "orientation_note": "Assembly orientation preserved; not a validated print orientation."
+      },
+      "files": {
+        "step": {
+          "path": "pa12/body-bottom-back.step",
+          "sha256": "5a6fcc48136d636e7d32767e92e091a42c28ea4193a3abd3f4a1d709d758df0c",
+          "bytes": 227390
+        },
+        "stl": {
+          "path": "pa12/body-bottom-back.stl",
+          "sha256": "35c3a3a1fe74813344aa357d44aff9e640e16dea68e023c956aab4cfda156bda",
+          "bytes": 161484
+        }
+      },
+      "checks": {
+        "step": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "dimensions_match": true,
+            "volume_match": true
+          },
+          "bbox_error_mm": 8.041450852596689e-29,
+          "volume_error_mm3": 5.4569682106375694e-12,
+          "dimensions_mm": [
+            138.6,
+            28.1,
+            28.0
+          ],
+          "local_min_mm": [
+            0.0,
+            0.0,
+            1.3877787807822498e-16
+          ]
+        },
+        "stl": {
+          "watertight": true,
+          "winding_consistent": true,
+          "positive_volume": true,
+          "vertices": 1608,
+          "triangles": 3228,
+          "bbox_error_mm": 6.103515630684342e-06,
+          "volume_error_mm3": 0.04687225240377302,
+          "cad_volume_mm3": 8649.138858960963,
+          "edge_incidence_histogram": {
+            "2": 4842
+          }
+        }
+      },
+      "note": "外側から水平に。前後の辺は一体。",
+      "production_approved": false
+    },
+    {
+      "id": "body-top-right-under",
+      "name": "右側板 上辺・下重ね（先）",
+      "category": "pa12",
+      "quantity": 1,
+      "material": "PA12-HP black candidate",
+      "dimensions_mm": [
+        5.7000000000000055,
+        114.60000000000001,
+        34.310573500000004
+      ],
+      "volume_mm3": 4687.086341722995,
+      "transform": {
+        "face": null,
+        "placement": "local_min_XYZ_zero",
+        "oriented_local_minimum_before_translation_mm": [
+          112.10000000000001,
+          -104.80000000000001,
+          57.689426499999996
+        ],
+        "source_to_oriented_local_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "export_to_assembly_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            112.10000000000001
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -104.80000000000001
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            57.689426499999996
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "assembly_to_export_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -112.10000000000001
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            104.80000000000001
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -57.689426499999996
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roundtrip_symmetric_difference_mm3": 0.0,
+        "orientation_note": "Assembly orientation preserved; not a validated print orientation."
+      },
+      "files": {
+        "step": {
+          "path": "pa12/body-top-right-under.step",
+          "sha256": "f5d4dddd060a7ff748cca7691a875d36fdb2c83b2cb6b1c1f0382a22e061a412",
+          "bytes": 137466
+        },
+        "stl": {
+          "path": "pa12/body-top-right-under.stl",
+          "sha256": "e1f4d8e20fb3c60dcdd30aaf31c513c0abdee89a00974bfa47bded3cbafc235a",
+          "bytes": 119884
+        }
+      },
+      "checks": {
+        "step": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "dimensions_match": true,
+            "volume_match": true
+          },
+          "bbox_error_mm": 1.4210854715202004e-14,
+          "volume_error_mm3": 1.2732925824820995e-11,
+          "dimensions_mm": [
+            5.7,
+            114.6,
+            34.3105735
+          ],
+          "local_min_mm": [
+            0.0,
+            -2.7474787255482703e-27,
+            0.0
+          ]
+        },
+        "stl": {
+          "watertight": true,
+          "winding_consistent": true,
+          "positive_volume": true,
+          "vertices": 1194,
+          "triangles": 2396,
+          "bbox_error_mm": 1.5258789147765128e-06,
+          "volume_error_mm3": 0.031322540391556686,
+          "cad_volume_mm3": 4687.086341722995,
+          "edge_incidence_histogram": {
+            "2": 3594
+          }
+        }
+      },
+      "note": "上から真下へ。中央はレールと共締め。内側は8mmスペーサー。",
+      "production_approved": false
+    },
+    {
+      "id": "body-top-right-over",
+      "name": "右側板 上辺・上重ね（後）",
+      "category": "pa12",
+      "quantity": 1,
+      "material": "PA12-HP black candidate",
+      "dimensions_mm": [
+        5.7000000000000055,
+        114.60000000000001,
+        34.310573500000004
+      ],
+      "volume_mm3": 4898.946341722995,
+      "transform": {
+        "face": null,
+        "placement": "local_min_XYZ_zero",
+        "oriented_local_minimum_before_translation_mm": [
+          112.10000000000001,
+          -9.8,
+          57.689426499999996
+        ],
+        "source_to_oriented_local_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "export_to_assembly_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            112.10000000000001
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -9.8
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            57.689426499999996
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "assembly_to_export_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -112.10000000000001
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            9.8
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -57.689426499999996
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roundtrip_symmetric_difference_mm3": 0.0,
+        "orientation_note": "Assembly orientation preserved; not a validated print orientation."
+      },
+      "files": {
+        "step": {
+          "path": "pa12/body-top-right-over.step",
+          "sha256": "d06fa6fb518e4f5b92c17ee87c5004bf1c0f2ba8e95063c6771f04030a4456c7",
+          "bytes": 138995
+        },
+        "stl": {
+          "path": "pa12/body-top-right-over.stl",
+          "sha256": "5491949681e95b364cc05dffe81ab043e19fcdcf0999648d1b8eed91d83efb22",
+          "bytes": 120184
+        }
+      },
+      "checks": {
+        "step": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "dimensions_match": true,
+            "volume_match": true
+          },
+          "bbox_error_mm": 7.105427357601002e-15,
+          "volume_error_mm3": 1.8189894035458565e-12,
+          "dimensions_mm": [
+            5.7,
+            114.60000000000001,
+            34.3105735
+          ],
+          "local_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "stl": {
+          "watertight": true,
+          "winding_consistent": true,
+          "positive_volume": true,
+          "vertices": 1197,
+          "triangles": 2402,
+          "bbox_error_mm": 1.5258789147765128e-06,
+          "volume_error_mm3": 0.031249682463567297,
+          "cad_volume_mm3": 4898.946341722995,
+          "edge_incidence_histogram": {
+            "2": 3603
+          }
+        }
+      },
+      "note": "上から真下へ。中央はレールと共締め。内側は8mmスペーサー。",
+      "production_approved": false
+    },
+    {
+      "id": "body-bottom-right-under",
+      "name": "右側板 下辺・下重ね（先）",
+      "category": "pa12",
+      "quantity": 1,
+      "material": "PA12-HP black candidate",
+      "dimensions_mm": [
+        28.1,
+        114.60000000000002,
+        28.0
+      ],
+      "volume_mm3": 6820.109144220711,
+      "transform": {
+        "face": null,
+        "placement": "local_min_XYZ_zero",
+        "oriented_local_minimum_before_translation_mm": [
+          89.7,
+          -104.80000000000001,
+          -3.0000000000000004
+        ],
+        "source_to_oriented_local_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "export_to_assembly_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            89.7
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -104.80000000000001
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -3.0000000000000004
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "assembly_to_export_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -89.7
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            104.80000000000001
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            3.0000000000000004
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roundtrip_symmetric_difference_mm3": 0.0,
+        "orientation_note": "Assembly orientation preserved; not a validated print orientation."
+      },
+      "files": {
+        "step": {
+          "path": "pa12/body-bottom-right-under.step",
+          "sha256": "ec500d1912c6b718ddcedb9912368ecbc1fc08f7ccd9b0c73ebaf759a40a8549",
+          "bytes": 183881
+        },
+        "stl": {
+          "path": "pa12/body-bottom-right-under.stl",
+          "sha256": "fe6467bc2da33506fbbf53e3790c98b7882fa61c84405ddd1771073cbfa1eaa7",
+          "bytes": 122084
+        }
+      },
+      "checks": {
+        "step": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "dimensions_match": true,
+            "volume_match": true
+          },
+          "bbox_error_mm": 2.842170943040401e-14,
+          "volume_error_mm3": 1.8189894035458565e-11,
+          "dimensions_mm": [
+            28.1,
+            114.6,
+            28.0
+          ],
+          "local_min_mm": [
+            0.0,
+            -2.301057956723115e-27,
+            1.3877787807822498e-16
+          ]
+        },
+        "stl": {
+          "watertight": true,
+          "winding_consistent": true,
+          "positive_volume": true,
+          "vertices": 1216,
+          "triangles": 2440,
+          "bbox_error_mm": 1.5258789289873675e-06,
+          "volume_error_mm3": 0.03463046746492182,
+          "cad_volume_mm3": 6820.109144220711,
+          "edge_incidence_histogram": {
+            "2": 3660
+          }
+        }
+      },
+      "note": "外側から水平に。中央は側板の丸穴だけで固定。底板に追加穴なし。",
+      "production_approved": false
+    },
+    {
+      "id": "body-bottom-right-over",
+      "name": "右側板 下辺・上重ね（後）",
+      "category": "pa12",
+      "quantity": 1,
+      "material": "PA12-HP black candidate",
+      "dimensions_mm": [
+        28.1,
+        114.60000000000001,
+        28.0
+      ],
+      "volume_mm3": 6810.959144220714,
+      "transform": {
+        "face": null,
+        "placement": "local_min_XYZ_zero",
+        "oriented_local_minimum_before_translation_mm": [
+          89.7,
+          -9.8,
+          -3.0000000000000004
+        ],
+        "source_to_oriented_local_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "export_to_assembly_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            89.7
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -9.8
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -3.0000000000000004
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "assembly_to_export_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -89.7
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            9.8
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            3.0000000000000004
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roundtrip_symmetric_difference_mm3": 0.0,
+        "orientation_note": "Assembly orientation preserved; not a validated print orientation."
+      },
+      "files": {
+        "step": {
+          "path": "pa12/body-bottom-right-over.step",
+          "sha256": "d03befb9e1807ea5d729eccba5612182164b8de6a0d0c8a0fcc3ec37c792b19d",
+          "bytes": 186631
+        },
+        "stl": {
+          "path": "pa12/body-bottom-right-over.stl",
+          "sha256": "550cbca1f72a3dcd0b3a38370aa7e4b63eb428c230e263f7fad22a7b879f8940",
+          "bytes": 122284
+        }
+      },
+      "checks": {
+        "step": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "dimensions_match": true,
+            "volume_match": true
+          },
+          "bbox_error_mm": 1.3877787807822498e-16,
+          "volume_error_mm3": 4.8203219193965197e-11,
+          "dimensions_mm": [
+            28.1,
+            114.60000000000001,
+            28.0
+          ],
+          "local_min_mm": [
+            0.0,
+            0.0,
+            1.3877787807822498e-16
+          ]
+        },
+        "stl": {
+          "watertight": true,
+          "winding_consistent": true,
+          "positive_volume": true,
+          "vertices": 1218,
+          "triangles": 2444,
+          "bbox_error_mm": 1.5258789147765128e-06,
+          "volume_error_mm3": 0.03466036638837977,
+          "cad_volume_mm3": 6810.959144220714,
+          "edge_incidence_histogram": {
+            "2": 3666
+          }
+        }
+      },
+      "note": "外側から水平に。中央は側板の丸穴だけで固定。底板に追加穴なし。",
+      "production_approved": false
+    },
+    {
+      "id": "body-top-left-under",
+      "name": "左側板 上辺・下重ね（先）",
+      "category": "pa12",
+      "quantity": 1,
+      "material": "PA12-HP black candidate",
+      "dimensions_mm": [
+        5.7000000000000055,
+        114.60000000000001,
+        34.310573500000004
+      ],
+      "volume_mm3": 4687.086341722993,
+      "transform": {
+        "face": null,
+        "placement": "local_min_XYZ_zero",
+        "oriented_local_minimum_before_translation_mm": [
+          -117.80000000000001,
+          -9.8,
+          57.689426499999996
+        ],
+        "source_to_oriented_local_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "export_to_assembly_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -117.80000000000001
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -9.8
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            57.689426499999996
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "assembly_to_export_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            117.80000000000001
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            9.8
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -57.689426499999996
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roundtrip_symmetric_difference_mm3": 0.0,
+        "orientation_note": "Assembly orientation preserved; not a validated print orientation."
+      },
+      "files": {
+        "step": {
+          "path": "pa12/body-top-left-under.step",
+          "sha256": "fd3607400eddcc7dfabe3b5c9c1d90710108128f15a7c1c28b4c75f1622f1754",
+          "bytes": 137421
+        },
+        "stl": {
+          "path": "pa12/body-top-left-under.stl",
+          "sha256": "9fdb41df3dcbf3787ae226a39c261ba949cd2ee5c1b17025f36ddc4a95f0448a",
+          "bytes": 119884
+        }
+      },
+      "checks": {
+        "step": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "dimensions_match": true,
+            "volume_match": true
+          },
+          "bbox_error_mm": 1.1546319456101628e-14,
+          "volume_error_mm3": 1.9099388737231493e-11,
+          "dimensions_mm": [
+            5.7,
+            114.60000000000001,
+            34.3105735
+          ],
+          "local_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "stl": {
+          "watertight": true,
+          "winding_consistent": true,
+          "positive_volume": true,
+          "vertices": 1194,
+          "triangles": 2396,
+          "bbox_error_mm": 1.5258789147765128e-06,
+          "volume_error_mm3": 0.031245614121871768,
+          "cad_volume_mm3": 4687.086341722993,
+          "edge_incidence_histogram": {
+            "2": 3594
+          }
+        }
+      },
+      "note": "上から真下へ。中央はレールと共締め。内側は8mmスペーサー。",
+      "production_approved": false
+    },
+    {
+      "id": "body-top-left-over",
+      "name": "左側板 上辺・上重ね（後）",
+      "category": "pa12",
+      "quantity": 1,
+      "material": "PA12-HP black candidate",
+      "dimensions_mm": [
+        5.7000000000000055,
+        114.60000000000002,
+        34.310573500000004
+      ],
+      "volume_mm3": 4898.946341722996,
+      "transform": {
+        "face": null,
+        "placement": "local_min_XYZ_zero",
+        "oriented_local_minimum_before_translation_mm": [
+          -117.80000000000001,
+          -104.80000000000001,
+          57.689426499999996
+        ],
+        "source_to_oriented_local_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "export_to_assembly_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -117.80000000000001
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -104.80000000000001
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            57.689426499999996
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "assembly_to_export_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            117.80000000000001
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            104.80000000000001
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -57.689426499999996
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roundtrip_symmetric_difference_mm3": 0.0,
+        "orientation_note": "Assembly orientation preserved; not a validated print orientation."
+      },
+      "files": {
+        "step": {
+          "path": "pa12/body-top-left-over.step",
+          "sha256": "dbf91a6042ffbc657d08f2d106737aaf62fefb8f4b077e8f6e4c1c480cc56a83",
+          "bytes": 139324
+        },
+        "stl": {
+          "path": "pa12/body-top-left-over.stl",
+          "sha256": "ff5aaa9aed32d48bd9175975f90170ced78e0e01d65753f376d974c1f2507aa1",
+          "bytes": 120184
+        }
+      },
+      "checks": {
+        "step": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "dimensions_match": true,
+            "volume_match": true
+          },
+          "bbox_error_mm": 2.842170943040401e-14,
+          "volume_error_mm3": 1.1823431123048067e-11,
+          "dimensions_mm": [
+            5.7,
+            114.6,
+            34.3105735
+          ],
+          "local_min_mm": [
+            0.0,
+            -2.7474787255482703e-27,
+            0.0
+          ]
+        },
+        "stl": {
+          "watertight": true,
+          "winding_consistent": true,
+          "positive_volume": true,
+          "vertices": 1197,
+          "triangles": 2402,
+          "bbox_error_mm": 1.5258789289873675e-06,
+          "volume_error_mm3": 0.031343710953478876,
+          "cad_volume_mm3": 4898.946341722996,
+          "edge_incidence_histogram": {
+            "2": 3603
+          }
+        }
+      },
+      "note": "上から真下へ。中央はレールと共締め。内側は8mmスペーサー。",
+      "production_approved": false
+    },
+    {
+      "id": "body-bottom-left-under",
+      "name": "左側板 下辺・下重ね（先）",
+      "category": "pa12",
+      "quantity": 1,
+      "material": "PA12-HP black candidate",
+      "dimensions_mm": [
+        28.100000000000016,
+        114.60000000000002,
+        28.0
+      ],
+      "volume_mm3": 6820.109144220713,
+      "transform": {
+        "face": null,
+        "placement": "local_min_XYZ_zero",
+        "oriented_local_minimum_before_translation_mm": [
+          -117.8,
+          -9.800000000000011,
+          -3.0000000000000004
+        ],
+        "source_to_oriented_local_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "export_to_assembly_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -117.8
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -9.800000000000011
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -3.0000000000000004
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "assembly_to_export_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            117.8
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            9.800000000000011
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            3.0000000000000004
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roundtrip_symmetric_difference_mm3": 0.0,
+        "orientation_note": "Assembly orientation preserved; not a validated print orientation."
+      },
+      "files": {
+        "step": {
+          "path": "pa12/body-bottom-left-under.step",
+          "sha256": "dc43521cf588bd9f98feeb93278ea45e3addf11763dc72a7d76c17dc82db439b",
+          "bytes": 184655
+        },
+        "stl": {
+          "path": "pa12/body-bottom-left-under.stl",
+          "sha256": "62a188fa8c60fcc265f4ac483da4df54f664b3d821b399e9a4a15a5f9da494fe",
+          "bytes": 122084
+        }
+      },
+      "checks": {
+        "step": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "dimensions_match": true,
+            "volume_match": true
+          },
+          "bbox_error_mm": 1.4210854715202004e-14,
+          "volume_error_mm3": 1.0913936421275139e-11,
+          "dimensions_mm": [
+            28.1,
+            114.60000000000001,
+            28.0
+          ],
+          "local_min_mm": [
+            0.0,
+            0.0,
+            1.3877787807822498e-16
+          ]
+        },
+        "stl": {
+          "watertight": true,
+          "winding_consistent": true,
+          "positive_volume": true,
+          "vertices": 1216,
+          "triangles": 2440,
+          "bbox_error_mm": 1.5258789289873675e-06,
+          "volume_error_mm3": 0.03457520760184707,
+          "cad_volume_mm3": 6820.109144220713,
+          "edge_incidence_histogram": {
+            "2": 3660
+          }
+        }
+      },
+      "note": "外側から水平に。中央は側板の丸穴だけで固定。底板に追加穴なし。",
+      "production_approved": false
+    },
+    {
+      "id": "body-bottom-left-over",
+      "name": "左側板 下辺・上重ね（後）",
+      "category": "pa12",
+      "quantity": 1,
+      "material": "PA12-HP black candidate",
+      "dimensions_mm": [
+        28.100000000000016,
+        114.60000000000002,
+        28.0
+      ],
+      "volume_mm3": 6810.959144220719,
+      "transform": {
+        "face": null,
+        "placement": "local_min_XYZ_zero",
+        "oriented_local_minimum_before_translation_mm": [
+          -117.8,
+          -104.80000000000001,
+          -3.0000000000000004
+        ],
+        "source_to_oriented_local_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "export_to_assembly_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -117.8
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -104.80000000000001
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -3.0000000000000004
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "assembly_to_export_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            117.8
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            104.80000000000001
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            3.0000000000000004
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roundtrip_symmetric_difference_mm3": 0.0,
+        "orientation_note": "Assembly orientation preserved; not a validated print orientation."
+      },
+      "files": {
+        "step": {
+          "path": "pa12/body-bottom-left-over.step",
+          "sha256": "ea12ded2a70f9ce955ef620a3c96235d3cd860c09c240399f80f6d55c4a4dfa0",
+          "bytes": 187516
+        },
+        "stl": {
+          "path": "pa12/body-bottom-left-over.stl",
+          "sha256": "acd5bcc1e4447d9056c02fe3994404d88aba8c87ec3e02637c3afd671753c52d",
+          "bytes": 122284
+        }
+      },
+      "checks": {
+        "step": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "dimensions_match": true,
+            "volume_match": true
+          },
+          "bbox_error_mm": 2.842170943040401e-14,
+          "volume_error_mm3": 5.093170329928398e-11,
+          "dimensions_mm": [
+            28.1,
+            114.6,
+            28.0
+          ],
+          "local_min_mm": [
+            -4.440892098500799e-16,
+            -2.306773477243962e-27,
+            1.3877787807822498e-16
+          ]
+        },
+        "stl": {
+          "watertight": true,
+          "winding_consistent": true,
+          "positive_volume": true,
+          "vertices": 1218,
+          "triangles": 2444,
+          "bbox_error_mm": 1.5258789289873675e-06,
+          "volume_error_mm3": 0.0346152412430456,
+          "cad_volume_mm3": 6810.959144220719,
+          "edge_incidence_histogram": {
+            "2": 3666
+          }
+        }
+      },
+      "note": "外側から水平に。中央は側板の丸穴だけで固定。底板に追加穴なし。",
+      "production_approved": false
+    },
+    {
+      "id": "body-corner--1--1",
+      "name": "コーナーガード -1/-1",
+      "category": "pa12",
+      "quantity": 1,
+      "material": "PA12-HP black candidate",
+      "dimensions_mm": [
+        68.10000000000002,
+        84.9,
+        98.0
+      ],
+      "volume_mm3": 20893.129806350757,
+      "transform": {
+        "face": null,
+        "placement": "local_min_XYZ_zero",
+        "oriented_local_minimum_before_translation_mm": [
+          -117.80000000000001,
+          -170.1,
+          -6.0
+        ],
+        "source_to_oriented_local_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "export_to_assembly_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -117.80000000000001
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -170.1
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "assembly_to_export_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            117.80000000000001
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            170.1
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            6.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roundtrip_symmetric_difference_mm3": 0.0,
+        "orientation_note": "Assembly orientation preserved; not a validated print orientation."
+      },
+      "files": {
+        "step": {
+          "path": "pa12/body-corner--1--1.step",
+          "sha256": "bf4bc27760b53728be1140f8120a2eb29836083cb65e51e161861b88659e6818",
+          "bytes": 642040
+        },
+        "stl": {
+          "path": "pa12/body-corner--1--1.stl",
+          "sha256": "6f404395aa421c4bd8298b1dddc403b06f7383ec51eb3ba8a7744b52d19ecd98",
+          "bytes": 470284
+        }
+      },
+      "checks": {
+        "step": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "dimensions_match": true,
+            "volume_match": true
+          },
+          "bbox_error_mm": 2.842170943040401e-14,
+          "volume_error_mm3": 1.0550138540565968e-10,
+          "dimensions_mm": [
+            68.1,
+            84.9,
+            98.0
+          ],
+          "local_min_mm": [
+            -4.4408920985008e-16,
+            0.0,
+            0.0
+          ]
+        },
+        "stl": {
+          "watertight": true,
+          "winding_consistent": true,
+          "positive_volume": true,
+          "vertices": 4682,
+          "triangles": 9404,
+          "bbox_error_mm": 1.5258789289873675e-06,
+          "volume_error_mm3": 0.1512858048954513,
+          "cad_volume_mm3": 20893.129806350757,
+          "edge_incidence_histogram": {
+            "2": 14106
+          }
+        }
+      },
+      "note": "外皮3mmの一体シェル。側板の端を溝（内側の壁0.8mm）で挟み、側板に沿って差し込む。底板は折り返しとリブの間の溝へ。前後板はリブの上、2つの角の突条の間に収まる。",
+      "production_approved": false
+    },
+    {
+      "id": "body-corner--1-1",
+      "name": "コーナーガード -1/+1",
+      "category": "pa12",
+      "quantity": 1,
+      "material": "PA12-HP black candidate",
+      "dimensions_mm": [
+        68.10000000000002,
+        84.9,
+        98.0
+      ],
+      "volume_mm3": 20893.129806350804,
+      "transform": {
+        "face": null,
+        "placement": "local_min_XYZ_zero",
+        "oriented_local_minimum_before_translation_mm": [
+          -117.80000000000001,
+          85.19999999999999,
+          -6.0
+        ],
+        "source_to_oriented_local_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "export_to_assembly_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -117.80000000000001
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            85.19999999999999
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "assembly_to_export_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            117.80000000000001
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -85.19999999999999
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            6.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roundtrip_symmetric_difference_mm3": 0.0,
+        "orientation_note": "Assembly orientation preserved; not a validated print orientation."
+      },
+      "files": {
+        "step": {
+          "path": "pa12/body-corner--1-1.step",
+          "sha256": "a9450951a6f267d3b93b3ddaedd67a1c5884bb11ecb5a4f2ba526deb3b3c9d06",
+          "bytes": 640960
+        },
+        "stl": {
+          "path": "pa12/body-corner--1-1.stl",
+          "sha256": "77809a4099df370bb42388de356934200542d2bba91c759528b42a265c09296b",
+          "bytes": 470284
+        }
+      },
+      "checks": {
+        "step": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "dimensions_match": true,
+            "volume_match": true
+          },
+          "bbox_error_mm": 2.842170943040401e-14,
+          "volume_error_mm3": 3.2741809263825417e-11,
+          "dimensions_mm": [
+            68.1,
+            84.9,
+            98.0
+          ],
+          "local_min_mm": [
+            -4.4408920985008e-16,
+            0.0,
+            0.0
+          ]
+        },
+        "stl": {
+          "watertight": true,
+          "winding_consistent": true,
+          "positive_volume": true,
+          "vertices": 4682,
+          "triangles": 9404,
+          "bbox_error_mm": 1.5258789289873675e-06,
+          "volume_error_mm3": 0.15118341185734607,
+          "cad_volume_mm3": 20893.129806350804,
+          "edge_incidence_histogram": {
+            "2": 14106
+          }
+        }
+      },
+      "note": "外皮3mmの一体シェル。側板の端を溝（内側の壁0.8mm）で挟み、側板に沿って差し込む。底板は折り返しとリブの間の溝へ。前後板はリブの上、2つの角の突条の間に収まる。",
+      "production_approved": false
+    },
+    {
+      "id": "body-corner-1--1",
+      "name": "コーナーガード +1/-1",
+      "category": "pa12",
+      "quantity": 1,
+      "material": "PA12-HP black candidate",
+      "dimensions_mm": [
+        68.1,
+        84.9,
+        98.0
+      ],
+      "volume_mm3": 20893.12980635078,
+      "transform": {
+        "face": null,
+        "placement": "local_min_XYZ_zero",
+        "oriented_local_minimum_before_translation_mm": [
+          49.7,
+          -170.1,
+          -6.0
+        ],
+        "source_to_oriented_local_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "export_to_assembly_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            49.7
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -170.1
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "assembly_to_export_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -49.7
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            170.1
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            6.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roundtrip_symmetric_difference_mm3": 0.0,
+        "orientation_note": "Assembly orientation preserved; not a validated print orientation."
+      },
+      "files": {
+        "step": {
+          "path": "pa12/body-corner-1--1.step",
+          "sha256": "11c92b2b49bdfb1076841be17937fc1ea595babe04e475f9a78be6611ffdd003",
+          "bytes": 641863
+        },
+        "stl": {
+          "path": "pa12/body-corner-1--1.stl",
+          "sha256": "f133190c84d6217e5217b7ba3c8b2c431133468790964bd12641179eee624e35",
+          "bytes": 470284
+        }
+      },
+      "checks": {
+        "step": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "dimensions_match": true,
+            "volume_match": true
+          },
+          "bbox_error_mm": 0.0,
+          "volume_error_mm3": 4.001776687800884e-11,
+          "dimensions_mm": [
+            68.1,
+            84.9,
+            98.0
+          ],
+          "local_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "stl": {
+          "watertight": true,
+          "winding_consistent": true,
+          "positive_volume": true,
+          "vertices": 4682,
+          "triangles": 9404,
+          "bbox_error_mm": 1.5258789005656581e-06,
+          "volume_error_mm3": 0.15244121846262715,
+          "cad_volume_mm3": 20893.12980635078,
+          "edge_incidence_histogram": {
+            "2": 14106
+          }
+        }
+      },
+      "note": "外皮3mmの一体シェル。側板の端を溝（内側の壁0.8mm）で挟み、側板に沿って差し込む。底板は折り返しとリブの間の溝へ。前後板はリブの上、2つの角の突条の間に収まる。",
+      "production_approved": false
+    },
+    {
+      "id": "body-corner-1-1",
+      "name": "コーナーガード +1/+1",
+      "category": "pa12",
+      "quantity": 1,
+      "material": "PA12-HP black candidate",
+      "dimensions_mm": [
+        68.1,
+        84.9,
+        98.0
+      ],
+      "volume_mm3": 20893.12980635084,
+      "transform": {
+        "face": null,
+        "placement": "local_min_XYZ_zero",
+        "oriented_local_minimum_before_translation_mm": [
+          49.7,
+          85.19999999999999,
+          -6.0
+        ],
+        "source_to_oriented_local_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "export_to_assembly_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            49.7
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            85.19999999999999
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -6.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "assembly_to_export_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -49.7
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -85.19999999999999
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            6.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roundtrip_symmetric_difference_mm3": 0.0,
+        "orientation_note": "Assembly orientation preserved; not a validated print orientation."
+      },
+      "files": {
+        "step": {
+          "path": "pa12/body-corner-1-1.step",
+          "sha256": "26472fd2acd4722934a5f1fc68ba53a333bea5dfffd1fea9debe01a3d4b79425",
+          "bytes": 639600
+        },
+        "stl": {
+          "path": "pa12/body-corner-1-1.stl",
+          "sha256": "0fb2c87ff833067236b4a595aef71a36769023150c7c699bc1471be556cce2fd",
+          "bytes": 470284
+        }
+      },
+      "checks": {
+        "step": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "dimensions_match": true,
+            "volume_match": true
+          },
+          "bbox_error_mm": 0.0,
+          "volume_error_mm3": 4.729372449219227e-11,
+          "dimensions_mm": [
+            68.1,
+            84.9,
+            98.0
+          ],
+          "local_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "stl": {
+          "watertight": true,
+          "winding_consistent": true,
+          "positive_volume": true,
+          "vertices": 4682,
+          "triangles": 9404,
+          "bbox_error_mm": 1.5258789005656581e-06,
+          "volume_error_mm3": 0.15233882550091948,
+          "cad_volume_mm3": 20893.12980635084,
+          "edge_incidence_histogram": {
+            "2": 14106
+          }
+        }
+      },
+      "note": "外皮3mmの一体シェル。側板の端を溝（内側の壁0.8mm）で挟み、側板に沿って差し込む。底板は折り返しとリブの間の溝へ。前後板はリブの上、2つの角の突条の間に収まる。",
+      "production_approved": false
+    },
+    {
+      "id": "lid-corner-fl",
+      "name": "蓋枠 corner-fl",
+      "category": "pa12",
+      "quantity": 1,
+      "material": "PA12-HP black candidate",
+      "dimensions_mm": [
+        91.06000000000002,
+        94.05,
+        43.8
+      ],
+      "volume_mm3": 16762.954733343315,
+      "transform": {
+        "face": null,
+        "placement": "local_min_XYZ_zero",
+        "oriented_local_minimum_before_translation_mm": [
+          -115.80000000000001,
+          -168.1,
+          80.0
+        ],
+        "source_to_oriented_local_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "export_to_assembly_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -115.80000000000001
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -168.1
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            80.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "assembly_to_export_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            115.80000000000001
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            168.1
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -80.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roundtrip_symmetric_difference_mm3": 0.0,
+        "orientation_note": "Assembly orientation preserved; not a validated print orientation."
+      },
+      "files": {
+        "step": {
+          "path": "pa12/lid-corner-fl.step",
+          "sha256": "aea9866c828f9afdf5c3833826ae2c6fab60041a0b99a965079856c45802da1a",
+          "bytes": 150936
+        },
+        "stl": {
+          "path": "pa12/lid-corner-fl.stl",
+          "sha256": "e57156437560862bc31bf7baa77be4105c977020b43585ebd0d99a1ce68ddb43",
+          "bytes": 108884
+        }
+      },
+      "checks": {
+        "step": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "dimensions_match": true,
+            "volume_match": true
+          },
+          "bbox_error_mm": 1.4210854715202004e-14,
+          "volume_error_mm3": 2.546585164964199e-11,
+          "dimensions_mm": [
+            91.06,
+            94.05,
+            43.8
+          ],
+          "local_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "stl": {
+          "watertight": true,
+          "winding_consistent": true,
+          "positive_volume": true,
+          "vertices": 1082,
+          "triangles": 2176,
+          "bbox_error_mm": 3.051757815342171e-06,
+          "volume_error_mm3": 0.05873370703557157,
+          "cad_volume_mm3": 16762.954733343315,
+          "edge_incidence_histogram": {
+            "2": 3264
+          }
+        }
+      },
+      "note": "連続した角／中央材。四辺の内側ガイド。M5板ねじ＋横ねじで重ね継ぎ。四隅は左右の逃げを継ぎ目まで広げた。",
+      "production_approved": false
+    },
+    {
+      "id": "lid-corner-fr",
+      "name": "蓋枠 corner-fr",
+      "category": "pa12",
+      "quantity": 1,
+      "material": "PA12-HP black candidate",
+      "dimensions_mm": [
+        91.06,
+        94.05,
+        43.8
+      ],
+      "volume_mm3": 16762.95473334336,
+      "transform": {
+        "face": null,
+        "placement": "local_min_XYZ_zero",
+        "oriented_local_minimum_before_translation_mm": [
+          24.739999999999995,
+          -168.1,
+          80.0
+        ],
+        "source_to_oriented_local_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "export_to_assembly_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            24.739999999999995
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -168.1
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            80.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "assembly_to_export_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -24.739999999999995
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            168.1
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -80.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roundtrip_symmetric_difference_mm3": 0.0,
+        "orientation_note": "Assembly orientation preserved; not a validated print orientation."
+      },
+      "files": {
+        "step": {
+          "path": "pa12/lid-corner-fr.step",
+          "sha256": "6b4cc50c0add12c7490e192519f512fe486b64fdb86b6e607c1e48abc8fd47b0",
+          "bytes": 149879
+        },
+        "stl": {
+          "path": "pa12/lid-corner-fr.stl",
+          "sha256": "e1e78e20691684f40b9fc5139078e0586fa1cdd405d12c3eac9ab6299601f6f4",
+          "bytes": 108884
+        }
+      },
+      "checks": {
+        "step": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "dimensions_match": true,
+            "volume_match": true
+          },
+          "bbox_error_mm": 1.4210854715202004e-14,
+          "volume_error_mm3": 3.637978807091713e-12,
+          "dimensions_mm": [
+            91.06000000000002,
+            94.05,
+            43.8
+          ],
+          "local_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "stl": {
+          "watertight": true,
+          "winding_consistent": true,
+          "positive_volume": true,
+          "vertices": 1082,
+          "triangles": 2176,
+          "bbox_error_mm": 3.051757815342171e-06,
+          "volume_error_mm3": 0.05776278024495696,
+          "cad_volume_mm3": 16762.95473334336,
+          "edge_incidence_histogram": {
+            "2": 3264
+          }
+        }
+      },
+      "note": "連続した角／中央材。四辺の内側ガイド。M5板ねじ＋横ねじで重ね継ぎ。四隅は左右の逃げを継ぎ目まで広げた。",
+      "production_approved": false
+    },
+    {
+      "id": "lid-corner-br",
+      "name": "蓋枠 corner-br",
+      "category": "pa12",
+      "quantity": 1,
+      "material": "PA12-HP black candidate",
+      "dimensions_mm": [
+        91.06000000000002,
+        94.05,
+        43.8
+      ],
+      "volume_mm3": 16762.954733343387,
+      "transform": {
+        "face": null,
+        "placement": "local_min_XYZ_zero",
+        "oriented_local_minimum_before_translation_mm": [
+          24.739999999999995,
+          74.05,
+          80.0
+        ],
+        "source_to_oriented_local_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "export_to_assembly_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            24.739999999999995
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            74.05
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            80.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "assembly_to_export_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -24.739999999999995
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -74.05
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -80.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roundtrip_symmetric_difference_mm3": 0.0,
+        "orientation_note": "Assembly orientation preserved; not a validated print orientation."
+      },
+      "files": {
+        "step": {
+          "path": "pa12/lid-corner-br.step",
+          "sha256": "2f7aa461b673cd33324b213435a48c6031ea7397807f4634404d4f198571b6dd",
+          "bytes": 151857
+        },
+        "stl": {
+          "path": "pa12/lid-corner-br.stl",
+          "sha256": "03201fc14cdfc327168e5801d74216698c6b4a0b3c17c30b15048b811aa5754a",
+          "bytes": 108884
+        }
+      },
+      "checks": {
+        "step": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "dimensions_match": true,
+            "volume_match": true
+          },
+          "bbox_error_mm": 1.4210854715202004e-14,
+          "volume_error_mm3": 7.275957614183426e-12,
+          "dimensions_mm": [
+            91.06,
+            94.05,
+            43.8
+          ],
+          "local_min_mm": [
+            -1.7145055188057998e-15,
+            0.0,
+            0.0
+          ]
+        },
+        "stl": {
+          "watertight": true,
+          "winding_consistent": true,
+          "positive_volume": true,
+          "vertices": 1082,
+          "triangles": 2176,
+          "bbox_error_mm": 3.051757815342171e-06,
+          "volume_error_mm3": 0.05814759439090267,
+          "cad_volume_mm3": 16762.954733343387,
+          "edge_incidence_histogram": {
+            "2": 3264
+          }
+        }
+      },
+      "note": "連続した角／中央材。四辺の内側ガイド。M5板ねじ＋横ねじで重ね継ぎ。四隅は左右の逃げを継ぎ目まで広げた。",
+      "production_approved": false
+    },
+    {
+      "id": "lid-corner-bl",
+      "name": "蓋枠 corner-bl",
+      "category": "pa12",
+      "quantity": 1,
+      "material": "PA12-HP black candidate",
+      "dimensions_mm": [
+        91.06000000000002,
+        94.05,
+        43.8
+      ],
+      "volume_mm3": 16762.95473334339,
+      "transform": {
+        "face": null,
+        "placement": "local_min_XYZ_zero",
+        "oriented_local_minimum_before_translation_mm": [
+          -115.80000000000001,
+          74.05,
+          80.0
+        ],
+        "source_to_oriented_local_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "export_to_assembly_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -115.80000000000001
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            74.05
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            80.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "assembly_to_export_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            115.80000000000001
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -74.05
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -80.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roundtrip_symmetric_difference_mm3": 0.0,
+        "orientation_note": "Assembly orientation preserved; not a validated print orientation."
+      },
+      "files": {
+        "step": {
+          "path": "pa12/lid-corner-bl.step",
+          "sha256": "a20127c7b7328185ebbb26efb1d1e77ede0209d9004f6df552dbd9357cf36a2a",
+          "bytes": 152124
+        },
+        "stl": {
+          "path": "pa12/lid-corner-bl.stl",
+          "sha256": "f15f80a6c5193be1016f349375abd325d0ead34d27fa80edbf05ec9d738978f1",
+          "bytes": 108884
+        }
+      },
+      "checks": {
+        "step": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "dimensions_match": true,
+            "volume_match": true
+          },
+          "bbox_error_mm": 1.4210854715202004e-14,
+          "volume_error_mm3": 1.3096723705530167e-10,
+          "dimensions_mm": [
+            91.06,
+            94.05,
+            43.8
+          ],
+          "local_min_mm": [
+            0.0,
+            -3.1086244689499938e-15,
+            0.0
+          ]
+        },
+        "stl": {
+          "watertight": true,
+          "winding_consistent": true,
+          "positive_volume": true,
+          "vertices": 1082,
+          "triangles": 2176,
+          "bbox_error_mm": 3.051757815342171e-06,
+          "volume_error_mm3": 0.05911852111239568,
+          "cad_volume_mm3": 16762.95473334339,
+          "edge_incidence_histogram": {
+            "2": 3264
+          }
+        }
+      },
+      "note": "連続した角／中央材。四辺の内側ガイド。M5板ねじ＋横ねじで重ね継ぎ。四隅は左右の逃げを継ぎ目まで広げた。",
+      "production_approved": false
+    },
+    {
+      "id": "lid-middle-front",
+      "name": "蓋枠 middle-front",
+      "category": "pa12",
+      "quantity": 1,
+      "material": "PA12-HP black candidate",
+      "dimensions_mm": [
+        89.47999999999999,
+        14.0,
+        43.8
+      ],
+      "volume_mm3": 8149.676233343359,
+      "transform": {
+        "face": null,
+        "placement": "local_min_XYZ_zero",
+        "oriented_local_minimum_before_translation_mm": [
+          -44.739999999999995,
+          -168.1,
+          80.0
+        ],
+        "source_to_oriented_local_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "export_to_assembly_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -44.739999999999995
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -168.1
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            80.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "assembly_to_export_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            44.739999999999995
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            168.1
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -80.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roundtrip_symmetric_difference_mm3": 0.0,
+        "orientation_note": "Assembly orientation preserved; not a validated print orientation."
+      },
+      "files": {
+        "step": {
+          "path": "pa12/lid-middle-front.step",
+          "sha256": "d847fcb0596d188587aa5b5682732a223fe44275f92e60919e4be4bf872953a8",
+          "bytes": 115720
+        },
+        "stl": {
+          "path": "pa12/lid-middle-front.stl",
+          "sha256": "3cfa97c07fbd9f69ee737943f0271a176b88e54a13c4c3b21eea0d4db9c7b8f3",
+          "bytes": 107084
+        }
+      },
+      "checks": {
+        "step": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "dimensions_match": true,
+            "volume_match": true
+          },
+          "bbox_error_mm": 1.4210854715202004e-14,
+          "volume_error_mm3": 9.094947017729282e-13,
+          "dimensions_mm": [
+            89.48,
+            14.0,
+            43.8
+          ],
+          "local_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "stl": {
+          "watertight": true,
+          "winding_consistent": true,
+          "positive_volume": true,
+          "vertices": 1064,
+          "triangles": 2140,
+          "bbox_error_mm": 3.3569336039818154e-06,
+          "volume_error_mm3": 0.058837949924054556,
+          "cad_volume_mm3": 8149.676233343359,
+          "edge_incidence_histogram": {
+            "2": 3210
+          }
+        }
+      },
+      "note": "連続した中央材。R11-04から変更なし。",
+      "production_approved": false
+    },
+    {
+      "id": "lid-middle-right",
+      "name": "蓋枠 middle-right",
+      "category": "pa12",
+      "quantity": 1,
+      "material": "PA12-HP black candidate",
+      "dimensions_mm": [
+        14.000000000000028,
+        188.1,
+        43.8
+      ],
+      "volume_mm3": 18351.915233343345,
+      "transform": {
+        "face": null,
+        "placement": "local_min_XYZ_zero",
+        "oriented_local_minimum_before_translation_mm": [
+          101.79999999999998,
+          -94.05,
+          80.0
+        ],
+        "source_to_oriented_local_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "export_to_assembly_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            101.79999999999998
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -94.05
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            80.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "assembly_to_export_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -101.79999999999998
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            94.05
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -80.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roundtrip_symmetric_difference_mm3": 0.0,
+        "orientation_note": "Assembly orientation preserved; not a validated print orientation."
+      },
+      "files": {
+        "step": {
+          "path": "pa12/lid-middle-right.step",
+          "sha256": "373e9cabf9830bdf6e977233ba606673bb6a99a544d1ea7b2399e2cc5b243162",
+          "bytes": 117965
+        },
+        "stl": {
+          "path": "pa12/lid-middle-right.stl",
+          "sha256": "bd474493d86851e95b4313049682601a3702774940b0658a3c05575ac4fd270c",
+          "bytes": 107084
+        }
+      },
+      "checks": {
+        "step": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "dimensions_match": true,
+            "volume_match": true
+          },
+          "bbox_error_mm": 1.2434497875801753e-14,
+          "volume_error_mm3": 7.275957614183426e-12,
+          "dimensions_mm": [
+            14.000000000000016,
+            188.1,
+            43.8
+          ],
+          "local_min_mm": [
+            0.0,
+            -1.38777878078125e-15,
+            0.0
+          ]
+        },
+        "stl": {
+          "watertight": true,
+          "winding_consistent": true,
+          "positive_volume": true,
+          "vertices": 1064,
+          "triangles": 2140,
+          "bbox_error_mm": 6.103515630684342e-06,
+          "volume_error_mm3": 0.05957371532713296,
+          "cad_volume_mm3": 18351.915233343345,
+          "edge_incidence_histogram": {
+            "2": 3210
+          }
+        }
+      },
+      "note": "連続した中央材。R11-04から変更なし。",
+      "production_approved": false
+    },
+    {
+      "id": "lid-middle-back",
+      "name": "蓋枠 middle-back",
+      "category": "pa12",
+      "quantity": 1,
+      "material": "PA12-HP black candidate",
+      "dimensions_mm": [
+        89.47999999999999,
+        14.000000000000005,
+        43.8
+      ],
+      "volume_mm3": 8149.676233343363,
+      "transform": {
+        "face": null,
+        "placement": "local_min_XYZ_zero",
+        "oriented_local_minimum_before_translation_mm": [
+          -44.739999999999995,
+          154.1,
+          80.0
+        ],
+        "source_to_oriented_local_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "export_to_assembly_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -44.739999999999995
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            154.1
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            80.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "assembly_to_export_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            44.739999999999995
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -154.1
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -80.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roundtrip_symmetric_difference_mm3": 0.0,
+        "orientation_note": "Assembly orientation preserved; not a validated print orientation."
+      },
+      "files": {
+        "step": {
+          "path": "pa12/lid-middle-back.step",
+          "sha256": "db9fb25d754cedeb978942706147e14f6bf1999b3ad62c8843814442da5dd262",
+          "bytes": 117933
+        },
+        "stl": {
+          "path": "pa12/lid-middle-back.stl",
+          "sha256": "41a46ff0ceca2cd1ca37ee7834c969611bf6405450ba89be3fca90014239d8a1",
+          "bytes": 107084
+        }
+      },
+      "checks": {
+        "step": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "dimensions_match": true,
+            "volume_match": true
+          },
+          "bbox_error_mm": 1.4210854715202004e-14,
+          "volume_error_mm3": 4.547473508864641e-12,
+          "dimensions_mm": [
+            89.48,
+            14.000000000000005,
+            43.8
+          ],
+          "local_min_mm": [
+            -1.53080849893375e-15,
+            0.0,
+            0.0
+          ]
+        },
+        "stl": {
+          "watertight": true,
+          "winding_consistent": true,
+          "positive_volume": true,
+          "vertices": 1064,
+          "triangles": 2140,
+          "bbox_error_mm": 3.3569336039818154e-06,
+          "volume_error_mm3": 0.0592337706066246,
+          "cad_volume_mm3": 8149.676233343363,
+          "edge_incidence_histogram": {
+            "2": 3210
+          }
+        }
+      },
+      "note": "連続した中央材。R11-04から変更なし。",
+      "production_approved": false
+    },
+    {
+      "id": "lid-middle-left",
+      "name": "蓋枠 middle-left",
+      "category": "pa12",
+      "quantity": 1,
+      "material": "PA12-HP black candidate",
+      "dimensions_mm": [
+        14.000000000000032,
+        188.1,
+        43.8
+      ],
+      "volume_mm3": 18351.91523334335,
+      "transform": {
+        "face": null,
+        "placement": "local_min_XYZ_zero",
+        "oriented_local_minimum_before_translation_mm": [
+          -115.80000000000001,
+          -94.05,
+          80.0
+        ],
+        "source_to_oriented_local_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "export_to_assembly_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -115.80000000000001
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -94.05
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            80.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "assembly_to_export_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            115.80000000000001
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            94.05
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -80.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roundtrip_symmetric_difference_mm3": 0.0,
+        "orientation_note": "Assembly orientation preserved; not a validated print orientation."
+      },
+      "files": {
+        "step": {
+          "path": "pa12/lid-middle-left.step",
+          "sha256": "0d9f6c27f02a45b859f29c30a2e367b5190c9cf300d32141b20a8b687d3a077c",
+          "bytes": 117945
+        },
+        "stl": {
+          "path": "pa12/lid-middle-left.stl",
+          "sha256": "3dfb542e89caefdfc32cb903227eb4af21e1d0d15bb083d86319252884718de6",
+          "bytes": 107084
+        }
+      },
+      "checks": {
+        "step": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "dimensions_match": true,
+            "volume_match": true
+          },
+          "bbox_error_mm": 2.842170943040401e-14,
+          "volume_error_mm3": 5.093170329928398e-11,
+          "dimensions_mm": [
+            14.000000000000004,
+            188.1,
+            43.8
+          ],
+          "local_min_mm": [
+            -4.374278717022504e-15,
+            -2.7755575615625e-15,
+            0.0
+          ]
+        },
+        "stl": {
+          "watertight": true,
+          "winding_consistent": true,
+          "positive_volume": true,
+          "vertices": 1064,
+          "triangles": 2140,
+          "bbox_error_mm": 6.103515630684342e-06,
+          "volume_error_mm3": 0.05861202969390433,
+          "cad_volume_mm3": 18351.91523334335,
+          "edge_incidence_histogram": {
+            "2": 3210
+          }
+        }
+      },
+      "note": "連続した中央材。R11-04から変更なし。",
+      "production_approved": false
+    },
+    {
+      "id": "panel-front",
+      "name": "前板 / A5052 t1.5",
+      "category": "aluminum",
+      "quantity": 1,
+      "material": "A5052 black anodized candidate",
+      "dimensions_mm": [
+        224.4,
+        88.5,
+        1.5
+      ],
+      "volume_mm3": 29355.500466686717,
+      "transform": {
+        "face": "front",
+        "placement": "local_min_XYZ_zero",
+        "oriented_local_minimum_before_translation_mm": [
+          -112.2,
+          2.5,
+          -1.5
+        ],
+        "source_to_oriented_local_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -0.0
+          ],
+          [
+            -0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0,
+            -167.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "export_to_assembly_4x4": [
+          [
+            1.0,
+            -0.0,
+            0.0,
+            -112.2
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            -165.5
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            2.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "assembly_to_export_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            112.2
+          ],
+          [
+            -0.0,
+            0.0,
+            1.0,
+            -2.5
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0,
+            -165.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roundtrip_symmetric_difference_mm3": 0.0,
+        "orientation_note": "Sheet flattened into XY; Z is thickness."
+      },
+      "files": {
+        "step": {
+          "path": "aluminum/panel-front.step",
+          "sha256": "2dd953dcacfb8127878871529960247f8d11929e8fd679d2b5766f75de613366",
+          "bytes": 123675
+        },
+        "stl": {
+          "path": "aluminum/panel-front.stl",
+          "sha256": "5365de7f152c7f43b12743cc812b5cb6198313e325f07e7d719c537299c29ce5",
+          "bytes": 206284
+        },
+        "dxf": {
+          "path": "aluminum/panel-front.dxf",
+          "sha256": "22d3f6e12470599d2c58469807a3a0ce78095b6ea3e54710584d89c6ace9c011",
+          "bytes": 18915
+        }
+      },
+      "checks": {
+        "step": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "dimensions_match": true,
+            "volume_match": true
+          },
+          "bbox_error_mm": 0.0,
+          "volume_error_mm3": 0.0,
+          "dimensions_mm": [
+            224.4,
+            88.5,
+            1.5
+          ],
+          "local_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "stl": {
+          "watertight": true,
+          "winding_consistent": true,
+          "positive_volume": true,
+          "vertices": 2048,
+          "triangles": 4124,
+          "bbox_error_mm": 6.103515630684342e-06,
+          "volume_error_mm3": 0.117347562147188,
+          "cad_volume_mm3": 29355.500466686717,
+          "edge_incidence_histogram": {
+            "2": 6186
+          }
+        },
+        "dxf": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "bounds_match": true,
+            "volume_match": true,
+            "exact_profile_matches": true
+          },
+          "circle_count": 2,
+          "slot_count": 6,
+          "outline_corner_radius_mm": 0.0,
+          "bbox_error_mm": 0.0,
+          "volume_error_mm3": 3.637978807091713e-12,
+          "symmetric_difference_mm3": 0.0,
+          "reconstructed_volume_mm3": 29355.500466686713,
+          "source": "DXF read back through CadQuery importDXF and extruded by sheet thickness"
+        }
+      },
+      "note": "長穴は板端側を7mm短縮。追加穴なし。",
+      "production_approved": false,
+      "flat_pattern": {
+        "thickness_mm": 1.5,
+        "corner_radius_mm": 0.0,
+        "round_holes_xy_d_mm": [
+          [
+            52.7,
+            75.0,
+            5.5
+          ],
+          [
+            171.7,
+            75.0,
+            5.5
+          ]
+        ],
+        "slots_xy_length_width_angle_mm": [
+          [
+            52.7,
+            15.0,
+            8.5,
+            5.5,
+            90
+          ],
+          [
+            171.7,
+            15.0,
+            8.5,
+            5.5,
+            90
+          ],
+          [
+            15.0,
+            34.0,
+            8.5,
+            5.5,
+            0
+          ],
+          [
+            209.4,
+            34.0,
+            8.5,
+            5.5,
+            0
+          ],
+          [
+            15.0,
+            62.5,
+            8.5,
+            5.5,
+            0
+          ],
+          [
+            209.4,
+            62.5,
+            8.5,
+            5.5,
+            0
+          ]
+        ]
+      },
+      "changed_from_r12": true
+    },
+    {
+      "id": "panel-back",
+      "name": "後板 / A5052 t1.5",
+      "category": "aluminum",
+      "quantity": 1,
+      "material": "A5052 black anodized candidate",
+      "dimensions_mm": [
+        224.4,
+        88.5,
+        1.5
+      ],
+      "volume_mm3": 29355.500466686717,
+      "transform": {
+        "face": "back",
+        "placement": "local_min_XYZ_zero",
+        "oriented_local_minimum_before_translation_mm": [
+          -112.2,
+          2.5,
+          -1.5
+        ],
+        "source_to_oriented_local_4x4": [
+          [
+            -1.0,
+            0.0,
+            0.0,
+            -0.0
+          ],
+          [
+            0.0,
+            -0.0,
+            1.0,
+            -0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -167.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "export_to_assembly_4x4": [
+          [
+            -1.0,
+            0.0,
+            0.0,
+            112.2
+          ],
+          [
+            0.0,
+            -0.0,
+            1.0,
+            165.5
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            2.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "assembly_to_export_4x4": [
+          [
+            -1.0,
+            0.0,
+            0.0,
+            112.2
+          ],
+          [
+            0.0,
+            -0.0,
+            1.0,
+            -2.5
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -165.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roundtrip_symmetric_difference_mm3": 0.0,
+        "orientation_note": "Sheet flattened into XY; Z is thickness."
+      },
+      "files": {
+        "step": {
+          "path": "aluminum/panel-back.step",
+          "sha256": "2dd953dcacfb8127878871529960247f8d11929e8fd679d2b5766f75de613366",
+          "bytes": 123675
+        },
+        "stl": {
+          "path": "aluminum/panel-back.stl",
+          "sha256": "5365de7f152c7f43b12743cc812b5cb6198313e325f07e7d719c537299c29ce5",
+          "bytes": 206284
+        },
+        "dxf": {
+          "path": "aluminum/panel-back.dxf",
+          "sha256": "22d3f6e12470599d2c58469807a3a0ce78095b6ea3e54710584d89c6ace9c011",
+          "bytes": 18915
+        }
+      },
+      "checks": {
+        "step": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "dimensions_match": true,
+            "volume_match": true
+          },
+          "bbox_error_mm": 0.0,
+          "volume_error_mm3": 0.0,
+          "dimensions_mm": [
+            224.4,
+            88.5,
+            1.5
+          ],
+          "local_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "stl": {
+          "watertight": true,
+          "winding_consistent": true,
+          "positive_volume": true,
+          "vertices": 2048,
+          "triangles": 4124,
+          "bbox_error_mm": 6.103515630684342e-06,
+          "volume_error_mm3": 0.117347562147188,
+          "cad_volume_mm3": 29355.500466686717,
+          "edge_incidence_histogram": {
+            "2": 6186
+          }
+        },
+        "dxf": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "bounds_match": true,
+            "volume_match": true,
+            "exact_profile_matches": true
+          },
+          "circle_count": 2,
+          "slot_count": 6,
+          "outline_corner_radius_mm": 0.0,
+          "bbox_error_mm": 0.0,
+          "volume_error_mm3": 3.637978807091713e-12,
+          "symmetric_difference_mm3": 0.0,
+          "reconstructed_volume_mm3": 29355.500466686713,
+          "source": "DXF read back through CadQuery importDXF and extruded by sheet thickness"
+        }
+      },
+      "note": "長穴は板端側を7mm短縮。追加穴なし。",
+      "production_approved": false,
+      "flat_pattern": {
+        "thickness_mm": 1.5,
+        "corner_radius_mm": 0.0,
+        "round_holes_xy_d_mm": [
+          [
+            52.7,
+            75.0,
+            5.5
+          ],
+          [
+            171.7,
+            75.0,
+            5.5
+          ]
+        ],
+        "slots_xy_length_width_angle_mm": [
+          [
+            52.7,
+            15.0,
+            8.5,
+            5.5,
+            90
+          ],
+          [
+            171.7,
+            15.0,
+            8.5,
+            5.5,
+            90
+          ],
+          [
+            15.0,
+            34.0,
+            8.5,
+            5.5,
+            0
+          ],
+          [
+            209.4,
+            34.0,
+            8.5,
+            5.5,
+            0
+          ],
+          [
+            15.0,
+            62.5,
+            8.5,
+            5.5,
+            0
+          ],
+          [
+            209.4,
+            62.5,
+            8.5,
+            5.5,
+            0
+          ]
+        ]
+      },
+      "changed_from_r12": true
+    },
+    {
+      "id": "panel-right",
+      "name": "右側板 / A5052 t1.5",
+      "category": "aluminum",
+      "quantity": 1,
+      "material": "A5052 black anodized candidate",
+      "dimensions_mm": [
+        334.0,
+        88.5,
+        1.5
+      ],
+      "volume_mm3": 43691.07581670178,
+      "transform": {
+        "face": "right",
+        "placement": "local_min_XYZ_zero",
+        "oriented_local_minimum_before_translation_mm": [
+          -167.0,
+          2.5,
+          -1.5
+        ],
+        "source_to_oriented_local_4x4": [
+          [
+            -0.0,
+            1.0,
+            0.0,
+            -0.0
+          ],
+          [
+            0.0,
+            -0.0,
+            1.0,
+            -0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            -114.7
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "export_to_assembly_4x4": [
+          [
+            -0.0,
+            0.0,
+            1.0,
+            113.2
+          ],
+          [
+            1.0,
+            -0.0,
+            0.0,
+            -167.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            2.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "assembly_to_export_4x4": [
+          [
+            -0.0,
+            1.0,
+            0.0,
+            167.0
+          ],
+          [
+            0.0,
+            -0.0,
+            1.0,
+            -2.5
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            -113.2
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roundtrip_symmetric_difference_mm3": 0.0,
+        "orientation_note": "Sheet flattened into XY; Z is thickness."
+      },
+      "files": {
+        "step": {
+          "path": "aluminum/panel-right.step",
+          "sha256": "cb60f98662de5a85f1608571a947592506c8300cab60e3df5574c948ed26c5ff",
+          "bytes": 146779
+        },
+        "stl": {
+          "path": "aluminum/panel-right.stl",
+          "sha256": "8faa9de7a90b2d77473f628d59b9a96b0557cc8c263af2e9754657837c3aceea",
+          "bytes": 358684
+        },
+        "dxf": {
+          "path": "aluminum/panel-right.dxf",
+          "sha256": "c6b2b153fa18f69af1f430c3669c2b85ad851d30aabf5fc0c1cfa120f4efe40a",
+          "bytes": 19583
+        }
+      },
+      "checks": {
+        "step": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "dimensions_match": true,
+            "volume_match": true
+          },
+          "bbox_error_mm": 0.0,
+          "volume_error_mm3": 1.4551915228366852e-11,
+          "dimensions_mm": [
+            334.0,
+            88.5,
+            1.5
+          ],
+          "local_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "stl": {
+          "watertight": true,
+          "winding_consistent": true,
+          "positive_volume": true,
+          "vertices": 3560,
+          "triangles": 7172,
+          "bbox_error_mm": 0.0,
+          "volume_error_mm3": 0.2067191836904385,
+          "cad_volume_mm3": 43691.07581670178,
+          "edge_incidence_histogram": {
+            "2": 10758
+          }
+        },
+        "dxf": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "bounds_match": true,
+            "volume_match": true,
+            "exact_profile_matches": true
+          },
+          "circle_count": 8,
+          "slot_count": 6,
+          "outline_corner_radius_mm": 0.0,
+          "bbox_error_mm": 0.0,
+          "volume_error_mm3": 0.0,
+          "symmetric_difference_mm3": 0.0,
+          "reconstructed_volume_mm3": 43691.07581670178,
+          "source": "DXF read back through CadQuery importDXF and extruded by sheet thickness"
+        }
+      },
+      "note": "長穴は板端側を7mm短縮。中央下の丸穴1個を追加。中央上はレール穴を共用。",
+      "production_approved": false,
+      "flat_pattern": {
+        "thickness_mm": 1.5,
+        "corner_radius_mm": 0.0,
+        "round_holes_xy_d_mm": [
+          [
+            72.0,
+            75.0,
+            5.5
+          ],
+          [
+            262.0,
+            75.0,
+            5.5
+          ],
+          [
+            32.468128500000006,
+            65.6894265,
+            5.5
+          ],
+          [
+            99.73406,
+            65.6894265,
+            5.5
+          ],
+          [
+            166.999992,
+            65.6894265,
+            5.5
+          ],
+          [
+            234.2659145,
+            65.6894265,
+            5.5
+          ],
+          [
+            301.496536,
+            65.6894265,
+            5.5
+          ],
+          [
+            167.0,
+            15.0,
+            5.5
+          ]
+        ],
+        "slots_xy_length_width_angle_mm": [
+          [
+            72.0,
+            15.0,
+            8.5,
+            5.5,
+            90
+          ],
+          [
+            262.0,
+            15.0,
+            8.5,
+            5.5,
+            90
+          ],
+          [
+            17.5,
+            34.0,
+            8.5,
+            5.5,
+            0
+          ],
+          [
+            316.5,
+            34.0,
+            8.5,
+            5.5,
+            0
+          ],
+          [
+            17.5,
+            62.5,
+            8.5,
+            5.5,
+            0
+          ],
+          [
+            316.5,
+            62.5,
+            8.5,
+            5.5,
+            0
+          ]
+        ]
+      },
+      "changed_from_r12": true
+    },
+    {
+      "id": "panel-left",
+      "name": "左側板 / A5052 t1.5",
+      "category": "aluminum",
+      "quantity": 1,
+      "material": "A5052 black anodized candidate",
+      "dimensions_mm": [
+        334.0,
+        88.5,
+        1.5
+      ],
+      "volume_mm3": 43691.07581670181,
+      "transform": {
+        "face": "left",
+        "placement": "local_min_XYZ_zero",
+        "oriented_local_minimum_before_translation_mm": [
+          -167.0,
+          2.5,
+          -1.5
+        ],
+        "source_to_oriented_local_4x4": [
+          [
+            0.0,
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -0.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            -114.7
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "export_to_assembly_4x4": [
+          [
+            0.0,
+            0.0,
+            -1.0,
+            -113.2
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            167.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            2.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "assembly_to_export_4x4": [
+          [
+            0.0,
+            -1.0,
+            0.0,
+            167.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -2.5
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            -113.2
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roundtrip_symmetric_difference_mm3": 0.0,
+        "orientation_note": "Sheet flattened into XY; Z is thickness."
+      },
+      "files": {
+        "step": {
+          "path": "aluminum/panel-left.step",
+          "sha256": "3ac27020200b3a6fa4c8517d6cd24e8165dd291962d8d7a7c9ce304458ea7ef8",
+          "bytes": 146779
+        },
+        "stl": {
+          "path": "aluminum/panel-left.stl",
+          "sha256": "607781a88d02587cd33115ebaad1a0df47f6f1fed2f98e0c68655ee2e8646901",
+          "bytes": 358684
+        },
+        "dxf": {
+          "path": "aluminum/panel-left.dxf",
+          "sha256": "c17698b8c737bc50d8f0377d1ea85cafed5945bf3bff2b0759966ae295ec0bd5",
+          "bytes": 19597
+        }
+      },
+      "checks": {
+        "step": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "dimensions_match": true,
+            "volume_match": true
+          },
+          "bbox_error_mm": 0.0,
+          "volume_error_mm3": 5.820766091346741e-11,
+          "dimensions_mm": [
+            334.0,
+            88.5,
+            1.5
+          ],
+          "local_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "stl": {
+          "watertight": true,
+          "winding_consistent": true,
+          "positive_volume": true,
+          "vertices": 3560,
+          "triangles": 7172,
+          "bbox_error_mm": 0.0,
+          "volume_error_mm3": 0.20675051313446602,
+          "cad_volume_mm3": 43691.07581670181,
+          "edge_incidence_histogram": {
+            "2": 10758
+          }
+        },
+        "dxf": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "bounds_match": true,
+            "volume_match": true,
+            "exact_profile_matches": true
+          },
+          "circle_count": 8,
+          "slot_count": 6,
+          "outline_corner_radius_mm": 0.0,
+          "bbox_error_mm": 0.0,
+          "volume_error_mm3": 0.0,
+          "symmetric_difference_mm3": 0.0,
+          "reconstructed_volume_mm3": 43691.07581670181,
+          "source": "DXF read back through CadQuery importDXF and extruded by sheet thickness"
+        }
+      },
+      "note": "長穴は板端側を7mm短縮。中央下の丸穴1個を追加。中央上はレール穴を共用。",
+      "production_approved": false,
+      "flat_pattern": {
+        "thickness_mm": 1.5,
+        "corner_radius_mm": 0.0,
+        "round_holes_xy_d_mm": [
+          [
+            72.0,
+            75.0,
+            5.5
+          ],
+          [
+            262.0,
+            75.0,
+            5.5
+          ],
+          [
+            301.53187149999997,
+            65.6894265,
+            5.5
+          ],
+          [
+            234.26594,
+            65.6894265,
+            5.5
+          ],
+          [
+            167.000008,
+            65.6894265,
+            5.5
+          ],
+          [
+            99.73408549999999,
+            65.6894265,
+            5.5
+          ],
+          [
+            32.50346400000001,
+            65.6894265,
+            5.5
+          ],
+          [
+            167.0,
+            15.0,
+            5.5
+          ]
+        ],
+        "slots_xy_length_width_angle_mm": [
+          [
+            72.0,
+            15.0,
+            8.5,
+            5.5,
+            90
+          ],
+          [
+            262.0,
+            15.0,
+            8.5,
+            5.5,
+            90
+          ],
+          [
+            17.5,
+            34.0,
+            8.5,
+            5.5,
+            0
+          ],
+          [
+            316.5,
+            34.0,
+            8.5,
+            5.5,
+            0
+          ],
+          [
+            17.5,
+            62.5,
+            8.5,
+            5.5,
+            0
+          ],
+          [
+            316.5,
+            62.5,
+            8.5,
+            5.5,
+            0
+          ]
+        ]
+      },
+      "changed_from_r12": true
+    },
+    {
+      "id": "panel-floor",
+      "name": "底板 / A5052 t1.5",
+      "category": "aluminum",
+      "quantity": 1,
+      "material": "A5052 black anodized candidate",
+      "dimensions_mm": [
+        229.4,
+        334.0,
+        1.5
+      ],
+      "volume_mm3": 114446.30046668666,
+      "transform": {
+        "face": "floor",
+        "placement": "local_min_XYZ_zero",
+        "oriented_local_minimum_before_translation_mm": [
+          -114.7,
+          -167.0,
+          -1.5
+        ],
+        "source_to_oriented_local_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0,
+            -0.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "export_to_assembly_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -114.7
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0,
+            167.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            1.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "assembly_to_export_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            114.7
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0,
+            167.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            1.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roundtrip_symmetric_difference_mm3": 0.0,
+        "orientation_note": "Sheet flattened into XY; Z is thickness."
+      },
+      "files": {
+        "step": {
+          "path": "aluminum/panel-floor.step",
+          "sha256": "48c046042390f4fc69597dfe8e66d4969e3bab2c4a79ac54877ee75cd1f904b7",
+          "bytes": 150265
+        },
+        "stl": {
+          "path": "aluminum/panel-floor.stl",
+          "sha256": "9cafc0081e1401b70ea9650d477022d932c20b9c4339a6833b6573d68ec63c21",
+          "bytes": 207084
+        },
+        "dxf": {
+          "path": "aluminum/panel-floor.dxf",
+          "sha256": "82b850e72d9cf7e3ea05b2ccc54225b9ba0ceb9926f677dcf18f09db67b75bfb",
+          "bytes": 19714
+        }
+      },
+      "checks": {
+        "step": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "dimensions_match": true,
+            "volume_match": true
+          },
+          "bbox_error_mm": 0.0,
+          "volume_error_mm3": 2.9103830456733704e-11,
+          "dimensions_mm": [
+            229.4,
+            334.0,
+            1.5
+          ],
+          "local_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "stl": {
+          "watertight": true,
+          "winding_consistent": true,
+          "positive_volume": true,
+          "vertices": 2056,
+          "triangles": 4140,
+          "bbox_error_mm": 6.103515630684342e-06,
+          "volume_error_mm3": 0.1150952524621971,
+          "cad_volume_mm3": 114446.30046668666,
+          "edge_incidence_histogram": {
+            "2": 6210
+          }
+        },
+        "dxf": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "bounds_match": true,
+            "volume_match": true,
+            "exact_profile_matches": true
+          },
+          "circle_count": 0,
+          "slot_count": 8,
+          "outline_corner_radius_mm": 0.0,
+          "bbox_error_mm": 0.0,
+          "volume_error_mm3": 0.0,
+          "symmetric_difference_mm3": 0.0,
+          "reconstructed_volume_mm3": 114446.30046668666,
+          "source": "DXF read back through CadQuery importDXF and extruded by sheet thickness"
+        }
+      },
+      "note": "長穴は板端側を7mm短縮。追加穴なし。",
+      "production_approved": false,
+      "flat_pattern": {
+        "thickness_mm": 1.5,
+        "corner_radius_mm": 0.0,
+        "round_holes_xy_d_mm": [],
+        "slots_xy_length_width_angle_mm": [
+          [
+            55.2,
+            17.5,
+            8.5,
+            5.5,
+            90
+          ],
+          [
+            174.2,
+            17.5,
+            8.5,
+            5.5,
+            90
+          ],
+          [
+            55.2,
+            316.5,
+            8.5,
+            5.5,
+            90
+          ],
+          [
+            174.2,
+            316.5,
+            8.5,
+            5.5,
+            90
+          ],
+          [
+            17.5,
+            72.0,
+            8.5,
+            5.5,
+            0
+          ],
+          [
+            17.5,
+            262.0,
+            8.5,
+            5.5,
+            0
+          ],
+          [
+            211.9,
+            72.0,
+            8.5,
+            5.5,
+            0
+          ],
+          [
+            211.9,
+            262.0,
+            8.5,
+            5.5,
+            0
+          ]
+        ]
+      },
+      "changed_from_r12": true
+    },
+    {
+      "id": "lid-plate",
+      "name": "蓋アルミ板（R10外形・M5 8穴を維持／吊り穴なし）",
+      "category": "aluminum",
+      "quantity": 1,
+      "material": "A5052 1.5 mm black anodized candidate",
+      "dimensions_mm": [
+        227.4,
+        332.0,
+        1.5
+      ],
+      "volume_mm3": 112948.51196751022,
+      "transform": {
+        "face": null,
+        "placement": "local_min_XYZ_zero",
+        "oriented_local_minimum_before_translation_mm": [
+          -113.7,
+          -166.0,
+          122.0
+        ],
+        "source_to_oriented_local_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "export_to_assembly_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -113.7
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -166.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            122.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "assembly_to_export_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            113.7
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            166.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -122.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roundtrip_symmetric_difference_mm3": 0.0,
+        "orientation_note": "Assembly orientation preserved; not a validated print orientation."
+      },
+      "files": {
+        "step": {
+          "path": "aluminum/lid-plate.step",
+          "sha256": "e117062ef3727fe3f75c9c956b287a5c5486f1b648e93d3221044976d99e1328",
+          "bytes": 61600
+        },
+        "stl": {
+          "path": "aluminum/lid-plate.stl",
+          "sha256": "43aa7cfdb191223e9bb15fa8c6b209a1db50c3893588dac08ff7bc6764068e85",
+          "bytes": 229484
+        },
+        "dxf": {
+          "path": "aluminum/lid-plate.dxf",
+          "sha256": "300f43416cf7c5e1eada11b4ec7a80c5f9e3b8ced706c44fee72298c38009d6d",
+          "bytes": 16786
+        }
+      },
+      "checks": {
+        "step": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "dimensions_match": true,
+            "volume_match": true
+          },
+          "bbox_error_mm": 0.0,
+          "volume_error_mm3": 5.820766091346741e-11,
+          "dimensions_mm": [
+            227.4,
+            332.0,
+            1.5
+          ],
+          "local_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "stl": {
+          "watertight": true,
+          "winding_consistent": true,
+          "positive_volume": true,
+          "vertices": 2280,
+          "triangles": 4588,
+          "bbox_error_mm": 6.103515630684342e-06,
+          "volume_error_mm3": 0.09813538560410962,
+          "cad_volume_mm3": 112948.51196751022,
+          "edge_incidence_histogram": {
+            "2": 6882
+          }
+        },
+        "dxf": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "bounds_match": true,
+            "volume_match": true,
+            "exact_profile_matches": true
+          },
+          "circle_count": 8,
+          "slot_count": 0,
+          "outline_corner_radius_mm": 3.0,
+          "bbox_error_mm": 0.0,
+          "volume_error_mm3": 2.9103830456733704e-11,
+          "symmetric_difference_mm3": 0.0,
+          "reconstructed_volume_mm3": 112948.51196751025,
+          "source": "DXF read back through CadQuery importDXF and extruded by sheet thickness"
+        }
+      },
+      "note": "",
+      "production_approved": false,
+      "flat_pattern": {
+        "thickness_mm": 1.5,
+        "corner_radius_mm": 3.0,
+        "round_holes_xy_d_mm": [
+          [
+            78.96000000000001,
+            5.5,
+            5.5
+          ],
+          [
+            148.44,
+            5.5,
+            5.5
+          ],
+          [
+            221.9,
+            81.95,
+            5.5
+          ],
+          [
+            221.9,
+            250.05,
+            5.5
+          ],
+          [
+            148.44,
+            326.5,
+            5.5
+          ],
+          [
+            78.96000000000001,
+            326.5,
+            5.5
+          ],
+          [
+            5.5,
+            250.05,
+            5.5
+          ],
+          [
+            5.5,
+            81.95,
+            5.5
+          ]
+        ],
+        "slots_xy_length_width_angle_mm": []
+      },
+      "changed_from_r12": false
+    },
+    {
+      "id": "round-washer",
+      "name": "丸ワッシャー Ø15 / Ø5 / t1",
+      "category": "home-print",
+      "quantity": 94,
+      "material": "black ASA from user geometry reference",
+      "dimensions_mm": [
+        15.0,
+        15.0,
+        1.0
+      ],
+      "volume_mm3": 157.07963267948966,
+      "transform": {
+        "face": null,
+        "placement": "local_min_XYZ_zero",
+        "oriented_local_minimum_before_translation_mm": [
+          -7.5,
+          -7.5,
+          0.0
+        ],
+        "source_to_oriented_local_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "export_to_assembly_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -7.5
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -7.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "assembly_to_export_4x4": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            7.5
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            7.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "roundtrip_symmetric_difference_mm3": 0.0,
+        "orientation_note": "Assembly orientation preserved; not a validated print orientation."
+      },
+      "files": {
+        "step": {
+          "path": "home-print/round-washer.step",
+          "sha256": "0d9abed70e615cffa21cc1a418d5317a67b01893a3abcd76abbb984b93ef4c64",
+          "bytes": 9182
+        },
+        "stl": {
+          "path": "home-print/round-washer.stl",
+          "sha256": "c26ac2c3f25c5e8a5e42b75e7053e689310153d6443b39f49c1fd4dc4c1dfd4d",
+          "bytes": 50484
+        }
+      },
+      "checks": {
+        "step": {
+          "passed": true,
+          "checks": {
+            "valid": true,
+            "one_solid": true,
+            "dimensions_match": true,
+            "volume_match": true
+          },
+          "bbox_error_mm": 0.0,
+          "volume_error_mm3": 3.467448550509289e-12,
+          "dimensions_mm": [
+            15.0,
+            15.0,
+            1.0
+          ],
+          "local_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "stl": {
+          "watertight": true,
+          "winding_consistent": true,
+          "positive_volume": true,
+          "vertices": 504,
+          "triangles": 1008,
+          "bbox_error_mm": 0.002331135096028447,
+          "volume_error_mm3": 0.06509433943131171,
+          "cad_volume_mm3": 157.07963267948966,
+          "edge_incidence_histogram": {
+            "2": 1512
+          }
+        }
+      },
+      "note": "本体外側42枚、前後上端の内側4枚、金具の下32枚、蓋壁16枚。",
+      "production_approved": false
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "description": "Every exported STEP read back; every STL is closed, positively oriented and CAD-consistent; every saved DXF extruded and compared with the sheet CAD."
+  },
+  "notes": [
+    "Each recorded rigid transform restores the exact assembly placement.",
+    "Local placement is a file datum, not a printer setup or validated print orientation.",
+    "These checks do not establish physical fit, fastening strength, print straightness or manufacturing approval."
+  ]
+}

@@ -1,5 +1,5 @@
-// Verify R12-BUILD-FEEDBACK-01 (the current 7U40 design candidate), synchronize the public
-// copies of its packages, the active 7U40 selection `current_metal_7u40_candidate` in
+// Verify R12-BUILD-FEEDBACK-01 (archived 7U40 design candidate), synchronize the public
+// copies of its packages, the archived 7U40 record `archived_metal_7u40_r12` in
 // project/release-state.json and its entries in project/artifact-manifest.json.
 // `--check` verifies without writing and fails on any drift.
 // The legacy `current_fullset_candidate` (R10-FULLSET-01) and project/current-spec.json are
@@ -11,7 +11,7 @@ import {readZip, sha256} from './lib/r11-contract.mjs';
 import {checkR12Contract, deriveR12Facts, R12_DIR, R12_REVISION, R12_PREVIEW} from './lib/r12-contract.mjs';
 
 export const POINTER_FILES = ['project/release-state.json'];
-export const POINTER_KEY = 'current_metal_7u40_candidate';
+export const POINTER_KEY = 'archived_metal_7u40_r12';
 export const ARTIFACT_LEDGER = 'project/artifact-manifest.json';
 const FIT_TEST_ORDER_PACKET = 'public/downloads/candidate/fit-test-order-pack-DRAFT.zip';
 export const ROLES = ['source', 'pa12', 'pa12-body', 'aluminum', 'home-print'];
@@ -99,7 +99,7 @@ export function buildPointer(root, pkgManifest) {
     body_screws: {positions: f.screws.positions, by_length_mm: f.screws.by_length_mm, nuts_by_height_mm: f.screws.nuts_by_height_mm},
     pa12_volume_cm3: f.pa12_volume_cm3,
     prices: {current_total_jpy: null, status: 'unquoted'},
-    current_doc: 'metal-case/design/r12-build-feedback-01.mdx',
+    current_doc: 'archive/metal-case/design/r12-build-feedback-01.mdx',
   };
 }
 

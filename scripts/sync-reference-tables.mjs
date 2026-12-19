@@ -156,7 +156,7 @@ return pages;
 // ---------------------------------------------------------------------------
 // Per-model current tables. 3U60/7U60 keep their R6 body + R8 lid baseline
 // (legacy template). 7U40 is generated from the active selection
-// (release-state current_metal_7u40_candidate, R12-BUILD-FEEDBACK-01 since 2026-12-06)
+// (release-state current_metal_7u40_candidate, R13-BUILD-FEEDBACK-01 since 2026-12-20)
 // and its parts manifest. The superseded R6/R9 7U40 tables and the old
 // comparison/BOM rows are written to one archive page.
 // ---------------------------------------------------------------------------
@@ -173,7 +173,7 @@ export async function loadCurrent7u40Inputs(root) {
   const manifest = await read(pointer.manifest_path);
   const w = manifest.washers;
   return { pointer, manifest, validation, lid: manifest.lid_fasteners, envelope: params.body, feet: params.feet, lidParams: params.lid,
-    washers: { outside: w.body_outside, inside: w.body_upper_inside, lid: w.lid_wall } };
+    washers: { outside: w.body_outside, brackets: w.bracket_inside, inside: w.body_upper_inside, lid: w.lid_wall } };
 }
 
 export function renderReferencePages(spec, current) {
@@ -195,10 +195,8 @@ export function renderReferencePages(spec, current) {
   const sheets = parts.filter(p => p.category === "aluminum");
   const pa12 = parts.filter(p => p.category === "pa12");
   const washer = parts.find(p => p.id === "round-washer");
-  const liners = parts.filter(p => p.id.startsWith("liner-"));
-  const linerCount = liners.reduce((n, p) => n + p.quantity, 0);
-  const screwLen = Object.keys(manifest.body_screws.by_length_mm);
-  if (screwLen.length !== 1) throw new Error("7U40 tables expect one body screw length");
+  const screws = Object.entries(manifest.body_screws.by_length_mm).map(([length,n]) => `M5×${length}を${n}本`).join("、");
+  const nuts = `通常${counts.body_normal_nuts}＋ナイロンロック${counts.body_lock_nuts}`;
   const cut = c.sheet_cutouts;
   const group = list => {
     const out = new Map();
@@ -221,7 +219,7 @@ export function renderReferencePages(spec, current) {
   push("models/7u40.mdx", head("7U40・40HP", `7U40の現行設計候補${c.revision}の寸法と数量。製造承認ではない。`, 20) + `
 ## この機種
 
-**主な確認対象。** リュックへ入れて運ぶ用途を重視する40HPの３列ケース。3U＋3U＋1Uは同じ平面に並ぶ。上下二段のケースではない。現行は**${c.revision}**（CAD上のレビュー候補・現物未検証・製造承認なし）。${c.previous_revision}の現物を組んだ結果を反映した版で、設計の説明は[${short}の設計候補](../design/${slug}.mdx)を参照。
+**主な確認対象。** リュックへ入れて運ぶ用途を重視する40HPの３列ケース。3U＋3U＋1Uは同じ平面に並ぶ。上下二段のケースではない。現行は**${c.revision}**（CAD上のレビュー候補・現物未検証・製造承認なし）。実際の組立と造形の結果を反映した版で、設計の説明は[${short}の設計候補](../design/${slug}.mdx)を参照。
 
 ${link(c.preview, `${short}の3Dプレビューを開く`)}
 
@@ -234,20 +232,19 @@ ${link(c.preview, `${short}の3Dプレビューを開く`)}
 | PA12部品 | ${c.quantities.pa12}個（本体${c.quantities.pa12_body}＋蓋${c.quantities.pa12_lid}）、最長辺${f(Math.max(...pa12.flatMap(p => p.dimensions_mm)), 3)}mm |
 | PA12の実体積 | 本体${f(c.pa12_volume_cm3.body)}＋蓋${f(c.pa12_volume_cm3.lid)}＝**${f(c.pa12_volume_cm3.total)}cm³** |
 | 金属L字ブラケット | ${counts.body_brackets} |
-| 本体ねじ位置 | ${counts.body_screw_sites}（長穴${cut.body_slots}：${dims(c.body_slot_mm)}mm、上端の丸穴${cut.body_upper_round_holes}：Ø${f(c.upper_round_hole_mm, 3)}） |
-| 本体ねじ | M5×${screwLen[0]}を${manifest.body_screws.positions}本（全位置で同じ長さ） |
-| 本体ナット | 薄型${counts.body_thin_nuts}（L字金具を締める位置）＋通常${counts.body_other_nuts}（上端）。M5、購入品の寸法は仮 |
-| 板の切欠き合計 | ${cut.total}（本体長穴${cut.body_slots}＋本体上端の丸穴${cut.body_upper_round_holes}＋レール丸穴${cut.rail_round_holes}＋蓋丸穴${cut.lid_round_holes}）。専用の吊り穴はない |
-| 丸座金（家庭印刷ASA） | ${washer.name}、${washer.quantity}個（外側本体${wb.outside}＋上部内側本体${wb.inside}＋蓋の壁${wb.lid}） |
-| L字ライナー（家庭印刷ASA） | ${linerCount}個（${liners.map(p => `${p.name} ${p.quantity}個`).join("、")}）。L字金具と板の間に敷く当て板 |
+| 本体ねじ位置 | ${counts.body_screw_sites}（長穴${cut.body_slots}：${dims(c.body_slot_mm)}mm、上端の丸穴${cut.body_upper_round_holes}：Ø${f(c.upper_round_hole_mm, 3)}、側板下中央の丸穴${cut.side_lower_centers}） |
+| 本体ねじ | ${screws}（レール別） |
+| 本体ナット | ${nuts}。通常は左右上端4本と下中央2本のみ。ねじの掛かりは要確認 |
+| 板の切欠き合計 | ${cut.total}（本体長穴${cut.body_slots}＋本体上端の丸穴${cut.body_upper_round_holes}＋下中央${cut.side_lower_centers}＋レール丸穴${cut.rail_round_holes}＋蓋丸穴${cut.lid_round_holes}）。専用の吊り穴はない |
+| 丸座金（家庭印刷ASA） | ${washer.name}、${washer.quantity}個（外側本体${wb.outside}＋上部内側本体${wb.inside}＋金具の下${wb.brackets}＋蓋の壁${wb.lid}） |
 | 実レール長／レール本数 | ${f(m7.rail_length_mm, 3)}mm／${h7.rail}本（${short}も元のレール・fixer/padder PCB・8mmスペーサーを変更しない。値は台帳の7U40レール構成） |
-| レールと外箱のM5締結 | ${counts.body_round_rail_holes}点（レール丸穴。ナットはケース外側） |
+| レールと外箱のM5締結 | ${counts.body_round_rail_holes}点（レール丸穴。ナットはケース外側、左右の中央2本はガードと共締め） |
 
 ## アルミ板${zen(c.quantities.aluminum)}枚
 
 | 部品 | 外形 mm | 枚数 | ${c.previous_revision}との違い |
 |---|---|---:|---|
-${sheets.map(p => `| ${p.name} | ${dims(p.dimensions_mm)} | ${p.quantity} | ${p.changed_from_r11_04 ? "上端2か所の長穴を丸穴へ変更" : "同一形状"} |`).join("\n")}
+${sheets.map(p => `| ${p.name} | ${dims(p.dimensions_mm)} | ${p.quantity} | ${p.changed_from_r12 ? (["panel-left","panel-right"].includes(p.id) ? "長穴短縮、下中央に丸穴1個追加" : "長穴短縮") : "同一形状"} |`).join("\n")}
 
 材質候補A5052、t1.5、黒アルマイト。専用の吊り穴はなく、アルマイトの吊り方法は未確認。
 
@@ -307,17 +304,17 @@ ${ordered.join("\n")}
     row("本体アルミ板", h3.aluminumPanel, sheets.filter(p => p.id.startsWith("panel-")).length, h6.aluminumPanel, "A5052 t1.5、黒アルマイト候補"),
     row("蓋アルミ板", "R8表示のみ", sheets.filter(p => p.id === "lid-plate").length, "R8表示のみ", `7U40は${short}の蓋板（M5 ${counts.lid_plate_bolt_holes}穴）`),
     row("L字ブラケット", h3.panelBracket, counts.body_brackets, h6.panelBracket, "在庫20×20×16mm、厚2mm（実測）"),
-    row("本体の板接合M5ネジ", h3.panelJointBolt, counts.body_screw_sites, h6.panelJointBolt, `R6は丸穴。${short}は長穴${dims(c.body_slot_mm)}が${cut.body_slots}、上端の丸穴Ø${f(c.upper_round_hole_mm, 3)}が${cut.body_upper_round_holes}。M5×${screwLen[0]}`),
-    row("本体の板接合ナット", h3.panelJointNut, `${counts.body_thin_nuts + counts.body_other_nuts}（薄型${counts.body_thin_nuts}＋通常${counts.body_other_nuts}）`, h6.panelJointNut, `購入品の寸法は仮。${short}は内側、薄型はL字金具を締める位置`),
-    row("本体の座金", h3.panelJointWasher, `${wb.outside + wb.inside}（外側${wb.outside}＋上部内側${wb.inside}）`, h6.panelJointWasher, `${short}は家庭印刷ASA丸座金Ø15/Ø5/t1`),
-    row("L字ライナー", "—", linerCount, "—", `${short}は家庭印刷ASA、厚さ1mm。L字金具と板の間に敷く`),
+    row("本体の板接合M5ネジ", h3.panelJointBolt, counts.body_screw_sites, h6.panelJointBolt, `R6は丸穴。${short}は長穴${dims(c.body_slot_mm)}が${cut.body_slots}、上端の丸穴Ø${f(c.upper_round_hole_mm, 3)}が${cut.body_upper_round_holes}。下中央の丸穴は${cut.side_lower_centers}。公称CADは${screws}`),
+    row("本体の板接合ナット", h3.panelJointNut, `${counts.body_screw_sites}（${nuts}）`, h6.panelJointNut, `${short}は縦角のみ外側。M5×8の6本だけ通常ナット`),
+    row("本体の座金", h3.panelJointWasher, `${wb.outside + wb.inside + wb.brackets}（外側${wb.outside}＋上部内側${wb.inside}＋金具の下${wb.brackets}）`, h6.panelJointWasher, `${short}は家庭印刷ASA丸座金Ø15/Ø5/t1`),
     row("蓋の組立ねじ（M5×12モデル）", "未定", `${lid.vertical_screws + lid.horizontal_screws}（天板${lid.vertical_screws}＋壁${lid.horizontal_screws}）`, "未定", "蓋の部品どうしの締結。本体へのロックではない"),
+    row("蓋のナイロンロックナット", "未定", lid.nuts, "未定", "蓋板と壁に使用"),
     row("蓋の壁の座金", "—", lid.round_washers, "—", `${short}は家庭印刷ASA丸座金`),
-    row("ユニット→ケースM5", h3.mountBolt, counts.body_round_rail_holes, h6.mountBolt, `頭1.4mm、軸長未確定。${short}はレール丸穴の数`),
-    row("同ナット", h3.mountNut, h7.mountNut, h6.mountNut, "ケース外側（モジュール空間を確保）"),
+    row("ユニット→ケースM5", h3.mountBolt, counts.body_round_rail_holes, h6.mountBolt, `${short}の仮寸法は左右中央のみM5×22、ほか8本はM5×20`),
+    row("同ナット", h3.mountNut, h7.mountNut, h6.mountNut, "ケース外側。7U40はナイロンロック"),
     row("内側8mmスペーサー", h3.innerSpacer, h7.innerSpacer, h6.innerSpacer, "内外径は模式値を含む"),
     row("外側1mmナイロン座金", h3.outerWasher, h7.outerWasher, h6.outerWasher, "ユニット固定用"),
-    row("ゴム脚", h3.foot, h7.foot, h6.foot, `仮寸法。${short}はØ${f(feet.diameter, 3)}×高さ${f(feet.height, 3)}mmを表示`),
+    row("ゴム脚", h3.foot, h7.foot, h6.foot, `仮寸法。${short}はØ${f(feet.diameter, 3)}×高さ${f(feet.height, 3)}mmを表示。高さ3mmの脚座に貼付`),
     row("PA12部品", `ガード${spec.models["3u60"].guards.t1p2.partCount}`, `${c.quantities.pa12}（本体${c.quantities.pa12_body}＋蓋${c.quantities.pa12_lid}）`, `ガード${spec.models["7u60"].guards.t1p2.partCount}`, `黒染めPA12-HP候補。R6は1.2mmガード、${short}は溝付きガード・蓋枠`),
   ];
   const legacyBom = byRel("manufacturing/bom.mdx");
@@ -331,13 +328,13 @@ ${ordered.join("\n")}
 |---|---:|---:|---:|---|
 ${bomRows.join("\n")}
 
-7U40のファイル一式は${link(c.packages.pa12, "PA12")}、${link(c.packages.aluminum, "アルミ")}、${link(c.packages["home-print"], "家庭印刷のライナーと座金")}のZIP。各ZIPの\`START-HERE.md\`が数量と版の入口。STEP・STL・DXFは同じ部品の別形式で、数量を二重に数えない。
+7U40のファイル一式は${link(c.packages.pa12, "PA12")}、${link(c.packages.aluminum, "アルミ")}、${link(c.packages["home-print"], "家庭印刷の丸座金")}のZIP。各ZIPの\`START-HERE.md\`が数量と版の入口。STEP・STL・DXFは同じ部品の別形式で、数量を二重に数えない。
 
 ${keep("レール費用の除外")}
 
 ## まだ数量を確定しないもの
 
-ガード保持の接着材や爪、当たり材、バンド位置決め、梱包などは最終設計／品番が未確定。購入するM5ねじ・ナットの寸法は仮で、画面上の形状から品番を推測して買わない。蓋と本体をつなぐロック（旧R7のM3など）は採用していない。
+ガード保持の接着材や爪、当たり材、バンド位置決め、梱包などは最終設計／品番が未確定。[M5ねじ・ナットの寸法図と購入先](../../shared/fasteners.mdx)を参照。通常ナットの高さ、ねじ長の一部、ナイロン部への掛かりは現物確認が必要。蓋と本体をつなぐロック（旧R7のM3など）は採用していない。
 
 ${keep("在庫と費用")}
 `);

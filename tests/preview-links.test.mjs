@@ -20,6 +20,13 @@ test('production, dev, and override origins', () => {
   assert.throws(() => resolvePreviewOrigin({ override: 'http://localhost:8787/path' }));
 });
 
+test('named HTML views keep the selected preview origin and cannot add another path', () => {
+  const view = '/previews/r13-build-feedback-01.html#top';
+  for (const origin of ['', PRODUCTION_PREVIEW_ORIGIN]) assert.equal(previewUrl(view, origin), origin + view);
+  for (const bad of ['/downloads/x.zip#top','/previews/x.html#../test','/previews/../x.html#top','/previews/x.html#top?a=1'])
+    assert.throws(() => previewUrl(bad, ''), /Invalid preview asset path/);
+});
+
 test('missing markdown, frame/component, and generated preview targets fail', async () => {
   const dir = await mkdtemp(path.join(os.tmpdir(), 'zudo-preview-links-'));
   try {
@@ -41,7 +48,7 @@ test('missing markdown, frame/component, and generated preview targets fail', as
     const spec = JSON.parse(await readFile(new URL('../project/current-spec.json', import.meta.url), 'utf8'));
     const pages = renderReferencePages(spec, await loadCurrent7u40Inputs(fileURLToPath(new URL('../', import.meta.url))));
     const generated = pages.find(page => page.rel.endsWith('metal-case/models/7u40.mdx')).text;
-    assert.deepEqual((await missingPreviewTargets(generated, dir)).sort(), ['/downloads/candidate/R12-BUILD-FEEDBACK-01-source.zip', '/previews/r12-build-feedback-01.html']);
+    assert.deepEqual((await missingPreviewTargets(generated, dir)).sort(), ['/downloads/candidate/R13-BUILD-FEEDBACK-01-source.zip', '/previews/r13-build-feedback-01.html']);
     const archived = pages.find(page => page.rel === ARCHIVE_7U40).text;
     assert.ok((await missingPreviewTargets(archived, dir)).length >= 3);
     await writeFile(path.join(dir, 'previews/r8-simple-lid.html'), 'ok');

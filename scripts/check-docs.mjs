@@ -4,7 +4,8 @@ import { extractDocumentUrls } from './lib/preview-links-check.mjs';
 import { PRODUCTION_PREVIEW_ORIGIN } from './lib/preview-origin.mjs';
 import { checkNavigationOrder, checkRouteMap } from './lib/doc-structure-checks.mjs';
 import { checkR11Contract } from './lib/r11-contract.mjs';
-import { checkR12Contract, R12_REVISION } from './lib/r12-contract.mjs';
+import { checkR12Contract } from './lib/r12-contract.mjs';
+import { checkR13Contract, R13_REVISION } from './lib/r13-contract.mjs';
 import { readFile, readdir, mkdir, writeFile, access } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -74,15 +75,16 @@ for(const [key,m]of Object.entries(s.models)){
 const q=await json('project/quote-records.json');
 const gates=await json('project/open-issues.json');
 errors.push(...await checkProjectState({root,spec:s,release,quotes:q,gates}));
-// The legacy R6/R8 spec invariants above stay for every spec model; the active 7U40 selection is R12-01.
+// The legacy R6/R8 spec invariants above stay for every spec model; the active 7U40 selection is R13-01.
 // R11-04 (superseded, the set that was built) stays verified as an imported record.
-errors.push(...checkR12Contract(root).map(e=>`R12契約: ${e}`));
+errors.push(...checkR13Contract(root).map(e=>`R13契約: ${e}`));
+errors.push(...checkR12Contract(root).map(e=>`R12契約（保存記録）: ${e}`));
 errors.push(...checkR11Contract(root).map(e=>`R11契約（保存記録）: ${e}`));
 {
  const cur=release.current_metal_7u40_candidate, sel=(await json('project/current-selection.json')).selections.find(x=>x.project==='metal-case'&&x.model==='7u40');
- assert(cur?.revision===R12_REVISION,`release-state.current_metal_7u40_candidate は ${R12_REVISION} であること`);
- assert(cur?.production_approved===false,'R12-01は製造承認ではない（production_approved:false）');
- assert(cur?.prices?.current_total_jpy===null,'R12-01の価格は未見積（null）');
+ assert(cur?.revision===R13_REVISION,`release-state.current_metal_7u40_candidate は ${R13_REVISION} であること`);
+ assert(cur?.production_approved===false,'R13-01は製造承認ではない（production_approved:false）');
+ assert(cur?.prices?.current_total_jpy===null,'R13-01の価格は未見積（null）');
  assert(sel?.revision===cur?.revision,'current-selection.json の7U40がrelease-stateの現行選択と不一致');
  assert(sel?.current_doc===cur?.current_doc&&await exists(path.join(docs,cur?.current_doc??'missing')),'7U40の現行ページがrelease-stateと一致し、存在すること');
  assert(release.current_fullset_candidate?.revision==='R10-FULLSET-01','旧来のcurrent_fullset_candidateはR10記録のまま');
