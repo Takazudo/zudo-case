@@ -96,7 +96,7 @@ test('the published preview is the build recorded in the preview manifest', () =
   assert.equal(R13_PREVIEW, 'public/previews/r13-build-feedback-01.html');
 });
 
-test('sync is idempotent and writes only the active 7U40 selection and its own artifact entries', async () => {
+test('sync is idempotent and writes only the archived 7U40 selection and its own artifact entries', async () => {
   const tmp = mkdtempSync(path.join(tmpdir(), 'r13-sync-'));
   const files = [...POINTER_FILES, ARTIFACT_LEDGER];
   try {
@@ -142,7 +142,7 @@ test('sync is idempotent and writes only the active 7U40 selection and its own a
   }
 });
 
-test('active 7U40 selection is R13 while the legacy R10 pointers and current-spec stay untouched', () => {
+test('archived 7U40 record is R13 while the legacy R10 pointers and current-spec stay untouched', () => {
   const release = json('project/release-state.json');
   assert.equal(release[POINTER_KEY].revision, 'R13-BUILD-FEEDBACK-01');
   assert.equal(release.current_fullset_candidate.revision, 'R10-FULLSET-01');
@@ -150,11 +150,10 @@ test('active 7U40 selection is R13 while the legacy R10 pointers and current-spe
   assert.equal(spec.current_fullset_candidate.revision, 'R10-FULLSET-01');
   assert.equal(spec[POINTER_KEY], undefined);
   const selection = json('project/current-selection.json').selections.find(s => s.project === 'metal-case' && s.model === '7u40');
-  assert.equal(selection.revision, release[POINTER_KEY].revision);
-  assert.equal(selection.current_doc, release[POINTER_KEY].current_doc);
-  assert.equal(selection.preview.path, release[POINTER_KEY].preview);
-  assert.equal(selection.production_approved, false);
-  assert.deepEqual(selection.registry, {file: 'project/release-state.json', key: POINTER_KEY});
+  assert.ok(selection.superseded.includes(release[POINTER_KEY].revision));
+  assert.ok(release[POINTER_KEY].current_doc.startsWith('archive/'));
+  assert.notEqual(selection.registry.key, POINTER_KEY);
+
 });
 
 test('a tampered package member hash is reported', async () => {

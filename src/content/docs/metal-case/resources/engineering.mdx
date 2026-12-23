@@ -1,12 +1,12 @@
 ---
 title: "CADの再生成とソースデータ"
-description: "7U40 R13の編集できるCADソースと再構築、3U60・7U60のR6本体とR8プレビュー。生成環境と文書台帳を分ける。"
+description: "7U40 R14の編集できるCADソースと再構築、3U60・7U60のR6本体とR8プレビュー。生成環境と文書台帳を分ける。"
 sidebar_position: 40
 ---
 
-## R13-BUILD-FEEDBACK-01（7U40）
+## R14-BRACKET-01（7U40）
 
-`engineering/r13-build-feedback-01/`に7U40の現行候補を置いています。受け取ったアーカイブの展開ではなく、このリポジトリで編集して生成するCADソースです。
+`engineering/r14-bracket-01/`に7U40の現行候補を置いています。受け取ったアーカイブの展開ではなく、このリポジトリで編集して生成するCADソースです。
 
 | パス | 内容 |
 |---|---|
@@ -14,14 +14,14 @@ sidebar_position: 40
 | `out/` | 現行の出力（STEP/STL/DXF、`parts-manifest.json`、`panel-hole-map.csv`、`validation.json`、組立経路と元レール一式との干渉の検査記録）。実物を作るときはここから |
 | `package.py`・`packages/`・`packages-manifest.json` | `out/`から配布用ZIP（PA12・アルミ・家庭印刷）を、フォルダー全体から元データZIPを決定的に作る。各ZIPのSHA-256とメンバーの記録 |
 | `engineering/r11-build-feedback-04/source/reference/` | R10・R11の基準入力。複製せずここから直接読むので、再構築に必要。**変更しない** |
-| `engineering/r12-build-feedback-01/out/` | 板と蓋枠の形状比較に必要な保存版 |
+| `engineering/r13-build-feedback-01/out/` | 板と蓋枠の形状比較に必要な保存版 |
 
 CADの再構築（CadQuery 2.7.0、NumPy 2.3.5、ezdxf 1.4.5）は改訂フォルダーの中で実行します。
 
 ```sh
-cd engineering/r13-build-feedback-01
+cd engineering/r14-bracket-01
 python3 build.py --verify
-mv out/preview.html ../../public/previews/r13-build-feedback-01.html
+mv out/preview.html ../../public/previews/r14-bracket-01.html
 ```
 
 `python3 build.py --verify`は検査・書き出し・プレビューをまとめて行います。`python3 build.py --preview-only`は製造用の書き出しなしでプレビューだけを作ります。`out/preview.html`はコミットせず、公開コピーだけを置きます。
@@ -29,15 +29,15 @@ mv out/preview.html ../../public/previews/r13-build-feedback-01.html
 配布ZIPを作り直し、公開コピーと台帳の指定を更新するときは次を実行します。
 
 ```sh
-python3 engineering/r13-build-feedback-01/package.py
-pnpm sync:r13
-pnpm check:r13
-pnpm test:r13
+python3 engineering/r14-bracket-01/package.py
+pnpm sync:r14
+pnpm check:r14
+pnpm test:r14
 ```
 
-これらのコマンドはアップロード・発注・印刷を行いません。`pnpm check:r13`は数量・穴・体積・外形とハッシュを受け入れた値と照合するだけで、機械設計の妥当性や現物の確認ではありません。形状を変えた場合は新しい版として扱い、保存済みの報告を最新とみなしません。
+これらのコマンドはアップロード・発注・印刷を行いません。`pnpm check:r14`は数量・穴・体積・外形とハッシュを受け入れた値と照合するだけで、機械設計の妥当性や現物の確認ではありません。形状を変えた場合は新しい版として扱い、保存済みの報告を最新とみなしません。
 
-R11-BUILD-FEEDBACK-04の`engineering/r11-build-feedback-04/`は、受け取ったソースと出力を当時のまま保存したフォルダーです。R13が基準入力を読むので、移動・編集しません。`pnpm check:r11`は保存した内容の照合だけを行い、台帳へは書き込みません。
+R11-BUILD-FEEDBACK-04の`engineering/r11-build-feedback-04/`は、受け取ったソースと出力を当時のまま保存したフォルダーです。R14が基準入力を読むので、移動・編集しません。`pnpm check:r11`は保存した内容の照合だけを行い、台帳へは書き込みません。
 
 ## R6本体
 

@@ -1,6 +1,6 @@
 ---
 title: "JLC3DP用STLの投入と数量"
-description: "7U40はR13のPA12 24個、3U60・7U60はR6の本体ガード。STLは1個分なので数量を注文画面で合わせる。"
+description: "7U40はR14のPA12 24個、3U60・7U60はR6の本体ガード。STLは1個分なので数量を注文画面で合わせる。"
 sidebar_position: 30
 ---
 
@@ -12,14 +12,14 @@ PA12部品の見積・注文画面へファイルを投入するときの数量�
 
 | 機種 | 版 | 内容 | 合計 | データ |
 |---|---|---|---:|---|
-| 7U40 | R13-BUILD-FEEDBACK-01 | 本体16個（一体コーナー4・上辺6・下辺6）＋蓋8個（角4・中間4）、各1個 | 24個 | <PreviewLink path="/downloads/candidate/R13-BUILD-FEEDBACK-01-pa12.zip">PA12一式（本体＋蓋、位置別）</PreviewLink> |
-| 7U40 本体のみ | R13-BUILD-FEEDBACK-01 | 上・下スパン6形状、角2形状を各2個 | 16個 | <PreviewLink path="/downloads/candidate/R13-BUILD-FEEDBACK-01-pa12-body.zip">本体専用ZIP（STEP/STL）</PreviewLink> |
+| 7U40 | R14-BRACKET-01 | 本体16個（一体コーナー4・上辺6・下辺6）＋蓋8個（角4・中間4）、各1個 | 24個 | <PreviewLink path="/downloads/candidate/R14-BRACKET-01-pa12.zip">PA12一式（本体＋蓋、位置別）</PreviewLink> |
+| 7U40 本体のみ | R14-BRACKET-01 | 上・下スパン6形状、角2形状を各2個 | 16個 | <PreviewLink path="/downloads/candidate/R14-BRACKET-01-pa12-body.zip">本体専用ZIP（STEP/STL）</PreviewLink> |
 | 3U60 | R6（1.2mm） | ４種類、各2 / 4 / 2 / 4個（ファイル順） | 12個 | <PreviewLink path="/downloads/reference/3u60-r6-guards-t1p2-NOT-RELEASED.zip">R6 STL</PreviewLink> |
 | 7U60 | R6（1.2mm） | ６種類、各2 / 2 / 4 / 2 / 2 / 4個（ファイル順） | 16個 | <PreviewLink path="/downloads/reference/7u60-r6-guards-t1p2-NOT-RELEASED.zip">R6 STL</PreviewLink> |
 
 7U40のPA12は組立姿勢のまま最小XYZを0へ移したファイル基準で、検証済みの造形姿勢ではありません。最長の部品は188.1mm、24個の材料体積は278.3140cm³（本体158.2590＋蓋120.0550）です。3U60・7U60の1.0mm比較案は[データ一覧](../resources/files.mdx)へ。R6のデータは見積・嵌合検討の起点で、保持方法まで決めた製品データではありません。
 
-7U40の丸座金94枚（1モデル）は黒ASAを家庭印刷します（<PreviewLink path="/downloads/candidate/R13-BUILD-FEEDBACK-01-home-print.zip">家庭印刷ZIP</PreviewLink>）。PA12の外注数に加えません。
+7U40の丸座金94枚（1モデル）は黒ASAを家庭印刷します（<PreviewLink path="/downloads/candidate/R14-BRACKET-01-home-print.zip">家庭印刷ZIP</PreviewLink>）。PA12の外注数に加えません。
 
 ## 画面で記録するもの
 
@@ -29,15 +29,15 @@ PA12部品の見積・注文画面へファイルを投入するときの数量�
 
 ## R8版の蓋は未出力
 
-3U60・7U60の蓋の基準である**R8には製作用STLがありません。** 両機種の蓋は製作形状への作り直しが必要です。7U40の蓋枠8個はR13のPA12 ZIPに含まれます。中間4個はR11-04と同一形状で、角4個はR11-04の現物で残った細い小片を削った形です。R13の蓋枠の実物の嵌合は確認していません。以前に検討したロック付きの蓋の部品は注文しません。
+3U60・7U60の蓋の基準である**R8には製作用STLがありません。** 両機種の蓋は製作形状への作り直しが必要です。7U40の蓋枠8個はR14のPA12 ZIPに含まれます。中間4個はR11-04と同一形状で、角4個はR11-04の現物で残った細い小片を削った形です。R14の蓋枠の実物の嵌合は確認していません。以前に検討したロック付きの蓋の部品は注文しません。
 
 ## 造形前の小さな確認
 
 7U40は、追加の有料の小型部品を先に注文せず、一式で評価します（2026-10-26のユーザー決定）。注文前に次を確認します。
 
-- 業者の最低肉厚・公差・追加料金の公式条件（注文時点のもの）。最長辺250mm以上で大型部品の追加料金という掲載に対し、R13の最長は188.1mmです。これは最安の価格帯の証明ではありません。
+- 業者の最低肉厚・公差・追加料金の公式条件（注文時点のもの）。最長辺250mm以上で大型部品の追加料金という掲載に対し、R14の最長は188.1mmです。これは最安の価格帯の証明ではありません。
 - 左右の上下は細長い部品の造形に失敗したため二分割しました。各114.6mmの8部品で反りと重ね耳の嵌合を確認します。
 - 黒染めによる寸法・外観への影響。
 - 過去の単価表から金額を保証せず、今回のデータを実際に投入した表示額を優先すること。
 
-参照：[JLC3DP PA12-HP](https://jlc3dp.com/help/article/pa12-hp-nylon)、[R13-BUILD-FEEDBACK-01](../design/r13-build-feedback-01.mdx)。
+参照：[JLC3DP PA12-HP](https://jlc3dp.com/help/article/pa12-hp-nylon)、[R14-BRACKET-01](../design/r14-bracket-01.mdx)。
