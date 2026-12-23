@@ -156,7 +156,7 @@ return pages;
 // ---------------------------------------------------------------------------
 // Per-model current tables. 3U60/7U60 keep their R6 body + R8 lid baseline
 // (legacy template). 7U40 is generated from the active selection
-// (release-state current_metal_7u40_candidate, R13-BUILD-FEEDBACK-01 since 2026-12-20)
+// (release-state current_metal_7u40_candidate, R14-BRACKET-01 since 2026-12-23)
 // and its parts manifest. The superseded R6/R9 7U40 tables and the old
 // comparison/BOM rows are written to one archive page.
 // ---------------------------------------------------------------------------
@@ -232,6 +232,7 @@ ${link(c.preview, `${short}の3Dプレビューを開く`)}
 | PA12部品 | ${c.quantities.pa12}個（本体${c.quantities.pa12_body}＋蓋${c.quantities.pa12_lid}）、最長辺${f(Math.max(...pa12.flatMap(p => p.dimensions_mm)), 3)}mm |
 | PA12の実体積 | 本体${f(c.pa12_volume_cm3.body)}＋蓋${f(c.pa12_volume_cm3.lid)}＝**${f(c.pa12_volume_cm3.total)}cm³** |
 | 金属L字ブラケット | ${counts.body_brackets} |
+| L金具の曲げ外面から穴芯まで | ${f(manifest.bracket_bore_from_bend_mm, 3)} mm（定規写真による推定、両脚共通） |
 | 本体ねじ位置 | ${counts.body_screw_sites}（長穴${cut.body_slots}：${dims(c.body_slot_mm)}mm、上端の丸穴${cut.body_upper_round_holes}：Ø${f(c.upper_round_hole_mm, 3)}、側板下中央の丸穴${cut.side_lower_centers}） |
 | 本体ねじ | ${screws}（レール別） |
 | 本体ナット | ${nuts}。通常は左右上端4本と下中央2本のみ。ねじの掛かりは要確認 |
@@ -244,7 +245,7 @@ ${link(c.preview, `${short}の3Dプレビューを開く`)}
 
 | 部品 | 外形 mm | 枚数 | ${c.previous_revision}との違い |
 |---|---|---:|---|
-${sheets.map(p => `| ${p.name} | ${dims(p.dimensions_mm)} | ${p.quantity} | ${p.changed_from_r12 ? (["panel-left","panel-right"].includes(p.id) ? "長穴短縮、下中央に丸穴1個追加" : "長穴短縮") : "同一形状"} |`).join("\n")}
+${sheets.map(p => `| ${p.name} | ${dims(p.dimensions_mm)} | ${p.quantity} | ${p.changed_from_r13 ? "長穴を板端側へ2.8 mm移動" : "同一形状"} |`).join("\n")}
 
 材質候補A5052、t1.5、黒アルマイト。専用の吊り穴はなく、アルマイトの吊り方法は未確認。
 

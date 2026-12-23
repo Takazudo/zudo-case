@@ -1,0 +1,961 @@
+{
+  "revision": "R14-BRACKET-01",
+  "model": "7u40",
+  "production_approved": false,
+  "input_root": "out/",
+  "deterministic": {
+    "timestamp": "2026-12-23T00:00:00",
+    "mode": "0644",
+    "compression": "ZIP_DEFLATED level 9",
+    "member_order": "sorted by name"
+  },
+  "paths_relative_to": "engineering/r14-bracket-01/",
+  "packages": [
+    {
+      "role": "source",
+      "path": null,
+      "public_path": "public/downloads/candidate/R14-BRACKET-01-source.zip",
+      "url": "/downloads/candidate/R14-BRACKET-01-source.zip",
+      "bytes": 2522258,
+      "sha256": "f81ac0108976c7e483fa14e032e67b99781fd27a7709bf9c910996fe6f1d5788",
+      "root": "zudo-case-r14-01/",
+      "members": [
+        {
+          "name": "zudo-case-r14-01/README.md",
+          "source": "README.md",
+          "sha256": "809526d330a3b35fa0af24c021252221bfaa938c2cd95ed60b67c2ee7bff774d"
+        },
+        {
+          "name": "zudo-case-r14-01/build.py",
+          "source": "build.py",
+          "sha256": "5bbc56723884efba3234c9e63db141bc1d32653c1bef3a4aa407c2003f449846"
+        },
+        {
+          "name": "zudo-case-r14-01/out/aluminum/lid-plate.dxf",
+          "source": "out/aluminum/lid-plate.dxf",
+          "sha256": "300f43416cf7c5e1eada11b4ec7a80c5f9e3b8ced706c44fee72298c38009d6d"
+        },
+        {
+          "name": "zudo-case-r14-01/out/aluminum/lid-plate.step",
+          "source": "out/aluminum/lid-plate.step",
+          "sha256": "36dcb85dd9dc22935e1e9e76e65edca5d98bfa415344335ccb2fa6855e4759d6"
+        },
+        {
+          "name": "zudo-case-r14-01/out/aluminum/lid-plate.stl",
+          "source": "out/aluminum/lid-plate.stl",
+          "sha256": "da6e5f88b79c5f2afe9537e25f9e626adda2ae2f41826565cc84339347c1daa8"
+        },
+        {
+          "name": "zudo-case-r14-01/out/aluminum/panel-back.dxf",
+          "source": "out/aluminum/panel-back.dxf",
+          "sha256": "51f61b93237dab48253d308cc551d3672b8c0215b41c71d80c9292cf6d4c37f5"
+        },
+        {
+          "name": "zudo-case-r14-01/out/aluminum/panel-back.step",
+          "source": "out/aluminum/panel-back.step",
+          "sha256": "b2cea481f6ceb9fb1308208c26de3c462a63757cd99000b247ace49a046aae6a"
+        },
+        {
+          "name": "zudo-case-r14-01/out/aluminum/panel-back.stl",
+          "source": "out/aluminum/panel-back.stl",
+          "sha256": "c4d0a99dc4deaab7783eb9715e306049a924d414d7f39d58f9cdb460ec77a00e"
+        },
+        {
+          "name": "zudo-case-r14-01/out/aluminum/panel-floor.dxf",
+          "source": "out/aluminum/panel-floor.dxf",
+          "sha256": "ee1f8ba383b70d7eeb26df731a29e94c78dcb7c7432dbdf540dc3d93e3f1f3ba"
+        },
+        {
+          "name": "zudo-case-r14-01/out/aluminum/panel-floor.step",
+          "source": "out/aluminum/panel-floor.step",
+          "sha256": "ef4b4f3fe8c00e942cb795753aa8759e0a7759195d118a30779e5c6ffa208699"
+        },
+        {
+          "name": "zudo-case-r14-01/out/aluminum/panel-floor.stl",
+          "source": "out/aluminum/panel-floor.stl",
+          "sha256": "0ffa0649736794cd339c7137fcf3c852c08c271331883b85cf00f308af4319f5"
+        },
+        {
+          "name": "zudo-case-r14-01/out/aluminum/panel-front.dxf",
+          "source": "out/aluminum/panel-front.dxf",
+          "sha256": "51f61b93237dab48253d308cc551d3672b8c0215b41c71d80c9292cf6d4c37f5"
+        },
+        {
+          "name": "zudo-case-r14-01/out/aluminum/panel-front.step",
+          "source": "out/aluminum/panel-front.step",
+          "sha256": "b2cea481f6ceb9fb1308208c26de3c462a63757cd99000b247ace49a046aae6a"
+        },
+        {
+          "name": "zudo-case-r14-01/out/aluminum/panel-front.stl",
+          "source": "out/aluminum/panel-front.stl",
+          "sha256": "c4d0a99dc4deaab7783eb9715e306049a924d414d7f39d58f9cdb460ec77a00e"
+        },
+        {
+          "name": "zudo-case-r14-01/out/aluminum/panel-left.dxf",
+          "source": "out/aluminum/panel-left.dxf",
+          "sha256": "03a71ad4b38d2f71214882799c22cccc336327892beac5ad4c5b95ed93fc0214"
+        },
+        {
+          "name": "zudo-case-r14-01/out/aluminum/panel-left.step",
+          "source": "out/aluminum/panel-left.step",
+          "sha256": "5036758eb53752130b3ddbcbf9f99cb73c3972a7971e5475e401cff3ee3abed5"
+        },
+        {
+          "name": "zudo-case-r14-01/out/aluminum/panel-left.stl",
+          "source": "out/aluminum/panel-left.stl",
+          "sha256": "3da3ca47de65fef9c0af802cb8a6dc4e939bd8c924a3d612974d146845f522c8"
+        },
+        {
+          "name": "zudo-case-r14-01/out/aluminum/panel-right.dxf",
+          "source": "out/aluminum/panel-right.dxf",
+          "sha256": "23198855c8e1d37d02c9b305d0a294fcafa577de4958a32c3ac2b16949573c2e"
+        },
+        {
+          "name": "zudo-case-r14-01/out/aluminum/panel-right.step",
+          "source": "out/aluminum/panel-right.step",
+          "sha256": "c31a3b73f57eab87a2daf403c3181dd0f38535c169deefb817173ec216efb26c"
+        },
+        {
+          "name": "zudo-case-r14-01/out/aluminum/panel-right.stl",
+          "source": "out/aluminum/panel-right.stl",
+          "sha256": "2fafc2e10902fb4a7a7a170f235b24ceb83427e0f6b6ff1fa48f427bdd259880"
+        },
+        {
+          "name": "zudo-case-r14-01/out/assembly-path-check.json",
+          "source": "out/assembly-path-check.json",
+          "sha256": "8c82ea931c8441e3f779acedabd1343ca6b968fcdc884d8b1e9c6b90912a61ff"
+        },
+        {
+          "name": "zudo-case-r14-01/out/home-print/round-washer.step",
+          "source": "out/home-print/round-washer.step",
+          "sha256": "bbcbeaeae67dca89d80661f949c3d9e231b49ee0a7a18b9bb923561a7249694c"
+        },
+        {
+          "name": "zudo-case-r14-01/out/home-print/round-washer.stl",
+          "source": "out/home-print/round-washer.stl",
+          "sha256": "e841ba71040f4eed9407c321a90114c79a30fdda2aabe84613865e539e6af68c"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12-body-order.json",
+          "source": "out/pa12-body-order.json",
+          "sha256": "ee318a28c43c0bea9d440a5d87ff0cd286e1f4b62ce7909412fc63dd36109807"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/body-bottom-back.step",
+          "source": "out/pa12/body-bottom-back.step",
+          "sha256": "49ebdd9464071bb6941a5a4158c0c2fe7cc280be67c6749abf9757bc455dd822"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/body-bottom-back.stl",
+          "source": "out/pa12/body-bottom-back.stl",
+          "sha256": "cd613bad60d36e421e5de72758304833c0b4739a6ac8d9825c033516dab48a43"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/body-bottom-front.step",
+          "source": "out/pa12/body-bottom-front.step",
+          "sha256": "685e082667bf9d28c8ba75ffe4fb83cb1fd696312810495209f58eb75715ea83"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/body-bottom-front.stl",
+          "source": "out/pa12/body-bottom-front.stl",
+          "sha256": "df8e9318080b10233e5c77e97e6cc1d664fcc4f36899a7992dcf97b24631eb9f"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/body-bottom-left-over.step",
+          "source": "out/pa12/body-bottom-left-over.step",
+          "sha256": "d75d98e466203e9acd93ac5e0283d48fc8ace77f91189a946a67f6f59d519c95"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/body-bottom-left-over.stl",
+          "source": "out/pa12/body-bottom-left-over.stl",
+          "sha256": "54882af83da5f2116300918a0c0d1e5e019e67f0ff27eee7013de9cd7933bdf8"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/body-bottom-left-under.step",
+          "source": "out/pa12/body-bottom-left-under.step",
+          "sha256": "5a59208519333f1dfed9ffc5b6fe68fc00d2c008a48f2fd5b601e91fa29da8c1"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/body-bottom-left-under.stl",
+          "source": "out/pa12/body-bottom-left-under.stl",
+          "sha256": "99cae2c23ebce28afdc7b88055a960275aab7088ec993f0510a36766335af10f"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/body-bottom-right-over.step",
+          "source": "out/pa12/body-bottom-right-over.step",
+          "sha256": "99374fda7ed862db94f63eaffa1199a95d53ab4f216f6185f2b4419539d4b31e"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/body-bottom-right-over.stl",
+          "source": "out/pa12/body-bottom-right-over.stl",
+          "sha256": "4c720c028cc50b6f7edfc4af5cc0aefb64040a76aafb440ff9c366f222a31cab"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/body-bottom-right-under.step",
+          "source": "out/pa12/body-bottom-right-under.step",
+          "sha256": "29afe00456ba974dc7a981b80b8d88fef4efaa85e7954963fc69e0e4cf77adb4"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/body-bottom-right-under.stl",
+          "source": "out/pa12/body-bottom-right-under.stl",
+          "sha256": "a495c35d9bb9effce7d6515729d0c0b615cfcab0c397974d665400cef520285e"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/body-corner--1--1.step",
+          "source": "out/pa12/body-corner--1--1.step",
+          "sha256": "4c06b9172544b77a45b160336ed34d25ed72c3fcd529c1f38b3696b48931eed7"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/body-corner--1--1.stl",
+          "source": "out/pa12/body-corner--1--1.stl",
+          "sha256": "f66bae321b919521176fe8a0c2313ca07befb2465a8afae7b3570e33966b1ca6"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/body-corner--1-1.step",
+          "source": "out/pa12/body-corner--1-1.step",
+          "sha256": "25bf32e594620c1a148226de393e098b9b05f540ca36bd8a8f6e3da5d24caee2"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/body-corner--1-1.stl",
+          "source": "out/pa12/body-corner--1-1.stl",
+          "sha256": "86bd26dd698ea48da160402e794954eff15dca9df12515ed18715a541c154447"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/body-corner-1--1.step",
+          "source": "out/pa12/body-corner-1--1.step",
+          "sha256": "0e94b144864bef198c0086317b45cdd2dd472717de554bb93d707144e194c016"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/body-corner-1--1.stl",
+          "source": "out/pa12/body-corner-1--1.stl",
+          "sha256": "73f54fbbb21764ad4ad19dbf4188048fc875a760830e983ae7962e0b5386fd88"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/body-corner-1-1.step",
+          "source": "out/pa12/body-corner-1-1.step",
+          "sha256": "fadfb5c07effc042c08abb5e1f4d926e921bc4aab0a6ed5f59c3a033694fdea0"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/body-corner-1-1.stl",
+          "source": "out/pa12/body-corner-1-1.stl",
+          "sha256": "aef02f03030668a086f746b5a91f6951ae692beb19a1109e44ec4cc253e2380b"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/body-top-back.step",
+          "source": "out/pa12/body-top-back.step",
+          "sha256": "5fe2ed13e22f9a30d1702feee290fece3c31367078298b88b938f08bd4c7bb1a"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/body-top-back.stl",
+          "source": "out/pa12/body-top-back.stl",
+          "sha256": "b0f167d69dd7902316ed7236e8981b5ffa8368a26015144e8dccdf5dec983c72"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/body-top-front.step",
+          "source": "out/pa12/body-top-front.step",
+          "sha256": "440a6a180068a1409df9f88bc675814a6e1653bcfb9c7006734739231e438881"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/body-top-front.stl",
+          "source": "out/pa12/body-top-front.stl",
+          "sha256": "5acf68171690132413a128a9d4e444dbab8602abe44fc634bf88fec0815e6f2e"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/body-top-left-over.step",
+          "source": "out/pa12/body-top-left-over.step",
+          "sha256": "63d3bd5ff18f622e2393b7216f6d58aae1bc6f3e02a040b21ca47803c539b870"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/body-top-left-over.stl",
+          "source": "out/pa12/body-top-left-over.stl",
+          "sha256": "f31c502a8ff35c6eb197fb754ac448d27cdc081800f1415bbaebfa64523c7e73"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/body-top-left-under.step",
+          "source": "out/pa12/body-top-left-under.step",
+          "sha256": "77ac89a36fa6ac4cb6834f4fac523166a9e20419460cfe58b304a0a85c2b67c5"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/body-top-left-under.stl",
+          "source": "out/pa12/body-top-left-under.stl",
+          "sha256": "805bfc58f4c477edcb65e4e7a37cf3494071222e7713fadbf07124e52077bc61"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/body-top-right-over.step",
+          "source": "out/pa12/body-top-right-over.step",
+          "sha256": "39b0d8f96530af84c02f5db6df2928ac7f1d7e45db3bed0a17c936a660594384"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/body-top-right-over.stl",
+          "source": "out/pa12/body-top-right-over.stl",
+          "sha256": "20fbf9db8fff0fe663b644596c28d2a23ca51dbec45b1c16e3966414f9206484"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/body-top-right-under.step",
+          "source": "out/pa12/body-top-right-under.step",
+          "sha256": "04e37621da76b69db6d0cd56fa2e55c51cae49874f24293c54038d69cf6819ca"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/body-top-right-under.stl",
+          "source": "out/pa12/body-top-right-under.stl",
+          "sha256": "e219047c25c15b89aeeb08c9b01313c05f943a7067194049616c0ca67182dc68"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/lid-corner-bl.step",
+          "source": "out/pa12/lid-corner-bl.step",
+          "sha256": "f882b737aed979e9938e68ea6c3dfa88501b84de98a3fbbec50cc78c3db88523"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/lid-corner-bl.stl",
+          "source": "out/pa12/lid-corner-bl.stl",
+          "sha256": "45c333804fb1c35635e138ba1e5588fe10def29c03b6e6da33abc37d89be76b0"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/lid-corner-br.step",
+          "source": "out/pa12/lid-corner-br.step",
+          "sha256": "70b62ed1c32bb387b924aab8e48bfdf86b4814d603e90c2372f27db2752cfc37"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/lid-corner-br.stl",
+          "source": "out/pa12/lid-corner-br.stl",
+          "sha256": "032d5dd9730f3d76878ec109d0c7a7f954cb92ea79aa627bdaed09ea47387252"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/lid-corner-fl.step",
+          "source": "out/pa12/lid-corner-fl.step",
+          "sha256": "6fe3d1f9149f9a2e2d4bba2a7afbbacad17ad28d879227f80046da92a4f06983"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/lid-corner-fl.stl",
+          "source": "out/pa12/lid-corner-fl.stl",
+          "sha256": "b30113a9fdefa87dcc23b8974a51ebb30a80c18d34c2adf0d06f56fe81df5031"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/lid-corner-fr.step",
+          "source": "out/pa12/lid-corner-fr.step",
+          "sha256": "a144169933f14f3356428ff80ff134647ee8f02751c474f20875446dd526b0f1"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/lid-corner-fr.stl",
+          "source": "out/pa12/lid-corner-fr.stl",
+          "sha256": "467c27ab37da1f1dec962684e1b442eb512b4059a12f027d3c5d597e1aa71bca"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/lid-middle-back.step",
+          "source": "out/pa12/lid-middle-back.step",
+          "sha256": "69a81bdc72d472ed4607a88d8b80b35be314b8e7101daf731f329649607ed0a4"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/lid-middle-back.stl",
+          "source": "out/pa12/lid-middle-back.stl",
+          "sha256": "68a1f4c547d65ffbfa7954592c40a74edc0431b212ccf9ef2352ddfc7d231256"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/lid-middle-front.step",
+          "source": "out/pa12/lid-middle-front.step",
+          "sha256": "dd26f94b56c3f3bcaf30d7c691ad69c7bf15de439ab47b00362b8d67a9b217a1"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/lid-middle-front.stl",
+          "source": "out/pa12/lid-middle-front.stl",
+          "sha256": "e4ed64bd5b9c8af788fb5f480ac2a1413009d239bf7bf75988ea69728e937a0b"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/lid-middle-left.step",
+          "source": "out/pa12/lid-middle-left.step",
+          "sha256": "fcb9128c6d907053ecbb262dbe0fb7c8c6c150975974ec988c690c80e01cb8cf"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/lid-middle-left.stl",
+          "source": "out/pa12/lid-middle-left.stl",
+          "sha256": "bc26c1bc343c73785601bd0273cec59bdd3bcdb2bc0c567cc3b5611295858879"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/lid-middle-right.step",
+          "source": "out/pa12/lid-middle-right.step",
+          "sha256": "d421da4a656affeb1652f21d7e7eb08162a59908cf15cfa701644035f59a1a60"
+        },
+        {
+          "name": "zudo-case-r14-01/out/pa12/lid-middle-right.stl",
+          "source": "out/pa12/lid-middle-right.stl",
+          "sha256": "96da84deb3ba015b3af1177b83fb4e786994d6bc8686e99321e57a98f5c1bb34"
+        },
+        {
+          "name": "zudo-case-r14-01/out/panel-hole-map.csv",
+          "source": "out/panel-hole-map.csv",
+          "sha256": "304565bbf2e39a8226e36660acfe78dea58bf6981ec6ad20fed22bd002d9da8c"
+        },
+        {
+          "name": "zudo-case-r14-01/out/parts-manifest.json",
+          "source": "out/parts-manifest.json",
+          "sha256": "23a0cf96010174b4025c51bc60d1cd35d8c6d5192b9d868f0e2eaadd6f312eca"
+        },
+        {
+          "name": "zudo-case-r14-01/out/preview-manifest.json",
+          "source": "out/preview-manifest.json",
+          "sha256": "d72301e13e253af016015ca473712ff5b9aa082aa8b0fe87988d8998ba881ebf"
+        },
+        {
+          "name": "zudo-case-r14-01/out/reference-clearance.json",
+          "source": "out/reference-clearance.json",
+          "sha256": "b31412965e5f78e7bedee689be7c86e99e2d459702fa5dbd0c142fb9ac830939"
+        },
+        {
+          "name": "zudo-case-r14-01/out/validation.json",
+          "source": "out/validation.json",
+          "sha256": "eebecc1a9bf447ed24a2c2fb8f4213d8bf1e1d4158a0d35127ac6a79b4db9adb"
+        },
+        {
+          "name": "zudo-case-r14-01/package.py",
+          "source": "package.py",
+          "sha256": "bec4c1a4a963c9bc9fe41c9df0ae92d73a8326155587f65a07e5cdf26dd3562f"
+        },
+        {
+          "name": "zudo-case-r14-01/parameters.json",
+          "source": "parameters.json",
+          "sha256": "e31d29aad9878754313436d850592c2abb1b39f6f0cf623d73e9ecf6698fbb89"
+        },
+        {
+          "name": "zudo-case-r14-01/requirements.txt",
+          "source": "requirements.txt",
+          "sha256": "08d1d27be095a36d6e4e727ed000f660971c48ef0df15990157e677e6daab6c0"
+        },
+        {
+          "name": "zudo-case-r14-01/revision/assembly_check.py",
+          "source": "revision/assembly_check.py",
+          "sha256": "1dbbbb61df48687bc3ab4c8eae4910bae92c6c4f126f4a451b95c9f21b86089a"
+        },
+        {
+          "name": "zudo-case-r14-01/revision/body.py",
+          "source": "revision/body.py",
+          "sha256": "e9f572f5de797f0012574275ba30e30451e22c3b178694f5ab862c1e707726b7"
+        },
+        {
+          "name": "zudo-case-r14-01/revision/core.py",
+          "source": "revision/core.py",
+          "sha256": "7b46447a119d2bdcd7b0a34ab76508c3d711071f301501efd56d59572be9be07"
+        },
+        {
+          "name": "zudo-case-r14-01/revision/export_io.py",
+          "source": "revision/export_io.py",
+          "sha256": "db8a1ae04df063e52e116425c0e78fcd08275b4f35f57ec660975233c192cde6"
+        },
+        {
+          "name": "zudo-case-r14-01/revision/exporter.py",
+          "source": "revision/exporter.py",
+          "sha256": "b11579afcb6f29c3f967e9c4f45000d9edfa1018c5c100b625226b8f2e184e4d"
+        },
+        {
+          "name": "zudo-case-r14-01/revision/lid.py",
+          "source": "revision/lid.py",
+          "sha256": "b25a852c7a896853cc8d6971bc2c2f88c5845f3ee790345e9ffb1f7597e308c6"
+        },
+        {
+          "name": "zudo-case-r14-01/revision/preview.py",
+          "source": "revision/preview.py",
+          "sha256": "2c07dbed65f54a5a9bbde5f2e78463cfffb95a36c99c8c5d5a2afb11897240ab"
+        },
+        {
+          "name": "zudo-case-r14-01/revision/reference_check.py",
+          "source": "revision/reference_check.py",
+          "sha256": "cfff94b1ab55d8857e626ebf0ab472e2acf7b043e0e1325192dea9d0658415cf"
+        },
+        {
+          "name": "zudo-case-r14-01/revision/validation.py",
+          "source": "revision/validation.py",
+          "sha256": "f79325efb4458831f720bdffe23c67102026be60e71989f05f0910739a60ee18"
+        },
+        {
+          "name": "zudo-case-r14-01/revision/viewer.html",
+          "source": "revision/viewer.html",
+          "sha256": "ac3766a3dfa91e543f02c5258edd6d485ea5d89ed57fcc6c834c402d20823d01"
+        }
+      ]
+    },
+    {
+      "role": "pa12",
+      "path": "packages/R14-BRACKET-01-pa12.zip",
+      "public_path": "public/downloads/candidate/R14-BRACKET-01-pa12.zip",
+      "url": "/downloads/candidate/R14-BRACKET-01-pa12.zip",
+      "bytes": 1949759,
+      "sha256": "d92ba91d3c54deea84c2bf1e3bce549223ef2ce373f33e41ed9a7dfd423b690a",
+      "members": [
+        {
+          "name": "START-HERE.md",
+          "source": "package.py (generated text)",
+          "sha256": "ac9e41e43fbaf96879f76e9192835270786c0f9a76f7c89ba45a8206b3e71949"
+        },
+        {
+          "name": "pa12/body-bottom-back.step",
+          "source": "out/pa12/body-bottom-back.step",
+          "sha256": "49ebdd9464071bb6941a5a4158c0c2fe7cc280be67c6749abf9757bc455dd822"
+        },
+        {
+          "name": "pa12/body-bottom-back.stl",
+          "source": "out/pa12/body-bottom-back.stl",
+          "sha256": "cd613bad60d36e421e5de72758304833c0b4739a6ac8d9825c033516dab48a43"
+        },
+        {
+          "name": "pa12/body-bottom-front.step",
+          "source": "out/pa12/body-bottom-front.step",
+          "sha256": "685e082667bf9d28c8ba75ffe4fb83cb1fd696312810495209f58eb75715ea83"
+        },
+        {
+          "name": "pa12/body-bottom-front.stl",
+          "source": "out/pa12/body-bottom-front.stl",
+          "sha256": "df8e9318080b10233e5c77e97e6cc1d664fcc4f36899a7992dcf97b24631eb9f"
+        },
+        {
+          "name": "pa12/body-bottom-left-over.step",
+          "source": "out/pa12/body-bottom-left-over.step",
+          "sha256": "d75d98e466203e9acd93ac5e0283d48fc8ace77f91189a946a67f6f59d519c95"
+        },
+        {
+          "name": "pa12/body-bottom-left-over.stl",
+          "source": "out/pa12/body-bottom-left-over.stl",
+          "sha256": "54882af83da5f2116300918a0c0d1e5e019e67f0ff27eee7013de9cd7933bdf8"
+        },
+        {
+          "name": "pa12/body-bottom-left-under.step",
+          "source": "out/pa12/body-bottom-left-under.step",
+          "sha256": "5a59208519333f1dfed9ffc5b6fe68fc00d2c008a48f2fd5b601e91fa29da8c1"
+        },
+        {
+          "name": "pa12/body-bottom-left-under.stl",
+          "source": "out/pa12/body-bottom-left-under.stl",
+          "sha256": "99cae2c23ebce28afdc7b88055a960275aab7088ec993f0510a36766335af10f"
+        },
+        {
+          "name": "pa12/body-bottom-right-over.step",
+          "source": "out/pa12/body-bottom-right-over.step",
+          "sha256": "99374fda7ed862db94f63eaffa1199a95d53ab4f216f6185f2b4419539d4b31e"
+        },
+        {
+          "name": "pa12/body-bottom-right-over.stl",
+          "source": "out/pa12/body-bottom-right-over.stl",
+          "sha256": "4c720c028cc50b6f7edfc4af5cc0aefb64040a76aafb440ff9c366f222a31cab"
+        },
+        {
+          "name": "pa12/body-bottom-right-under.step",
+          "source": "out/pa12/body-bottom-right-under.step",
+          "sha256": "29afe00456ba974dc7a981b80b8d88fef4efaa85e7954963fc69e0e4cf77adb4"
+        },
+        {
+          "name": "pa12/body-bottom-right-under.stl",
+          "source": "out/pa12/body-bottom-right-under.stl",
+          "sha256": "a495c35d9bb9effce7d6515729d0c0b615cfcab0c397974d665400cef520285e"
+        },
+        {
+          "name": "pa12/body-corner--1--1.step",
+          "source": "out/pa12/body-corner--1--1.step",
+          "sha256": "4c06b9172544b77a45b160336ed34d25ed72c3fcd529c1f38b3696b48931eed7"
+        },
+        {
+          "name": "pa12/body-corner--1--1.stl",
+          "source": "out/pa12/body-corner--1--1.stl",
+          "sha256": "f66bae321b919521176fe8a0c2313ca07befb2465a8afae7b3570e33966b1ca6"
+        },
+        {
+          "name": "pa12/body-corner--1-1.step",
+          "source": "out/pa12/body-corner--1-1.step",
+          "sha256": "25bf32e594620c1a148226de393e098b9b05f540ca36bd8a8f6e3da5d24caee2"
+        },
+        {
+          "name": "pa12/body-corner--1-1.stl",
+          "source": "out/pa12/body-corner--1-1.stl",
+          "sha256": "86bd26dd698ea48da160402e794954eff15dca9df12515ed18715a541c154447"
+        },
+        {
+          "name": "pa12/body-corner-1--1.step",
+          "source": "out/pa12/body-corner-1--1.step",
+          "sha256": "0e94b144864bef198c0086317b45cdd2dd472717de554bb93d707144e194c016"
+        },
+        {
+          "name": "pa12/body-corner-1--1.stl",
+          "source": "out/pa12/body-corner-1--1.stl",
+          "sha256": "73f54fbbb21764ad4ad19dbf4188048fc875a760830e983ae7962e0b5386fd88"
+        },
+        {
+          "name": "pa12/body-corner-1-1.step",
+          "source": "out/pa12/body-corner-1-1.step",
+          "sha256": "fadfb5c07effc042c08abb5e1f4d926e921bc4aab0a6ed5f59c3a033694fdea0"
+        },
+        {
+          "name": "pa12/body-corner-1-1.stl",
+          "source": "out/pa12/body-corner-1-1.stl",
+          "sha256": "aef02f03030668a086f746b5a91f6951ae692beb19a1109e44ec4cc253e2380b"
+        },
+        {
+          "name": "pa12/body-top-back.step",
+          "source": "out/pa12/body-top-back.step",
+          "sha256": "5fe2ed13e22f9a30d1702feee290fece3c31367078298b88b938f08bd4c7bb1a"
+        },
+        {
+          "name": "pa12/body-top-back.stl",
+          "source": "out/pa12/body-top-back.stl",
+          "sha256": "b0f167d69dd7902316ed7236e8981b5ffa8368a26015144e8dccdf5dec983c72"
+        },
+        {
+          "name": "pa12/body-top-front.step",
+          "source": "out/pa12/body-top-front.step",
+          "sha256": "440a6a180068a1409df9f88bc675814a6e1653bcfb9c7006734739231e438881"
+        },
+        {
+          "name": "pa12/body-top-front.stl",
+          "source": "out/pa12/body-top-front.stl",
+          "sha256": "5acf68171690132413a128a9d4e444dbab8602abe44fc634bf88fec0815e6f2e"
+        },
+        {
+          "name": "pa12/body-top-left-over.step",
+          "source": "out/pa12/body-top-left-over.step",
+          "sha256": "63d3bd5ff18f622e2393b7216f6d58aae1bc6f3e02a040b21ca47803c539b870"
+        },
+        {
+          "name": "pa12/body-top-left-over.stl",
+          "source": "out/pa12/body-top-left-over.stl",
+          "sha256": "f31c502a8ff35c6eb197fb754ac448d27cdc081800f1415bbaebfa64523c7e73"
+        },
+        {
+          "name": "pa12/body-top-left-under.step",
+          "source": "out/pa12/body-top-left-under.step",
+          "sha256": "77ac89a36fa6ac4cb6834f4fac523166a9e20419460cfe58b304a0a85c2b67c5"
+        },
+        {
+          "name": "pa12/body-top-left-under.stl",
+          "source": "out/pa12/body-top-left-under.stl",
+          "sha256": "805bfc58f4c477edcb65e4e7a37cf3494071222e7713fadbf07124e52077bc61"
+        },
+        {
+          "name": "pa12/body-top-right-over.step",
+          "source": "out/pa12/body-top-right-over.step",
+          "sha256": "39b0d8f96530af84c02f5db6df2928ac7f1d7e45db3bed0a17c936a660594384"
+        },
+        {
+          "name": "pa12/body-top-right-over.stl",
+          "source": "out/pa12/body-top-right-over.stl",
+          "sha256": "20fbf9db8fff0fe663b644596c28d2a23ca51dbec45b1c16e3966414f9206484"
+        },
+        {
+          "name": "pa12/body-top-right-under.step",
+          "source": "out/pa12/body-top-right-under.step",
+          "sha256": "04e37621da76b69db6d0cd56fa2e55c51cae49874f24293c54038d69cf6819ca"
+        },
+        {
+          "name": "pa12/body-top-right-under.stl",
+          "source": "out/pa12/body-top-right-under.stl",
+          "sha256": "e219047c25c15b89aeeb08c9b01313c05f943a7067194049616c0ca67182dc68"
+        },
+        {
+          "name": "pa12/lid-corner-bl.step",
+          "source": "out/pa12/lid-corner-bl.step",
+          "sha256": "f882b737aed979e9938e68ea6c3dfa88501b84de98a3fbbec50cc78c3db88523"
+        },
+        {
+          "name": "pa12/lid-corner-bl.stl",
+          "source": "out/pa12/lid-corner-bl.stl",
+          "sha256": "45c333804fb1c35635e138ba1e5588fe10def29c03b6e6da33abc37d89be76b0"
+        },
+        {
+          "name": "pa12/lid-corner-br.step",
+          "source": "out/pa12/lid-corner-br.step",
+          "sha256": "70b62ed1c32bb387b924aab8e48bfdf86b4814d603e90c2372f27db2752cfc37"
+        },
+        {
+          "name": "pa12/lid-corner-br.stl",
+          "source": "out/pa12/lid-corner-br.stl",
+          "sha256": "032d5dd9730f3d76878ec109d0c7a7f954cb92ea79aa627bdaed09ea47387252"
+        },
+        {
+          "name": "pa12/lid-corner-fl.step",
+          "source": "out/pa12/lid-corner-fl.step",
+          "sha256": "6fe3d1f9149f9a2e2d4bba2a7afbbacad17ad28d879227f80046da92a4f06983"
+        },
+        {
+          "name": "pa12/lid-corner-fl.stl",
+          "source": "out/pa12/lid-corner-fl.stl",
+          "sha256": "b30113a9fdefa87dcc23b8974a51ebb30a80c18d34c2adf0d06f56fe81df5031"
+        },
+        {
+          "name": "pa12/lid-corner-fr.step",
+          "source": "out/pa12/lid-corner-fr.step",
+          "sha256": "a144169933f14f3356428ff80ff134647ee8f02751c474f20875446dd526b0f1"
+        },
+        {
+          "name": "pa12/lid-corner-fr.stl",
+          "source": "out/pa12/lid-corner-fr.stl",
+          "sha256": "467c27ab37da1f1dec962684e1b442eb512b4059a12f027d3c5d597e1aa71bca"
+        },
+        {
+          "name": "pa12/lid-middle-back.step",
+          "source": "out/pa12/lid-middle-back.step",
+          "sha256": "69a81bdc72d472ed4607a88d8b80b35be314b8e7101daf731f329649607ed0a4"
+        },
+        {
+          "name": "pa12/lid-middle-back.stl",
+          "source": "out/pa12/lid-middle-back.stl",
+          "sha256": "68a1f4c547d65ffbfa7954592c40a74edc0431b212ccf9ef2352ddfc7d231256"
+        },
+        {
+          "name": "pa12/lid-middle-front.step",
+          "source": "out/pa12/lid-middle-front.step",
+          "sha256": "dd26f94b56c3f3bcaf30d7c691ad69c7bf15de439ab47b00362b8d67a9b217a1"
+        },
+        {
+          "name": "pa12/lid-middle-front.stl",
+          "source": "out/pa12/lid-middle-front.stl",
+          "sha256": "e4ed64bd5b9c8af788fb5f480ac2a1413009d239bf7bf75988ea69728e937a0b"
+        },
+        {
+          "name": "pa12/lid-middle-left.step",
+          "source": "out/pa12/lid-middle-left.step",
+          "sha256": "fcb9128c6d907053ecbb262dbe0fb7c8c6c150975974ec988c690c80e01cb8cf"
+        },
+        {
+          "name": "pa12/lid-middle-left.stl",
+          "source": "out/pa12/lid-middle-left.stl",
+          "sha256": "bc26c1bc343c73785601bd0273cec59bdd3bcdb2bc0c567cc3b5611295858879"
+        },
+        {
+          "name": "pa12/lid-middle-right.step",
+          "source": "out/pa12/lid-middle-right.step",
+          "sha256": "d421da4a656affeb1652f21d7e7eb08162a59908cf15cfa701644035f59a1a60"
+        },
+        {
+          "name": "pa12/lid-middle-right.stl",
+          "source": "out/pa12/lid-middle-right.stl",
+          "sha256": "96da84deb3ba015b3af1177b83fb4e786994d6bc8686e99321e57a98f5c1bb34"
+        }
+      ]
+    },
+    {
+      "role": "pa12-body",
+      "path": "packages/R14-BRACKET-01-pa12-body.zip",
+      "public_path": "public/downloads/candidate/R14-BRACKET-01-pa12-body.zip",
+      "url": "/downloads/candidate/R14-BRACKET-01-pa12-body.zip",
+      "bytes": 781462,
+      "sha256": "8d65953834b450cd22145c8157dde0c02356dc05e7775901c3180315e02a8479",
+      "members": [
+        {
+          "name": "R14-01-body-bottom-front.step",
+          "source": "out/pa12/body-bottom-front.step",
+          "sha256": "685e082667bf9d28c8ba75ffe4fb83cb1fd696312810495209f58eb75715ea83"
+        },
+        {
+          "name": "R14-01-body-bottom-front.stl",
+          "source": "out/pa12/body-bottom-front.stl",
+          "sha256": "df8e9318080b10233e5c77e97e6cc1d664fcc4f36899a7992dcf97b24631eb9f"
+        },
+        {
+          "name": "R14-01-body-bottom-right-over.step",
+          "source": "out/pa12/body-bottom-right-over.step",
+          "sha256": "99374fda7ed862db94f63eaffa1199a95d53ab4f216f6185f2b4419539d4b31e"
+        },
+        {
+          "name": "R14-01-body-bottom-right-over.stl",
+          "source": "out/pa12/body-bottom-right-over.stl",
+          "sha256": "4c720c028cc50b6f7edfc4af5cc0aefb64040a76aafb440ff9c366f222a31cab"
+        },
+        {
+          "name": "R14-01-body-bottom-right-under.step",
+          "source": "out/pa12/body-bottom-right-under.step",
+          "sha256": "29afe00456ba974dc7a981b80b8d88fef4efaa85e7954963fc69e0e4cf77adb4"
+        },
+        {
+          "name": "R14-01-body-bottom-right-under.stl",
+          "source": "out/pa12/body-bottom-right-under.stl",
+          "sha256": "a495c35d9bb9effce7d6515729d0c0b615cfcab0c397974d665400cef520285e"
+        },
+        {
+          "name": "R14-01-body-corner-1--1.step",
+          "source": "out/pa12/body-corner-1--1.step",
+          "sha256": "0e94b144864bef198c0086317b45cdd2dd472717de554bb93d707144e194c016"
+        },
+        {
+          "name": "R14-01-body-corner-1--1.stl",
+          "source": "out/pa12/body-corner-1--1.stl",
+          "sha256": "73f54fbbb21764ad4ad19dbf4188048fc875a760830e983ae7962e0b5386fd88"
+        },
+        {
+          "name": "R14-01-body-corner-1-1.step",
+          "source": "out/pa12/body-corner-1-1.step",
+          "sha256": "fadfb5c07effc042c08abb5e1f4d926e921bc4aab0a6ed5f59c3a033694fdea0"
+        },
+        {
+          "name": "R14-01-body-corner-1-1.stl",
+          "source": "out/pa12/body-corner-1-1.stl",
+          "sha256": "aef02f03030668a086f746b5a91f6951ae692beb19a1109e44ec4cc253e2380b"
+        },
+        {
+          "name": "R14-01-body-top-front.step",
+          "source": "out/pa12/body-top-front.step",
+          "sha256": "440a6a180068a1409df9f88bc675814a6e1653bcfb9c7006734739231e438881"
+        },
+        {
+          "name": "R14-01-body-top-front.stl",
+          "source": "out/pa12/body-top-front.stl",
+          "sha256": "5acf68171690132413a128a9d4e444dbab8602abe44fc634bf88fec0815e6f2e"
+        },
+        {
+          "name": "R14-01-body-top-right-over.step",
+          "source": "out/pa12/body-top-right-over.step",
+          "sha256": "39b0d8f96530af84c02f5db6df2928ac7f1d7e45db3bed0a17c936a660594384"
+        },
+        {
+          "name": "R14-01-body-top-right-over.stl",
+          "source": "out/pa12/body-top-right-over.stl",
+          "sha256": "20fbf9db8fff0fe663b644596c28d2a23ca51dbec45b1c16e3966414f9206484"
+        },
+        {
+          "name": "R14-01-body-top-right-under.step",
+          "source": "out/pa12/body-top-right-under.step",
+          "sha256": "04e37621da76b69db6d0cd56fa2e55c51cae49874f24293c54038d69cf6819ca"
+        },
+        {
+          "name": "R14-01-body-top-right-under.stl",
+          "source": "out/pa12/body-top-right-under.stl",
+          "sha256": "e219047c25c15b89aeeb08c9b01313c05f943a7067194049616c0ca67182dc68"
+        },
+        {
+          "name": "START-HERE.md",
+          "source": "package.py (generated text)",
+          "sha256": "0aa311b1ca0edab4a5ac6dabb479da18574acafe02d50962e475516b03203cc9"
+        }
+      ]
+    },
+    {
+      "role": "aluminum",
+      "path": "packages/R14-BRACKET-01-aluminum.zip",
+      "public_path": "public/downloads/candidate/R14-BRACKET-01-aluminum.zip",
+      "url": "/downloads/candidate/R14-BRACKET-01-aluminum.zip",
+      "bytes": 454205,
+      "sha256": "5628690b204aea41d02625a033f61f354af7936a5d5fca8ddedfe3dd172dbb6c",
+      "members": [
+        {
+          "name": "START-HERE.md",
+          "source": "package.py (generated text)",
+          "sha256": "c3b89bbb45c05bb9f92da0b48511d1a4faa1f64b1ae2a83969582396f77503ca"
+        },
+        {
+          "name": "aluminum/lid-plate.dxf",
+          "source": "out/aluminum/lid-plate.dxf",
+          "sha256": "300f43416cf7c5e1eada11b4ec7a80c5f9e3b8ced706c44fee72298c38009d6d"
+        },
+        {
+          "name": "aluminum/lid-plate.step",
+          "source": "out/aluminum/lid-plate.step",
+          "sha256": "36dcb85dd9dc22935e1e9e76e65edca5d98bfa415344335ccb2fa6855e4759d6"
+        },
+        {
+          "name": "aluminum/lid-plate.stl",
+          "source": "out/aluminum/lid-plate.stl",
+          "sha256": "da6e5f88b79c5f2afe9537e25f9e626adda2ae2f41826565cc84339347c1daa8"
+        },
+        {
+          "name": "aluminum/panel-back.dxf",
+          "source": "out/aluminum/panel-back.dxf",
+          "sha256": "51f61b93237dab48253d308cc551d3672b8c0215b41c71d80c9292cf6d4c37f5"
+        },
+        {
+          "name": "aluminum/panel-back.step",
+          "source": "out/aluminum/panel-back.step",
+          "sha256": "b2cea481f6ceb9fb1308208c26de3c462a63757cd99000b247ace49a046aae6a"
+        },
+        {
+          "name": "aluminum/panel-back.stl",
+          "source": "out/aluminum/panel-back.stl",
+          "sha256": "c4d0a99dc4deaab7783eb9715e306049a924d414d7f39d58f9cdb460ec77a00e"
+        },
+        {
+          "name": "aluminum/panel-floor.dxf",
+          "source": "out/aluminum/panel-floor.dxf",
+          "sha256": "ee1f8ba383b70d7eeb26df731a29e94c78dcb7c7432dbdf540dc3d93e3f1f3ba"
+        },
+        {
+          "name": "aluminum/panel-floor.step",
+          "source": "out/aluminum/panel-floor.step",
+          "sha256": "ef4b4f3fe8c00e942cb795753aa8759e0a7759195d118a30779e5c6ffa208699"
+        },
+        {
+          "name": "aluminum/panel-floor.stl",
+          "source": "out/aluminum/panel-floor.stl",
+          "sha256": "0ffa0649736794cd339c7137fcf3c852c08c271331883b85cf00f308af4319f5"
+        },
+        {
+          "name": "aluminum/panel-front.dxf",
+          "source": "out/aluminum/panel-front.dxf",
+          "sha256": "51f61b93237dab48253d308cc551d3672b8c0215b41c71d80c9292cf6d4c37f5"
+        },
+        {
+          "name": "aluminum/panel-front.step",
+          "source": "out/aluminum/panel-front.step",
+          "sha256": "b2cea481f6ceb9fb1308208c26de3c462a63757cd99000b247ace49a046aae6a"
+        },
+        {
+          "name": "aluminum/panel-front.stl",
+          "source": "out/aluminum/panel-front.stl",
+          "sha256": "c4d0a99dc4deaab7783eb9715e306049a924d414d7f39d58f9cdb460ec77a00e"
+        },
+        {
+          "name": "aluminum/panel-left.dxf",
+          "source": "out/aluminum/panel-left.dxf",
+          "sha256": "03a71ad4b38d2f71214882799c22cccc336327892beac5ad4c5b95ed93fc0214"
+        },
+        {
+          "name": "aluminum/panel-left.step",
+          "source": "out/aluminum/panel-left.step",
+          "sha256": "5036758eb53752130b3ddbcbf9f99cb73c3972a7971e5475e401cff3ee3abed5"
+        },
+        {
+          "name": "aluminum/panel-left.stl",
+          "source": "out/aluminum/panel-left.stl",
+          "sha256": "3da3ca47de65fef9c0af802cb8a6dc4e939bd8c924a3d612974d146845f522c8"
+        },
+        {
+          "name": "aluminum/panel-right.dxf",
+          "source": "out/aluminum/panel-right.dxf",
+          "sha256": "23198855c8e1d37d02c9b305d0a294fcafa577de4958a32c3ac2b16949573c2e"
+        },
+        {
+          "name": "aluminum/panel-right.step",
+          "source": "out/aluminum/panel-right.step",
+          "sha256": "c31a3b73f57eab87a2daf403c3181dd0f38535c169deefb817173ec216efb26c"
+        },
+        {
+          "name": "aluminum/panel-right.stl",
+          "source": "out/aluminum/panel-right.stl",
+          "sha256": "2fafc2e10902fb4a7a7a170f235b24ceb83427e0f6b6ff1fa48f427bdd259880"
+        },
+        {
+          "name": "panel-hole-map.csv",
+          "source": "out/panel-hole-map.csv",
+          "sha256": "304565bbf2e39a8226e36660acfe78dea58bf6981ec6ad20fed22bd002d9da8c"
+        }
+      ]
+    },
+    {
+      "role": "home-print",
+      "path": "packages/R14-BRACKET-01-home-print.zip",
+      "public_path": "public/downloads/candidate/R14-BRACKET-01-home-print.zip",
+      "url": "/downloads/candidate/R14-BRACKET-01-home-print.zip",
+      "bytes": 12800,
+      "sha256": "a41206f9d3f4be159d95c8affee458accd7a846608157ca44ef65b9320253fce",
+      "members": [
+        {
+          "name": "START-HERE.md",
+          "source": "package.py (generated text)",
+          "sha256": "26c5c3a159e6c8b5aa42373438bc9971c888cf8745d66750e2992a85d665b72a"
+        },
+        {
+          "name": "home-print/round-washer.step",
+          "source": "out/home-print/round-washer.step",
+          "sha256": "bbcbeaeae67dca89d80661f949c3d9e231b49ee0a7a18b9bb923561a7249694c"
+        },
+        {
+          "name": "home-print/round-washer.stl",
+          "source": "out/home-print/round-washer.stl",
+          "sha256": "e841ba71040f4eed9407c321a90114c79a30fdda2aabe84613865e539e6af68c"
+        }
+      ]
+    }
+  ]
+}

@@ -195,20 +195,23 @@ def exercise_downloads(page):
 def exercise_metal_7u40(page, width):
     # Use the deployable standalone file so all scenes are exercised with
     # either docs origin, including the WebGL path in headless Chromium.
-    preview = ROOT / "public/previews/r13-build-feedback-01.html"
+    preview = ROOT / "public/previews/r14-bracket-01.html"
     page.goto(preview.as_uri() + "#top")
     page.wait_for_function("window.study && window.study.frames > 0")
-    check(f"{width} R13 upper screw deep link", page.evaluate("study.scene") == "top")
+    check(f"{width} R14 upper screw deep link", page.evaluate("study.scene") == "top")
     scenes = page.locator("#tabs button[data-view]").evaluate_all("buttons => buttons.map(b => b.dataset.view)")
-    check(f"{width} R13 views", len(scenes) == 19 and {"longspan", "rail", "foot", "washers"} <= set(scenes))
+    check(f"{width} R14 views", len(scenes) == 20 and {"bracket", "longspan", "rail", "foot", "washers"} <= set(scenes))
     for key in scenes:
         page.locator(f'#tabs button[data-view="{key}"]').click()
-        check(f"{width} R13 {key} mesh view", page.evaluate(
+        check(f"{width} R14 {key} mesh view", page.evaluate(
             "key => study.scene === key && study.visibleParts.length > 0 && !document.getElementById('fail').textContent", key))
+    page.evaluate("study.setView('bracket')")
+    check(f"{width} R14 bracket section", page.evaluate("study.visibleParts.length") == 15)
+    page.screenshot(path=str(OUT / f"r14-bracket-{width}.png"))
     page.evaluate("study.setView('washers')")
-    check(f"{width} R13 bracket washers", page.evaluate("study.parts.filter(p => p.cat === 'washer').length") == 32)
+    check(f"{width} R14 bracket washers", page.evaluate("study.parts.filter(p => p.cat === 'washer').length") == 32)
     page.evaluate("study.setView('foot')")
-    page.screenshot(path=str(OUT / f"r13-foot-{width}.png"))
+    page.screenshot(path=str(OUT / f"r14-foot-{width}.png"))
 
 
 def exercise_archive(page, width):
@@ -221,12 +224,12 @@ def exercise_archive(page, width):
     checks.append(f"{width} archive landing links only the metal-case archive")
     visit(page, "/docs/archive/metal-case/design/r10-fullset-01/")
     check(f"{width} archived R10 page shows the archive banner", page.locator("text=アーカイブ（履歴）").count() > 0)
-    check(f"{width} archived R10 page points to current R13", page.locator('main a[href*="/docs/metal-case/design/r13-build-feedback-01"]').count() > 0)
-    for current in ["/docs/metal-case/design/r13-build-feedback-01/", "/docs/printed-5mm/ventilation/"]:
+    check(f"{width} archived R10 page points to current R14", page.locator('main a[href*="/docs/metal-case/design/r14-bracket-01"]').count() > 0)
+    for current in ["/docs/metal-case/design/r14-bracket-01/", "/docs/printed-5mm/ventilation/"]:
         visit(page, current)
         pager = page.locator("[data-doc-pager] a[href]").evaluate_all("links => links.map(a => new URL(a.href).pathname)")
         check(f"{width} {current} prev/next stays out of the archive", not any(href.startswith("/docs/archive") for href in pager))
-    page.screenshot(path=str(OUT / f"current-r13-{width}.png"), full_page=True)
+    page.screenshot(path=str(OUT / f"current-r14-{width}.png"), full_page=True)
 
 
 def exercise_search(page):

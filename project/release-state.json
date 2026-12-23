@@ -2574,6 +2574,71 @@
     }
   },
   "current_metal_7u40_candidate": {
+    "revision": "R14-BRACKET-01",
+    "model": "7u40",
+    "base_revision": "R10-FULLSET-01",
+    "previous_revision": "R13-BUILD-FEEDBACK-01",
+    "status": "CAD_REVIEW_CANDIDATE_NOT_PHYSICALLY_VERIFIED",
+    "production_approved": false,
+    "source": "engineering/r14-bracket-01/",
+    "manifest_path": "engineering/r14-bracket-01/out/parts-manifest.json",
+    "manifest_sha256": "23a0cf96010174b4025c51bc60d1cd35d8c6d5192b9d868f0e2eaadd6f312eca",
+    "preview": "/previews/r14-bracket-01.html",
+    "packages": {
+      "source": "/downloads/candidate/R14-BRACKET-01-source.zip",
+      "pa12": "/downloads/candidate/R14-BRACKET-01-pa12.zip",
+      "pa12-body": "/downloads/candidate/R14-BRACKET-01-pa12-body.zip",
+      "aluminum": "/downloads/candidate/R14-BRACKET-01-aluminum.zip",
+      "home-print": "/downloads/candidate/R14-BRACKET-01-home-print.zip"
+    },
+    "quantities": {
+      "aluminum": 6,
+      "pa12": 24,
+      "pa12_body": 16,
+      "pa12_lid": 8,
+      "liner_models": 0,
+      "liner_instances": 0,
+      "washer_models": 1,
+      "washer_instances": 94,
+      "l_brackets": 16
+    },
+    "sheet_cutouts": {
+      "body_slots": 32,
+      "body_upper_round_holes": 8,
+      "side_lower_centers": 2,
+      "rail_round_holes": 10,
+      "lid_round_holes": 8,
+      "total": 60
+    },
+    "body_slot_mm": [
+      8.5,
+      5.5
+    ],
+    "upper_round_hole_mm": 5.5,
+    "body_screws": {
+      "positions": 42,
+      "by_length_mm": {
+        "8": 6,
+        "13": 4,
+        "14": 32
+      },
+      "nuts_by_height_mm": {
+        "4": 6,
+        "5": 36
+      }
+    },
+    "pa12_volume_cm3": {
+      "body": 158.259,
+      "lid": 120.055,
+      "total": 278.314
+    },
+    "prices": {
+      "current_total_jpy": null,
+      "status": "unquoted"
+    },
+    "current_doc": "metal-case/design/r14-bracket-01.mdx"
+  },
+  "archived_metal_7u40_r13": {
     "revision": "R13-BUILD-FEEDBACK-01",
     "model": "7u40",
     "base_revision": "R10-FULLSET-01",
@@ -2636,7 +2701,7 @@
       "current_total_jpy": null,
       "status": "unquoted"
     },
-    "current_doc": "metal-case/design/r13-build-feedback-01.mdx"
+    "current_doc": "archive/metal-case/design/r13-build-feedback-01.mdx"
   },
   "archived_metal_7u40_r12": {
     "revision": "R12-BUILD-FEEDBACK-01",
