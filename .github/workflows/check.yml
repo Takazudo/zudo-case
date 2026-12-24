@@ -50,9 +50,11 @@ jobs:
       - run: pnpm check:r12
       - run: pnpm check:r13
       - run: pnpm check:r14
+      - run: pnpm check:r15
       - run: pnpm test:r12
       - run: pnpm test:r13
       - run: pnpm test:r14
+      - run: pnpm test:r15
       - run: pnpm check:lid-m5
       - run: pnpm check:fit-test-order
       - run: node --test tests/order-map.test.mjs

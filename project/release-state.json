@@ -2573,7 +2573,7 @@
       "plate_under_clearance_to_assumed_knob_mm": 4
     }
   },
-  "current_metal_7u40_candidate": {
+  "archived_metal_7u40_r14": {
     "revision": "R14-BRACKET-01",
     "model": "7u40",
     "base_revision": "R10-FULLSET-01",
@@ -2636,7 +2636,72 @@
       "current_total_jpy": null,
       "status": "unquoted"
     },
-    "current_doc": "metal-case/design/r14-bracket-01.mdx"
+    "current_doc": "archive/metal-case/design/r14-bracket-01.mdx"
+  },
+  "current_metal_7u40_candidate": {
+    "revision": "R15-NO-CORNER-BRACKETS-01",
+    "model": "7u40",
+    "base_revision": "R10-FULLSET-01",
+    "previous_revision": "R14-BRACKET-01",
+    "status": "CAD_REVIEW_CANDIDATE_NOT_PHYSICALLY_VERIFIED",
+    "production_approved": false,
+    "source": "engineering/r15-no-corner-brackets-01/",
+    "manifest_path": "engineering/r15-no-corner-brackets-01/out/parts-manifest.json",
+    "manifest_sha256": "7aecc638f66f147f0be3f91f46d289282152954ac96c4b6bb60e3149001c5be9",
+    "preview": "/previews/r15-no-corner-brackets-01.html",
+    "packages": {
+      "source": "/downloads/candidate/R15-NO-CORNER-BRACKETS-01-source.zip",
+      "pa12": "/downloads/candidate/R15-NO-CORNER-BRACKETS-01-pa12.zip",
+      "pa12-body": "/downloads/candidate/R15-NO-CORNER-BRACKETS-01-pa12-body.zip",
+      "aluminum": "/downloads/candidate/R15-NO-CORNER-BRACKETS-01-aluminum.zip",
+      "home-print": "/downloads/candidate/R15-NO-CORNER-BRACKETS-01-home-print.zip"
+    },
+    "quantities": {
+      "aluminum": 6,
+      "pa12": 24,
+      "pa12_body": 16,
+      "pa12_lid": 8,
+      "liner_models": 0,
+      "liner_instances": 0,
+      "washer_models": 1,
+      "washer_instances": 62,
+      "l_brackets": 8
+    },
+    "sheet_cutouts": {
+      "body_slots": 16,
+      "body_upper_round_holes": 8,
+      "side_lower_centers": 2,
+      "rail_round_holes": 10,
+      "lid_round_holes": 8,
+      "total": 44
+    },
+    "body_slot_mm": [
+      8.5,
+      5.5
+    ],
+    "upper_round_hole_mm": 5.5,
+    "body_screws": {
+      "positions": 26,
+      "by_length_mm": {
+        "8": 6,
+        "13": 4,
+        "14": 16
+      },
+      "nuts_by_height_mm": {
+        "4": 6,
+        "5": 20
+      }
+    },
+    "pa12_volume_cm3": {
+      "body": 144.6061,
+      "lid": 120.055,
+      "total": 264.6611
+    },
+    "prices": {
+      "current_total_jpy": null,
+      "status": "unquoted"
+    },
+    "current_doc": "metal-case/design/r15-no-corner-brackets-01.mdx"
   },
   "archived_metal_7u40_r13": {
     "revision": "R13-BUILD-FEEDBACK-01",

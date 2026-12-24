@@ -76,8 +76,23 @@ export function deriveFacts(root, {dir, baseline}) {
   };
 }
 
+// R13 and R14 join the front/back sheets to the side sheets with eight vertical-corner brackets.
+export const WITH_CORNER_BRACKETS = {
+  brackets: 16,
+  washers: {body_outside: 42, bracket_inside: 32, body_upper_inside: 4, lid_wall: 16},
+  bodyScrews: [42, {8: 6, 13: 4, 14: 32}, {4: 6, 5: 36}],
+  wallSlots: 6,
+  pa12Volume: {body: 158.259, lid: 120.055, total: 278.314},
+  changedSheets: ['panel-back', 'panel-floor', 'panel-front', 'panel-left', 'panel-right'],
+  identicalSheets: ['lid-plate'],
+};
+const FLOOR_SLOTS = 8, ROUND_HOLES = 28;
+
 export function checkContract(root, config) {
-  const {dir, revision, previous, checkCount, slotShift, slotTrim, checkAdditional} = config;
+  const {dir, revision, previous, checkCount, slotShift, slotTrim, checkAdditional, removedSlot = () => false,
+    expected = WITH_CORNER_BRACKETS} = config;
+  const washerTotal = Object.values(expected.washers).reduce((n, q) => n + q, 0);
+  const slotTotal = 4 * expected.wallSlots + FLOOR_SLOTS;
   const errors = [];
   const eq = (label, actual, expected) => {
     if (JSON.stringify(actual) !== JSON.stringify(expected))
@@ -96,31 +111,32 @@ export function checkContract(root, config) {
   eq('base / previous revision', [f.base_revision, f.previous_revision], ['R10-FULLSET-01', previous]);
 
   eq('model counts', f.counts, {part_models: 31, pa12: 24, pa12_body: 16, pa12_lid: 8, aluminum: 6, liner_models: 0, washer_models: 1, step: 31, stl: 31, dxf: 6});
-  eq('manifest.counts', manifest.counts, {nylon_parts: 24, sheetmetal_parts: 6, liner_models: 0, liner_instances: 0, washer_models: 1, washer_instances: 94, part_models: 31, files: {step: 31, stl: 31, dxf: 6}});
+  eq('manifest.counts', manifest.counts, {nylon_parts: 24, sheetmetal_parts: 6, liner_models: 0, liner_instances: 0, washer_models: 1, washer_instances: washerTotal, part_models: 31, files: {step: 31, stl: 31, dxf: 6}});
   eq('PA12 / sheet quantity 1 each', [f.pa12_quantities.every(q => q === 1), f.sheet_quantities.every(q => q === 1)], [true, true]);
   eq('validation body/lid nylon parts', [v.counts.body_nylon_parts, v.counts.lid_nylon_parts], [16, 8]);
 
   eq('liner instances', [f.liner_instances, v.counts.body_liners], [0, 0]);
-  eq('washer instances', [f.washer_instances, v.counts.loose_washers], [94, 94]);
-  eq('washer breakdown', f.washers, {body_outside: 42, bracket_inside: 32, body_upper_inside: 4, lid_wall: 16});
+  eq('washer instances', [f.washer_instances, v.counts.loose_washers], [washerTotal, washerTotal]);
+  eq('washer breakdown', f.washers, expected.washers);
   eq('lid fasteners', f.lid_fasteners, {nylon: 8, aluminum: 1, vertical_screws: 8, horizontal_screws: 8, nuts: 16, round_washers: 16});
 
-  eq('sheet cutouts', f.sheet_cutouts, {body_slots: 32, body_upper_round_holes: 8, side_lower_centers: 2, rail_round_holes: 10, lid_round_holes: 8, total: 60});
+  eq('sheet cutouts', f.sheet_cutouts, {body_slots: slotTotal, body_upper_round_holes: 8, side_lower_centers: 2, rail_round_holes: 10, lid_round_holes: 8, total: slotTotal + ROUND_HOLES});
   eq('manifest.sheet_cutouts', {...manifest.sheet_cutouts, per_sheet: undefined}, f.sheet_cutouts);
   eq('per-sheet cutouts', f.per_sheet, {
-    'panel-front': {slot: 6, round: 2}, 'panel-back': {slot: 6, round: 2}, 'panel-floor': {slot: 8, round: 0},
-    'panel-left': {slot: 6, round: 8}, 'panel-right': {slot: 6, round: 8}, 'lid-plate': {slot: 0, round: 8},
+    'panel-front': {slot: expected.wallSlots, round: 2}, 'panel-back': {slot: expected.wallSlots, round: 2},
+    'panel-floor': {slot: FLOOR_SLOTS, round: 0},
+    'panel-left': {slot: expected.wallSlots, round: 8}, 'panel-right': {slot: expected.wallSlots, round: 8}, 'lid-plate': {slot: 0, round: 8},
   });
   eq('manifest per-sheet cutouts', Object.fromEntries(Object.keys(f.per_sheet).map(id => [id, manifest.sheet_cutouts.per_sheet[id]])), f.per_sheet);
   eq('slot size in hole map (length x width)', f.slot_sizes, ['8.5x5.5']);
   eq('body slot mm / upper round hole mm (parameters.slots)', [f.body_slot_mm, f.upper_round_hole_mm], [[8.5, 5.5], 5.5]);
-  eq('validation hole counts', [v.counts.body_slots, v.counts.body_round_upper_holes, v.counts.body_round_rail_holes, v.counts.lid_plate_bolt_holes, v.counts.upper_printed_round_holes], [32, 8, 10, 8, 8]);
+  eq('validation hole counts', [v.counts.body_slots, v.counts.body_round_upper_holes, v.counts.body_round_rail_holes, v.counts.lid_plate_bolt_holes, v.counts.upper_printed_round_holes], [slotTotal, 8, 10, 8, 8]);
 
-  eq('metal L brackets', f.l_brackets, 16);
+  eq('metal L brackets', f.l_brackets, expected.brackets);
   eq('validation counts equal expected_counts', Object.keys(v.expected_counts).every(k => v.counts[k] === v.expected_counts[k]), true);
 
   eq('body hardware', [f.screws.positions, f.screws.by_length_mm, f.screws.nuts_by_height_mm],
-    [42, {8: 6, 13: 4, 14: 32}, {4: 6, 5: 36}]);
+    expected.bodyScrews);
   for (const site of f.screws.stacks) {
     const side = ['left','right'].includes(site.face);
     const short = side && ['upper','center'].includes(site.kind);
@@ -138,30 +154,31 @@ export function checkContract(root, config) {
   const split = manifest.parts.filter(p => /^body-(top|bottom)-(left|right)-(under|over)$/.test(p.id));
   eq('split side parts', [split.length, split.every(p => round4(Math.max(...p.dimensions_mm)) === 114.6)], [8,true]);
 
-  // Every existing round hole stays put. Compare each slot along its own axis
+  // Every existing round hole stays put, and only the slots a revision removes are gone. Compare each slot along its own axis
   // relative to the nearest plate edge so a symmetric trim would fail.
   const old = parseCsv(readFileSync(path.join(root, 'engineering', previous.toLowerCase(), 'out/panel-hole-map.csv'), 'utf8'));
   const sizes = new Map(manifest.parts.filter(p => p.category === 'aluminum').map(p => [p.id,p.dimensions_mm]));
   for (const h of old) {
     const slot = h.shape === 'slot';
     const axis = +h.angle_deg === 0 ? 0 : 1;
-    const expected = [+h.x_mm, +h.y_mm];
-    if (slot) expected[axis] += Math.sign(sizes.get(h.panel_id)[axis] / 2 - expected[axis]) * slotShift;
+    const center = [+h.x_mm, +h.y_mm];
+    if (slot) center[axis] += Math.sign(sizes.get(h.panel_id)[axis] / 2 - center[axis]) * slotShift;
+    const gone = slot && removedSlot(h);
     const matches = f.holes.filter(n => n.panel_id === h.panel_id && n.shape === h.shape &&
       n.angle_deg === h.angle_deg && +n.width_or_diameter_mm === +h.width_or_diameter_mm &&
-      +n.total_length_mm === +h.total_length_mm - (slot ? slotTrim : 0) && +n.x_mm === round4(expected[0]) && +n.y_mm === round4(expected[1]));
-    eq(previous + ' ' + h.panel_id + ' ' + h.x_mm + ',' + h.y_mm, matches.length, 1);
+      +n.total_length_mm === +h.total_length_mm - (slot ? slotTrim : 0) && +n.x_mm === round4(center[0]) && +n.y_mm === round4(center[1]));
+    eq(previous + ' ' + h.panel_id + ' ' + h.x_mm + ',' + h.y_mm, matches.length, gone ? 0 : 1);
   }
 
   // PA12 size and volume.
   eq('max PA12 dimension mm', [round4(f.max_pa12_mm), round4(manifest.longest_pa12_dimension_mm)], [188.1, 188.1]);
-  eq('PA12 volume cm3 (body/lid/total)', f.pa12_volume_cm3, {body: 158.259, lid: 120.055, total: 278.314});
+  eq('PA12 volume cm3 (body/lid/total)', f.pa12_volume_cm3, expected.pa12Volume);
 
   // Envelope and the change against the previous sheets.
   eq('metal envelope (parameters.body)', f.envelope, {width: 229.4, depth: 334, height: 91, metal: 1.5});
   eq('floor sheet dims', f.floor_dims, [229.4, 334, 1.5]);
-  eq('sheets changed vs previous', f.changed_sheets, ['panel-back', 'panel-floor', 'panel-front', 'panel-left', 'panel-right']);
-  eq('sheets identical to previous', f.identical_sheets, ['lid-plate']);
+  eq('sheets changed vs previous', f.changed_sheets, expected.changedSheets);
+  eq('sheets identical to previous', f.identical_sheets, expected.identicalSheets);
 
   // Saved nominal reports.
   eq('validation.passed and every check', [v.passed, Object.values(v.checks).every(x => x === true), Object.keys(v.checks).length], [true, true, checkCount]);

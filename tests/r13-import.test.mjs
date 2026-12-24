@@ -84,8 +84,8 @@ test('the preview and the installation guide agree on which nuts face out', () =
   assert.equal(sites.filter(s => s.nut_side === 'outside').length, 16);
   for (const s of sites) assert.equal(s.nut_side, s.kind === 'corner' ? 'outside' : 'inside', s.id);
   assert.match(html, /縦角とレール枠は外側、ほかは内側/);
-  const guide = read('src/content/docs/metal-case/design/fasteners-feet.mdx').toString('utf8');
-  assert.match(guide, /縦角とレール枠のナットを外側に置きます/);
+  const guide = read('src/content/docs/archive/metal-case/design/r13-build-feedback-01.mdx').toString('utf8');
+  assert.match(guide, /縦角のL金具 \| 16 \| 14 mm 仮 \| ロック、外側/);
 });
 
 test('the published preview is the build recorded in the preview manifest', () => {
