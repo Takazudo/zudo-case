@@ -1,0 +1,215 @@
+{
+  "revision": "R15-NO-CORNER-BRACKETS-01",
+  "model": "7u40",
+  "base_revision": "R10-FULLSET-01",
+  "previous_review_revision": "R14-BRACKET-01",
+  "base_commit": "ad60cdbdf480263ace6467119d374670f8ae8af5",
+  "date": "2026-12-24",
+  "units": "mm",
+  "production_approved": false,
+  "body": {
+    "width": 229.4,
+    "depth": 334.0,
+    "height": 91.0,
+    "metal": 1.5
+  },
+  "guard": {
+    "wall": 1.0,
+    "cover": 5.0,
+    "fit_per_face": 0.1,
+    "lap_leaf": 1.5,
+    "lap_half_width": 10.0,
+    "seam_clearance": 0.2,
+    "skin": 3.0,
+    "station_shoulder": 4.0,
+    "gap_rib": 0.8,
+    "groove_wall": 0.8,
+    "tab_trim_inward_end": 3.0,
+    "side_halves": 2
+  },
+  "locators": {
+    "panel_edge_gap": 1.0,
+    "note": "Printed guards set the panel spacing again: 0.8 mm ribs in the 1 mm floor-to-wall gap on every bottom guard, and a 0.8 mm ridge in the gap between each side sheet and the front/back sheet end on every corner guard."
+  },
+  "joint_stations": {
+    "front_back_x": [
+      -59.5,
+      59.5
+    ],
+    "side_y": [
+      -95.0,
+      95.0
+    ],
+    "upper_axis_z": 77.5,
+    "side_existing_center_retained": true,
+    "upper_hole": "round",
+    "side_center_lower_z": 17.5,
+    "side_center_upper": "existing rail mount #3 + exterior lap; no interior PA12 pad",
+    "bracket_bore_from_bend": 12.2,
+    "bracket_bore_status": "Photo estimate. Both legs assumed equal. Measured from the outside plane of the perpendicular leg to the hole axis."
+  },
+  "slots": {
+    "new_length": 8.5,
+    "width": 5.5,
+    "upper_round_hole_diameter": 5.5,
+    "datum": "All 16 sheet + printed slot centers follow the bracket bore, including the washer against the opposite sheet. Round holes are independent."
+  },
+  "washers": {
+    "outer_diameter": 15.0,
+    "hole_diameter": 5.0,
+    "thickness": 1.0,
+    "source": "washers-spacer-1mm.3mf",
+    "source_material": "black ASA",
+    "verified_source_transformed_dimensions": true,
+    "brackets": "One t1 round washer between each leg and panel. No L liners."
+  },
+  "hardware": {
+    "body_screw_diameter": 5.0,
+    "pitch": 0.8,
+    "body_head_diameter": 9.5,
+    "head_diameter_range": [
+      8.6,
+      9.5
+    ],
+    "body_head_height": 1.4,
+    "head_height_range": [
+      1.3,
+      1.4
+    ],
+    "nut_across_flats": 8.0,
+    "normal_nut_height": 4.0,
+    "nylon_lock_nut_height": 5.0,
+    "bracket_length": 14.0,
+    "side_guard_length": 8.0,
+    "front_back_upper_length": 13.0,
+    "center_rail_length": 22.0,
+    "screw_url": "https://ja.aliexpress.com/item/1005005590438825.html",
+    "lock_nut_url": "https://ja.aliexpress.com/item/4001221339124.html",
+    "normal_nut_url": "https://ja.aliexpress.com/item/4000602853448.html",
+    "dimensions_status": "User M5 low-head and nylon insert drawings, physical M5x8 selection. Normal nut height assumed. Bracket bore offset estimated from the ruler photo. Engagement and actual locking remain unverified.",
+    "nut_rule": "Ordinary M5 on four side upper guard stations and two new lower centers only. Nylon insert lock nuts elsewhere.",
+    "nylon_lock_height_range": [
+      4.7,
+      5.0
+    ],
+    "nylon_lock_m_min": 3.2,
+    "nylon_lock_across_flats_range": [
+      7.68,
+      8
+    ],
+    "kit_m5_across_flats": 7.83
+  },
+  "lid": {
+    "retain_plate_outline_and_bolt_holes": true,
+    "dedicated_hanging_hole": false,
+    "frame_parts": 8,
+    "rise_to_plate_underside": 30.0,
+    "frame_wall": 1.5,
+    "locator_engagement": 12.0,
+    "locator_clearance": 0.7,
+    "extra_wall_joint_screws": 8,
+    "wall_joint_axis_z": 106.0,
+    "locator_edges": [
+      "front",
+      "right",
+      "back",
+      "left"
+    ],
+    "locator_thickness": 2.0,
+    "relief_sliver_limit": 6.0
+  },
+  "feet": {
+    "pad_extension": 3.0,
+    "pad_width": 15.0,
+    "center_inset": 5.0,
+    "height": 3.0,
+    "diameter": 10.0,
+    "status": "Flat integral corner lands; adhesive rubber model is provisional. No additional metal holes."
+  },
+  "anodizing_fixture": {
+    "dedicated_hanging_holes_enabled": false,
+    "removed_dedicated_holes": 6,
+    "removed_diameter_mm": 4.0,
+    "slot_only_panels": [
+      "floor",
+      "front",
+      "back"
+    ],
+    "existing_slot_fixture_confirmed": false,
+    "specific_full_panel_hanging_hole_requirement_confirmed": false,
+    "status": "Supplier fixture confirmation remains open for the slot-only floor panel and for the front/back panels, whose only round holes are now the two upper Ø5.5 screw holes. Removing dedicated holes does not establish that joining holes are approved anodizing fixture points."
+  },
+  "expected_counts": {
+    "body_slots": 16,
+    "body_screw_sites": 26,
+    "body_round_rail_holes": 10,
+    "body_round_upper_holes": 8,
+    "body_round_lower_centers": 2,
+    "body_brackets": 8,
+    "body_lock_nuts": 20,
+    "body_normal_nuts": 6,
+    "perpendicular_nut_pairs": 8,
+    "body_nylon_parts": 16,
+    "body_liners": 0,
+    "lid_nylon_parts": 8,
+    "lid_plate_bolt_holes": 8,
+    "dedicated_hanging_holes": 0,
+    "all_sheet_holes": 44,
+    "loose_washers": 62,
+    "upper_printed_round_holes": 8,
+    "new_components": 214,
+    "body_bracket_washers": 16
+  },
+  "assumptions": [
+    "Physical build feedback 2026-12-20. Preserve R12 lid geometry and existing rail PCB, spacer and panel mount axes. Split all four 209.6 mm side guards, sharing each top center with the rail frame.",
+    "Nominal 20x20x16 t2 L-bracket envelope. Model the 12.2 mm ruler reading on both legs. Bend radius, end rounding and countersinks omitted.",
+    "Full thread/nylon engagement is a separate physical hold. M5x8 is retained by explicit request despite partial nominal thread overlap.",
+    "Bottom contact before rubber: 3 mm lip + 3 mm corner land vs 3 mm lip + 1 mm washer + 1.4 mm head. Foot size is provisional.",
+    "Existing upper front/back inside washers retained. Rail hardware is counted separately from body/cover fasteners.",
+    "User report 2026-12-24: the built case is held by the rail unit and the printed parts around it. Not a measured result."
+  ],
+  "grooves": {
+    "user_decision": "2026-12-06: the panel-holding grooves of R11-04 were convenient in the real build; keep them wherever they do not make assembly hard.",
+    "floor_groove": "Every bottom guard: the floor edge sits between the under-floor lip and a 0.8 mm rib above it; the wall stands on that rib.",
+    "side_sheet_groove": "Each corner guard grips its side-sheet end on four sides: outer skin, 0.8 mm inner wall (low wall 5 mm high, top fence 5 mm high, full-height ridge at the very end), cap above, rib below.",
+    "front_back_sheet_seat": "Front/back sheet ends sit against the skin, on the rib, under the cap and between the two ridges. No wall and, since R15, no corner bracket behind them: nothing at mid-height stops the ends from moving inward.",
+    "corner_install_direction": "along the side sheet (Y), not diagonal",
+    "rib_and_wall_thickness_mm": 0.8
+  },
+  "bracket_photo": {
+    "date": "2026-12-23",
+    "image_px": [
+      2048,
+      1536
+    ],
+    "tick_y_px_at_x906": {
+      "10": 886.5,
+      "12": 826.8,
+      "15": 736.5,
+      "20": 585.0
+    },
+    "visible_rim_y_px_at_x889": [
+      743,
+      901
+    ],
+    "fitted_center_y_px": 822,
+    "ruler_reading_mm": 12.18,
+    "nominal_rounding_mm": 0.1,
+    "physical_fit_verified": false,
+    "limitations": "Partial rim. Parallax and contact at the scale zero are uncertain. No lot tolerance inferred."
+  },
+  "removed_corner_joints": {
+    "decision_date": "2026-12-24",
+    "r14_slot_centers_z": [
+      36.5,
+      65.0
+    ],
+    "slots_per_wall": 4,
+    "brackets": 8,
+    "fastener_sites": 16,
+    "r14_guard_plaque_width": 24.0,
+    "r14_guard_plaque_height": 18.0,
+    "scope": "Vertical-corner L brackets, their fasteners and washers, the 16 wall-sheet slots, and the guard plaques that only seated those screws. No replacement joint is added.",
+    "physical_validation": "Squareness, inward movement of the front/back sheet ends, stiffness, load and transport without these joints are untested."
+  }
+}

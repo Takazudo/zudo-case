@@ -84,8 +84,8 @@ test('the preview and the installation guide agree on which nuts face out', () =
   assert.equal(sites.filter(s => s.nut_side === 'outside').length, 16);
   for (const s of sites) assert.equal(s.nut_side, s.kind === 'corner' ? 'outside' : 'inside', s.id);
   assert.match(html, /縦角とレール枠は外側、ほかは内側/);
-  const guide = read('src/content/docs/metal-case/design/fasteners-feet.mdx').toString('utf8');
-  assert.match(guide, /縦角とレール枠のナットを外側に置きます/);
+  const guide = read('src/content/docs/archive/metal-case/design/r14-bracket-01.mdx').toString('utf8');
+  assert.match(guide, /縦角のL金具 \| 16 \| 14 mm 仮 \| ロック、外側/);
 });
 
 test('the published preview is the build recorded in the preview manifest', () => {
@@ -96,7 +96,7 @@ test('the published preview is the build recorded in the preview manifest', () =
   assert.equal(R14_PREVIEW, 'public/previews/r14-bracket-01.html');
 });
 
-test('active 7U40 selection is R14 while the legacy R10 pointers and current-spec stay untouched', () => {
+test('archived 7U40 record is R14 while the legacy R10 pointers and current-spec stay untouched', () => {
   const release = json('project/release-state.json');
   assert.equal(release[POINTER_KEY].revision, 'R14-BRACKET-01');
   assert.equal(release.current_fullset_candidate.revision, 'R10-FULLSET-01');
@@ -104,11 +104,9 @@ test('active 7U40 selection is R14 while the legacy R10 pointers and current-spe
   assert.equal(spec.current_fullset_candidate.revision, 'R10-FULLSET-01');
   assert.equal(spec[POINTER_KEY], undefined);
   const selection = json('project/current-selection.json').selections.find(s => s.project === 'metal-case' && s.model === '7u40');
-  assert.equal(selection.revision, release[POINTER_KEY].revision);
-  assert.equal(selection.current_doc, release[POINTER_KEY].current_doc);
-  assert.equal(selection.preview.path, release[POINTER_KEY].preview);
-  assert.equal(selection.production_approved, false);
-  assert.deepEqual(selection.registry, {file: 'project/release-state.json', key: POINTER_KEY});
+  assert.ok(selection.superseded.includes(release[POINTER_KEY].revision));
+  assert.ok(release[POINTER_KEY].current_doc.startsWith('archive/'));
+  assert.notEqual(selection.registry.key, POINTER_KEY);
 });
 
 

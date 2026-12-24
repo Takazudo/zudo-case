@@ -1,0 +1,110 @@
+{
+  "revision": "R15-NO-CORNER-BRACKETS-01",
+  "rotation_degrees_about_z": 180,
+  "groups": [
+    {
+      "model": "body-top-front",
+      "positions": [
+        "body-top-front",
+        "body-top-back"
+      ],
+      "quantity": 2,
+      "symmetric_difference_mm3": 0.0,
+      "step_sha256": {
+        "body-top-front": "786ca5774c3773afe044225fc97308f4b12745b9784d4e10c75b596ba24b9902",
+        "body-top-back": "4244f59921199755982aae38209f32cb9614eb338621071baba85a82c3f8b786"
+      }
+    },
+    {
+      "model": "body-bottom-front",
+      "positions": [
+        "body-bottom-front",
+        "body-bottom-back"
+      ],
+      "quantity": 2,
+      "symmetric_difference_mm3": 0.0,
+      "step_sha256": {
+        "body-bottom-front": "c285e395e0fc7accf9b7ea4219b2a92a8cb3fbc7e525e22e4fa351aaa8f7ed9b",
+        "body-bottom-back": "10eb488953c6ee7185bfe04dd057cdbfadd0cfe0a4800e4cbc546e1682676596"
+      }
+    },
+    {
+      "model": "body-top-right-under",
+      "positions": [
+        "body-top-right-under",
+        "body-top-left-under"
+      ],
+      "quantity": 2,
+      "symmetric_difference_mm3": 0.0,
+      "step_sha256": {
+        "body-top-right-under": "bb821c8fa99228fca4e74f5114b6f6ef7dc5924234018109431d5f1dc68d1045",
+        "body-top-left-under": "d5e88b60b30acfb8c168815027f40232c063bf4dd9e10eda2244a3c4d366c580"
+      }
+    },
+    {
+      "model": "body-top-right-over",
+      "positions": [
+        "body-top-right-over",
+        "body-top-left-over"
+      ],
+      "quantity": 2,
+      "symmetric_difference_mm3": 0.0,
+      "step_sha256": {
+        "body-top-right-over": "4a8591fbb62c5c11df3d3385e87144eb79ba9113bfb52a7784c81849779085af",
+        "body-top-left-over": "3012c417bab0eab47f239e7ca72057e2ebe1027369e4c7cb57b9096a6b041eb0"
+      }
+    },
+    {
+      "model": "body-bottom-right-under",
+      "positions": [
+        "body-bottom-right-under",
+        "body-bottom-left-under"
+      ],
+      "quantity": 2,
+      "symmetric_difference_mm3": 0.0,
+      "step_sha256": {
+        "body-bottom-right-under": "1eb814a05801f7a80c4241f7dd4a79c68169fa8d76325e2108a8decb36b4e3b9",
+        "body-bottom-left-under": "a3e26ccd6b33887306704c2070d877a1763b5e313b3997c16c5623264ed01170"
+      }
+    },
+    {
+      "model": "body-bottom-right-over",
+      "positions": [
+        "body-bottom-right-over",
+        "body-bottom-left-over"
+      ],
+      "quantity": 2,
+      "symmetric_difference_mm3": 0.0,
+      "step_sha256": {
+        "body-bottom-right-over": "da4f79543aacedb9a966598c75a9d001ae0e1f2b6ae313ce21b28477537b7879",
+        "body-bottom-left-over": "7cc16cc17a1c5e385d951d2346c1af1e69737950dc98ba766f0572c32a3bf183"
+      }
+    },
+    {
+      "model": "body-corner-1--1",
+      "positions": [
+        "body-corner-1--1",
+        "body-corner--1-1"
+      ],
+      "quantity": 2,
+      "symmetric_difference_mm3": 0.0,
+      "step_sha256": {
+        "body-corner-1--1": "1ffc3fbd16cfd8819fb9d3e0c03f8dfdecbe8206774e53001e8b402e05a3fb3c",
+        "body-corner--1-1": "b17aede760229c70bf0f491b6418ca6549e17d4afe9d8cdae03342aba657f59e"
+      }
+    },
+    {
+      "model": "body-corner-1-1",
+      "positions": [
+        "body-corner-1-1",
+        "body-corner--1--1"
+      ],
+      "quantity": 2,
+      "symmetric_difference_mm3": 0.0,
+      "step_sha256": {
+        "body-corner-1-1": "e34fb39ec714ae6da5de63201ef3d17e4bf36a0b19aef7fafc16e7e265357168",
+        "body-corner--1--1": "059d67c04ae62a3b839a2feb9dfe2e5775a02e50f25e33cd5191b0118dee191b"
+      }
+    }
+  ]
+}

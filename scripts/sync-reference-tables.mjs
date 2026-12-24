@@ -156,7 +156,7 @@ return pages;
 // ---------------------------------------------------------------------------
 // Per-model current tables. 3U60/7U60 keep their R6 body + R8 lid baseline
 // (legacy template). 7U40 is generated from the active selection
-// (release-state current_metal_7u40_candidate, R14-BRACKET-01 since 2026-12-23)
+// (release-state current_metal_7u40_candidate, R15-NO-CORNER-BRACKETS-01 since 2026-12-24)
 // and its parts manifest. The superseded R6/R9 7U40 tables and the old
 // comparison/BOM rows are written to one archive page.
 // ---------------------------------------------------------------------------
@@ -245,7 +245,7 @@ ${link(c.preview, `${short}の3Dプレビューを開く`)}
 
 | 部品 | 外形 mm | 枚数 | ${c.previous_revision}との違い |
 |---|---|---:|---|
-${sheets.map(p => `| ${p.name} | ${dims(p.dimensions_mm)} | ${p.quantity} | ${p.changed_from_r13 ? "長穴を板端側へ2.8 mm移動" : "同一形状"} |`).join("\n")}
+${sheets.map(p => `| ${p.name} | ${dims(p.dimensions_mm)} | ${p.quantity} | ${p.changed_from_r14 ? "縦角の長穴4個をなくした" : "同一形状"} |`).join("\n")}
 
 材質候補A5052、t1.5、黒アルマイト。専用の吊り穴はなく、アルマイトの吊り方法は未確認。
 
@@ -306,7 +306,7 @@ ${ordered.join("\n")}
     row("蓋アルミ板", "R8表示のみ", sheets.filter(p => p.id === "lid-plate").length, "R8表示のみ", `7U40は${short}の蓋板（M5 ${counts.lid_plate_bolt_holes}穴）`),
     row("L字ブラケット", h3.panelBracket, counts.body_brackets, h6.panelBracket, "在庫20×20×16mm、厚2mm（実測）"),
     row("本体の板接合M5ネジ", h3.panelJointBolt, counts.body_screw_sites, h6.panelJointBolt, `R6は丸穴。${short}は長穴${dims(c.body_slot_mm)}が${cut.body_slots}、上端の丸穴Ø${f(c.upper_round_hole_mm, 3)}が${cut.body_upper_round_holes}。下中央の丸穴は${cut.side_lower_centers}。公称CADは${screws}`),
-    row("本体の板接合ナット", h3.panelJointNut, `${counts.body_screw_sites}（${nuts}）`, h6.panelJointNut, `${short}は縦角のみ外側。M5×8の6本だけ通常ナット`),
+    row("本体の板接合ナット", h3.panelJointNut, `${counts.body_screw_sites}（${nuts}）`, h6.panelJointNut, `${short}はすべて内側。M5×8の6本だけ通常ナット`),
     row("本体の座金", h3.panelJointWasher, `${wb.outside + wb.inside + wb.brackets}（外側${wb.outside}＋上部内側${wb.inside}＋金具の下${wb.brackets}）`, h6.panelJointWasher, `${short}は家庭印刷ASA丸座金Ø15/Ø5/t1`),
     row("蓋の組立ねじ（M5×12モデル）", "未定", `${lid.vertical_screws + lid.horizontal_screws}（天板${lid.vertical_screws}＋壁${lid.horizontal_screws}）`, "未定", "蓋の部品どうしの締結。本体へのロックではない"),
     row("蓋のナイロンロックナット", "未定", lid.nuts, "未定", "蓋板と壁に使用"),

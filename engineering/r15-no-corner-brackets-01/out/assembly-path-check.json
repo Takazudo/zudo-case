@@ -1,0 +1,1539 @@
+{
+  "passed": true,
+  "travel_mm": 40.0,
+  "method": "Continuous swept envelope: solid plus the prism of every non-parallel face along the travel vector; positive-volume intersection above 1e-5 mm3 counts as a hit.",
+  "steps": [
+    {
+      "step": 1,
+      "label": "corner guards",
+      "note": "Each corner guard slides along the side sheet onto its end. Checked against all five sheets standing, which also covers the guard-first order.",
+      "already_installed": 5,
+      "moves": [
+        {
+          "part": "body-corner--1--1",
+          "withdraw_vector_mm": [
+            0.0,
+            -40.0,
+            0.0
+          ],
+          "install_direction": [
+            -0.0,
+            1.0,
+            -0.0
+          ],
+          "face_prisms": 47,
+          "boolean_tests": 5,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "body-corner--1-1",
+          "withdraw_vector_mm": [
+            0.0,
+            40.0,
+            0.0
+          ],
+          "install_direction": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "face_prisms": 47,
+          "boolean_tests": 5,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "body-corner-1--1",
+          "withdraw_vector_mm": [
+            0.0,
+            -40.0,
+            0.0
+          ],
+          "install_direction": [
+            -0.0,
+            1.0,
+            -0.0
+          ],
+          "face_prisms": 47,
+          "boolean_tests": 5,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "body-corner-1-1",
+          "withdraw_vector_mm": [
+            0.0,
+            40.0,
+            0.0
+          ],
+          "install_direction": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "face_prisms": 47,
+          "boolean_tests": 5,
+          "obstacles": [],
+          "clear": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "step": 2,
+      "label": "bottom spans",
+      "note": "Each bottom span is pushed horizontally against its wall; its leaves cover the corner leaves.",
+      "already_installed": 9,
+      "moves": [
+        {
+          "part": "body-bottom-front",
+          "withdraw_vector_mm": [
+            0.0,
+            -40.0,
+            0.0
+          ],
+          "install_direction": [
+            -0.0,
+            1.0,
+            -0.0
+          ],
+          "face_prisms": 23,
+          "boolean_tests": 12,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "body-bottom-back",
+          "withdraw_vector_mm": [
+            0.0,
+            40.0,
+            0.0
+          ],
+          "install_direction": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "face_prisms": 23,
+          "boolean_tests": 12,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "body-bottom-right-under",
+          "withdraw_vector_mm": [
+            40.0,
+            0.0,
+            0.0
+          ],
+          "install_direction": [
+            -1.0,
+            -0.0,
+            -0.0
+          ],
+          "face_prisms": 17,
+          "boolean_tests": 6,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "body-bottom-right-over",
+          "withdraw_vector_mm": [
+            40.0,
+            0.0,
+            0.0
+          ],
+          "install_direction": [
+            -1.0,
+            -0.0,
+            -0.0
+          ],
+          "face_prisms": 17,
+          "boolean_tests": 9,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "body-bottom-left-under",
+          "withdraw_vector_mm": [
+            -40.0,
+            0.0,
+            0.0
+          ],
+          "install_direction": [
+            1.0,
+            -0.0,
+            -0.0
+          ],
+          "face_prisms": 17,
+          "boolean_tests": 6,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "body-bottom-left-over",
+          "withdraw_vector_mm": [
+            -40.0,
+            0.0,
+            0.0
+          ],
+          "install_direction": [
+            1.0,
+            -0.0,
+            -0.0
+          ],
+          "face_prisms": 17,
+          "boolean_tests": 9,
+          "obstacles": [],
+          "clear": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "step": 2,
+      "label": "station washers",
+      "note": "One washer per bracket leg against the sheet.",
+      "already_installed": 15,
+      "moves": [
+        {
+          "part": "washer-bracket-front-0",
+          "withdraw_vector_mm": [
+            0.0,
+            40.0,
+            0.0
+          ],
+          "install_direction": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "face_prisms": 2,
+          "boolean_tests": 4,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "washer-bracket-front-1",
+          "withdraw_vector_mm": [
+            0.0,
+            40.0,
+            0.0
+          ],
+          "install_direction": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "face_prisms": 2,
+          "boolean_tests": 4,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "washer-bracket-back-0",
+          "withdraw_vector_mm": [
+            0.0,
+            -40.0,
+            0.0
+          ],
+          "install_direction": [
+            -0.0,
+            1.0,
+            -0.0
+          ],
+          "face_prisms": 2,
+          "boolean_tests": 4,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "washer-bracket-back-1",
+          "withdraw_vector_mm": [
+            0.0,
+            -40.0,
+            0.0
+          ],
+          "install_direction": [
+            -0.0,
+            1.0,
+            -0.0
+          ],
+          "face_prisms": 2,
+          "boolean_tests": 4,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "washer-bracket-right-0",
+          "withdraw_vector_mm": [
+            -40.0,
+            0.0,
+            0.0
+          ],
+          "install_direction": [
+            1.0,
+            -0.0,
+            -0.0
+          ],
+          "face_prisms": 2,
+          "boolean_tests": 4,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "washer-bracket-right-1",
+          "withdraw_vector_mm": [
+            -40.0,
+            0.0,
+            0.0
+          ],
+          "install_direction": [
+            1.0,
+            -0.0,
+            -0.0
+          ],
+          "face_prisms": 2,
+          "boolean_tests": 4,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "washer-bracket-left-0",
+          "withdraw_vector_mm": [
+            40.0,
+            0.0,
+            0.0
+          ],
+          "install_direction": [
+            -1.0,
+            -0.0,
+            -0.0
+          ],
+          "face_prisms": 2,
+          "boolean_tests": 4,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "washer-bracket-left-1",
+          "withdraw_vector_mm": [
+            40.0,
+            0.0,
+            0.0
+          ],
+          "install_direction": [
+            -1.0,
+            -0.0,
+            -0.0
+          ],
+          "face_prisms": 2,
+          "boolean_tests": 4,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "washer-bracket-floor-0",
+          "withdraw_vector_mm": [
+            0.0,
+            0.0,
+            40.0
+          ],
+          "install_direction": [
+            -0.0,
+            -0.0,
+            -1.0
+          ],
+          "face_prisms": 2,
+          "boolean_tests": 4,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "washer-bracket-floor-1",
+          "withdraw_vector_mm": [
+            0.0,
+            0.0,
+            40.0
+          ],
+          "install_direction": [
+            -0.0,
+            -0.0,
+            -1.0
+          ],
+          "face_prisms": 2,
+          "boolean_tests": 4,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "washer-bracket-floor-2",
+          "withdraw_vector_mm": [
+            0.0,
+            0.0,
+            40.0
+          ],
+          "install_direction": [
+            -0.0,
+            -0.0,
+            -1.0
+          ],
+          "face_prisms": 2,
+          "boolean_tests": 4,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "washer-bracket-floor-3",
+          "withdraw_vector_mm": [
+            0.0,
+            0.0,
+            40.0
+          ],
+          "install_direction": [
+            -0.0,
+            -0.0,
+            -1.0
+          ],
+          "face_prisms": 2,
+          "boolean_tests": 4,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "washer-bracket-floor-4",
+          "withdraw_vector_mm": [
+            0.0,
+            0.0,
+            40.0
+          ],
+          "install_direction": [
+            -0.0,
+            -0.0,
+            -1.0
+          ],
+          "face_prisms": 2,
+          "boolean_tests": 4,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "washer-bracket-floor-5",
+          "withdraw_vector_mm": [
+            0.0,
+            0.0,
+            40.0
+          ],
+          "install_direction": [
+            -0.0,
+            -0.0,
+            -1.0
+          ],
+          "face_prisms": 2,
+          "boolean_tests": 4,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "washer-bracket-floor-6",
+          "withdraw_vector_mm": [
+            0.0,
+            0.0,
+            40.0
+          ],
+          "install_direction": [
+            -0.0,
+            -0.0,
+            -1.0
+          ],
+          "face_prisms": 2,
+          "boolean_tests": 4,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "washer-bracket-floor-7",
+          "withdraw_vector_mm": [
+            0.0,
+            0.0,
+            40.0
+          ],
+          "install_direction": [
+            -0.0,
+            -0.0,
+            -1.0
+          ],
+          "face_prisms": 2,
+          "boolean_tests": 4,
+          "obstacles": [],
+          "clear": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "step": 2,
+      "label": "station brackets",
+      "note": "Brackets are set on the washers from inside.",
+      "already_installed": 31,
+      "moves": [
+        {
+          "part": "bracket-front-0",
+          "withdraw_vector_mm": [
+            0.0,
+            40.0,
+            0.0
+          ],
+          "install_direction": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "face_prisms": 3,
+          "boolean_tests": 6,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "bracket-front-1",
+          "withdraw_vector_mm": [
+            0.0,
+            40.0,
+            0.0
+          ],
+          "install_direction": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "face_prisms": 3,
+          "boolean_tests": 6,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "bracket-back-0",
+          "withdraw_vector_mm": [
+            0.0,
+            -40.0,
+            0.0
+          ],
+          "install_direction": [
+            -0.0,
+            1.0,
+            -0.0
+          ],
+          "face_prisms": 3,
+          "boolean_tests": 6,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "bracket-back-1",
+          "withdraw_vector_mm": [
+            0.0,
+            -40.0,
+            0.0
+          ],
+          "install_direction": [
+            -0.0,
+            1.0,
+            -0.0
+          ],
+          "face_prisms": 3,
+          "boolean_tests": 6,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "bracket-right-0",
+          "withdraw_vector_mm": [
+            -40.0,
+            0.0,
+            0.0
+          ],
+          "install_direction": [
+            1.0,
+            -0.0,
+            -0.0
+          ],
+          "face_prisms": 3,
+          "boolean_tests": 6,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "bracket-right-1",
+          "withdraw_vector_mm": [
+            -40.0,
+            0.0,
+            0.0
+          ],
+          "install_direction": [
+            1.0,
+            -0.0,
+            -0.0
+          ],
+          "face_prisms": 3,
+          "boolean_tests": 6,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "bracket-left-0",
+          "withdraw_vector_mm": [
+            40.0,
+            0.0,
+            0.0
+          ],
+          "install_direction": [
+            -1.0,
+            -0.0,
+            -0.0
+          ],
+          "face_prisms": 3,
+          "boolean_tests": 6,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "bracket-left-1",
+          "withdraw_vector_mm": [
+            40.0,
+            0.0,
+            0.0
+          ],
+          "install_direction": [
+            -1.0,
+            -0.0,
+            -0.0
+          ],
+          "face_prisms": 3,
+          "boolean_tests": 6,
+          "obstacles": [],
+          "clear": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "step": 3,
+      "label": "top spans",
+      "note": "Each top span is pushed straight down over the wall edge and the corner leaves.",
+      "already_installed": 111,
+      "moves": [
+        {
+          "part": "body-top-front",
+          "withdraw_vector_mm": [
+            0.0,
+            0.0,
+            40.0
+          ],
+          "install_direction": [
+            -0.0,
+            -0.0,
+            -1.0
+          ],
+          "face_prisms": 18,
+          "boolean_tests": 14,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "body-top-back",
+          "withdraw_vector_mm": [
+            0.0,
+            0.0,
+            40.0
+          ],
+          "install_direction": [
+            -0.0,
+            -0.0,
+            -1.0
+          ],
+          "face_prisms": 18,
+          "boolean_tests": 14,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "body-top-right-under",
+          "withdraw_vector_mm": [
+            0.0,
+            0.0,
+            40.0
+          ],
+          "install_direction": [
+            -0.0,
+            -0.0,
+            -1.0
+          ],
+          "face_prisms": 15,
+          "boolean_tests": 7,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "body-top-right-over",
+          "withdraw_vector_mm": [
+            0.0,
+            0.0,
+            40.0
+          ],
+          "install_direction": [
+            -0.0,
+            -0.0,
+            -1.0
+          ],
+          "face_prisms": 15,
+          "boolean_tests": 12,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "body-top-left-under",
+          "withdraw_vector_mm": [
+            0.0,
+            0.0,
+            40.0
+          ],
+          "install_direction": [
+            -0.0,
+            -0.0,
+            -1.0
+          ],
+          "face_prisms": 15,
+          "boolean_tests": 7,
+          "obstacles": [],
+          "clear": true
+        },
+        {
+          "part": "body-top-left-over",
+          "withdraw_vector_mm": [
+            0.0,
+            0.0,
+            40.0
+          ],
+          "install_direction": [
+            -0.0,
+            -0.0,
+            -1.0
+          ],
+          "face_prisms": 15,
+          "boolean_tests": 12,
+          "obstacles": [],
+          "clear": true
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "sheet_insertions": [
+    {
+      "step": "floor into the side grooves",
+      "moving": [
+        "panel-left",
+        "body-corner--1--1",
+        "body-corner--1-1"
+      ],
+      "fixed": [
+        "panel-floor"
+      ],
+      "withdraw_vector_mm": [
+        -40.0,
+        0,
+        0
+      ],
+      "obstacles": [],
+      "clear": true,
+      "note": "A side sheet with its two corner guards meets the floor edge sideways; the floor enters between lip and rib."
+    },
+    {
+      "step": "floor into the side grooves",
+      "moving": [
+        "panel-right",
+        "body-corner-1--1",
+        "body-corner-1-1"
+      ],
+      "fixed": [
+        "panel-floor"
+      ],
+      "withdraw_vector_mm": [
+        40.0,
+        0,
+        0
+      ],
+      "obstacles": [],
+      "clear": true,
+      "note": "A side sheet with its two corner guards meets the floor edge sideways; the floor enters between lip and rib."
+    },
+    {
+      "step": "front sheet from inside",
+      "moving": [
+        "panel-front"
+      ],
+      "fixed": [
+        "panel-floor",
+        "panel-left",
+        "panel-right",
+        "body-corner--1--1",
+        "body-corner--1-1",
+        "body-corner-1--1",
+        "body-corner-1-1"
+      ],
+      "withdraw_vector_mm": [
+        0,
+        40.0,
+        0
+      ],
+      "obstacles": [],
+      "clear": true,
+      "note": "The sheet is moved outward onto the rib, under the caps and between the two ridges."
+    },
+    {
+      "step": "back sheet from inside",
+      "moving": [
+        "panel-back"
+      ],
+      "fixed": [
+        "panel-floor",
+        "panel-left",
+        "panel-right",
+        "body-corner--1--1",
+        "body-corner--1-1",
+        "body-corner-1--1",
+        "body-corner-1-1"
+      ],
+      "withdraw_vector_mm": [
+        0,
+        -40.0,
+        0
+      ],
+      "obstacles": [],
+      "clear": true,
+      "note": "The sheet is moved outward onto the rib, under the caps and between the two ridges."
+    }
+  ],
+  "lid_lift": {
+    "moving_components": 57,
+    "withdraw_vector_mm": [
+      0,
+      0,
+      40.0
+    ],
+    "face_prisms": 222,
+    "boolean_tests": 34,
+    "fixed_components": 223,
+    "obstacles": [],
+    "clear": true,
+    "note": "All 57 lid components lift together. The six rail meshes are represented by their enclosing boxes."
+  },
+  "negative_controls": [
+    {
+      "part": "body-top-right-under",
+      "withdraw_direction": [
+        1,
+        0,
+        0
+      ],
+      "expected": "blocked",
+      "reason": "the inside fence is behind the wall",
+      "obstacles": [
+        "panel-right",
+        "body-corner-1--1",
+        "body-top-right-over",
+        "washer-out-right-2",
+        "head-right-2"
+      ],
+      "blocked": true
+    },
+    {
+      "part": "body-corner-1-1",
+      "withdraw_direction": [
+        1,
+        0,
+        0
+      ],
+      "expected": "blocked",
+      "reason": "the groove wall is behind the side sheet",
+      "obstacles": [
+        "panel-right",
+        "body-bottom-right-over",
+        "shaft-back-0",
+        "washer-out-right-1",
+        "head-right-1",
+        "shaft-floor-1",
+        "shaft-floor-6",
+        "body-top-right-over",
+        "shaft-back-2",
+        "washer-out-right-3",
+        "head-right-3"
+      ],
+      "blocked": true
+    },
+    {
+      "part": "body-corner-1-1",
+      "withdraw_direction": [
+        1,
+        1,
+        0
+      ],
+      "expected": "blocked",
+      "reason": "the old diagonal direction no longer works with the groove",
+      "obstacles": [
+        "panel-right",
+        "body-bottom-back",
+        "body-bottom-right-over",
+        "washer-out-back-0",
+        "head-back-0",
+        "shaft-back-0",
+        "washer-out-right-1",
+        "head-right-1",
+        "shaft-right-1",
+        "shaft-floor-1",
+        "shaft-floor-6",
+        "body-top-back",
+        "body-top-right-over",
+        "washer-out-back-2",
+        "head-back-2",
+        "shaft-back-2",
+        "washer-out-right-3",
+        "head-right-3",
+        "shaft-right-3"
+      ],
+      "blocked": true
+    },
+    {
+      "part": "body-bottom-right-under",
+      "withdraw_direction": [
+        0,
+        0,
+        1
+      ],
+      "expected": "blocked",
+      "reason": "the lip is under the floor",
+      "obstacles": [
+        "panel-right",
+        "panel-floor",
+        "body-corner-1--1",
+        "body-bottom-right-over",
+        "washer-bracket-right-0",
+        "washer-bracket-floor-7",
+        "bracket-right-0",
+        "shaft-right-0",
+        "nut-right-0",
+        "washer-out-right-9",
+        "shaft-right-9",
+        "nut-right-9",
+        "nut-floor-7",
+        "body-top-right-under"
+      ],
+      "blocked": true
+    },
+    {
+      "part": "body-corner-1-1",
+      "withdraw_direction": [
+        0,
+        0,
+        1
+      ],
+      "expected": "blocked",
+      "reason": "the lip is under the floor",
+      "obstacles": [
+        "panel-back",
+        "panel-right",
+        "panel-floor",
+        "washer-bracket-back-0",
+        "washer-bracket-right-1",
+        "washer-bracket-floor-1",
+        "washer-bracket-floor-6",
+        "bracket-back-0",
+        "bracket-right-1",
+        "shaft-back-0",
+        "nut-back-0",
+        "shaft-right-1",
+        "nut-right-1",
+        "nut-floor-1",
+        "nut-floor-6",
+        "body-top-back",
+        "body-top-right-over",
+        "shaft-back-2",
+        "shaft-right-3"
+      ],
+      "blocked": true
+    },
+    {
+      "part": "body-corner-1-1",
+      "withdraw_direction": [
+        0,
+        0,
+        -1
+      ],
+      "expected": "blocked",
+      "reason": "the cap is over the walls",
+      "obstacles": [
+        "panel-back",
+        "panel-right",
+        "panel-floor",
+        "body-bottom-back",
+        "body-bottom-right-over",
+        "shaft-back-0",
+        "shaft-right-1",
+        "washer-out-floor-1",
+        "head-floor-1",
+        "washer-out-floor-6",
+        "head-floor-6",
+        "shaft-back-2",
+        "shaft-right-3",
+        "foot-1-1"
+      ],
+      "blocked": true
+    }
+  ],
+  "corner_guard_retention": [
+    {
+      "part": "body-corner--1--1",
+      "direction": "outward along the side sheet",
+      "blocked": true,
+      "obstacles": [
+        "body-bottom-front",
+        "washer-out-front-0",
+        "head-front-0",
+        "shaft-left-1",
+        "shaft-floor-2",
+        "shaft-floor-5",
+        "body-top-front",
+        "washer-out-front-2",
+        "head-front-2"
+      ],
+      "station_screws": [
+        "shaft-left-1",
+        "shaft-floor-2",
+        "shaft-floor-5"
+      ]
+    },
+    {
+      "part": "body-corner--1--1",
+      "direction": "outward along the front/back sheet",
+      "blocked": true,
+      "obstacles": [
+        "panel-left",
+        "body-bottom-left-over",
+        "shaft-front-0",
+        "washer-out-left-1",
+        "head-left-1",
+        "shaft-floor-2",
+        "shaft-floor-5",
+        "body-top-left-over",
+        "washer-out-left-3",
+        "head-left-3"
+      ],
+      "station_screws": [
+        "shaft-front-0",
+        "shaft-floor-2",
+        "shaft-floor-5"
+      ]
+    },
+    {
+      "part": "body-corner--1--1",
+      "direction": "outward diagonal",
+      "blocked": true,
+      "obstacles": [
+        "panel-left",
+        "body-bottom-front",
+        "body-bottom-left-over",
+        "washer-out-front-0",
+        "head-front-0",
+        "shaft-front-0",
+        "washer-out-left-1",
+        "head-left-1",
+        "shaft-left-1",
+        "shaft-floor-2",
+        "shaft-floor-5",
+        "body-top-front",
+        "body-top-left-over",
+        "washer-out-front-2",
+        "head-front-2",
+        "shaft-front-2",
+        "washer-out-left-3",
+        "head-left-3",
+        "shaft-left-3"
+      ],
+      "station_screws": [
+        "shaft-front-0",
+        "shaft-left-1",
+        "shaft-floor-2",
+        "shaft-floor-5",
+        "shaft-front-2",
+        "shaft-left-3"
+      ]
+    },
+    {
+      "part": "body-corner--1--1",
+      "direction": "up",
+      "blocked": true,
+      "obstacles": [
+        "panel-front",
+        "panel-left",
+        "panel-floor",
+        "washer-bracket-floor-2",
+        "washer-bracket-floor-5",
+        "bracket-front-0",
+        "bracket-left-1",
+        "shaft-front-0",
+        "shaft-left-1",
+        "nut-floor-2",
+        "nut-floor-5",
+        "body-top-front",
+        "body-top-left-over"
+      ],
+      "station_screws": [
+        "shaft-front-0",
+        "shaft-left-1"
+      ]
+    },
+    {
+      "part": "body-corner--1--1",
+      "direction": "down",
+      "blocked": true,
+      "obstacles": [
+        "panel-front",
+        "panel-left",
+        "panel-floor",
+        "body-bottom-front",
+        "body-bottom-left-over",
+        "shaft-front-0",
+        "shaft-left-1",
+        "washer-out-floor-2",
+        "head-floor-2",
+        "washer-out-floor-5",
+        "head-floor-5",
+        "foot--1--1"
+      ],
+      "station_screws": [
+        "shaft-front-0",
+        "shaft-left-1"
+      ]
+    },
+    {
+      "part": "body-corner--1-1",
+      "direction": "outward along the side sheet",
+      "blocked": true,
+      "obstacles": [
+        "body-bottom-back",
+        "washer-out-back-1",
+        "head-back-1",
+        "shaft-left-0",
+        "shaft-floor-0",
+        "shaft-floor-4",
+        "body-top-back",
+        "washer-out-back-3",
+        "head-back-3"
+      ],
+      "station_screws": [
+        "shaft-left-0",
+        "shaft-floor-0",
+        "shaft-floor-4"
+      ]
+    },
+    {
+      "part": "body-corner--1-1",
+      "direction": "outward along the front/back sheet",
+      "blocked": true,
+      "obstacles": [
+        "panel-left",
+        "body-bottom-left-under",
+        "shaft-back-1",
+        "washer-out-left-0",
+        "head-left-0",
+        "shaft-floor-0",
+        "shaft-floor-4",
+        "body-top-left-under",
+        "washer-out-left-2",
+        "head-left-2"
+      ],
+      "station_screws": [
+        "shaft-back-1",
+        "shaft-floor-0",
+        "shaft-floor-4"
+      ]
+    },
+    {
+      "part": "body-corner--1-1",
+      "direction": "outward diagonal",
+      "blocked": true,
+      "obstacles": [
+        "panel-left",
+        "body-bottom-back",
+        "body-bottom-left-under",
+        "washer-out-back-1",
+        "head-back-1",
+        "shaft-back-1",
+        "washer-out-left-0",
+        "head-left-0",
+        "shaft-left-0",
+        "shaft-floor-0",
+        "shaft-floor-4",
+        "body-top-back",
+        "body-top-left-under",
+        "washer-out-back-3",
+        "head-back-3",
+        "shaft-back-3",
+        "washer-out-left-2",
+        "head-left-2",
+        "shaft-left-2"
+      ],
+      "station_screws": [
+        "shaft-back-1",
+        "shaft-left-0",
+        "shaft-floor-0",
+        "shaft-floor-4",
+        "shaft-back-3",
+        "shaft-left-2"
+      ]
+    },
+    {
+      "part": "body-corner--1-1",
+      "direction": "up",
+      "blocked": true,
+      "obstacles": [
+        "panel-back",
+        "panel-left",
+        "panel-floor",
+        "washer-bracket-floor-0",
+        "washer-bracket-floor-4",
+        "bracket-back-1",
+        "bracket-left-0",
+        "shaft-back-1",
+        "shaft-left-0",
+        "nut-floor-0",
+        "nut-floor-4",
+        "body-top-back",
+        "body-top-left-under"
+      ],
+      "station_screws": [
+        "shaft-back-1",
+        "shaft-left-0"
+      ]
+    },
+    {
+      "part": "body-corner--1-1",
+      "direction": "down",
+      "blocked": true,
+      "obstacles": [
+        "panel-back",
+        "panel-left",
+        "panel-floor",
+        "body-bottom-back",
+        "body-bottom-left-under",
+        "shaft-back-1",
+        "shaft-left-0",
+        "washer-out-floor-0",
+        "head-floor-0",
+        "washer-out-floor-4",
+        "head-floor-4",
+        "foot--1-1"
+      ],
+      "station_screws": [
+        "shaft-back-1",
+        "shaft-left-0"
+      ]
+    },
+    {
+      "part": "body-corner-1--1",
+      "direction": "outward along the side sheet",
+      "blocked": true,
+      "obstacles": [
+        "body-bottom-front",
+        "washer-out-front-1",
+        "head-front-1",
+        "shaft-right-0",
+        "shaft-floor-3",
+        "shaft-floor-7",
+        "body-top-front",
+        "washer-out-front-3",
+        "head-front-3"
+      ],
+      "station_screws": [
+        "shaft-right-0",
+        "shaft-floor-3",
+        "shaft-floor-7"
+      ]
+    },
+    {
+      "part": "body-corner-1--1",
+      "direction": "outward along the front/back sheet",
+      "blocked": true,
+      "obstacles": [
+        "panel-right",
+        "body-bottom-right-under",
+        "shaft-front-1",
+        "washer-out-right-0",
+        "head-right-0",
+        "shaft-floor-3",
+        "shaft-floor-7",
+        "body-top-right-under",
+        "washer-out-right-2",
+        "head-right-2"
+      ],
+      "station_screws": [
+        "shaft-front-1",
+        "shaft-floor-3",
+        "shaft-floor-7"
+      ]
+    },
+    {
+      "part": "body-corner-1--1",
+      "direction": "outward diagonal",
+      "blocked": true,
+      "obstacles": [
+        "panel-right",
+        "body-bottom-front",
+        "body-bottom-right-under",
+        "washer-out-front-1",
+        "head-front-1",
+        "shaft-front-1",
+        "washer-out-right-0",
+        "head-right-0",
+        "shaft-right-0",
+        "shaft-floor-3",
+        "shaft-floor-7",
+        "body-top-front",
+        "body-top-right-under",
+        "washer-out-front-3",
+        "head-front-3",
+        "shaft-front-3",
+        "washer-out-right-2",
+        "head-right-2",
+        "shaft-right-2"
+      ],
+      "station_screws": [
+        "shaft-front-1",
+        "shaft-right-0",
+        "shaft-floor-3",
+        "shaft-floor-7",
+        "shaft-front-3",
+        "shaft-right-2"
+      ]
+    },
+    {
+      "part": "body-corner-1--1",
+      "direction": "up",
+      "blocked": true,
+      "obstacles": [
+        "panel-front",
+        "panel-right",
+        "panel-floor",
+        "washer-bracket-floor-3",
+        "washer-bracket-floor-7",
+        "bracket-front-1",
+        "bracket-right-0",
+        "shaft-front-1",
+        "shaft-right-0",
+        "nut-floor-3",
+        "nut-floor-7",
+        "body-top-front",
+        "body-top-right-under"
+      ],
+      "station_screws": [
+        "shaft-front-1",
+        "shaft-right-0"
+      ]
+    },
+    {
+      "part": "body-corner-1--1",
+      "direction": "down",
+      "blocked": true,
+      "obstacles": [
+        "panel-front",
+        "panel-right",
+        "panel-floor",
+        "body-bottom-front",
+        "body-bottom-right-under",
+        "shaft-front-1",
+        "shaft-right-0",
+        "washer-out-floor-3",
+        "head-floor-3",
+        "washer-out-floor-7",
+        "head-floor-7",
+        "foot-1--1"
+      ],
+      "station_screws": [
+        "shaft-front-1",
+        "shaft-right-0"
+      ]
+    },
+    {
+      "part": "body-corner-1-1",
+      "direction": "outward along the side sheet",
+      "blocked": true,
+      "obstacles": [
+        "body-bottom-back",
+        "washer-out-back-0",
+        "head-back-0",
+        "shaft-right-1",
+        "shaft-floor-1",
+        "shaft-floor-6",
+        "body-top-back",
+        "washer-out-back-2",
+        "head-back-2"
+      ],
+      "station_screws": [
+        "shaft-right-1",
+        "shaft-floor-1",
+        "shaft-floor-6"
+      ]
+    },
+    {
+      "part": "body-corner-1-1",
+      "direction": "outward along the front/back sheet",
+      "blocked": true,
+      "obstacles": [
+        "panel-right",
+        "body-bottom-right-over",
+        "shaft-back-0",
+        "washer-out-right-1",
+        "head-right-1",
+        "shaft-floor-1",
+        "shaft-floor-6",
+        "body-top-right-over",
+        "washer-out-right-3",
+        "head-right-3"
+      ],
+      "station_screws": [
+        "shaft-back-0",
+        "shaft-floor-1",
+        "shaft-floor-6"
+      ]
+    },
+    {
+      "part": "body-corner-1-1",
+      "direction": "outward diagonal",
+      "blocked": true,
+      "obstacles": [
+        "panel-right",
+        "body-bottom-back",
+        "body-bottom-right-over",
+        "washer-out-back-0",
+        "head-back-0",
+        "shaft-back-0",
+        "washer-out-right-1",
+        "head-right-1",
+        "shaft-right-1",
+        "shaft-floor-1",
+        "shaft-floor-6",
+        "body-top-back",
+        "body-top-right-over",
+        "washer-out-back-2",
+        "head-back-2",
+        "shaft-back-2",
+        "washer-out-right-3",
+        "head-right-3",
+        "shaft-right-3"
+      ],
+      "station_screws": [
+        "shaft-back-0",
+        "shaft-right-1",
+        "shaft-floor-1",
+        "shaft-floor-6",
+        "shaft-back-2",
+        "shaft-right-3"
+      ]
+    },
+    {
+      "part": "body-corner-1-1",
+      "direction": "up",
+      "blocked": true,
+      "obstacles": [
+        "panel-back",
+        "panel-right",
+        "panel-floor",
+        "washer-bracket-floor-1",
+        "washer-bracket-floor-6",
+        "bracket-back-0",
+        "bracket-right-1",
+        "shaft-back-0",
+        "shaft-right-1",
+        "nut-floor-1",
+        "nut-floor-6",
+        "body-top-back",
+        "body-top-right-over"
+      ],
+      "station_screws": [
+        "shaft-back-0",
+        "shaft-right-1"
+      ]
+    },
+    {
+      "part": "body-corner-1-1",
+      "direction": "down",
+      "blocked": true,
+      "obstacles": [
+        "panel-back",
+        "panel-right",
+        "panel-floor",
+        "body-bottom-back",
+        "body-bottom-right-over",
+        "shaft-back-0",
+        "shaft-right-1",
+        "washer-out-floor-1",
+        "head-floor-1",
+        "washer-out-floor-6",
+        "head-floor-6",
+        "foot-1-1"
+      ],
+      "station_screws": [
+        "shaft-back-0",
+        "shaft-right-1"
+      ]
+    }
+  ],
+  "front_back_end_support": {
+    "ends": [
+      {
+        "sheet": "panel-front",
+        "end": -1,
+        "slice_from_x_mm": 80.0,
+        "travel_mm": 3.0,
+        "inward_obstacles": [],
+        "outward_obstacles": [
+          "body-corner--1--1"
+        ]
+      },
+      {
+        "sheet": "panel-front",
+        "end": 1,
+        "slice_from_x_mm": 80.0,
+        "travel_mm": 3.0,
+        "inward_obstacles": [],
+        "outward_obstacles": [
+          "body-corner-1--1"
+        ]
+      },
+      {
+        "sheet": "panel-back",
+        "end": -1,
+        "slice_from_x_mm": 80.0,
+        "travel_mm": 3.0,
+        "inward_obstacles": [],
+        "outward_obstacles": [
+          "body-corner--1-1"
+        ]
+      },
+      {
+        "sheet": "panel-back",
+        "end": 1,
+        "slice_from_x_mm": 80.0,
+        "travel_mm": 3.0,
+        "inward_obstacles": [],
+        "outward_obstacles": [
+          "body-corner-1-1"
+        ]
+      }
+    ],
+    "held_at": "bottom brackets and upper guard screws at X = +/-59.5",
+    "physical_check": "Inward movement of the front/back sheet ends and overall squareness. R14 had corner brackets behind these ends."
+  },
+  "scope": "Nominal rigid CAD and pure translation in the stated order. Not a tolerance study, tool-access check or physical assembly trial."
+}
