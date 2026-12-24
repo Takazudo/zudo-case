@@ -153,7 +153,7 @@ jobs:
           from pathlib import Path
           temp = Path(os.environ['RUNNER_TEMP'])
           for name, zip_path, digest in [
-              ('p7-r01', 'engineering/printed-5mm/current/package/7u40-5mm-bottom-tabs-r01.zip', '3ff4d032c0a48743178e4b39309d0ce38a33491fb3d8e9434385dea09ca6a2f4'),
+              ('p8-r01', 'engineering/printed-5mm/current/package/7u40-5mm-no-corner-brackets-r01.zip', 'e43aa545cd194a2c110491f0112923c5e7760820e8ec677b9acdb2523bb5989d'),
               ('tenbox-r02', 'engineering/tenbox-v2/current/package/10box-v2-feedback-r02.zip', '51ae0cc7614e609bd3f829bb94da8ba5e1484ce8bdd673798b2c43db39aabbae'),
           ]:
               data = Path(zip_path).read_bytes()
@@ -163,14 +163,14 @@ jobs:
               zipfile.ZipFile(zip_path).extractall(target)
               print(name, 'extracted', len(zipfile.ZipFile(zip_path).namelist()), 'members')
           PY
-      - name: Reproduce the R01 viewer panel tessellation from its locked CadQuery environment
+      - name: Reproduce the P8 viewer panel tessellation from its locked CadQuery environment
         run: |
-          uv sync --locked --project "$RUNNER_TEMP/p7-r01/source"
-          uv run --locked --project "$RUNNER_TEMP/p7-r01/source" python engineering/printed-5mm/current/tools/tessellate_r01_panels.py --check
-      - name: Regenerate the R01 replacement panels from the package source
+          uv sync --locked --project "$RUNNER_TEMP/p8-r01/source"
+          uv run --locked --project "$RUNNER_TEMP/p8-r01/source" python engineering/printed-5mm/current/tools/tessellate_body_panels.py --check
+      - name: Regenerate the P8 body panels from the package source
         run: |
-          uv run --locked --project "$RUNNER_TEMP/p7-r01/source" python "$RUNNER_TEMP/p7-r01/source/build.py" --out "$RUNNER_TEMP/p7-r01-out"
-          python3 scripts/compare-package-build.py --package engineering/printed-5mm/current/package/7u40-5mm-bottom-tabs-r01.zip --out "$RUNNER_TEMP/p7-r01-out"
+          uv run --locked --project "$RUNNER_TEMP/p8-r01/source" python "$RUNNER_TEMP/p8-r01/source/build.py" --out "$RUNNER_TEMP/p8-r01-out"
+          python3 scripts/compare-package-build.py --package engineering/printed-5mm/current/package/7u40-5mm-no-corner-brackets-r01.zip --out "$RUNNER_TEMP/p8-r01-out"
       - name: Regenerate the R02 changed panels from the package source
         run: |
           uv sync --locked --project "$RUNNER_TEMP/tenbox-r02/source"

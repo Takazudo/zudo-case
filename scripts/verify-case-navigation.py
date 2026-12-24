@@ -148,6 +148,7 @@ RETIRED_URLS = [
     "/previews/tenbox-v2-r8-lid-ledge-01.html", "/previews/tenbox-v2-r5.html",
     "/downloads/candidate/printed-5mm-p6-lid-slots.zip", "/downloads/candidate/printed-5mm-p6-lid-slots-h2d-3mf.zip",
     "/downloads/candidate/tenbox-v2-r8-lid-ledge-01-print.zip", "/downloads/candidate/10box-v2-lid-frontback-connected-r01.3mf",
+    "/downloads/current/7u40-5mm-bottom-tabs-r01.zip", "/downloads/current/zudo-block-v2-7u40hp-p7-r01-full-set.zip",
     "/docs/archive/printed-5mm/p5/", "/docs/archive/tenbox-v2/r5/",
 ]
 

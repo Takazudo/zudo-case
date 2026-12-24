@@ -1,5 +1,5 @@
 // zudo-block-v2-7U40HP viewer entry: explicit model adapter for the current
-// P7-PRINTED-5MM-BOTTOM-TABS-R01 assembly. The model JSON is loaded relative to this
+// P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01 assembly. The model JSON is loaded relative to this
 // module on the preview origin, never from the zzmod deployment.
 import { createScene } from './scene.js';
 import { startCaseViewer } from '../shared/viewer-app.js';

@@ -15,7 +15,7 @@ on the local zlib, so the committed ZIP is checked member by member and its
 recorded hash is checked against the committed file).
 
 The script never alters geometry: placed assembly meshes are copied as given,
-the four 7U40 R01 panels come from the package STEP tessellation recorded in
+the six 7U40 body panels come from the package STEP tessellation recorded in
 engineering/printed-5mm/current/derived/, and no inherited source transform is
 applied a second time.
 """
@@ -193,14 +193,14 @@ def model_document(family, display_name, revision, parts, meshes, extra):
 
 # --------------------------------------------------------------------------- 7U40
 
-P7 = ROOT / "engineering/printed-5mm/current"
-P7_REVISION = "P7-PRINTED-5MM-BOTTOM-TABS-R01"
-P7_PACKAGE = P7 / "package/7u40-5mm-bottom-tabs-r01.zip"
-P7_PACKAGE_SHA = "3ff4d032c0a48743178e4b39309d0ce38a33491fb3d8e9434385dea09ca6a2f4"
-P7_NAME = "zudo-block-v2-7U40HP"
-P7_FULLSET = "zudo-block-v2-7u40hp-p7-r01-full-set.zip"
+P8 = ROOT / "engineering/printed-5mm/current"
+P8_REVISION = "P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01"
+P8_PACKAGE = P8 / "package/7u40-5mm-no-corner-brackets-r01.zip"
+P8_PACKAGE_SHA = "e43aa545cd194a2c110491f0112923c5e7760820e8ec677b9acdb2523bb5989d"
+P8_NAME = "zudo-block-v2-7U40HP"
+P8_FULLSET = "zudo-block-v2-7u40hp-p8-r01-full-set.zip"
 
-P7_CATEGORIES = [
+P8_CATEGORIES = [
     ("panels", "前後・左右の壁", "body"), ("floor", "底板", "body"), ("lidEdges", "フタの縁", "lid"),
     ("lidRoof", "フタ天板", "lid"), ("brackets", "L金具", "hardware"), ("hardware", "ネジ・ナット", "hardware"),
     ("washers", "保護パッド・座金", "hardware"), ("rails", "レール", "railUnit"), ("railPCB", "サイドフレームPCB", "railUnit"),
@@ -219,6 +219,14 @@ def pad_shape(part):
     return "pad-vertical" if long_axis == in_plane[-1] else "pad-horizontal"
 
 
+def panel_note(part_id):
+    if part_id.startswith("floor"):
+        return "P7と同じ形状。外側へ4 mmの張り出し2個と、閉じた40.4 x 5.4 mmの受け穴。"
+    if part_id in ("wall-front", "wall-back"):
+        return "P8: 縦角のねじ穴4個を埋めた。ねじ穴なし、通気孔16本、40 x 5 mmの下側タブ2個。"
+    return "P8: 縦角のねじ穴4個を埋めた。受け穴8個、下側の長穴4個、レール取付穴5個、通気孔25本。"
+
+
 def print_shape_7u40(part):
     if part["cat"] != "washers":
         return None
@@ -229,27 +237,31 @@ def print_shape_7u40(part):
 
 
 def build_7u40():
-    inputs = P7 / "inputs"
+    inputs = P8 / "inputs"
     sums = (inputs / "SHA256SUMS.txt").read_text()
     for line in sums.splitlines():
         digest, name = line.split(maxsplit=1)
         require(sha256((inputs / name.lstrip("*")).read_bytes()) == digest, f"input hash mismatch {name}")
     mapping = read_json(inputs / "dependency-map.json")["7u40"]
     provenance = read_json(inputs / "provenance.json")
+    delta_path = P8 / "p8-assembly-delta.json"
+    delta = read_json(delta_path)
     raw = read_json(inputs / "7u40/inherited/p5-assembly-input.json")
     roofs = {p["id"]: p for p in read_json(inputs / "7u40/inherited/p6-current-roof-meshes.json")["parts"]}
-    derived_path = P7 / "derived/r01-panel-meshes.json"
+    derived_path = P8 / "derived/body-panel-meshes.json"
     derived = read_json(derived_path)
-    package_bytes, package = package_members(P7_PACKAGE, P7_PACKAGE_SHA)
+    package_bytes, package = package_members(P8_PACKAGE, P8_PACKAGE_SHA)
     verification = json.loads(package["evidence/verification.json"])
-    require(verification["revision"] == P7_REVISION and verification["passed"] is True, "R01 verification not passed")
-    require(derived["package"]["sha256"] == P7_PACKAGE_SHA, "derived meshes from another package")
+    require(verification["revision"] == P8_REVISION and verification["passed"] is True, "P8 verification not passed")
+    require(derived["package"]["sha256"] == P8_PACKAGE_SHA, "derived meshes from another package")
 
     records = raw["parts"]
     require(len(records) == mapping["expected_inherited_record_count"] == 346, "raw record count")
-    remove = set(mapping["remove_part_ids"])
-    require(len(remove) == 40 and remove <= {r["id"] for r in records}, "removal list")
-    replacements = {r["id"]: r for r in mapping["replace_parts"]}
+    inherited_removals, corner_removals = set(mapping["remove_part_ids"]), set(delta["remove_part_ids"])
+    remove = inherited_removals | corner_removals
+    require(delta["revision"] == P8_REVISION and len(inherited_removals) == 40 and len(corner_removals) == 72, "removal lists")
+    require(len(remove) == 112 and remove <= {r["id"] for r in records}, "removal lists overlap or name unknown parts")
+    replacements = {r["id"]: r for r in delta["replace_parts"]}
     derived_by_id = {p["id"]: p for p in derived["parts"]}
     step_by_id = {p["id"]: p for p in verification["parts"]}
 
@@ -262,15 +274,14 @@ def build_7u40():
             mesh = derived_by_id[record["id"]]
             step = step_by_id[record["id"]]
             require(sha256(package[f"step/{record['id']}.step"]) == mesh["step_sha256"] == step["step_sha256"], f"STEP hash {record['id']}")
-            key = f"p7-r01-{record['id']}"
+            key = f"p8-r01-{record['id']}"
             meshes[key] = {"p": mesh["p"], "i": mesh["i"]}
             box = box_of(mesh["p"])
             for a in range(6):
                 require(abs(box[a] - step["assembly_bounds_mm"][a]) < 0.01, f"{record['id']} mesh bounds differ from STEP evidence")
             part.update({"mesh": key, "box": step["assembly_bounds_mm"], "volume": round(step["volume_mm3"], 4),
-                         "revision": P7_REVISION, "source": f"package step/{record['id']}.step",
-                         "note": "P7 R01: lower L-bracket holes filled; two 40 x 5 mm bottom tabs / closed receivers." if record["cat"] == "panels"
-                         else "P7 R01: two 4 mm outward flanges with closed 40.4 x 5.4 mm receivers; front/back screw holes filled."})
+                         "revision": P8_REVISION, "source": f"package step/{record['id']}.step",
+                         "note": panel_note(record["id"])})
         elif record["id"] in roofs:
             roof = roofs[record["id"]]
             key = f"p6-roof-{record['id']}"
@@ -284,11 +295,13 @@ def build_7u40():
             part["source"] = "inputs/7u40/inherited/p5-assembly-input.json"
         parts.append(part)
 
-    require(len(parts) == mapping["expected_current_record_count_if_same_inventory"] == 306, "current record count")
+    require(mapping["expected_current_record_count_if_same_inventory"] == delta["expected_record_count_before"] == 306, "P7 record count")
+    require(len(parts) == delta["expected_record_count_after"] == 234, "current record count")
+    require(not any("corner" in p["id"] for p in parts), "corner bracket left in the assembly")
     brackets = collections.Counter(p["group"] for p in parts if p["cat"] == "brackets")
-    require(brackets == {"body": 16, "lid": 8}, f"bracket counts {brackets}")
-    replaced_count = sum(1 for p in parts if p.get("revision") == P7_REVISION)
-    require(replaced_count == 4, "four replaced panels")
+    require(brackets == {"body": 8, "lid": 8}, f"bracket counts {brackets}")
+    replaced_count = sum(1 for p in parts if p.get("revision") == P8_REVISION)
+    require(replaced_count == 6, "six package panels")
 
     # Print catalogue ---------------------------------------------------------
     retained = inputs / "7u40/current-retained"
@@ -298,13 +311,15 @@ def build_7u40():
     prov_by_path = {f["path"]: f for f in provenance["files"]}
     printed = [
         {"id": "front-back-wall", "name": "前後の壁（下側タブ付き）", "assembly_part_ids": ["wall-front", "wall-back"],
-         "stl": ("package", "stl/7u40-5mm-front-back-bottom-tabs-r01.stl"), "step": [("package", "step/wall-front.step"), ("package", "step/wall-back.step")],
-         "revision": P7_REVISION, "changed": True, "note": "同じSTLを2枚。組立では片方を水平面内で180°回す。鏡像化は不要。"},
+         "stl": ("package", "stl/7u40-5mm-front-back-no-corner-brackets-r01.stl"), "step": [("package", "step/wall-front.step"), ("package", "step/wall-back.step")],
+         "revision": P8_REVISION, "changed": True, "note": "角の長穴なし。同じSTLを2枚。組立では片方を水平面内で180°回す。鏡像化は不要。"},
         {"id": "floor-half", "name": "底板（受け穴付き）", "assembly_part_ids": ["floor-1", "floor-2"],
          "stl": ("package", "stl/7u40-5mm-floor-bottom-slots-r01.stl"), "step": [("package", "step/floor-1.step"), ("package", "step/floor-2.step")],
-         "revision": P7_REVISION, "changed": True, "note": "同じSTLを2枚。組立では片方を水平面内で180°回す。"},
-        {"id": "wall-left", "name": "左の側板", "assembly_part_ids": ["wall-left"], "stl": ("retained", "wall-left.stl"), "step": [("retained", "wall-left.step")]},
-        {"id": "wall-right", "name": "右の側板", "assembly_part_ids": ["wall-right"], "stl": ("retained", "wall-right.stl"), "step": [("retained", "wall-right.step")]},
+         "revision": P8_REVISION, "note": "形状とファイルはP7と同じ。同じSTLを2枚。組立では片方を水平面内で180°回す。"},
+        {"id": "wall-left", "name": "左の側板", "assembly_part_ids": ["wall-left"], "stl": ("package", "stl/7u40-5mm-wall-left-no-corner-brackets-r01.stl"), "step": [("package", "step/wall-left.step")],
+         "revision": P8_REVISION, "changed": True, "note": "角の長穴なし。45°の平置きに配置済み。"},
+        {"id": "wall-right", "name": "右の側板", "assembly_part_ids": ["wall-right"], "stl": ("package", "stl/7u40-5mm-wall-right-no-corner-brackets-r01.stl"), "step": [("package", "step/wall-right.step")],
+         "revision": P8_REVISION, "changed": True, "note": "角の長穴なし。45°の平置きに配置済み。"},
         {"id": "lid-edge-front-back", "name": "フタの前後の縁", "assembly_part_ids": ["lid-edge-front", "lid-edge-back"],
          "stl": ("retained", "lid-edge-front.stl"), "step": [("retained", "lid-edge-front.step"), ("retained", "lid-edge-back.step")],
          "note": "前後は同じ形状（STLのバイト列が同一）。2枚印刷する。"},
@@ -322,13 +337,13 @@ def build_7u40():
     shape_counts = collections.Counter(print_shape_7u40(p) for p in parts if p["cat"] == "washers")
     raw_shape_counts = collections.Counter(print_shape_7u40(p) for p in records if p["cat"] == "washers")
     require(raw_shape_counts == {"pad-horizontal": 48, "pad-vertical": 48, "washer-round": 28}, f"inherited pad classification {raw_shape_counts}")
-    require(shape_counts == {"pad-horizontal": 48, "pad-vertical": 32, "washer-round": 24}, f"current pad counts {shape_counts}")
+    require(shape_counts == {"pad-horizontal": 16, "pad-vertical": 32, "washer-round": 24}, f"current pad counts {shape_counts}")
     by_id = {p["id"]: p for p in parts}
     members, catalogue = {}, []
     for item in printed:
         source_kind, name = item["stl"]
         if source_kind == "package":
-            data, source_path, original = package[name], f"{rel(P7_PACKAGE)}#{name}", None
+            data, source_path, original = package[name], f"{rel(P8_PACKAGE)}#{name}", None
         else:
             data, source_path = retained_file("stl", name)
             original = prov_by_path.get(f"7u40/current-retained/stl/{name}", {}).get("source")
@@ -345,7 +360,7 @@ def build_7u40():
         step_rows = []
         for step_kind, step_name in item["step"]:
             if step_kind == "package":
-                step_data, step_source, step_original = package[step_name], f"{rel(P7_PACKAGE)}#{step_name}", None
+                step_data, step_source, step_original = package[step_name], f"{rel(P8_PACKAGE)}#{step_name}", None
             else:
                 step_data, step_source = retained_file("step", step_name)
                 step_original = prov_by_path.get(f"7u40/current-retained/step/{step_name}", {}).get("source")
@@ -376,8 +391,8 @@ def build_7u40():
         non_printed[(part["cat"], part["group"], hardware_name("printed-5mm", part))] += 1
     hardware = [{"category": c, "group": g, "name": n, "quantity": q} for (c, g, n), q in sorted(non_printed.items())]
 
-    model = model_document("printed-5mm", P7_NAME, P7_REVISION, parts, meshes, {
-        "categories": [{"id": c, "label": label, "group": group} for c, label, group in P7_CATEGORIES],
+    model = model_document("printed-5mm", P8_NAME, P8_REVISION, parts, meshes, {
+        "categories": [{"id": c, "label": label, "group": group} for c, label, group in P8_CATEGORIES],
         "groups": {"body": "本体", "lid": "フタ", "railUnit": "レールユニット"},
         "lid": {"group": "lid", "open_lift_mm": 60, "display_only": True},
         "dimensions": {
@@ -385,7 +400,7 @@ def build_7u40():
             "lid": union_box(p["box"] for p in parts if p["cat"] in ("lidEdges", "lidRoof")),
             "closed": union_box(p["box"] for p in parts if p["cat"] in ("panels", "floor", "lidEdges", "lidRoof")),
         },
-        "sources": {"package_sha256": P7_PACKAGE_SHA, "raw_inherited_records": 346, "removed_records": 40, "replaced_panels": 4,
+        "sources": {"package_sha256": P8_PACKAGE_SHA, "raw_inherited_records": 346, "removed_records": len(remove), "replaced_panels": 6,
                     "roof_substitutions": 2, "derived_panel_meshes": rel(derived_path)},
     })
 
@@ -403,40 +418,41 @@ def build_7u40():
     for row in hardware:
         writer.writerow([row["category"], row["group"], row["name"], row["quantity"]])
     members["hardware-and-retained-parts.csv"] = hw_csv.getvalue().encode()
-    members["evidence/r01-verification.json"] = package["evidence/verification.json"]
+    members["evidence/p8-verification.json"] = package["evidence/verification.json"]
 
     registry = {
         "schema": "zudo-case-current-family-1",
         "family": "printed-5mm",
-        "display_name": P7_NAME,
-        "current_revision": P7_REVISION,
+        "display_name": P8_NAME,
+        "current_revision": P8_REVISION,
         "status": "current",
-        "selected_on": "2026-11-29",
+        "selected_on": "2026-12-24",
         "selection_basis": "explicit_user_instruction",
-        "issue": "https://github.com/Takazudo/zudo-case/issues/152",
+        "issue": "https://github.com/Takazudo/zudo-case/issues/167",
         "production_approved": False,
-        "publication_policy": "latest-only: superseded P3-P6 reader pages, previews and downloads are no longer published",
+        "publication_policy": "latest-only: superseded P3-P7 reader pages, previews and downloads are no longer published",
         "resource_bundle": BUNDLE,
-        "selected_package": {"path": rel(P7_PACKAGE), "sha256": P7_PACKAGE_SHA, "bytes": len(package_bytes),
+        "selected_package": {"path": rel(P8_PACKAGE), "sha256": P8_PACKAGE_SHA, "bytes": len(package_bytes),
                              "recorded_checks": {"total": len(verification["checks"]), "passed": sum(1 for c in verification["checks"] if c.get("passed"))},
                              "toolchain": verification["toolchain"]},
         "inputs": {"path": rel(inputs), "dependency_map": rel(inputs / "dependency-map.json"), "provenance": rel(inputs / "provenance.json"),
+                   "assembly_delta": {"path": rel(delta_path), "sha256": sha256(delta_path.read_bytes())},
                    "derived_panel_meshes": {"path": rel(derived_path), "sha256": sha256(derived_path.read_bytes()),
                                              "toolchain": derived["toolchain"], "tessellation": derived["tessellation"]}},
         "assembly": {"records": len(parts), "inherited_records": len(records), "removed_records": sorted(remove),
-                     "replaced_panels": ["wall-front", "wall-back", "floor-1", "floor-2"], "roof_substitutions": ["lid-top-1", "lid-top-2"],
+                     "replaced_panels": [r["id"] for r in delta["replace_parts"]], "roof_substitutions": ["lid-top-1", "lid-top-2"],
                      "brackets": {"body": brackets["body"], "lid": brackets["lid"]}, "bounds_mm": model["bounds"],
                      "closed_case_bounds_mm": model["dimensions"]["closed"], "coordinates": model["coordinates"],
                      "pad_classification": "oblong pads: long axis on the panel's second in-plane axis (Z for walls, Y for floor) = pad-vertical, otherwise pad-horizontal; this reproduces the inherited 48/48/28 catalogue"},
         "preview": {"path": "/previews/viewer/zudo-block-v2-7u40hp/", "model": "/previews/viewer/models/zudo-block-v2-7u40hp.json"},
         "downloads": {
-            "full_set": {"path": f"/downloads/current/{P7_FULLSET}", "role": "現行の完全な印刷・CADセット（全印刷部品のSTL/STEP、数量表、R01検証記録）"},
-            "replacement_panels": {"path": "/downloads/current/7u40-5mm-bottom-tabs-r01.zip", "sha256": P7_PACKAGE_SHA, "bytes": len(package_bytes),
-                                   "role": "補助: 前後板・底板の交換用4枚（2形状）だけの保存パッケージ（生成コード付き）。完全なセットではない。"},
+            "full_set": {"path": f"/downloads/current/{P8_FULLSET}", "role": "現行の完全な印刷・CADセット（全印刷部品のSTL/STEP、数量表、P8検証記録）"},
+            "replacement_panels": {"path": "/downloads/current/7u40-5mm-no-corner-brackets-r01.zip", "sha256": P8_PACKAGE_SHA, "bytes": len(package_bytes),
+                                   "role": "補助: 本体パネル6枚（4形状）だけの保存パッケージ（生成コード付き）。完全なセットではない。"},
         },
         "print_catalogue": catalogue,
         "hardware_and_retained_parts": hardware,
-        "removed_hardware": mapping["hardware_delta"],
+        "removed_hardware": {"p7_lower_front_back": mapping["hardware_delta"], "p8_vertical_corners": delta["hardware_delta"]},
         "not_provided": ["3MF/H2D projects (old projects contain obsolete meshes and are not current)"],
         "verification_limits": LIMITS,
     }
@@ -445,19 +461,19 @@ def build_7u40():
         "model": model,
         "registry_path": ROOT / "project/printed-5mm/current.json",
         "registry": registry,
-        "fullset_path": ROOT / "public/downloads/current" / P7_FULLSET,
+        "fullset_path": ROOT / "public/downloads/current" / P8_FULLSET,
         "fullset_members": members,
-        "copies": {ROOT / "public/downloads/current/7u40-5mm-bottom-tabs-r01.zip": package_bytes},
+        "copies": {ROOT / "public/downloads/current/7u40-5mm-no-corner-brackets-r01.zip": package_bytes},
     }
 
 
 def render_readme_7u40(catalogue, hardware, model):
     lines = [
-        f"# {P7_NAME} — 現行の完全な印刷・CADセット",
+        f"# {P8_NAME} — 現行の完全な印刷・CADセット",
         "",
-        f"現行版: `{P7_REVISION}`（前後板・底板の差し込み接合）。単位はmm。`production_approved: false`。",
+        f"現行版: `{P8_REVISION}`（縦角のL金具と、そのねじ穴なし）。単位はmm。`production_approved: false`。",
         "",
-        "このZIPだけで現行のケースの印刷部品をすべて用意できます。旧P3〜P6のファイルは不要です。",
+        "このZIPだけで現行のケースの印刷部品をすべて用意できます。旧P3〜P7のファイルは不要です。",
         "",
         "## 印刷する部品",
         "",
@@ -476,10 +492,11 @@ def render_readme_7u40(catalogue, hardware, model):
         "1. 各前後板を対応する底板へ上から差し込み、下側タブを受け穴に収めます。",
         "2. 前後の組を中央の0.3 mmのすき間で並べます。",
         "3. 左右の側板を横から合わせ、既存の側面タブを閉じた受け穴へ通します（側板を先に固定すると前後板を差し込めません）。",
-        "4. 残るL金具（本体16個）を保護パッド・座金とともに締結し、レールユニットを取り付けます。",
+        "4. 側板と底板をつなぐL金具8個を保護パッド・座金とともに締結し、レールユニットを取り付けます。",
         "5. フタの縁4枚と長穴付き天板2枚をフタのL金具8個で組み立てます。",
         "",
-        "前後板と底板をつないでいた下側L金具4個と、そのネジ・ナット8組、保護パッド16枚、丸座金4枚は使いません。",
+        "前後板は差し込みだけで位置が決まり、ねじ穴はありません。前後板と側板をつなぐ縦角のL金具8個、そのネジ・ナット16組、保護パッド32枚は使いません。",
+        "縦角の金具がない状態での嵌合・剛性・荷重・運搬は現物で未確認です。",
         "",
         "## 金具・既存部品（印刷しないもの）",
         "",
@@ -489,7 +506,7 @@ def render_readme_7u40(catalogue, hardware, model):
     for row in hardware:
         lines.append(f"| {row['category']} | {row['group']} | {row['name']} | {row['quantity']} |")
     lines += ["", "## 検証の範囲", ""] + [f"- {text}" for text in LIMITS] + [
-        "- `evidence/r01-verification.json`は交換用4枚の保存パッケージが記録した71項目の検査結果です。",
+        "- `evidence/p8-verification.json`は本体パネル6枚の保存パッケージが記録した134項目の検査結果です。",
         "",
         "元リポジトリ: https://github.com/Takazudo/zudo-case",
         "",

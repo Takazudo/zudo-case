@@ -185,7 +185,7 @@ test("preview host landing page lists only each project's current preview from t
   assert.equal(tenbox.revision, "10BOX-V2-FEEDBACK-R02");
   assert.deepEqual(tenbox.registry, {file: "project/tenbox-v2/current.json", key: "current_revision"});
   const printed = selection.selections.find((s) => s.project === "printed-5mm");
-  assert.equal(printed.revision, "P7-PRINTED-5MM-BOTTOM-TABS-R01");
+  assert.equal(printed.revision, "P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01");
   assert.equal(printed.label, "zudo-block-v2-7U40HP");
   assert.deepEqual(printed.registry, {file: "project/printed-5mm/current.json", key: "current_revision"});
   assert.throws(() => renderPreviewIndex({ ...selection, selections: [{ project: "x", label: "x", preview: { path: "/previews/../x/", label: "x" } }] }), /Invalid preview path/);

@@ -1,12 +1,12 @@
-"""Tessellate the four P7-PRINTED-5MM-BOTTOM-TABS-R01 assembly STEP panels.
+"""Tessellate the six P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01 assembly STEP panels.
 
 Run with the package's own locked environment (Python 3.13 / CadQuery 2.8.0):
 
     uv sync --locked --project <extracted package>/source
     uv run --locked --project <extracted package>/source \
-        python engineering/printed-5mm/current/tools/tessellate_r01_panels.py [--check]
+        python engineering/printed-5mm/current/tools/tessellate_body_panels.py [--check]
 
-With --check the committed derived/r01-panel-meshes.json must match the fresh
+With --check the committed derived/body-panel-meshes.json must match the fresh
 tessellation byte for byte; nothing is written.
 The STEP solids are already in millimetre assembly coordinates (X width,
 Y front-to-back, Z up). No transform is applied. The output is a display mesh
@@ -26,10 +26,10 @@ import cadquery as cq
 
 HERE = Path(__file__).resolve().parent
 FAMILY = HERE.parent
-PACKAGE = FAMILY / "package" / "7u40-5mm-bottom-tabs-r01.zip"
-PACKAGE_SHA256 = "3ff4d032c0a48743178e4b39309d0ce38a33491fb3d8e9434385dea09ca6a2f4"
-OUT = FAMILY / "derived" / "r01-panel-meshes.json"
-PANELS = ["wall-front", "wall-back", "floor-1", "floor-2"]
+PACKAGE = FAMILY / "package" / "7u40-5mm-no-corner-brackets-r01.zip"
+PACKAGE_SHA256 = "e43aa545cd194a2c110491f0112923c5e7760820e8ec677b9acdb2523bb5989d"
+OUT = FAMILY / "derived" / "body-panel-meshes.json"
+PANELS = ["wall-front", "wall-back", "floor-1", "floor-2", "wall-left", "wall-right"]
 TOLERANCE = 0.02
 ANGULAR_TOLERANCE = 0.15
 
@@ -72,11 +72,11 @@ def main() -> int:
             })
     payload = {
         "schema": "zudo-case-derived-display-mesh-1",
-        "revision": "P7-PRINTED-5MM-BOTTOM-TABS-R01",
+        "revision": "P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01",
         "units": "mm",
         "coordinates": "assembly: X width / Y front-to-back / Z up (STEP coordinates, no transform)",
         "role": "Display tessellation for the browser viewer. STEP/STL in the package remain authoritative.",
-        "package": {"path": "engineering/printed-5mm/current/package/7u40-5mm-bottom-tabs-r01.zip", "sha256": PACKAGE_SHA256},
+        "package": {"path": "engineering/printed-5mm/current/package/7u40-5mm-no-corner-brackets-r01.zip", "sha256": PACKAGE_SHA256},
         "toolchain": {"python": sys.version.split()[0], "cadquery": cq.__version__},
         "tessellation": {"tolerance_mm": TOLERANCE, "angular_tolerance_rad": ANGULAR_TOLERANCE},
         "parts": parts,
@@ -86,7 +86,7 @@ def main() -> int:
         if not OUT.exists() or OUT.read_text() != text:
             print(f"DRIFT: {OUT.relative_to(FAMILY.parents[1])} differs from a fresh tessellation", file=sys.stderr)
             return 1
-        print("OK: derived panel meshes match a fresh tessellation of the R01 STEP files")
+        print("OK: derived panel meshes match a fresh tessellation of the P8 STEP files")
         return 0
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(text)

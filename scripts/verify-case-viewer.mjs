@@ -26,7 +26,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 
 const VIEWERS = {
-  'zudo-block-v2-7u40hp': { name: 'zudo-block-v2-7U40HP', parts: 306, upAxis: 'z', lidStates: ['closed', 'open'], lift: 60 },
+  'zudo-block-v2-7u40hp': { name: 'zudo-block-v2-7U40HP', parts: 234, upAxis: 'z', lidStates: ['closed', 'open'], lift: 60 },
   'tenbox-v2': { name: '10BOX-v2', parts: 202, upAxis: 'y', lidStates: ['closed', 'open', 'exploded'], lift: 90 },
 };
 const BACKDROPS = ['cool-slate', 'dark-studio', 'warm-neutral', 'paper-white', 'warm-horizon', 'dot-grid', 'brand-orange'];
