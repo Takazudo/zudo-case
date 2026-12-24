@@ -2,13 +2,13 @@
  "schema": "zudo-case-current-family-1",
  "family": "printed-5mm",
  "display_name": "zudo-block-v2-7U40HP",
- "current_revision": "P7-PRINTED-5MM-BOTTOM-TABS-R01",
+ "current_revision": "P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01",
  "status": "current",
- "selected_on": "2026-11-29",
+ "selected_on": "2026-12-24",
  "selection_basis": "explicit_user_instruction",
- "issue": "https://github.com/Takazudo/zudo-case/issues/152",
+ "issue": "https://github.com/Takazudo/zudo-case/issues/167",
  "production_approved": false,
- "publication_policy": "latest-only: superseded P3-P6 reader pages, previews and downloads are no longer published",
+ "publication_policy": "latest-only: superseded P3-P7 reader pages, previews and downloads are no longer published",
  "resource_bundle": {
   "name": "zudo-case-current-agent-resources-20261129-r01.zip",
   "bytes": 13722142,
@@ -16,12 +16,12 @@
   "index": "project/current-resources/resource-index-20261129-r01.json"
  },
  "selected_package": {
-  "path": "engineering/printed-5mm/current/package/7u40-5mm-bottom-tabs-r01.zip",
-  "sha256": "3ff4d032c0a48743178e4b39309d0ce38a33491fb3d8e9434385dea09ca6a2f4",
-  "bytes": 1260408,
+  "path": "engineering/printed-5mm/current/package/7u40-5mm-no-corner-brackets-r01.zip",
+  "sha256": "e43aa545cd194a2c110491f0112923c5e7760820e8ec677b9acdb2523bb5989d",
+  "bytes": 1780537,
   "recorded_checks": {
-   "total": 71,
-   "passed": 71
+   "total": 134,
+   "passed": 134
   },
   "toolchain": {
    "python": "3.13.5",
@@ -34,9 +34,13 @@
   "path": "engineering/printed-5mm/current/inputs",
   "dependency_map": "engineering/printed-5mm/current/inputs/dependency-map.json",
   "provenance": "engineering/printed-5mm/current/inputs/provenance.json",
+  "assembly_delta": {
+   "path": "engineering/printed-5mm/current/p8-assembly-delta.json",
+   "sha256": "565874ad7023d64cf69bd6e6c734eb7ff5e35e2f6cfadb09e7192277e6521e90"
+  },
   "derived_panel_meshes": {
-   "path": "engineering/printed-5mm/current/derived/r01-panel-meshes.json",
-   "sha256": "51b2b24d29329333d92814f92e5c3d296e7932c5fd98d0d7711cbf982adbcbe0",
+   "path": "engineering/printed-5mm/current/derived/body-panel-meshes.json",
+   "sha256": "b7f200bf5a7d482e9b189eba951c0edc677aaa2122419c8aee5bd332f7a0dde7",
    "toolchain": {
     "python": "3.13.5",
     "cadquery": "2.8.0"
@@ -48,13 +52,37 @@
   }
  },
  "assembly": {
-  "records": 306,
+  "records": 234,
   "inherited_records": 346,
   "removed_records": [
    "bolt-back-0",
    "bolt-back-1",
+   "bolt-back-2",
+   "bolt-back-3",
+   "bolt-back-4",
+   "bolt-back-5",
    "bolt-front-0",
    "bolt-front-1",
+   "bolt-front-2",
+   "bolt-front-3",
+   "bolt-front-4",
+   "bolt-front-5",
+   "bolt-left-4",
+   "bolt-left-5",
+   "bolt-left-6",
+   "bolt-left-7",
+   "bolt-right-4",
+   "bolt-right-5",
+   "bolt-right-6",
+   "bolt-right-7",
+   "bracket-corner--1--1-0",
+   "bracket-corner--1--1-1",
+   "bracket-corner--1-1-0",
+   "bracket-corner--1-1-1",
+   "bracket-corner-1--1-0",
+   "bracket-corner-1--1-1",
+   "bracket-corner-1-1-0",
+   "bracket-corner-1-1-1",
    "bracket-lower-back-0",
    "bracket-lower-back-1",
    "bracket-lower-front-0",
@@ -81,20 +109,70 @@
    "floor-round-pad-3",
    "inner-back-0",
    "inner-back-1",
+   "inner-back-2",
+   "inner-back-3",
+   "inner-back-4",
+   "inner-back-5",
    "inner-front-0",
    "inner-front-1",
+   "inner-front-2",
+   "inner-front-3",
+   "inner-front-4",
+   "inner-front-5",
+   "inner-left-4",
+   "inner-left-5",
+   "inner-left-6",
+   "inner-left-7",
+   "inner-right-4",
+   "inner-right-5",
+   "inner-right-6",
+   "inner-right-7",
    "nut-back-0",
    "nut-back-1",
+   "nut-back-2",
+   "nut-back-3",
+   "nut-back-4",
+   "nut-back-5",
    "nut-front-0",
    "nut-front-1",
+   "nut-front-2",
+   "nut-front-3",
+   "nut-front-4",
+   "nut-front-5",
+   "nut-left-4",
+   "nut-left-5",
+   "nut-left-6",
+   "nut-left-7",
+   "nut-right-4",
+   "nut-right-5",
+   "nut-right-6",
+   "nut-right-7",
    "outer-back-0",
    "outer-back-1",
+   "outer-back-2",
+   "outer-back-3",
+   "outer-back-4",
+   "outer-back-5",
    "outer-front-0",
-   "outer-front-1"
+   "outer-front-1",
+   "outer-front-2",
+   "outer-front-3",
+   "outer-front-4",
+   "outer-front-5",
+   "outer-left-4",
+   "outer-left-5",
+   "outer-left-6",
+   "outer-left-7",
+   "outer-right-4",
+   "outer-right-5",
+   "outer-right-6",
+   "outer-right-7"
   ],
   "replaced_panels": [
    "wall-front",
    "wall-back",
+   "wall-left",
+   "wall-right",
    "floor-1",
    "floor-2"
   ],
@@ -103,7 +181,7 @@
    "lid-top-2"
   ],
   "brackets": {
-   "body": 16,
+   "body": 8,
    "lid": 8
   },
   "bounds_mm": [
@@ -115,10 +193,10 @@
    139.9
   ],
   "closed_case_bounds_mm": [
-   -118.204,
+   -118.2,
    -174.5,
    -3.5,
-   118.204,
+   118.2,
    174.5,
    137.5
   ],
@@ -128,22 +206,22 @@
  "preview": {
   "path": "/previews/viewer/zudo-block-v2-7u40hp/",
   "model": "/previews/viewer/models/zudo-block-v2-7u40hp.json",
-  "model_sha256": "ae19dc3023353dd121cbfd65a9015b84b36476aa4887e8aa5cd3e89671836b18",
-  "model_bytes": 8102476
+  "model_sha256": "4ff0042da23e7d31db5d3859a30ce59346b807e8dee7afe627d67a406181f636",
+  "model_bytes": 7103984
  },
  "downloads": {
   "full_set": {
-   "path": "/downloads/current/zudo-block-v2-7u40hp-p7-r01-full-set.zip",
-   "role": "現行の完全な印刷・CADセット（全印刷部品のSTL/STEP、数量表、R01検証記録）",
-   "sha256": "4930bd1196cbd0a8ea5dad00dc753a17ce6b8c3b0f0e0751c8293415688c6500",
-   "bytes": 1322386,
+   "path": "/downloads/current/zudo-block-v2-7u40hp-p8-r01-full-set.zip",
+   "role": "現行の完全な印刷・CADセット（全印刷部品のSTL/STEP、数量表、P8検証記録）",
+   "sha256": "ebe7d9e54552f9d2206ba28fc8aa73b0078324a34309e0b7bc92d8a82034d416",
+   "bytes": 1243885,
    "members": 29
   },
   "replacement_panels": {
-   "path": "/downloads/current/7u40-5mm-bottom-tabs-r01.zip",
-   "sha256": "3ff4d032c0a48743178e4b39309d0ce38a33491fb3d8e9434385dea09ca6a2f4",
-   "bytes": 1260408,
-   "role": "補助: 前後板・底板の交換用4枚（2形状）だけの保存パッケージ（生成コード付き）。完全なセットではない。"
+   "path": "/downloads/current/7u40-5mm-no-corner-brackets-r01.zip",
+   "sha256": "e43aa545cd194a2c110491f0112923c5e7760820e8ec677b9acdb2523bb5989d",
+   "bytes": 1780537,
+   "role": "補助: 本体パネル6枚（4形状）だけの保存パッケージ（生成コード付き）。完全なセットではない。"
   }
  },
  "print_catalogue": [
@@ -154,15 +232,15 @@
    "optional": false,
    "role": "structural printed panel",
    "material": "ASA想定（家庭印刷）。STL自体に材料・設定は含まない。",
-   "revision": "P7-PRINTED-5MM-BOTTOM-TABS-R01",
+   "revision": "P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01",
    "changed_in_current": true,
    "stl": {
     "member": "stl/front-back-wall.stl",
-    "sha256": "6f8d6ab3b5b3e65183a87319b003172fc26f7cc49037e68ebc1680acbc2960b3",
-    "bytes": 369484,
-    "source": "engineering/printed-5mm/current/package/7u40-5mm-bottom-tabs-r01.zip#stl/7u40-5mm-front-back-bottom-tabs-r01.stl",
+    "sha256": "752bd2dd987c8e600b34649043ec7db96bce96eee3b7c2ee45f86d74bb07cfee",
+    "bytes": 299884,
+    "source": "engineering/printed-5mm/current/package/7u40-5mm-no-corner-brackets-r01.zip#stl/7u40-5mm-front-back-no-corner-brackets-r01.stl",
     "print_pose": "広い面を下、Z=0。100%・mmで読み込む。",
-    "triangles": 7388,
+    "triangles": 5996,
     "min_mm": [
      0.0,
      0.0,
@@ -182,15 +260,15 @@
    "step": [
     {
      "member": "step/wall-front.step",
-     "sha256": "3526d44e6904e87618c2265953ea044fd3a5eceb2f83ccb9b1f7513f06fd3491",
-     "bytes": 661503,
-     "source": "engineering/printed-5mm/current/package/7u40-5mm-bottom-tabs-r01.zip#step/wall-front.step"
+     "sha256": "9cde8a13d0afabf82a30e380ef77425fd5006ccdea805bcf907adfb5c2899db0",
+     "bytes": 590775,
+     "source": "engineering/printed-5mm/current/package/7u40-5mm-no-corner-brackets-r01.zip#step/wall-front.step"
     },
     {
      "member": "step/wall-back.step",
-     "sha256": "11040f3c62795d3b5b7c2d79779cae3c906dda577f28b18d61b4de86f792262f",
-     "bytes": 660275,
-     "source": "engineering/printed-5mm/current/package/7u40-5mm-bottom-tabs-r01.zip#step/wall-back.step"
+     "sha256": "8fb321b81954c0f3cbd15543412c269525f3a58a21bef77f3a711fdd07df4fe1",
+     "bytes": 589659,
+     "source": "engineering/printed-5mm/current/package/7u40-5mm-no-corner-brackets-r01.zip#step/wall-back.step"
     }
    ],
    "assembly_part_ids": [
@@ -215,7 +293,7 @@
      94.5
     ]
    },
-   "note": "同じSTLを2枚。組立では片方を水平面内で180°回す。鏡像化は不要。"
+   "note": "角の長穴なし。同じSTLを2枚。組立では片方を水平面内で180°回す。鏡像化は不要。"
   },
   {
    "id": "floor-half",
@@ -224,13 +302,13 @@
    "optional": false,
    "role": "structural printed panel",
    "material": "ASA想定（家庭印刷）。STL自体に材料・設定は含まない。",
-   "revision": "P7-PRINTED-5MM-BOTTOM-TABS-R01",
-   "changed_in_current": true,
+   "revision": "P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01",
+   "changed_in_current": false,
    "stl": {
     "member": "stl/floor-half.stl",
     "sha256": "050394934721db8b9de08802c436519eaed01970ce41dc0f2d7b12f9cbc6cefd",
     "bytes": 110684,
-    "source": "engineering/printed-5mm/current/package/7u40-5mm-bottom-tabs-r01.zip#stl/7u40-5mm-floor-bottom-slots-r01.stl",
+    "source": "engineering/printed-5mm/current/package/7u40-5mm-no-corner-brackets-r01.zip#stl/7u40-5mm-floor-bottom-slots-r01.stl",
     "print_pose": "広い面を下、Z=0。100%・mmで読み込む。",
     "triangles": 2212,
     "min_mm": [
@@ -254,13 +332,13 @@
      "member": "step/floor-1.step",
      "sha256": "aca60c3d93fce6e43753a24338b81671b6aaacc8cd5dcd22d7a3623b9779e797",
      "bytes": 231399,
-     "source": "engineering/printed-5mm/current/package/7u40-5mm-bottom-tabs-r01.zip#step/floor-1.step"
+     "source": "engineering/printed-5mm/current/package/7u40-5mm-no-corner-brackets-r01.zip#step/floor-1.step"
     },
     {
      "member": "step/floor-2.step",
      "sha256": "9ff2546002e03c1eb27793c955d456c02d9be63868d5e9b041b955f01d4e3f8e",
      "bytes": 231409,
-     "source": "engineering/printed-5mm/current/package/7u40-5mm-bottom-tabs-r01.zip#step/floor-2.step"
+     "source": "engineering/printed-5mm/current/package/7u40-5mm-no-corner-brackets-r01.zip#step/floor-2.step"
     }
    ],
    "assembly_part_ids": [
@@ -285,7 +363,7 @@
      5.0
     ]
    },
-   "note": "同じSTLを2枚。組立では片方を水平面内で180°回す。"
+   "note": "形状とファイルはP7と同じ。同じSTLを2枚。組立では片方を水平面内で180°回す。"
   },
   {
    "id": "wall-left",
@@ -294,21 +372,15 @@
    "optional": false,
    "role": "structural printed panel",
    "material": "ASA想定（家庭印刷）。STL自体に材料・設定は含まない。",
-   "revision": "P5-PRINTED-5MM-TAB-JOINTS-J3",
-   "changed_in_current": false,
+   "revision": "P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01",
+   "changed_in_current": true,
    "stl": {
     "member": "stl/wall-left.stl",
-    "sha256": "8a069d918b30610a0fc9f3d4ae482f4ab196506d0d50dcb4a4efd1473c8a7800",
-    "bytes": 831484,
-    "source": "engineering/printed-5mm/current/inputs/7u40/current-retained/stl/wall-left.stl",
-    "original": {
-     "repository": "https://github.com/Takazudo/zudo-case",
-     "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
-     "path": "engineering/printed-5mm/p5-tab-joints/out/stl/wall-left.stl",
-     "sha256": "8a069d918b30610a0fc9f3d4ae482f4ab196506d0d50dcb4a4efd1473c8a7800"
-    },
+    "sha256": "46c70d6f334425054dd62e4a3de76215c91120bef2556b991c19fde2badf448c",
+    "bytes": 761884,
+    "source": "engineering/printed-5mm/current/package/7u40-5mm-no-corner-brackets-r01.zip#stl/7u40-5mm-wall-left-no-corner-brackets-r01.stl",
     "print_pose": "広い面を下、Z=0。100%・mmで読み込む。",
-    "triangles": 16628,
+    "triangles": 15236,
     "min_mm": [
      0.0,
      0.0004,
@@ -328,15 +400,9 @@
    "step": [
     {
      "member": "step/wall-left.step",
-     "sha256": "2b441c4c019aef8e4715711b9058d1e863f0408a7d5d6794b4a38e08b808cf10",
-     "bytes": 1360614,
-     "source": "engineering/printed-5mm/current/inputs/7u40/current-retained/step/wall-left.step",
-     "original": {
-      "repository": "https://github.com/Takazudo/zudo-case",
-      "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
-      "path": "engineering/printed-5mm/p5-tab-joints/out/step/wall-left.step",
-      "sha256": "2b441c4c019aef8e4715711b9058d1e863f0408a7d5d6794b4a38e08b808cf10"
-     }
+     "sha256": "e0b5a63d385032c0253828ea79c72a8521f9cb814cb033728a3e8e92bae04e87",
+     "bytes": 1279724,
+     "source": "engineering/printed-5mm/current/package/7u40-5mm-no-corner-brackets-r01.zip#step/wall-left.step"
     }
    ],
    "assembly_part_ids": [
@@ -344,14 +410,15 @@
    ],
    "assembly_boxes_mm": {
     "wall-left": [
-     -118.20403321190945,
+     -118.2,
      -174.5,
      -3.5,
-     -113.19596678809056,
+     -113.2,
      174.5,
-     94.50082237914727
+     94.5
     ]
-   }
+   },
+   "note": "角の長穴なし。45°の平置きに配置済み。"
   },
   {
    "id": "wall-right",
@@ -360,21 +427,15 @@
    "optional": false,
    "role": "structural printed panel",
    "material": "ASA想定（家庭印刷）。STL自体に材料・設定は含まない。",
-   "revision": "P5-PRINTED-5MM-TAB-JOINTS-J3",
-   "changed_in_current": false,
+   "revision": "P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01",
+   "changed_in_current": true,
    "stl": {
     "member": "stl/wall-right.stl",
-    "sha256": "5c29527d8ea17ecbc6c9a5fcf670b8a7ac314b780170c449a2c973c59e5b6bde",
-    "bytes": 831484,
-    "source": "engineering/printed-5mm/current/inputs/7u40/current-retained/stl/wall-right.stl",
-    "original": {
-     "repository": "https://github.com/Takazudo/zudo-case",
-     "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
-     "path": "engineering/printed-5mm/p5-tab-joints/out/stl/wall-right.stl",
-     "sha256": "5c29527d8ea17ecbc6c9a5fcf670b8a7ac314b780170c449a2c973c59e5b6bde"
-    },
+    "sha256": "47e2da82c9bf7abdb0160810cf2b678fa7fed55eeaf6fbffbb76d4a02504c14b",
+    "bytes": 761884,
+    "source": "engineering/printed-5mm/current/package/7u40-5mm-no-corner-brackets-r01.zip#stl/7u40-5mm-wall-right-no-corner-brackets-r01.stl",
     "print_pose": "広い面を下、Z=0。100%・mmで読み込む。",
-    "triangles": 16628,
+    "triangles": 15236,
     "min_mm": [
      0.0,
      0.0004,
@@ -394,15 +455,9 @@
    "step": [
     {
      "member": "step/wall-right.step",
-     "sha256": "d5e74bd9c24f1465db06f08383a14ed78e8f5798bfb1f41d396fe312ed987c42",
-     "bytes": 1255750,
-     "source": "engineering/printed-5mm/current/inputs/7u40/current-retained/step/wall-right.step",
-     "original": {
-      "repository": "https://github.com/Takazudo/zudo-case",
-      "commit": "16785a5803fc9c87d1995b2bcf292e00b1a1398d",
-      "path": "engineering/printed-5mm/p5-tab-joints/out/step/wall-right.step",
-      "sha256": "d5e74bd9c24f1465db06f08383a14ed78e8f5798bfb1f41d396fe312ed987c42"
-     }
+     "sha256": "fa03f316ede36d899949594cffb9abd0eb1190f7082a2abf4803686dacf1c4e6",
+     "bytes": 1165906,
+     "source": "engineering/printed-5mm/current/package/7u40-5mm-no-corner-brackets-r01.zip#step/wall-right.step"
     }
    ],
    "assembly_part_ids": [
@@ -410,14 +465,15 @@
    ],
    "assembly_boxes_mm": {
     "wall-right": [
-     113.19596678809056,
+     113.2,
      -174.5,
      -3.5,
-     118.20403321190945,
+     118.2,
      174.5,
-     94.50082237914727
+     94.5
     ]
-   }
+   },
+   "note": "角の長穴なし。45°の平置きに配置済み。"
   },
   {
    "id": "lid-edge-front-back",
@@ -686,7 +742,7 @@
   {
    "id": "pad-horizontal",
    "name": "保護パッド 20×12×1 mm（横長）",
-   "print_quantity": 48,
+   "print_quantity": 16,
    "optional": true,
    "role": "protective pad / washer (home print)",
    "material": "ASA想定（家庭印刷）。STL自体に材料・設定は含まない。",
@@ -736,38 +792,6 @@
     }
    ],
    "assembly_part_ids": [
-    "inner-front-2",
-    "outer-front-2",
-    "inner-front-3",
-    "outer-front-3",
-    "inner-front-4",
-    "outer-front-4",
-    "inner-front-5",
-    "outer-front-5",
-    "inner-back-2",
-    "outer-back-2",
-    "inner-back-3",
-    "outer-back-3",
-    "inner-back-4",
-    "outer-back-4",
-    "inner-back-5",
-    "outer-back-5",
-    "inner-right-4",
-    "outer-right-4",
-    "inner-right-5",
-    "outer-right-5",
-    "inner-right-6",
-    "outer-right-6",
-    "inner-right-7",
-    "outer-right-7",
-    "inner-left-4",
-    "outer-left-4",
-    "inner-left-5",
-    "outer-left-5",
-    "inner-left-6",
-    "outer-left-6",
-    "inner-left-7",
-    "outer-left-7",
     "floor-pad-inside-4",
     "floor-pad-outside-4",
     "floor-pad-inside-5",
@@ -965,12 +989,6 @@
   },
   {
    "category": "brackets",
-   "group": "body",
-   "name": "Stock corner L bracket",
-   "quantity": 8
-  },
-  {
-   "category": "brackets",
    "group": "lid",
    "name": "Lid edge / top stock L bracket",
    "quantity": 8
@@ -985,7 +1003,7 @@
    "category": "hardware",
    "group": "body",
    "name": "M5 body bolt — length to be selected",
-   "quantity": 24
+   "quantity": 8
   },
   {
    "category": "hardware",
@@ -1003,7 +1021,7 @@
    "category": "hardware",
    "group": "body",
    "name": "M5 lock nut AF8 x h5",
-   "quantity": 24
+   "quantity": 8
   },
   {
    "category": "hardware",
@@ -1079,12 +1097,22 @@
   }
  ],
  "removed_hardware": {
-  "removed_brackets": 4,
-  "removed_bolt_nut_pairs": 8,
-  "removed_protective_oblong_pads": 16,
-  "removed_round_washers": 4,
-  "remaining_body_brackets": 16,
-  "remaining_lid_brackets": 8
+  "p7_lower_front_back": {
+   "removed_brackets": 4,
+   "removed_bolt_nut_pairs": 8,
+   "removed_protective_oblong_pads": 16,
+   "removed_round_washers": 4,
+   "remaining_body_brackets": 16,
+   "remaining_lid_brackets": 8
+  },
+  "p8_vertical_corners": {
+   "removed_brackets": 8,
+   "removed_bolt_nut_pairs": 16,
+   "removed_protective_oblong_pads": 32,
+   "removed_round_washers": 0,
+   "remaining_body_brackets": 8,
+   "remaining_lid_brackets": 8
+  }
  },
  "not_provided": [
   "3MF/H2D projects (old projects contain obsolete meshes and are not current)"

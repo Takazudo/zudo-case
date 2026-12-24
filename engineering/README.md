@@ -14,7 +14,7 @@
 
 ## zudo-block-v2-7U40HP（7U40HP・5mm）
 
-- `printed-5mm/current/`：現行P7-PRINTED-5MM-BOTTOM-TABS-R01の保存パッケージ、継続使用する部品の入力、表示用メッシュ。最新版だけを公開。作業ルールは`printed-5mm/AGENTS.md`。
+- `printed-5mm/current/`：現行P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01の保存パッケージ、継続使用する部品の入力、表示用メッシュ。最新版だけを公開。作業ルールは`printed-5mm/AGENTS.md`。
 
 ## 10BOX-v2（2 × 3U60HP）
 
