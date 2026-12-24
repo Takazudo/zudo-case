@@ -213,7 +213,7 @@ def exercise_metal_7u40(page, width):
     check(f"{width} R15 bracket washers", page.evaluate("study.parts.filter(p => p.cat === 'washer').length") == 16)
     page.evaluate("study.setView('corner')")
     check(f"{width} R15 corner has no bracket, screw or washer", page.evaluate(
-        "study.visibleParts.filter(p => ['bracket', 'hardware', 'washer'].includes(p.cat)).length === 0 && study.visibleParts.length > 0"))
+        "study.visibleParts.filter(p => ['brackets', 'hardware', 'washer'].includes(p.cat)).length === 0 && study.visibleParts.length > 0"))
     page.evaluate("study.setView('foot')")
     page.screenshot(path=str(OUT / f"r15-foot-{width}.png"))
 
