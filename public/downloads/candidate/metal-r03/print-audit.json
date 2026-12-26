@@ -1,0 +1,1556 @@
+{
+  "basis": "R12 one-piece, R15 split, binary STL; diameters are farthest vertex pairs on the convex hull. The CAD bounding-box diagonal also bounds the entire analytic solid.",
+  "R12": [
+    {
+      "file": "body-top-left.stl",
+      "mm": [
+        5.7,
+        209.6,
+        28.0
+      ],
+      "axis": 209.6,
+      "diagonal": 211.5388,
+      "diameter": 211.3544,
+      "sha256": "05f848d0afee1f488aa9519d47d22052c297bfd558249b25391aade6622eb81f"
+    },
+    {
+      "file": "body-top-right.stl",
+      "mm": [
+        5.7,
+        209.6,
+        28.0
+      ],
+      "axis": 209.6,
+      "diagonal": 211.5388,
+      "diameter": 211.3544,
+      "sha256": "ffff8fbd4e6eedf2279291427eaa05f537290b29b7a476046d5ed66fe0f815a7"
+    },
+    {
+      "file": "body-bottom-left.stl",
+      "mm": [
+        31.1,
+        209.6,
+        31.0
+      ],
+      "axis": 209.6,
+      "diagonal": 214.1504,
+      "diameter": 213.7408,
+      "sha256": "6cc745052b15235e9071543f60d42da89c3026ed68db355a6954a54972acce16"
+    },
+    {
+      "file": "body-bottom-right.stl",
+      "mm": [
+        31.1,
+        209.6,
+        31.0
+      ],
+      "axis": 209.6,
+      "diagonal": 214.1504,
+      "diameter": 213.7408,
+      "sha256": "fc61bf75028a249e3f82841e16c64f72d0f4a7bde47bb551a43e404ce638f55e"
+    }
+  ],
+  "R15": [
+    {
+      "file": "body-top-left-under.stl",
+      "mm": [
+        5.7,
+        114.6,
+        34.3106
+      ],
+      "axis": 114.6,
+      "diagonal": 119.7617,
+      "diameter": 119.3334,
+      "sha256": "bc8bfc0395e1811edeec7cf00bc56905c6f3fcb2058fd1c34d8c0b3c208e4332"
+    },
+    {
+      "file": "body-top-left-over.stl",
+      "mm": [
+        5.7,
+        114.6,
+        34.3106
+      ],
+      "axis": 114.6,
+      "diagonal": 119.7617,
+      "diameter": 119.3944,
+      "sha256": "9057099805504a142f7f839cf7fbe9c9554eebb2d3b98140b5007736fb6bc57b"
+    },
+    {
+      "file": "body-top-right-under.stl",
+      "mm": [
+        5.7,
+        114.6,
+        34.3106
+      ],
+      "axis": 114.6,
+      "diagonal": 119.7617,
+      "diameter": 119.3334,
+      "sha256": "93cb6f1db4fd1cc5618cd246362436de08298af90213daf96d49d9fd01c74c87"
+    },
+    {
+      "file": "body-top-right-over.stl",
+      "mm": [
+        5.7,
+        114.6,
+        34.3106
+      ],
+      "axis": 114.6,
+      "diagonal": 119.7617,
+      "diameter": 119.3944,
+      "sha256": "2e1271b678d6d3708355a5c7579a7bf5855b5b24f11881cac74763716e760c96"
+    },
+    {
+      "file": "body-bottom-left-under.stl",
+      "mm": [
+        28.1,
+        114.6,
+        28.0
+      ],
+      "axis": 114.6,
+      "diagonal": 121.2715,
+      "diameter": 120.3232,
+      "sha256": "068f2955034da2ab5c71096d431ecc7c64b71443110bdf8849e31194baba07a2"
+    },
+    {
+      "file": "body-bottom-left-over.stl",
+      "mm": [
+        28.1,
+        114.6,
+        28.0
+      ],
+      "axis": 114.6,
+      "diagonal": 121.2715,
+      "diameter": 120.6481,
+      "sha256": "3eacef90f58252b3835ffc82f31fca02b4e1af3307029ef60d13d8401cb3daa1"
+    },
+    {
+      "file": "body-bottom-right-under.stl",
+      "mm": [
+        28.1,
+        114.6,
+        28.0
+      ],
+      "axis": 114.6,
+      "diagonal": 121.2715,
+      "diameter": 120.3232,
+      "sha256": "fdeaa6235f59fe566fad9d5719426c96ffc2c44e972558c8fafb2f13e39440a6"
+    },
+    {
+      "file": "body-bottom-right-over.stl",
+      "mm": [
+        28.1,
+        114.6,
+        28.0
+      ],
+      "axis": 114.6,
+      "diagonal": 121.2715,
+      "diameter": 120.6481,
+      "sha256": "8b1520e4c8a8bf38e96c95741cc8c6ff234147a9f42afbb1f38af45495ecbff6"
+    }
+  ],
+  "rejected_one_piece_mm": 209.6,
+  "scope": "PA12 guards and lid, washers and spacers. The original home-printed stand is listed separately under stand_home, outside both limits.",
+  "models": {
+    "10box-metal": {
+      "summary": {
+        "files": 26,
+        "pieces": 108,
+        "max_axis_mm": 147.0,
+        "max_vertex_distance_mm": 169.9947,
+        "max_box_diagonal_mm": 174.8737,
+        "longest_by_group_mm": {
+          "PA12/body-": 131.6,
+          "PA12/lid-": 147.0,
+          "home/": 15.0
+        },
+        "plate_features": 48
+      },
+      "parts": {
+        "PA12/body-top-front.stl": {
+          "file": "body-top-front.stl",
+          "mm": [
+            131.6,
+            5.7,
+            25.0
+          ],
+          "axis": 131.6,
+          "diagonal": 134.0748,
+          "diameter": 133.8224,
+          "sha256": "668ef097a553d9c7ee652db525d747709d1ed348dbaf3c7aaf101aab8e0f7ff2",
+          "qty": 1
+        },
+        "PA12/body-bottom-front.stl": {
+          "file": "body-bottom-front.stl",
+          "mm": [
+            131.6,
+            28.1,
+            28.0
+          ],
+          "axis": 131.6,
+          "diagonal": 137.4488,
+          "diameter": 136.8908,
+          "sha256": "387c8b880e302a293bd3281a5fef6cb48a991cbe3335bbd02ce3fed19b609c1c",
+          "qty": 1
+        },
+        "PA12/body-top-back.stl": {
+          "file": "body-top-back.stl",
+          "mm": [
+            131.6,
+            5.7,
+            25.0
+          ],
+          "axis": 131.6,
+          "diagonal": 134.0748,
+          "diameter": 133.8224,
+          "sha256": "a0eb4b0fd778c6e586fa61f90a41625396ce5fa702ccb7ca8994f9dd0fa62012",
+          "qty": 1
+        },
+        "PA12/body-bottom-back.stl": {
+          "file": "body-bottom-back.stl",
+          "mm": [
+            131.6,
+            28.1,
+            28.0
+          ],
+          "axis": 131.6,
+          "diagonal": 137.4488,
+          "diameter": 136.8908,
+          "sha256": "03702a4ae0adc6923961d86f7e9d57078aff2384433f3e74e2a50a8280d9419d",
+          "qty": 1
+        },
+        "PA12/body-corner--1--1.stl": {
+          "file": "body-corner--1--1.stl",
+          "mm": [
+            122.1,
+            77.9,
+            62.0
+          ],
+          "axis": 122.1,
+          "diagonal": 157.5462,
+          "diameter": 153.4086,
+          "sha256": "3c1729a80fa9f11f98c3cd2665045796901899908d43637c1d9b7d66498f2bc6",
+          "qty": 1
+        },
+        "PA12/body-corner--1-1.stl": {
+          "file": "body-corner--1-1.stl",
+          "mm": [
+            122.1,
+            77.9,
+            98.0
+          ],
+          "axis": 122.1,
+          "diagonal": 174.8737,
+          "diameter": 169.9947,
+          "sha256": "96ee60e462ff01822740b5e4da4586f03519ef3e90ea795f015ff99d420b79d5",
+          "qty": 1
+        },
+        "PA12/body-corner-1--1.stl": {
+          "file": "body-corner-1--1.stl",
+          "mm": [
+            122.1,
+            77.9,
+            62.0
+          ],
+          "axis": 122.1,
+          "diagonal": 157.5462,
+          "diameter": 153.4086,
+          "sha256": "5495cdbacf8f84b93494476e34441346f3b67005b3c1ebac93d81fd22ab0d4d2",
+          "qty": 1
+        },
+        "PA12/body-corner-1-1.stl": {
+          "file": "body-corner-1-1.stl",
+          "mm": [
+            122.1,
+            77.9,
+            98.0
+          ],
+          "axis": 122.1,
+          "diagonal": 174.8737,
+          "diameter": 169.9947,
+          "sha256": "f07c5cffb8229b0de31632946bba50ba97a6a46783247b1407becc82870537f4",
+          "qty": 1
+        },
+        "PA12/body-top-right-under.stl": {
+          "file": "body-top-right-under.stl",
+          "mm": [
+            5.7,
+            121.7843,
+            35.6795
+          ],
+          "axis": 121.7843,
+          "diagonal": 127.0312,
+          "diameter": 126.6123,
+          "sha256": "35b5a9678986312786c067868d3d6650c2aa66f12d4e48d7751b7926aac2a739",
+          "qty": 1
+        },
+        "PA12/body-bottom-right-front.stl": {
+          "file": "body-bottom-right-front.stl",
+          "mm": [
+            28.1,
+            91.6,
+            28.0
+          ],
+          "axis": 91.6,
+          "diagonal": 99.8207,
+          "diameter": 95.9922,
+          "sha256": "8c3da61c710e8fd6bc1001baa1cac06596aacd31f95b2651b1cf3d1a3110cbfc",
+          "qty": 1
+        },
+        "PA12/body-top-right-over.stl": {
+          "file": "body-top-right-over.stl",
+          "mm": [
+            5.7,
+            81.4157,
+            35.6795
+          ],
+          "axis": 81.4157,
+          "diagonal": 89.0732,
+          "diameter": 88.5952,
+          "sha256": "eb72cd1ab7b92be90c73ee6dc9bed0ae01da85e4852f7da7915b1b4c94c7382a",
+          "qty": 1
+        },
+        "PA12/body-bottom-right-back.stl": {
+          "file": "body-bottom-right-back.stl",
+          "mm": [
+            28.1,
+            94.9,
+            44.0
+          ],
+          "axis": 94.9,
+          "diagonal": 108.3126,
+          "diameter": 105.0983,
+          "sha256": "eb29e0864e64447d276f0d1041840cd3b3657697127c20ee5c9481b15590c6d7",
+          "qty": 1
+        },
+        "PA12/body-top-left-under.stl": {
+          "file": "body-top-left-under.stl",
+          "mm": [
+            5.7,
+            81.4157,
+            35.6795
+          ],
+          "axis": 81.4157,
+          "diagonal": 89.0732,
+          "diameter": 88.513,
+          "sha256": "bebb2d070c99d3f234de51740bfcdf4cadb347d05f96c44be68b3f17fe21e0ff",
+          "qty": 1
+        },
+        "PA12/body-bottom-left-back.stl": {
+          "file": "body-bottom-left-back.stl",
+          "mm": [
+            28.1,
+            94.9,
+            44.0
+          ],
+          "axis": 94.9,
+          "diagonal": 108.3126,
+          "diameter": 105.0983,
+          "sha256": "bdea8031139af0c233726b964101487fb9d39a676bfb190deccd66e1dc0397a2",
+          "qty": 1
+        },
+        "PA12/body-top-left-over.stl": {
+          "file": "body-top-left-over.stl",
+          "mm": [
+            5.7,
+            121.7843,
+            35.6795
+          ],
+          "axis": 121.7843,
+          "diagonal": 127.0312,
+          "diameter": 126.6698,
+          "sha256": "76ca3fe5eb0fccf26eb5147dad374e5ac59d07f6e22647fd18c6ee15f71cf880",
+          "qty": 1
+        },
+        "PA12/body-bottom-left-front.stl": {
+          "file": "body-bottom-left-front.stl",
+          "mm": [
+            28.1,
+            91.6,
+            28.0
+          ],
+          "axis": 91.6,
+          "diagonal": 99.8207,
+          "diameter": 95.9922,
+          "sha256": "7e0c688942c01f510ea357da5602fd5e7b2930004e1d9ac90be6e30a07d6b4d6",
+          "qty": 1
+        },
+        "PA12/lid-corner-fl.stl": {
+          "file": "lid-corner-fl.stl",
+          "mm": [
+            126.41,
+            94.6,
+            49.8
+          ],
+          "axis": 126.41,
+          "diagonal": 165.5557,
+          "diameter": 162.3499,
+          "sha256": "33b98543ca70d540875a2a6370a056e63c53d29b1be38663fc62736b619afbe9",
+          "qty": 1
+        },
+        "PA12/lid-corner-fr.stl": {
+          "file": "lid-corner-fr.stl",
+          "mm": [
+            126.41,
+            94.6,
+            49.8
+          ],
+          "axis": 126.41,
+          "diagonal": 165.5557,
+          "diameter": 162.3499,
+          "sha256": "2dad33bee0d44688792108fd41aee8e4e56c62ca9f68ad76ff455126f567c96d",
+          "qty": 1
+        },
+        "PA12/lid-corner-br.stl": {
+          "file": "lid-corner-br.stl",
+          "mm": [
+            126.41,
+            94.6,
+            49.8
+          ],
+          "axis": 126.41,
+          "diagonal": 165.5557,
+          "diameter": 162.3499,
+          "sha256": "af34ecc7e38d29c3f436b3c6256d5f3e052d6860ddb495d63e94280f03f8c382",
+          "qty": 1
+        },
+        "PA12/lid-corner-bl.stl": {
+          "file": "lid-corner-bl.stl",
+          "mm": [
+            126.41,
+            94.6,
+            49.8
+          ],
+          "axis": 126.41,
+          "diagonal": 165.5557,
+          "diameter": 162.3499,
+          "sha256": "de5a55aa717828e30e1e02c0c378a298fa05ba73a668237b8bceaefa84e42be0",
+          "qty": 1
+        },
+        "PA12/lid-middle-front.stl": {
+          "file": "lid-middle-front.stl",
+          "mm": [
+            119.78,
+            14.0,
+            49.8
+          ],
+          "axis": 119.78,
+          "diagonal": 130.4733,
+          "diameter": 125.2747,
+          "sha256": "5d95a86d69ae3b61ebc66d42261a95a9b704a70cd8235c613cacf3a6a4bda454",
+          "qty": 1
+        },
+        "PA12/lid-middle-right.stl": {
+          "file": "lid-middle-right.stl",
+          "mm": [
+            14.0,
+            147.0,
+            49.8
+          ],
+          "axis": 147.0,
+          "diagonal": 155.8366,
+          "diameter": 151.5107,
+          "sha256": "0c3ac64d7777f03cfda484ca7001e9d09b2a422d10b8005d7347652bfb980c88",
+          "qty": 1
+        },
+        "PA12/lid-middle-back.stl": {
+          "file": "lid-middle-back.stl",
+          "mm": [
+            119.78,
+            14.0,
+            49.8
+          ],
+          "axis": 119.78,
+          "diagonal": 130.4733,
+          "diameter": 125.2747,
+          "sha256": "64341d1e0df1ebb98bb8e2e99fda2cdd48d39568e8b280414dd1ac9f29a24fa9",
+          "qty": 1
+        },
+        "PA12/lid-middle-left.stl": {
+          "file": "lid-middle-left.stl",
+          "mm": [
+            14.0,
+            147.0,
+            49.8
+          ],
+          "axis": 147.0,
+          "diagonal": 155.8366,
+          "diameter": 151.5107,
+          "sha256": "36dc2b2fedcea1edb624d563a37a4042e303ecf84f2a065eb88018d30953aa75",
+          "qty": 1
+        },
+        "home/washer-15x5-t1.stl": {
+          "file": "washer-15x5-t1.stl",
+          "mm": [
+            15.0,
+            14.9953,
+            1.0
+          ],
+          "axis": 15.0,
+          "diagonal": 21.2335,
+          "diameter": 15.0333,
+          "sha256": "8ac83fd3f76df944d91f405d5b32de237c9e7f4be1e764886aeef46e46f7e028",
+          "qty": 76
+        },
+        "home/spacer-8mm.stl": {
+          "file": "spacer-8mm.stl",
+          "mm": [
+            10.0,
+            9.9969,
+            8.0
+          ],
+          "axis": 10.0,
+          "diagonal": 16.2462,
+          "diameter": 12.8062,
+          "sha256": "a775f2539e881ae776ad9c2b129148d9a0038cb18b0bb5c3f178252f8f11c545",
+          "qty": 8
+        }
+      },
+      "stand_home": {
+        "stand-home/10box-leg-base.stl": {
+          "file": "10box-leg-base.stl",
+          "mm": [
+            301.867,
+            77.8215,
+            30.0
+          ],
+          "axis": 301.867,
+          "diagonal": 313.1771,
+          "diameter": 304.664,
+          "sha256": "6080f1acb413f9a0fc04b0cd79b28a036b70d01f9729e43b8c9cf10b337d04c1",
+          "qty": 2,
+          "length_rule_applies": false
+        },
+        "stand-home/10box-leg-connector.stl": {
+          "file": "10box-leg-connector.stl",
+          "mm": [
+            266.4904,
+            60.0,
+            5.0
+          ],
+          "axis": 266.4904,
+          "diagonal": 273.2071,
+          "diameter": 273.2071,
+          "sha256": "61929fedcde650b06c57c13502cf880e9997dcc3d28abc72cfa467df6b080016",
+          "qty": 2,
+          "length_rule_applies": false
+        }
+      }
+    },
+    "7u60-metal": {
+      "summary": {
+        "files": 26,
+        "pieces": 96,
+        "max_axis_mm": 155.0,
+        "max_vertex_distance_mm": 170.9476,
+        "max_box_diagonal_mm": 175.7213,
+        "longest_by_group_mm": {
+          "PA12/body-": 138.6,
+          "PA12/lid-": 155.0,
+          "home/": 15.0
+        },
+        "plate_features": 44
+      },
+      "parts": {
+        "PA12/body-top-front.stl": {
+          "file": "body-top-front.stl",
+          "mm": [
+            138.6,
+            5.7,
+            25.0
+          ],
+          "axis": 138.6,
+          "diagonal": 140.9519,
+          "diameter": 140.7106,
+          "sha256": "32d69c43957f123e8c362cde49cf34e955dd5134c93a365a73f5f16527f7ed07",
+          "qty": 1
+        },
+        "PA12/body-bottom-front.stl": {
+          "file": "body-bottom-front.stl",
+          "mm": [
+            138.6,
+            28.1,
+            28.0
+          ],
+          "axis": 138.6,
+          "diagonal": 144.1651,
+          "diameter": 143.6303,
+          "sha256": "986c240ae8493b1626febcf445817f433a768d1c478c7c6f8a14a8bebddecee4",
+          "qty": 1
+        },
+        "PA12/body-top-back.stl": {
+          "file": "body-top-back.stl",
+          "mm": [
+            138.6,
+            5.7,
+            25.0
+          ],
+          "axis": 138.6,
+          "diagonal": 140.9519,
+          "diameter": 140.7106,
+          "sha256": "02422350badbc099495dbc79c8bd394c0fb55809c0bb35c35fe89e1e9a877f7f",
+          "qty": 1
+        },
+        "PA12/body-bottom-back.stl": {
+          "file": "body-bottom-back.stl",
+          "mm": [
+            138.6,
+            28.1,
+            28.0
+          ],
+          "axis": 138.6,
+          "diagonal": 144.1651,
+          "diameter": 143.6303,
+          "sha256": "8533363a0de125704d3aa5fc88b2029b10f238430e3e160ff5a761996b8386f6",
+          "qty": 1
+        },
+        "PA12/body-top-right-under.stl": {
+          "file": "body-top-right-under.stl",
+          "mm": [
+            5.7,
+            114.6,
+            34.3106
+          ],
+          "axis": 114.6,
+          "diagonal": 119.7617,
+          "diameter": 119.3334,
+          "sha256": "b0078adc350a52af3c43e97051a34f476ec229cb53a6d3df765820e878c8020f",
+          "qty": 1
+        },
+        "PA12/body-top-right-over.stl": {
+          "file": "body-top-right-over.stl",
+          "mm": [
+            5.7,
+            114.6,
+            34.3106
+          ],
+          "axis": 114.6,
+          "diagonal": 119.7617,
+          "diameter": 119.3944,
+          "sha256": "3d5b85cb376c22741a988ff5bd9294cfa2b6f326c629850f77ac0b17b48d7fd2",
+          "qty": 1
+        },
+        "PA12/body-bottom-right-under.stl": {
+          "file": "body-bottom-right-under.stl",
+          "mm": [
+            28.1,
+            114.6,
+            28.0
+          ],
+          "axis": 114.6,
+          "diagonal": 121.2715,
+          "diameter": 120.3232,
+          "sha256": "e6743a99652186e1600bc61ec38dabbc7d559e464a223977c61f792b6b2b39de",
+          "qty": 1
+        },
+        "PA12/body-bottom-right-over.stl": {
+          "file": "body-bottom-right-over.stl",
+          "mm": [
+            28.1,
+            114.6,
+            28.0
+          ],
+          "axis": 114.6,
+          "diagonal": 121.2715,
+          "diameter": 120.6481,
+          "sha256": "91d1258c8f51e3472d179e35e9c3a90a372623165ff4350744099031aa17e90c",
+          "qty": 1
+        },
+        "PA12/body-top-left-under.stl": {
+          "file": "body-top-left-under.stl",
+          "mm": [
+            5.7,
+            114.6,
+            34.3106
+          ],
+          "axis": 114.6,
+          "diagonal": 119.7617,
+          "diameter": 119.3334,
+          "sha256": "e9102c8c10919e8219dc9d68d9218e12a0008933fb76a269f3450a07a1da162d",
+          "qty": 1
+        },
+        "PA12/body-top-left-over.stl": {
+          "file": "body-top-left-over.stl",
+          "mm": [
+            5.7,
+            114.6,
+            34.3106
+          ],
+          "axis": 114.6,
+          "diagonal": 119.7617,
+          "diameter": 119.3944,
+          "sha256": "a1cf1f08d798f13dc95afe34801a82b04b2cfdcd5fc5d150d95bd752454967a0",
+          "qty": 1
+        },
+        "PA12/body-bottom-left-under.stl": {
+          "file": "body-bottom-left-under.stl",
+          "mm": [
+            28.1,
+            114.6,
+            28.0
+          ],
+          "axis": 114.6,
+          "diagonal": 121.2715,
+          "diameter": 120.3232,
+          "sha256": "13d8c89632210a0c8ba022cdfc7e79624aa9d6604c3097c9bbc95beed3b27f59",
+          "qty": 1
+        },
+        "PA12/body-bottom-left-over.stl": {
+          "file": "body-bottom-left-over.stl",
+          "mm": [
+            28.1,
+            114.6,
+            28.0
+          ],
+          "axis": 114.6,
+          "diagonal": 121.2715,
+          "diameter": 120.6481,
+          "sha256": "1f1907636999646c4353bf167b52dcc9294028ced8b76ff82f41ad32b8f143ed",
+          "qty": 1
+        },
+        "PA12/body-corner--1--1.stl": {
+          "file": "body-corner--1--1.stl",
+          "mm": [
+            118.6,
+            84.9,
+            98.0
+          ],
+          "axis": 118.6,
+          "diagonal": 175.7213,
+          "diameter": 170.8337,
+          "sha256": "a6fa99da18a36d70875c4e213d567bfdc40104fdd7446fc4770a15fa6b89afff",
+          "qty": 1
+        },
+        "PA12/body-corner--1-1.stl": {
+          "file": "body-corner--1-1.stl",
+          "mm": [
+            118.6,
+            84.9,
+            98.0
+          ],
+          "axis": 118.6,
+          "diagonal": 175.7213,
+          "diameter": 170.8337,
+          "sha256": "54546d7e6723b6b3992d0777c438e2e6ca15a59763b0856803cb157471243f4e",
+          "qty": 1
+        },
+        "PA12/body-corner-1--1.stl": {
+          "file": "body-corner-1--1.stl",
+          "mm": [
+            118.6,
+            84.9,
+            98.0
+          ],
+          "axis": 118.6,
+          "diagonal": 175.7213,
+          "diameter": 170.8337,
+          "sha256": "82d5412741f27f6ff77f0bf172f4ad89bfdfeba980f240a1070e3c64f0195641",
+          "qty": 1
+        },
+        "PA12/body-corner-1-1.stl": {
+          "file": "body-corner-1-1.stl",
+          "mm": [
+            118.6,
+            84.9,
+            98.0
+          ],
+          "axis": 118.6,
+          "diagonal": 175.7213,
+          "diameter": 170.8337,
+          "sha256": "519fcd48fedc02a0d43f4b27d062519271ee6ffd76277dde4fe323cd46eee356",
+          "qty": 1
+        },
+        "PA12/lid-corner-fl.stl": {
+          "file": "lid-corner-fl.stl",
+          "mm": [
+            126.41,
+            110.6,
+            43.8
+          ],
+          "axis": 126.41,
+          "diagonal": 173.5808,
+          "diameter": 170.9476,
+          "sha256": "8d78480d0a0b61fccaa18d358913b05c23c0c86df3640de3bcc4e3b41332aefb",
+          "qty": 1
+        },
+        "PA12/lid-corner-fr.stl": {
+          "file": "lid-corner-fr.stl",
+          "mm": [
+            126.41,
+            110.6,
+            43.8
+          ],
+          "axis": 126.41,
+          "diagonal": 173.5808,
+          "diameter": 170.9476,
+          "sha256": "7196c5971acde5ed697a77d84652f94240f95e9ab2e1e95404d9926e3c1fcce2",
+          "qty": 1
+        },
+        "PA12/lid-corner-br.stl": {
+          "file": "lid-corner-br.stl",
+          "mm": [
+            126.41,
+            110.6,
+            43.8
+          ],
+          "axis": 126.41,
+          "diagonal": 173.5808,
+          "diameter": 170.9476,
+          "sha256": "d55be98dff1578ce1accf39e8ad9b4e519f96cddb923d078dcdfeffd257b8777",
+          "qty": 1
+        },
+        "PA12/lid-corner-bl.stl": {
+          "file": "lid-corner-bl.stl",
+          "mm": [
+            126.41,
+            110.6,
+            43.8
+          ],
+          "axis": 126.41,
+          "diagonal": 173.5808,
+          "diameter": 170.9476,
+          "sha256": "3eb6522725382e934a5bdbec1d51cb433935767badfdfe7ae7fb869f7255c98f",
+          "qty": 1
+        },
+        "PA12/lid-middle-front.stl": {
+          "file": "lid-middle-front.stl",
+          "mm": [
+            119.78,
+            14.0,
+            43.8
+          ],
+          "axis": 119.78,
+          "diagonal": 128.3031,
+          "diameter": 123.7568,
+          "sha256": "5684189eb1b84f2d408b6856dd4146004c4185bd2b5624f9cbdc1ca06d6029d9",
+          "qty": 1
+        },
+        "PA12/lid-middle-right.stl": {
+          "file": "lid-middle-right.stl",
+          "mm": [
+            14.0,
+            155.0,
+            43.8
+          ],
+          "axis": 155.0,
+          "diagonal": 161.677,
+          "diameter": 158.0933,
+          "sha256": "e8dd3b3ed61f886700e2cd8ebb7bad8c73dc7ca5e1115a69747b030768fcc796",
+          "qty": 1
+        },
+        "PA12/lid-middle-back.stl": {
+          "file": "lid-middle-back.stl",
+          "mm": [
+            119.78,
+            14.0,
+            43.8
+          ],
+          "axis": 119.78,
+          "diagonal": 128.3031,
+          "diameter": 123.7568,
+          "sha256": "3b849076310a7707454bd707d5e66bb3646bdb8377d06a01b77ab70caa8b04e6",
+          "qty": 1
+        },
+        "PA12/lid-middle-left.stl": {
+          "file": "lid-middle-left.stl",
+          "mm": [
+            14.0,
+            155.0,
+            43.8
+          ],
+          "axis": 155.0,
+          "diagonal": 161.677,
+          "diameter": 158.0933,
+          "sha256": "ea59c77d3c88bc0867895a0620a79d37fd2dff6102ad2437eff53b9ec95bb65b",
+          "qty": 1
+        },
+        "home/washer-15x5-t1.stl": {
+          "file": "washer-15x5-t1.stl",
+          "mm": [
+            15.0,
+            14.9953,
+            1.0
+          ],
+          "axis": 15.0,
+          "diagonal": 21.2335,
+          "diameter": 15.0333,
+          "sha256": "417f19e277f44c2f51fc6caf4d381a8be9323b7d5a5e9ce3167dba0e95ab12f3",
+          "qty": 62
+        },
+        "home/spacer-8mm.stl": {
+          "file": "spacer-8mm.stl",
+          "mm": [
+            10.0,
+            9.9969,
+            8.0
+          ],
+          "axis": 10.0,
+          "diagonal": 16.2462,
+          "diameter": 12.8062,
+          "sha256": "3ec89deab5bbccc87c0e71e693b2c7d4ded4172438305e3bf0b3a127955e73bb",
+          "qty": 10
+        }
+      },
+      "stand_home": {}
+    },
+    "3u84-metal": {
+      "summary": {
+        "files": 22,
+        "pieces": 84,
+        "max_axis_mm": 179.6,
+        "max_vertex_distance_mm": 195.6802,
+        "max_box_diagonal_mm": 200.1534,
+        "longest_by_group_mm": {
+          "PA12/body-": 179.6,
+          "PA12/lid-": 171.0,
+          "home/": 15.0
+        },
+        "plate_features": 36
+      },
+      "parts": {
+        "PA12/body-top-front.stl": {
+          "file": "body-top-front.stl",
+          "mm": [
+            179.6,
+            5.7,
+            25.0
+          ],
+          "axis": 179.6,
+          "diagonal": 181.4212,
+          "diameter": 181.2301,
+          "sha256": "2474ea963e036dc96f73f66dea241a871d66f52166728959075a570dc3a4d5b3",
+          "qty": 1
+        },
+        "PA12/body-bottom-front.stl": {
+          "file": "body-bottom-front.stl",
+          "mm": [
+            179.6,
+            28.1,
+            28.0
+          ],
+          "axis": 179.6,
+          "diagonal": 183.9287,
+          "diameter": 183.5005,
+          "sha256": "25f6c16634e27dce936c8f822bb294f17afebde57568ab55d9534a182a8ec536",
+          "qty": 1
+        },
+        "PA12/body-top-back.stl": {
+          "file": "body-top-back.stl",
+          "mm": [
+            179.6,
+            5.7,
+            25.0
+          ],
+          "axis": 179.6,
+          "diagonal": 181.4212,
+          "diameter": 181.2301,
+          "sha256": "822d4a16ba126e15bae822e593944c30e13670aee22a1a25663aa71118f73c9d",
+          "qty": 1
+        },
+        "PA12/body-bottom-back.stl": {
+          "file": "body-bottom-back.stl",
+          "mm": [
+            179.6,
+            28.1,
+            28.0
+          ],
+          "axis": 179.6,
+          "diagonal": 183.9287,
+          "diameter": 183.5005,
+          "sha256": "9b9c20424a99e94cea34995240661cf7d05cbfa2fa6ad5704eb697c67910f56e",
+          "qty": 1
+        },
+        "PA12/body-top-right.stl": {
+          "file": "body-top-right.stl",
+          "mm": [
+            5.7,
+            67.6,
+            25.0
+          ],
+          "axis": 67.6,
+          "diagonal": 72.2997,
+          "diameter": 71.8716,
+          "sha256": "a9469d477809068a32025be3690fab9f476a86cc708de103da560d57cc85459c",
+          "qty": 1
+        },
+        "PA12/body-bottom-right.stl": {
+          "file": "body-bottom-right.stl",
+          "mm": [
+            28.1,
+            67.6,
+            28.0
+          ],
+          "axis": 67.6,
+          "diagonal": 78.3797,
+          "diameter": 77.4916,
+          "sha256": "e8fa579c428d76526c48a60a66ec3e8a28b2eb49e031c0f2953480a7d081e506",
+          "qty": 1
+        },
+        "PA12/body-top-left.stl": {
+          "file": "body-top-left.stl",
+          "mm": [
+            5.7,
+            67.6,
+            25.0
+          ],
+          "axis": 67.6,
+          "diagonal": 72.2997,
+          "diameter": 71.8716,
+          "sha256": "13ba05ef12f1d29c8afc0df1ca979373072697436ade19673a905fa2a5c06461",
+          "qty": 1
+        },
+        "PA12/body-bottom-left.stl": {
+          "file": "body-bottom-left.stl",
+          "mm": [
+            28.1,
+            67.6,
+            28.0
+          ],
+          "axis": 67.6,
+          "diagonal": 78.3797,
+          "diameter": 77.4916,
+          "sha256": "d049611a03b7ca8de6b685d3bb48a16f7fa10d554b138467c395066295e0e16b",
+          "qty": 1
+        },
+        "PA12/body-corner--1--1.stl": {
+          "file": "body-corner--1--1.stl",
+          "mm": [
+            161.6,
+            65.9,
+            98.0
+          ],
+          "axis": 161.6,
+          "diagonal": 200.1534,
+          "diameter": 195.6802,
+          "sha256": "e94c9a33a9904ae9a1859c1fdc01064cf274fc63578ff2c599e90c97b270eff6",
+          "qty": 1
+        },
+        "PA12/body-corner--1-1.stl": {
+          "file": "body-corner--1-1.stl",
+          "mm": [
+            161.6,
+            65.9,
+            98.0
+          ],
+          "axis": 161.6,
+          "diagonal": 200.1534,
+          "diameter": 195.6802,
+          "sha256": "f3c4ffccfbcf3cdfa4a5e27dc84946d98d1767fbaf0bd1e46ad8444e429c7eb5",
+          "qty": 1
+        },
+        "PA12/body-corner-1--1.stl": {
+          "file": "body-corner-1--1.stl",
+          "mm": [
+            161.6,
+            65.9,
+            98.0
+          ],
+          "axis": 161.6,
+          "diagonal": 200.1534,
+          "diameter": 195.6802,
+          "sha256": "42d59777cb341ac5e0d8414f0abda9b736439a261394c08c01be5dff703a0f39",
+          "qty": 1
+        },
+        "PA12/body-corner-1-1.stl": {
+          "file": "body-corner-1-1.stl",
+          "mm": [
+            161.6,
+            65.9,
+            98.0
+          ],
+          "axis": 161.6,
+          "diagonal": 200.1534,
+          "diameter": 195.6802,
+          "sha256": "5b5e90297c681696e46c135ef15073039f52c50782f11392c8f95af66346fe34",
+          "qty": 1
+        },
+        "PA12/lid-corner-fl.stl": {
+          "file": "lid-corner-fl.stl",
+          "mm": [
+            164.3,
+            50.1,
+            43.8
+          ],
+          "axis": 164.3,
+          "diagonal": 177.2652,
+          "diameter": 174.6876,
+          "sha256": "b90bea61bfd6f2bdce1089f4d821ecb4ad5c76940d753caeb04551e403b8fef9",
+          "qty": 1
+        },
+        "PA12/lid-corner-fr.stl": {
+          "file": "lid-corner-fr.stl",
+          "mm": [
+            164.3,
+            50.1,
+            43.8
+          ],
+          "axis": 164.3,
+          "diagonal": 177.2652,
+          "diameter": 174.6876,
+          "sha256": "12d7973e1b6195824dc17745de04a97659d8ca309e7d90b751b475060c629675",
+          "qty": 1
+        },
+        "PA12/lid-corner-br.stl": {
+          "file": "lid-corner-br.stl",
+          "mm": [
+            164.3,
+            50.1,
+            43.8
+          ],
+          "axis": 164.3,
+          "diagonal": 177.2652,
+          "diameter": 174.6876,
+          "sha256": "23013d2452214d0301245911f143b3d1acf48cf4d0761b2f68a8f80d38242a0a",
+          "qty": 1
+        },
+        "PA12/lid-corner-bl.stl": {
+          "file": "lid-corner-bl.stl",
+          "mm": [
+            164.3,
+            50.1,
+            43.8
+          ],
+          "axis": 164.3,
+          "diagonal": 177.2652,
+          "diameter": 174.6876,
+          "sha256": "8ecca5a391bfadcf97d83c0fc9f27845529a63cb446b930b4b9b7ac361bc5de9",
+          "qty": 1
+        },
+        "PA12/lid-middle-front.stl": {
+          "file": "lid-middle-front.stl",
+          "mm": [
+            171.0,
+            14.0,
+            43.8
+          ],
+          "axis": 171.0,
+          "diagonal": 177.0747,
+          "diameter": 173.8088,
+          "sha256": "d1ce1a6169ae318709317dd54ccf4d4903e77101cc73ca62a32a8235130f386e",
+          "qty": 1
+        },
+        "PA12/lid-middle-right.stl": {
+          "file": "lid-middle-right.stl",
+          "mm": [
+            14.0,
+            96.0,
+            43.8
+          ],
+          "axis": 96.0,
+          "diagonal": 106.4445,
+          "diameter": 100.9183,
+          "sha256": "de9579be56a44b35ab6b5bc8cc4cf7afeb9df1536441018a9f92fcfd390ea2ea",
+          "qty": 1
+        },
+        "PA12/lid-middle-back.stl": {
+          "file": "lid-middle-back.stl",
+          "mm": [
+            171.0,
+            14.0,
+            43.8
+          ],
+          "axis": 171.0,
+          "diagonal": 177.0747,
+          "diameter": 173.8088,
+          "sha256": "0492f9787f9a8c5f224ebc1ddc20c87a72bb4a85c9f4175692088df498173731",
+          "qty": 1
+        },
+        "PA12/lid-middle-left.stl": {
+          "file": "lid-middle-left.stl",
+          "mm": [
+            14.0,
+            96.0,
+            43.8
+          ],
+          "axis": 96.0,
+          "diagonal": 106.4445,
+          "diameter": 100.9183,
+          "sha256": "61c25fb9d1b1d0e982a951f5f01b76e41ab8a59b1e1601d296f6ab4fc3a7320a",
+          "qty": 1
+        },
+        "home/washer-15x5-t1.stl": {
+          "file": "washer-15x5-t1.stl",
+          "mm": [
+            15.0,
+            14.9953,
+            1.0
+          ],
+          "axis": 15.0,
+          "diagonal": 21.2335,
+          "diameter": 15.0333,
+          "sha256": "7144233ad51bf9bb982ed1f95a72c39dd19a84050876f8ecf84066e654aab11b",
+          "qty": 60
+        },
+        "home/spacer-8mm.stl": {
+          "file": "spacer-8mm.stl",
+          "mm": [
+            10.0,
+            9.9969,
+            8.0
+          ],
+          "axis": 10.0,
+          "diagonal": 16.2462,
+          "diameter": 12.8062,
+          "sha256": "fd351381ee1a40e0015216c585490e3cc47e1f71755e6dd3b32323c5bfe75104",
+          "qty": 4
+        }
+      },
+      "stand_home": {}
+    },
+    "7u84-metal": {
+      "summary": {
+        "files": 26,
+        "pieces": 96,
+        "max_axis_mm": 179.6,
+        "max_vertex_distance_mm": 202.7194,
+        "max_box_diagonal_mm": 207.1873,
+        "longest_by_group_mm": {
+          "PA12/body-": 179.6,
+          "PA12/lid-": 171.0,
+          "home/": 15.0
+        },
+        "plate_features": 44
+      },
+      "parts": {
+        "PA12/body-top-front.stl": {
+          "file": "body-top-front.stl",
+          "mm": [
+            179.6,
+            5.7,
+            25.0
+          ],
+          "axis": 179.6,
+          "diagonal": 181.4212,
+          "diameter": 181.2301,
+          "sha256": "4aaf29c529b146cc2eab5d90e6d5c07c76012e7d8fdab64f81918607256435b9",
+          "qty": 1
+        },
+        "PA12/body-bottom-front.stl": {
+          "file": "body-bottom-front.stl",
+          "mm": [
+            179.6,
+            28.1,
+            28.0
+          ],
+          "axis": 179.6,
+          "diagonal": 183.9287,
+          "diameter": 183.5005,
+          "sha256": "02b1995d249d6f4644a80dc571f5ec11a7d4b2222a11c3fe148ae684d3d356be",
+          "qty": 1
+        },
+        "PA12/body-top-back.stl": {
+          "file": "body-top-back.stl",
+          "mm": [
+            179.6,
+            5.7,
+            25.0
+          ],
+          "axis": 179.6,
+          "diagonal": 181.4212,
+          "diameter": 181.2301,
+          "sha256": "f5acde2cc4ed9b083817f1e702afbf2cf97e48e0c77541262d4800e2c679ed19",
+          "qty": 1
+        },
+        "PA12/body-bottom-back.stl": {
+          "file": "body-bottom-back.stl",
+          "mm": [
+            179.6,
+            28.1,
+            28.0
+          ],
+          "axis": 179.6,
+          "diagonal": 183.9287,
+          "diameter": 183.5005,
+          "sha256": "5fa6a6bd4bbb67cce7ea9d1343b4b31fdebbf16eac14eab23f4b4fa632955bac",
+          "qty": 1
+        },
+        "PA12/body-top-right-under.stl": {
+          "file": "body-top-right-under.stl",
+          "mm": [
+            5.7,
+            114.6,
+            34.3106
+          ],
+          "axis": 114.6,
+          "diagonal": 119.7617,
+          "diameter": 119.3334,
+          "sha256": "c9c1dbcb8f9ade3f3ff527e3f779526c1fd68963b4ead492dadf50de55f1669d",
+          "qty": 1
+        },
+        "PA12/body-top-right-over.stl": {
+          "file": "body-top-right-over.stl",
+          "mm": [
+            5.7,
+            114.6,
+            34.3106
+          ],
+          "axis": 114.6,
+          "diagonal": 119.7617,
+          "diameter": 119.3944,
+          "sha256": "6631279fdf4057b95710b628ba00ede4cb0f47817d945da075dc66d7eba5d026",
+          "qty": 1
+        },
+        "PA12/body-bottom-right-under.stl": {
+          "file": "body-bottom-right-under.stl",
+          "mm": [
+            28.1,
+            114.6,
+            28.0
+          ],
+          "axis": 114.6,
+          "diagonal": 121.2715,
+          "diameter": 120.3232,
+          "sha256": "196386e7cbe41e03b2b332c10e6290707eb5906ff4ea3f385348a3ed43930848",
+          "qty": 1
+        },
+        "PA12/body-bottom-right-over.stl": {
+          "file": "body-bottom-right-over.stl",
+          "mm": [
+            28.1,
+            114.6,
+            28.0
+          ],
+          "axis": 114.6,
+          "diagonal": 121.2715,
+          "diameter": 120.6481,
+          "sha256": "99cbc92a63d51532748245dd3238a6b8cca7519aca43bb82a53ce997cb0b44f9",
+          "qty": 1
+        },
+        "PA12/body-top-left-under.stl": {
+          "file": "body-top-left-under.stl",
+          "mm": [
+            5.7,
+            114.6,
+            34.3106
+          ],
+          "axis": 114.6,
+          "diagonal": 119.7617,
+          "diameter": 119.3334,
+          "sha256": "950ec48010663be1e1c9062e6267d629dfdbe32d74b556e94473718160394330",
+          "qty": 1
+        },
+        "PA12/body-top-left-over.stl": {
+          "file": "body-top-left-over.stl",
+          "mm": [
+            5.7,
+            114.6,
+            34.3106
+          ],
+          "axis": 114.6,
+          "diagonal": 119.7617,
+          "diameter": 119.3944,
+          "sha256": "c1cb676fc5a0709ab72a397a384f76ec4f1242e659f5d0e0cd53110e2944f626",
+          "qty": 1
+        },
+        "PA12/body-bottom-left-under.stl": {
+          "file": "body-bottom-left-under.stl",
+          "mm": [
+            28.1,
+            114.6,
+            28.0
+          ],
+          "axis": 114.6,
+          "diagonal": 121.2715,
+          "diameter": 120.3232,
+          "sha256": "4dfc4378cb712ef5e28802c69c93f3631204a0a630edb3e236f8023e5eaf5ca6",
+          "qty": 1
+        },
+        "PA12/body-bottom-left-over.stl": {
+          "file": "body-bottom-left-over.stl",
+          "mm": [
+            28.1,
+            114.6,
+            28.0
+          ],
+          "axis": 114.6,
+          "diagonal": 121.2715,
+          "diameter": 120.6481,
+          "sha256": "721f16bde11b4356ec5b2021526d6048465e8af2933d89741adacbf081658d84",
+          "qty": 1
+        },
+        "PA12/body-corner--1--1.stl": {
+          "file": "body-corner--1--1.stl",
+          "mm": [
+            161.6,
+            84.9,
+            98.0
+          ],
+          "axis": 161.6,
+          "diagonal": 207.1873,
+          "diameter": 202.7194,
+          "sha256": "eabdb11911d523810d509b744efcbc8319293759868ae188580cfbb88e38defe",
+          "qty": 1
+        },
+        "PA12/body-corner--1-1.stl": {
+          "file": "body-corner--1-1.stl",
+          "mm": [
+            161.6,
+            84.9,
+            98.0
+          ],
+          "axis": 161.6,
+          "diagonal": 207.1873,
+          "diameter": 202.7194,
+          "sha256": "7a93f6c28a227c327849cdc2127529f196706ba444a9cc82b62c6c7e595fc78a",
+          "qty": 1
+        },
+        "PA12/body-corner-1--1.stl": {
+          "file": "body-corner-1--1.stl",
+          "mm": [
+            161.6,
+            84.9,
+            98.0
+          ],
+          "axis": 161.6,
+          "diagonal": 207.1873,
+          "diameter": 202.7194,
+          "sha256": "76fe5da218082ab7680a2e44fde70c3f94a298a3adf17ea168a7061114c74cf5",
+          "qty": 1
+        },
+        "PA12/body-corner-1-1.stl": {
+          "file": "body-corner-1-1.stl",
+          "mm": [
+            161.6,
+            84.9,
+            98.0
+          ],
+          "axis": 161.6,
+          "diagonal": 207.1873,
+          "diameter": 202.7194,
+          "sha256": "063752081f61f6de6a11829711a1029ac1c2a2802ba86e452388d7f3e74061cf",
+          "qty": 1
+        },
+        "PA12/lid-corner-fl.stl": {
+          "file": "lid-corner-fl.stl",
+          "mm": [
+            164.3,
+            110.6,
+            43.8
+          ],
+          "axis": 164.3,
+          "diagonal": 202.843,
+          "diameter": 200.5943,
+          "sha256": "d21908a6e0db6aae4f099f0aefe3d1cef0fdf23e0ae70ed232e5480818ae42cc",
+          "qty": 1
+        },
+        "PA12/lid-corner-fr.stl": {
+          "file": "lid-corner-fr.stl",
+          "mm": [
+            164.3,
+            110.6,
+            43.8
+          ],
+          "axis": 164.3,
+          "diagonal": 202.843,
+          "diameter": 200.5943,
+          "sha256": "f290c01f83bc983c13458ac20902ef7ebb49d7692bdece6f0ba31a9142b88f46",
+          "qty": 1
+        },
+        "PA12/lid-corner-br.stl": {
+          "file": "lid-corner-br.stl",
+          "mm": [
+            164.3,
+            110.6,
+            43.8
+          ],
+          "axis": 164.3,
+          "diagonal": 202.843,
+          "diameter": 200.5943,
+          "sha256": "251d62cf5665fa5685a806564b73d80bc69d4465d3ba6afbc1a7cd705f80bfa3",
+          "qty": 1
+        },
+        "PA12/lid-corner-bl.stl": {
+          "file": "lid-corner-bl.stl",
+          "mm": [
+            164.3,
+            110.6,
+            43.8
+          ],
+          "axis": 164.3,
+          "diagonal": 202.843,
+          "diameter": 200.5943,
+          "sha256": "341da36fb1c8a524a1a861c1054c26ddc280e40fa6215cb38133dea19cc4180d",
+          "qty": 1
+        },
+        "PA12/lid-middle-front.stl": {
+          "file": "lid-middle-front.stl",
+          "mm": [
+            171.0,
+            14.0,
+            43.8
+          ],
+          "axis": 171.0,
+          "diagonal": 177.0747,
+          "diameter": 173.8088,
+          "sha256": "c05e63ba617fcc14625ec3dbb0988b8555bac9c5abfc9bdbccbe4d2f314d8239",
+          "qty": 1
+        },
+        "PA12/lid-middle-right.stl": {
+          "file": "lid-middle-right.stl",
+          "mm": [
+            14.0,
+            155.0,
+            43.8
+          ],
+          "axis": 155.0,
+          "diagonal": 161.677,
+          "diameter": 158.0933,
+          "sha256": "045caa7d451286745676c69226f68ab4e4ce6a82c34aab1cd5f25803ea19cb91",
+          "qty": 1
+        },
+        "PA12/lid-middle-back.stl": {
+          "file": "lid-middle-back.stl",
+          "mm": [
+            171.0,
+            14.0,
+            43.8
+          ],
+          "axis": 171.0,
+          "diagonal": 177.0747,
+          "diameter": 173.8088,
+          "sha256": "b9773d68ff92cce485952d135b4d400c5f77139a209ae57e00251a64d6e583bc",
+          "qty": 1
+        },
+        "PA12/lid-middle-left.stl": {
+          "file": "lid-middle-left.stl",
+          "mm": [
+            14.0,
+            155.0,
+            43.8
+          ],
+          "axis": 155.0,
+          "diagonal": 161.677,
+          "diameter": 158.0933,
+          "sha256": "96434f033070c84c1adeb1be37edd5bf2b41aadc91d11163eb7c27b92269838b",
+          "qty": 1
+        },
+        "home/washer-15x5-t1.stl": {
+          "file": "washer-15x5-t1.stl",
+          "mm": [
+            15.0,
+            14.9953,
+            1.0
+          ],
+          "axis": 15.0,
+          "diagonal": 21.2335,
+          "diameter": 15.0333,
+          "sha256": "0a6e3e7c901a882478391928a1c7b2943bcfe8d46de662019c8357c6bdd20038",
+          "qty": 62
+        },
+        "home/spacer-8mm.stl": {
+          "file": "spacer-8mm.stl",
+          "mm": [
+            10.0,
+            9.9969,
+            8.0
+          ],
+          "axis": 10.0,
+          "diagonal": 16.2462,
+          "diameter": 12.8062,
+          "sha256": "87efec0b1c4838cbf6783d80e2a2805d0bafefc3baae409128e51a4c16df6c53",
+          "qty": 10
+        }
+      },
+      "stand_home": {}
+    }
+  }
+}
