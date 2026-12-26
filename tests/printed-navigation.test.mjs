@@ -21,7 +21,7 @@ async function readDocs(dir = docsRoot) {
     if (entry.isDirectory()) docs.push(...await readDocs(file));
     else if (entry.name.endsWith('.mdx')) {
       const rel = path.relative(docsRoot, file).split(path.sep).join('/');
-      docs.push({ slug: rel.replace(/\.mdx$/, ''), data: frontmatter(await readFile(file, 'utf8')) });
+      docs.push({ id: rel.replace(/\.mdx$/, ''), data: frontmatter(await readFile(file, 'utf8')) });
     }
   }
   return docs;
@@ -96,11 +96,11 @@ test('native section sidebars retain linked roots and all descendants, bounded a
 });
 
 test('compatibility and draft pages are excluded before native/editorial navigation construction', () => {
-  const hidden = { slug: 'printed-5mm/retired', data: { title: 'retired', unlisted: true } };
+  const hidden = { id: 'printed-5mm/retired', data: { title: 'retired', unlisted: true } };
   assert.equal(isNavVisible(hidden), false);
   const extra = buildNative([...docs, hidden].filter(isNavVisible), 'ja');
-  assert.ok(!flatten(extra).some(node => node.slug === hidden.slug));
-  assert.ok(!flatten(toPrintedTree(extra)).some(node => node.slug === hidden.slug));
+  assert.ok(!flatten(extra).some(node => node.slug === hidden.id));
+  assert.ok(!flatten(toPrintedTree(extra)).some(node => node.slug === hidden.id));
 });
 
 test('editorial transform clones nodes, keeps native labels and base/locale hrefs, and falls back without a root', () => {

@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=24"
+    "node": ">=26.15.0"
   },
   "scripts": {
     "setup": "node scripts/setup.mjs",
@@ -76,15 +76,15 @@
     "test:case-navigation:browser": "python3 scripts/verify-case-navigation.py"
   },
   "dependencies": {
-    "@takazudo/zfb": "6.0.1",
-    "@takazudo/zfb-md-wasm": "6.0.1",
-    "@takazudo/zfb-runtime": "6.0.1",
-    "@takazudo/zudo-doc": "^10.0.3",
+    "@takazudo/zfb": "10.2.0",
+    "@takazudo/zfb-md-wasm": "10.2.0",
+    "@takazudo/zfb-runtime": "10.2.0",
+    "@takazudo/zudo-doc": "^19.3.1",
     "zod": "^4.3.6"
   },
   "devDependencies": {
-    "@takazudo/zudo-doc-history-server": "10.0.3",
-    "@types/node": "^22.0.0",
+    "@takazudo/zudo-doc-history-server": "19.3.1",
+    "@types/node": "^26.6.12",
     "typescript": "^5.9.0",
     "wrangler": "4.138.0"
   },

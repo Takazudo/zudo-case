@@ -37,7 +37,7 @@ def doc_link(scope, slug):
 
 def sidebar(page, width):
     if width < 1024:
-        toggle = page.get_by_role("button", name="Open sidebar", exact=True)
+        toggle = page.get_by_role("button", name="サイドバーを開く", exact=True)
         if toggle.count():
             toggle.click()
         scope = page.locator("aside[data-zd-mobile-sidebar] nav[data-sidebar-context]")
@@ -93,10 +93,10 @@ def exercise_printed(page, width):
     if width < 1024:
         nav.locator(":scope > button").click()
         menu = page.locator("aside[data-zd-mobile-sidebar]")
-        case_toggle = menu.get_by_role("button", name="Expand ケース", exact=True)
+        case_toggle = menu.get_by_role("button", name="「ケース」を展開", exact=True)
         case_toggle.focus()
         page.keyboard.press("Enter")
-        expect(menu.get_by_role("button", name="Collapse ケース", exact=True)).to_have_attribute("aria-expanded", "true")
+        expect(menu.get_by_role("button", name="「ケース」を折りたたむ", exact=True)).to_have_attribute("aria-expanded", "true")
         for slug in ["metal-case", "printed-5mm", "tenbox-v2", "two-way"]:
             expect(doc_link(menu, slug)).to_have_count(1)
             expect(doc_link(menu, slug)).to_be_visible()
