@@ -25,7 +25,7 @@ All are npm `latest`. The Node floor moves from 24 to 26.15.0, which zudo-doc an
 
 ## Decisions
 
-- pnpm settings live in `pnpm-workspace.yaml`. `.npmrc` held only `trust-policy-exclude`; the new scaffold drops the file and writes `trustPolicyExclude`. pnpm 10.30.3 reads that key (an invalid value there stops the install). `onlyBuiltDependencies` stays because pnpm 10 uses it; `allowBuilds` is for pnpm 11 and later.
+- pnpm settings live in `pnpm-workspace.yaml`. `.npmrc` held only `trust-policy-exclude`; the new scaffold drops the file and writes `trustPolicyExclude`. pnpm 10.30.3 reads that key (an invalid value there stops the install). It also adds the upstream `@takazudo/*` exemption, which is wider than before: with an inherited `trustPolicy: no-downgrade`, first-party packages are not checked. zfb publishes its macOS packages without npm provenance since 6.1.0, so an install under that policy would otherwise be refused. The policy is not set in this repository. `onlyBuiltDependencies` stays because pnpm 10 uses it; `allowBuilds` is for pnpm 11 and later.
 - The per-run source mirror in `run-site.mjs` stays. It gives build and check a fixed input snapshot and separates simultaneous dev servers; removing it is neither small nor needed.
 - `reserveTocSpace` keeps the upstream default.
 - Unused here, so no migration: `findInPage`, `claudeResources`/`codexResources`, tags, `routes-src` imports, Cloudflare adapter, automatic logo and favicon.

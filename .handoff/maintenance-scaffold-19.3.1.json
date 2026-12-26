@@ -88,7 +88,7 @@
     {
       "path": ".npmrc",
       "oldSha256": "ca4d7a13a3f0d62cc370e3e70f99a5a35f42b05fc922cb513c036ae0f18b2f9d",
-      "action": "removed: no longer generated; its one setting moved to pnpm-workspace.yaml trustPolicyExclude, which pnpm 10.30.3 reads"
+      "action": "removed: no longer generated; its undici-types exemption moved to pnpm-workspace.yaml trustPolicyExclude, which pnpm 10.30.3 reads; upstream also added @takazudo/* there"
     },
     {
       "path": "pages/docs/[[...slug]].tsx",
