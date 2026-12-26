@@ -1,5 +1,3 @@
-import { routeContext } from "virtual:zudo-doc-route-context";
-import { createRouteContext } from "@takazudo/zudo-doc/route-context";
 import { createPrintedChrome } from "./navigation/printed-chrome.js";
 import { TwoWayTable, TwoWayFrameTable } from "./components/two-way-table.jsx";
 import { defineChromeBindings } from "@takazudo/zudo-doc/chrome-bindings";
@@ -14,5 +12,5 @@ const baseBindings = defineChromeBindings({
 
 export const chromeBindings = {
   ...baseBindings,
-  ...defineChromeBindings(createPrintedChrome(createRouteContext(routeContext), baseBindings)),
+  routeBindings: (routeCtx) => defineChromeBindings(createPrintedChrome(routeCtx, baseBindings)),
 };

@@ -83,6 +83,8 @@ try {
   }
   runRoot = await mkdtemp(path.join(runs, 'run-'));
   for (const input of linkedInputs) {
+    // zfb check never reads public/ and reports a link leaving the run root as ZB038 (zfb 10.2.0).
+    if (command === 'check' && input === 'public') continue;
     try { await symlink(path.join(root, input), path.join(runRoot, input), 'dir'); }
     catch (error) { if (error.code !== 'ENOENT') throw error; }
   }

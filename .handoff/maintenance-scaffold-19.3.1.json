@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-26",
+  "tracker": "https://github.com/Takazudo/zudo-case/issues/171",
+  "baseRevision": "baf58f4d0d5173bd54b53714a590de80202673f1",
+  "selectedTuple": {
+    "node": ">=26.15.0 (verified locally and in CI with 26.15.1)",
+    "pnpm": "10.30.3",
+    "packages": {
+      "@takazudo/zudo-doc": {
+        "version": "19.3.1",
+        "from": "10.0.3",
+        "integrity": "sha512-7fU1+cs0JuH3vh5R/zbqUcaRRa4m5iBr9sFLZeWMrBnlm6MRgxPfZ/UJcYSsW1bXrX12v4l1uQPuifXXlHRwwg==",
+        "gitHead": "6f88e7ef8561109a99a3a8340de627f79868f8ed",
+        "releaseTagCommit": "6f88e7ef8561109a99a3a8340de627f79868f8ed"
+      },
+      "@takazudo/zudo-doc-history-server": {
+        "version": "19.3.1",
+        "from": "10.0.3",
+        "integrity": "sha512-TCvP+/JkpUmCEvQQlaONyHf1S/4IfomnRf7Lzz4U3EDn0szQZdC0h+QWl7q4O0Yy8oLVTcAYTzb9/CYoxKPQfw==",
+        "gitHead": "6f88e7ef8561109a99a3a8340de627f79868f8ed",
+        "releaseTagCommit": "6f88e7ef8561109a99a3a8340de627f79868f8ed"
+      },
+      "create-zudo-doc": {
+        "version": "19.3.1",
+        "from": "10.0.3",
+        "integrity": "sha512-dGXIszLfMbA6NFsWQVhccFJ0NlF1bgGnhGSRFiDzgSLEG+VcNoJfq7SKk4GWf8H+ckx4+5PU3zIQ8BQDtisLBA==",
+        "gitHead": "6f88e7ef8561109a99a3a8340de627f79868f8ed",
+        "releaseTagCommit": "6f88e7ef8561109a99a3a8340de627f79868f8ed"
+      },
+      "@takazudo/zfb": {
+        "version": "10.2.0",
+        "from": "6.0.1",
+        "integrity": "sha512-WZw8dBk0KMRxSy87svhTeLiamJ3TBwlaxxD9j/1Z1SYWRUClLBB64uNNoSbNe8TDcPQzCEe78w9nlBGXgJAP1w==",
+        "gitHead": "7987a0f144005cfa8093beb65595a8c2c8fb489c",
+        "releaseTagCommit": "7987a0f144005cfa8093beb65595a8c2c8fb489c"
+      },
+      "@takazudo/zfb-runtime": {
+        "version": "10.2.0",
+        "from": "6.0.1",
+        "integrity": "sha512-uf2wTtKe5p8JRgiWXtLdbHDCQqpukn+AH7jOSPU3U/SD0/OIeaRUUa+tFER7mP27NbXmAJO9NhQnauUGspXytQ==",
+        "gitHead": "7987a0f144005cfa8093beb65595a8c2c8fb489c",
+        "releaseTagCommit": "7987a0f144005cfa8093beb65595a8c2c8fb489c"
+      },
+      "@takazudo/zfb-md-wasm": {
+        "version": "10.2.0",
+        "from": "6.0.1",
+        "integrity": "sha512-ZsPW9XCwwV6UgZuyog3Tq4h7CbF7beDPDbfqhbNPflB2B+7iEFgy7cFvp+sEyHO4jTEFOjHW9Jrpnk4AUZsZbQ==",
+        "gitHead": "7987a0f144005cfa8093beb65595a8c2c8fb489c",
+        "releaseTagCommit": "7987a0f144005cfa8093beb65595a8c2c8fb489c"
+      },
+      "@takazudo/zfb-linux-x64-gnu": {
+        "version": "10.2.0",
+        "from": "6.0.1",
+        "integrity": "sha512-3wmLYxAIoevzkLIwJ1csfe+YFKLHfR82GhTIMF6iLX052/fvyG1iDTx2v2V9ixJPXwYhsl4pP95j9ViVQqs4JQ==",
+        "gitHead": "7987a0f144005cfa8093beb65595a8c2c8fb489c",
+        "releaseTagCommit": "7987a0f144005cfa8093beb65595a8c2c8fb489c"
+      }
+    },
+    "selectionNotes": [
+      "All targets are npm dist-tag latest on 2026-12-26; none has another dist-tag.",
+      "zudo-doc 19.3.1 peers: zfb/zfb-runtime/zfb-md-wasm ^10.2.0, history-server ^19.0.0, zod ^4.3.6. zfb-runtime requires the exact zfb version.",
+      "@types/node moved from ^22 to ^26.6.12, as the 19.3.1 scaffold writes; pnpm check passes.",
+      "Retained: pnpm 10.30.3, TypeScript ^5.9, Wrangler 4.138.0, zod, tools/cf-docs."
+    ]
+  },
+  "initializer": {
+    "package": "create-zudo-doc",
+    "version": "19.3.1",
+    "commit": "6f88e7ef8561109a99a3a8340de627f79868f8ed",
+    "verified": "npm gitHead equals the commit tag v19.3.1 peels to"
+  },
+  "previous": {
+    "version": "10.0.3",
+    "commit": "c7210d5cbb26c3b765271b71c0c8effd01f54995",
+    "receipt": ".handoff/maintenance-scaffold-10.0.3.json"
+  },
+  "command": "npx --yes create-zudo-doc@<10.0.3|19.3.1> <disposable-directory> --preset <checkout>/setup.preset.json --no-install --no-git --yes",
+  "comparison": {
+    "result": "Of the copied files, only the doc route and pnpm-workspace.yaml changed upstream, and .npmrc is no longer generated.",
+    "otherGeneratedDifferences": [
+      "package.json: Node floor, zfb family, zudo-doc and @types/node (applied)",
+      "AGENTS.md, AUTHORING.md, README.md, CLAUDE.md, .gitignore and starter MDX: generic scaffold content, not imported"
+    ]
+  },
+  "verification": "project/maintenance-zudo-doc-19.3.1.md",
+  "files": [
+    {
+      "path": ".npmrc",
+      "oldSha256": "ca4d7a13a3f0d62cc370e3e70f99a5a35f42b05fc922cb513c036ae0f18b2f9d",
+      "action": "removed: no longer generated; its undici-types exemption moved to pnpm-workspace.yaml trustPolicyExclude, which pnpm 10.30.3 reads; upstream also added @takazudo/* there"
+    },
+    {
+      "path": "pages/docs/[[...slug]].tsx",
+      "sha256": "cefbdcaaced77ade4fd74f7fd39b8be0c9ad20c80118eca3b82ea9ff1bef2fcf",
+      "changedFromOld": true,
+      "localMatchesNew": true,
+      "oldSha256": "1312f6d4d3169356656b5f2d6ba8bdf2c36d5687b86d35e770b91f122ed032fc",
+      "action": "replaced with the 19.3.1 output (no local customization existed)"
+    },
+    {
+      "path": "pages/index.tsx",
+      "sha256": "d4abf8a5823a212f066c1caf58a0d9247004da3abc6ef6ae9ee8282c71bb39c2",
+      "changedFromOld": false,
+      "localMatchesNew": true
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "sha256": "9530fac63f0bef2f485249bf4d350c6f55c59818656cdbdc68a2a0f270bdb3ba",
+      "changedFromOld": true,
+      "localMatchesNew": false,
+      "oldSha256": "22ad89799dd348e3c87e9e6ee6e8a004d76a11410cbd0f3745c0460434ff3d41",
+      "action": "19.3.1 output plus onlyBuiltDependencies, retained because this checkout pins pnpm 10.30.3"
+    },
+    {
+      "path": "public/favicon-16x16.png",
+      "sha256": "11057a9461647439e0d9e61e690b2c31b477b780040156cfffd4b528dc3ef690",
+      "changedFromOld": false,
+      "localMatchesNew": false,
+      "action": "kept: site-specific icon (brand/README.md); upstream unchanged"
+    },
+    {
+      "path": "public/favicon-32x32.png",
+      "sha256": "809ce64b9a872ba15db536d1219b85c361375d50707dbf315165ffbc70e81997",
+      "changedFromOld": false,
+      "localMatchesNew": false,
+      "action": "kept: site-specific icon (brand/README.md); upstream unchanged"
+    },
+    {
+      "path": "public/favicon.ico",
+      "sha256": "a858745d493543fd16411d79123b62c79073b736c42e647f8b0da34d7cebc9ba",
+      "changedFromOld": false,
+      "localMatchesNew": false,
+      "action": "kept: site-specific icon (brand/README.md); upstream unchanged"
+    },
+    {
+      "path": "public/favicon.svg",
+      "sha256": "d9c53c2574ad605d5d86575812c6e1eb6660e4baf525e63ad98e45cb583b9353",
+      "changedFromOld": false,
+      "localMatchesNew": false,
+      "action": "kept: site-specific icon (brand/README.md); upstream unchanged"
+    },
+    {
+      "path": "scripts/check-links.js",
+      "sha256": "b44a7e17357470b95af514c49480f39d77a470a1889c71fe155a6f3c21e52176",
+      "changedFromOld": false,
+      "localMatchesNew": true
+    },
+    {
+      "path": "src/styles/global.css",
+      "sha256": "6642c2175abc0cab75ee3424bc582ea5f40ba84384756d5fcb33ca478784db4f",
+      "changedFromOld": false,
+      "localMatchesNew": true
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "3cac289a423f376f4c9c9f815edd6a99543ceb16e8b8c7c36250d5adab46692b",
+      "changedFromOld": false,
+      "localMatchesNew": true
+    }
+  ]
+}

@@ -41,7 +41,7 @@ sidebar_position: 20
 - 現行版は系列・機種・用途ごとに`project/current-selection.json`で指定します。最大の版番号や新しい日付では選びません。数値・数量は各系列の台帳が持ち、この表は参照だけです。指定は製造承認ではありません。
 - 置き換わった読み物は`archive/<系列>/`へ移します。各アーカイブページの先頭に、履歴であることと現行の置き換え先へのリンクを示す注意書きを置きます。旧版のページへ現行の数量や価格を書き足しません。
 - 旧版と現行が混ざったページは、現行の内容だけで完結するように書き直し、旧版の説明をアーカイブへ分けます。現行の手順を理解するのに必要な設計理由は現行ページに残します。旧表を現行の説明の下に並べる、折り畳む、といった方法では分離になりません。
-- 既定の検索はzudo-doc 10.0.3の`search_exclude: true`でアーカイブの個別ページを除きます。入口の`archive/index.mdx`と`archive/<系列>/index.mdx`は検索に残し、アーカイブ全体はそこから閲覧できます。`unlisted`は旧URLの互換ページ専用で、アーカイブには使いません。
+- 既定の検索はzudo-doc 19.3.1の`search_exclude: true`でアーカイブの個別ページを除きます。入口の`archive/index.mdx`と`archive/<系列>/index.mdx`は検索に残し、アーカイブ全体はそこから閲覧できます。`unlisted`は旧URLの互換ページ専用で、アーカイブには使いません。
 - 前後リンクはzudo-docが最上位区分ごとに解決するため、`archive/`は現行区分の順番に入りません。`pnpm check:built-doc-routes`がこれと検索の扱いを検査します。
 - 旧版のプレビュー・ダウンロードは元のURLとバイト列のまま残し、リンクはアーカイブのページへ移します。生成に使う依存ファイルを移動・削除しません。
 - 履歴がない系列に空のアーカイブ章を作りません。現行版の入力として使う古いファイル（2WAYのF5、共通のレール・PCB、各系列の現行版が継続使用する部品の入力）は、古いことを理由にアーカイブへ移しません。
@@ -128,7 +128,7 @@ pnpm check:images
 
 ## 参照した構成ガイド
 
-zudo-doc 10.0.3のAPIを使い、9.1.2使用時に固定した次のガイドを方針の根拠としています。パッケージ更新だけではこの方針は更新されません。
+zudo-doc 19.3.1のAPIを使い、9.1.2使用時に固定した次のガイドを方針の根拠としています。パッケージ更新だけではこの方針は更新されません。
 
 - [Maintaining Documentation Structure](https://github.com/zudolab/zudo-doc/blob/500d6b044d3581230a639fe303634bc54b3b51a0/src/content/docs/guides/maintaining-documentation-structure.mdx)
 - [How to Structure Navigations](https://github.com/zudolab/zudo-doc/blob/500d6b044d3581230a639fe303634bc54b3b51a0/src/content/docs/getting-started/structuring-navigations.mdx)

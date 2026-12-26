@@ -185,10 +185,10 @@ test('real direct CLI scratch/define isolation works but reads mutable checkout 
   const f = await fixture(t);
   const firstPort = await port();
   const secondPort = await port();
-  // Boot the two direct processes one after the other. zudo-doc 9.x's routes plugin stages its route
-  // sources into <project root>/.zudo-doc/routes-src with rm + copy on every start, so two direct CLIs
-  // cold-booting at the same moment in one root can delete each other's staged files mid-bundle.
-  // (scripts/run-site.mjs gives each run its own root, so the site commands do not share that folder.)
+  // Boot the two direct processes one after the other. Before zudo-doc 15, the routes plugin staged its
+  // route sources into <project root>/.zudo-doc/routes-src on every start, so two direct CLIs cold-booting
+  // at the same moment in one root could delete each other's staged files. zudo-doc 15 and later load
+  // compiled route modules from the package and stage nothing; the sequential boot is kept as is.
   const first = f.launch('dev', ['--host', '127.0.0.1', '--port', String(firstPort), '--scratch-dir', '.zfb-build/direct-first', '--define', '__ZUDO_CASE_PREVIEW_ORIGIN__="http://localhost:8787"'], undefined, true);
   await f.served(first, `http://127.0.0.1:${firstPort}`, ['http://localhost:8787/previews/local.html']);
   const second = f.launch('dev', ['--host', '127.0.0.1', '--port', String(secondPort), '--scratch-dir', '.zfb-build/direct-second', '--define', '__ZUDO_CASE_PREVIEW_ORIGIN__="https://preview.example.test"'], undefined, true);

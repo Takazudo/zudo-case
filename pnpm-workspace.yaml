@@ -1,6 +1,11 @@
-# pnpm 11 defaults minimumReleaseAge to 1440min; its exclude matcher can't match this project's peer-nested lockfile keys (upstream pnpm bug), so disable the gate outright.
+# pnpm 11 and later default minimumReleaseAge to 1440min; the exclude matcher can't match this project's peer-nested lockfile keys (upstream pnpm bug), so disable the gate outright.
 minimumReleaseAge: 0
-# pnpm 10 uses onlyBuiltDependencies; pnpm 11 uses allowBuilds.
+# pnpm 12 reads trust and build settings here. .npmrc is auth and registry only.
+# Keep the inherited trust mode. First-party packages include locally built ZFB Darwin carriers.
+trustPolicyExclude:
+  - "@takazudo/*"
+  - undici-types@6.21.0
+# This checkout pins pnpm 10, which uses onlyBuiltDependencies; pnpm 11 and later use allowBuilds.
 onlyBuiltDependencies:
   - esbuild
 allowBuilds:

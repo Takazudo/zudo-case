@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, writeFile, readFile, access, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { tmpdir } from 'node:os';
-import { integrateScaffold, recordInstalledSetup, defaultCliVersion, minimumNodeMajor } from '../scripts/setup.mjs';
+import { integrateScaffold, recordInstalledSetup, defaultCliVersion, minimumNodeVersion, meetsMinimumNode } from '../scripts/setup.mjs';
 const save=async(p,s)=>{await mkdir(path.dirname(p),{recursive:true});await writeFile(p,s);};
 const exists=async p=>{try{await access(p);return true;}catch{return false;}};
 async function fixture(t){
@@ -97,5 +97,9 @@ test('default CLI and Node floor match the installed manifest',async()=>{
  const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));
  assert.equal(pkg.dependencies['@takazudo/zudo-doc'],`^${defaultCliVersion}`);
  assert.equal(pkg.devDependencies['@takazudo/zudo-doc-history-server'],defaultCliVersion);
- assert.equal(pkg.engines.node,`>=${minimumNodeMajor}`);
+ assert.equal(pkg.engines.node,`>=${minimumNodeVersion}`);
+});
+test('Node floor compares the full version, not only the major',()=>{
+ for(const version of ['24.24.0','26.0.0','26.13.1','26.14.99','v26.14.0','26.15.0-rc.1']) assert.equal(meetsMinimumNode(version),false,version);
+ for(const version of ['26.15.0','v26.15.1','26.16.0','27.0.0']) assert.equal(meetsMinimumNode(version),true,version);
 });

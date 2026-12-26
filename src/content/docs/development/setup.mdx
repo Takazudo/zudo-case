@@ -6,7 +6,7 @@ sidebar_position: 10
 
 ## 現在のチェックアウト
 
-このチェックアウトは公式`create-zudo-doc@5.27.0`で初期化済みで、生成されたフレームワーク設定、`package.json`、`pnpm-lock.yaml`を含む。現在の依存はzudo-doc 10.0.3・zfb 6.0.1系で、scaffoldは`create-zudo-doc@10.0.3`と照合済み（2026-11-12）。Node.js 24以上とpnpm 10.30.3を用意する。2026-11-12の確認環境はNode.js 24.22.1、pnpm 10.30.3。
+このチェックアウトは公式`create-zudo-doc@5.27.0`で初期化済みで、生成されたフレームワーク設定、`package.json`、`pnpm-lock.yaml`を含む。現在の依存はzudo-doc 19.3.1・zfb 10.2.0系で、scaffoldは`create-zudo-doc@19.3.1`と照合済み（2026-12-26）。Node.js 26.15.0以上とpnpm 10.30.3を用意する。Node.js 26.14以前では動作対象外。2026-12-26の確認環境はNode.js 26.15.1、pnpm 10.30.3。
 
 新しいチェックアウトでは、リポジトリのルートから次を実行する。
 
@@ -29,7 +29,7 @@ pnpm dev
 
 ## バージョンを指定する
 
-`scripts/setup.mjs`の既定版は`10.0.3`（初期化時は`5.27.0`）。別版を試す場合は動作確認した版を明示する。
+`scripts/setup.mjs`の既定版は`19.3.1`（初期化時は`5.27.0`）。別版を試す場合は動作確認した版を明示する。
 
 ```sh
 ZUDO_DOC_CLI_VERSION=確認したバージョン node scripts/setup.mjs
@@ -73,7 +73,7 @@ ZUDO_CASE_PREVIEW_ORIGIN=http://preview.example.test:8787 pnpm dev
 
 ## 依存・scaffoldの保守
 
-現在のホストは zfb 6.0.1 / zudo-doc 10.0.3（history-server 10.0.3）、TypeScript 5.9を使います。外観はGraphiteで、`zfb.config.ts`と`setup.preset.json`の両方に`themePack: "graphite"`を明示しています（zudo-doc 10では`"default"`がGraphiteの別名になり、生成CLIは`"default"`を拒否するため）。zfb 6はesbuildを使わず、`ZFB_BUNDLER`・`ZFB_ROLLDOWN_PROTOTYPE`を設定するとすべてのzfbコマンドが停止します。`ZFB_ESBUILD_BIN`も読まれません。これらを環境に設定しないでください。トップページの図は`public/img/zudo-case-logo.svg`、リンク共有用カードは`public/img/social-card.png`、faviconは`public/favicon.svg`です。`siteUrl`を設定したため、各ページの`canonical`と`og:url`も本番ホストを指します（`noindex`は維持）。図の編集元は`project/site-imagery/README.md`、共有カードとfaviconの編集元は`brand/README.md`にあります。コピーした公式scaffoldの版・変更箇所・同期手順は `ZUDO_DEPS_PINS.md`、10.0.3更新の実行結果は `project/maintenance-zudo-doc-10.0.3.md`、9.1.2更新は `project/maintenance-zudo-doc-9.1.2.md`、6.2.0更新は `project/maintenance-120.md` を参照してください。`pnpm check:wind` と `pnpm check:preview-isolation` は非デプロイ検証です。後者はインストール済みの実CLIで別ポート・並行build/check・編集・設定再読込を検証します。新CLIのscratch/defineは使えますが、build/checkの入力スナップショットを維持するためmirrorを残しています。
+現在のホストは zfb 10.2.0 / zudo-doc 19.3.1（history-server 19.3.1）、TypeScript 5.9を使います。外観はGraphiteで、`zfb.config.ts`と`setup.preset.json`の両方に`themePack: "graphite"`を明示しています（zudo-doc 10以降は`"default"`がGraphiteの別名になり、生成CLIは`"default"`を拒否するため）。zfb 6以降はesbuildを使わず、`ZFB_BUNDLER`・`ZFB_ROLLDOWN_PROTOTYPE`を設定するとすべてのzfbコマンドが停止します。`ZFB_ESBUILD_BIN`も読まれません。これらを環境に設定しないでください。トップページの図は`public/img/zudo-case-logo.svg`、リンク共有用カードは`public/img/social-card.png`、faviconは`public/favicon.svg`です。`siteUrl`を設定したため、各ページの`canonical`と`og:url`も本番ホストを指します（`noindex`は維持）。図の編集元は`project/site-imagery/README.md`、共有カードとfaviconの編集元は`brand/README.md`にあります。コピーした公式scaffoldの版・変更箇所・同期手順は `ZUDO_DEPS_PINS.md`、19.3.1更新の実行結果は `project/maintenance-zudo-doc-19.3.1.md`、10.0.3更新は `project/maintenance-zudo-doc-10.0.3.md`、9.1.2更新は `project/maintenance-zudo-doc-9.1.2.md`、6.2.0更新は `project/maintenance-120.md` を参照してください。`pnpm check:wind` と `pnpm check:preview-isolation` は非デプロイ検証です。後者はインストール済みの実CLIで別ポート・並行build/check・編集・設定再読込を検証します。新CLIのscratch/defineは使えますが、build/checkの入力スナップショットを維持するためmirrorを残しています。pnpmの設定は`pnpm-workspace.yaml`にまとめ、`.npmrc`は置きません。
 
 
 ## 公開配信の検証範囲
