@@ -205,3 +205,25 @@ test("regeneration restores a passing --check", async t => {
   const afterRegeneration = runCli(root, "--check");
   assert.equal(afterRegeneration.status, 0, afterRegeneration.stderr);
 });
+
+test("Metal R03 contributes four distinct candidates to the six-model comparison", async () => {
+  const spec = JSON.parse(await readFile(specPath, "utf8"));
+  const inputs = await loadCurrent7u40Inputs(repoRoot);
+  const selection = JSON.parse(await readFile(path.join(repoRoot, "project/current-selection.json"), "utf8"));
+  const metal = selection.selections.filter(s => s.project === "metal-case");
+  assert.deepEqual(metal.map(s => s.model).sort(), ["10box-metal", "3u60", "3u84", "7u40", "7u60", "7u84"]);
+  const candidates = metal.filter(s => s.revision === "METAL-R03");
+  assert.equal(candidates.length, 4);
+  const pages = renderReferencePages(spec, inputs);
+  const comparison = pages.find(p => p.rel.endsWith("/comparison.mdx")).text;
+  const bom = pages.find(p => p.rel.endsWith("/bom.mdx")).text;
+  assert.equal(comparison.split("\n").filter(line => line.startsWith("| [")).length, 6);
+  for (const item of candidates) {
+    const model = inputs.r03.models[item.registry.key.split(".")[1]];
+    assert.equal(item.preview.path, "/previews/metal-r03.html");
+    assert.equal(item.production_approved, false);
+    assert.equal(model.metal_mm[0], model.rail.stock_mm + spec.metal_r03.width_allowance_mm);
+    assert.ok(comparison.includes(`[${model.title}]`));
+    assert.ok(bom.includes(model.download.path));
+  }
+});
