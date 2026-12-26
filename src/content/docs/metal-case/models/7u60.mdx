@@ -1,70 +1,34 @@
 ---
 title: "3U＋3U＋1U・60HP"
-description: "本体はR6の名目CAD、載せ蓋はR8プレビュー。7u60の寸法と数量。"
+description: "7U60の現行設計候補R03の寸法と数量。"
 sidebar_position: 30
 ---
 
-{/* GENERATED: node scripts/sync-reference-tables.mjs / project/current-spec.json */}
+{/* GENERATED: node scripts/sync-reference-tables.mjs / project/current-spec.json + release-state current_metal_7u40_candidate */}
+
 
 ## この機種
 
-３機種に共通する金属平板と独立レールの構造を使う。 3U＋3U＋1Uは同じ平面に並ぶ。上下二段のケースではない。
-
-![R6の組立形状](/assets/images/r6/7u60-assembled.png)
+[金属ケース R03](../design/metal-r03.mdx) の設計レビュー候補です。3U＋3U＋1Uを同一平面に並べ、既存の305 mmレール6本を使います。実機未検証・未見積もり・製造未承認です。
 
 ## 寸法と数量
 
-| 項目 | 値 |
-|---|---|
-| 本体アルミ外形 W×D×H | **330.4 × 334 × 91mm** |
-| 1.2mmガード込み（脚・外側金具を除く） | 332.8 × 336.4 × 93.4mm |
-| ガードと仮脚込み（外側金具を除く） | 332.8 × 336.4 × 95.2mm |
-| 実レール長 | 305mm |
-| レールユニット外幅 | 311.4mm |
-| 全ユニットの前後包絡 | 314.754456mm |
-| 前後板の内面までの片側余白 | 8.122772mm |
-| 上端ガードまでの片側余白 | 7.122772mm |
-| レール本数 | 6 |
-| ブラケット | 18 |
-| レールと外箱のM5締結 | 10点 |
-| 内側8mmスペーサー／外側1mm座金 | 各10個 |
-| 板の穴合計 | 46（R6の丸穴。長穴未反映） |
+金属本体は 330.4 × 334 × 91 mm。蓋込みのアルミ板は6枚、底のL金具は8個です。
+
+<PreviewLink path="/previews/metal-r03.html#7u60">7U 60HP</PreviewLink> の3D表示 ／ <PreviewLink path="/downloads/candidate/metal-r03/7u60-metal.zip">設計資料ZIP</PreviewLink> ／ [ケース側BOM](../manufacturing/bom.mdx)
 
 ## アルミ本体５枚
 
-| 部品 | サイズmm | 枚数 | 穴数/枚 |
-|---|---|---:|---:|
-| 底板 | 330.4 × 334 × 1.5 | 1 | 10 |
-| 前後板 | 327.4 × 89.5 × 1.5 | 2 | 6 |
-| 左右板 | 334 × 89.5 × 1.5 | 2 | 12 |
-
-材質候補A5052、t1.5、黒アルマイト。外形・板厚は現在の名目値。長穴、穴中心、公差、表面の許容状態を確定してから製作承認する。
+R03では底のL金具だけで板を締結します。縦角の金具はありません。
 
 ## ガード1.2mmの内訳
 
-| 部品 | 数量 | 単体の外接寸法mm | 単体体積cm³ |
-|---|---:|---|---:|
-| 上端L字ガード A | 2 | 166.4 × 168.2 × 6.2 | 3.458 |
-| 上端L字ガード B | 2 | 166.4 × 168.2 × 6.2 | 3.458 |
-| 前後下辺・半分 | 4 | 166.4 × 6.2 × 6.2 | 2.231 |
-| 左右下辺・半分 A | 2 | 6.2 × 167 × 6.2 | 2.202 |
-| 左右下辺・半分 B | 2 | 6.2 × 167 × 6.2 | 2.202 |
-| 縦辺コーナーガード | 4 | 6.2 × 6.2 × 81 | 1.086 |
-
-合計**16個、35.906cm³**。1.0mm版は**29.297cm³**。STLは１個ずつ、数量を注文画面へ指定する。
-
-<PreviewLink path="/downloads/reference/7u60-r6-guards-t1p2-NOT-RELEASED.zip">1.2mm STL一式</PreviewLink> ／ <PreviewLink path="/downloads/reference/7u60-r6-guards-t1p0-NOT-RELEASED.zip">1.0mm STL一式</PreviewLink> ／ <PreviewLink path="/downloads/reference/7u60-r6-aluminum-NOT-RELEASED.zip">アルミ参考データ</PreviewLink>
+1.2 mmは旧版の仕様です。R03の本体はPA12部品16点で、側面の上下を各114.6 mmの2点に分けます。
 
 ## 蓋はR8の表示寸法
 
-天板：**328.6 × 332.2 × 1.5mm**。蓋の外周：332.8 × 336.4mm。蓋付き高さは脚・模式ねじ頭まで**128.8mm**。バンド・側面ナットの突出は別。
-
-前後の段差を差し込み、真上へ外す。30mmのノブ用高さ、2mm厚の段差、差し込み12mm、片側0.7mmの隙間は現在のプレビュー条件で、実物のフィットを保証しない。
-
-バンド一周の幾何概算：**923.2mm**。バックルと重なり代は含めていない。
-
-**この載せ蓋の製作用CADは未更新。** R7のロック用枠・前後M3穴を発注しない。[R8プレビュー](../resources/current-preview.mdx)と[発注前ゲート](../verification/before-order.mdx)を確認する。
+この見出しは旧版へのリンク用です。R03の蓋には同じZIPの蓋板と枠を組み合わせてください。
 
 ## 根拠
 
-R6の engineering/r6-body/engineering/7u60/model-summary.json と [本体サマリー](/evidence/r6-family-summary.json)、[ガードmanifest](/evidence/7u60-t1p2-r6-guard-manifest.json)、[R8パラメータ](/evidence/r8-preview-parameters.json)から表を生成した。今回、新しいCADを検証した値ではない。
+現行の形状と数量はR03の組立STEPと parts.csv を参照してください。旧R6本体・R8載せ蓋の値は[旧比較表](../../archive/metal-case/models/7u40-r6-r9.mdx)に残しています。

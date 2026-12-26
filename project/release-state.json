@@ -1,4 +1,18 @@
 {
+  "current_metal_r03_candidate": {
+    "revision": "METAL-R03",
+    "registry": "project/metal-r03.json",
+    "manifest_path": "engineering/metal-r03/manifest.json",
+    "models": [
+      "10box-metal",
+      "7u60-metal",
+      "3u84-metal",
+      "7u84-metal"
+    ],
+    "production_approved": false,
+    "physical_validation": false,
+    "price_jpy": null
+  },
   "snapshot": "2026-09-24",
   "current_design": "R8 simple lift-off lid + external straps",
   "current_body_geometry": "R6 nominal for 3u60/7u60; R9-FITFIX-01 unapproved candidate for 7u40",

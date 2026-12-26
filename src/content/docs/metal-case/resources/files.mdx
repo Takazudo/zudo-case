@@ -1,8 +1,10 @@
 ---
 title: "版別ファイルとダウンロード"
-description: "7U40 R15と、3U60・7U60のR6/R8参照データの現行ファイル一覧。"
+description: "7U40 R15と、3U60のR6/R8参照データの現行ファイル一覧。"
 sidebar_position: 30
 ---
+
+設計資料は[10BOX-metal・7U60・3U84・7U84の設計候補R03](../design/metal-r03.mdx)にまとめています。7U60のR6・R8は旧版です。
 
 金属ケースの現行ファイル一覧です。zudo-block-v2-7U40HPは[印刷ファイル](../../printed-5mm/print-files.mdx)、10BOX-v2は[印刷ファイル](../../tenbox-v2/print-files.mdx)、2WAYは[TW-01 ダウンロード](../../two-way/resources.mdx)を参照してください。各系列のデータは独立しています。どのファイルも製造承認前です。
 
@@ -11,9 +13,9 @@ sidebar_position: 30
 | 機種 | データ | 保存場所／リンク | 用途 |
 |---|---|---|---|
 | 7U40 | **R15-NO-CORNER-BRACKETS-01** 一式 | [設計とダウンロード](../design/r15-no-corner-brackets-01.mdx#ダウンロード)、<PreviewLink path="/previews/r15-no-corner-brackets-01.html">プレビュー</PreviewLink>、`engineering/r15-no-corner-brackets-01/` | 設計レビュー、業者確認と注文判断の対象 |
-| 3U60・7U60 | R6本体CADと元形状 | `engineering/r6-body/`、<PreviewLink path="/previews/r6-body.html">R6プレビュー</PreviewLink> | 本体・レール・ガードの基準 |
-| 3U60・7U60 | R8単一HTML | <PreviewLink path="/previews/r8-simple-lid.html">プレビュー</PreviewLink> | 載せ蓋の採用意図の確認 |
-| 3U60・7U60 | R8編集ソース | `engineering/r8-preview/` | 載せ蓋の再CAD化の参考 |
+| 3U60 | R6本体CADと元形状 | `engineering/r6-body/`、<PreviewLink path="/previews/r6-body.html">R6プレビュー</PreviewLink> | 本体・レール・ガードの基準 |
+| 3U60 | R8単一HTML | <PreviewLink path="/previews/r8-simple-lid.html">プレビュー</PreviewLink> | 載せ蓋の採用意図の確認 |
+| 3U60 | R8編集ソース | `engineering/r8-preview/` | 載せ蓋の再CAD化の参考 |
 | 全機種 | 現行の選択と仕様台帳 | `project/current-selection.json`、`project/current-spec.json`、`project/release-state.json` | 現行版、共通値、機種寸法、データ状態 |
 | 全機種 | 承認ファイル | `engineering/release/` | **承認ファイルなし（注意書きのREADMEのみ）** |
 
@@ -33,18 +35,18 @@ R6・R8のプレビューは7U40の表示から始まりますが、その7U40�
 
 ## R6・本体ガード
 
-3U60・7U60のR6ガードです。
+3U60のR6ガードです。
 
 | 機種 | 1.2mm | 1.0mm | 数量 |
 |---|---|---|---|
 | 3U60 | <PreviewLink path="/downloads/reference/3u60-r6-guards-t1p2-NOT-RELEASED.zip">ZIP</PreviewLink> | <PreviewLink path="/downloads/reference/3u60-r6-guards-t1p0-NOT-RELEASED.zip">ZIP</PreviewLink> | 2/4/2/4 |
-| 7U60 | <PreviewLink path="/downloads/reference/7u60-r6-guards-t1p2-NOT-RELEASED.zip">ZIP</PreviewLink> | <PreviewLink path="/downloads/reference/7u60-r6-guards-t1p0-NOT-RELEASED.zip">ZIP</PreviewLink> | 2/2/4/2/2/4 |
+
 
 元STLのバイトは変更していません。ZIPに用途警告を加えています。`NOT-RELEASED`は壊れたファイルという意味でなく、製作承認前であることを示します。
 
 ## R6・アルミ板の相談用データ
 
-<PreviewLink path="/downloads/reference/3u60-r6-aluminum-NOT-RELEASED.zip">3U60</PreviewLink> ／ <PreviewLink path="/downloads/reference/7u60-r6-aluminum-NOT-RELEASED.zip">7U60</PreviewLink>
+<PreviewLink path="/downloads/reference/3u60-r6-aluminum-NOT-RELEASED.zip">3U60</PreviewLink>
 
 底１枚、前後２枚、左右２枚分。**丸穴のままで長穴未反映**です。そのまま製造開始を指示しません。R8蓋は入っていません。
 

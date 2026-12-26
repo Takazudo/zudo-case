@@ -19,6 +19,7 @@ async function makeFixture(t) {
   await mkdir(scriptDir, { recursive: true });
   await copyFile(scriptPath, path.join(scriptDir, "sync-reference-tables.mjs"));
   await mkdir(path.join(root, "project"), { recursive: true });
+  await copyFile(path.join(repoRoot, "project/metal-r03.json"), path.join(root, "project/metal-r03.json"));
   await copyFile(specPath, path.join(root, "project/current-spec.json"));
   // The current 7U40 tables come from the active 7U40 selection and its outputs.
   const current = await loadCurrent7u40Inputs(repoRoot);
