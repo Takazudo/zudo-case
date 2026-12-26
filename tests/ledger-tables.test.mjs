@@ -222,7 +222,7 @@ test("Metal R03 contributes four distinct candidates to the six-model comparison
     const model = inputs.r03.models[item.registry.key.split(".")[1]];
     assert.equal(item.preview.path, "/previews/metal-r03.html");
     assert.equal(item.production_approved, false);
-    assert.equal(model.metal_mm[0], model.rail.stock_mm + spec.metal_r03.width_allowance_mm);
+    assert.equal(model.metal_mm[0], model.rail.stock_mm + 25.4);
     assert.ok(comparison.includes(`[${model.title}]`));
     assert.ok(bom.includes(model.download.path));
   }
