@@ -4,7 +4,7 @@ const metalModels = [
   { key: "7u40" },
   { key: "3u60" },
   { key: "7u60", slot: 1, registry: "project/metal-r03.json" },
-  { key: "3u84", slot: 2, registry: "project/metal-r03.json" },
+  { key: "3u84", registry: "project/metal-3u84-r04.json" },
   { key: "7u84", slot: 3, registry: "project/metal-r03.json" },
 ].map(({ key, slot, registry }) => ({
   key,

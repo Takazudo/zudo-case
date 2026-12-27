@@ -68,3 +68,50 @@ for (const model of models) {
     }
   });
 }
+
+test("Only 3U84 uses R04 and its centered side mounts", () => {
+  const release = json("project/release-state.json");
+  const choice = choices.find(s => s.model === "3u84");
+  const selected = release.current_metal_3u84_candidate;
+  const registry = json(choice.registry.file);
+  const spec = registry.models["3u84-metal"];
+  const root = "engineering/metal-3u84-r04/out/3u84-metal/";
+  const checks = json(root + "checks.json");
+  const audit = json(root + "side-audit.json");
+  const rows = name => readFileSync(root + name + ".csv", "utf8")
+    .trim().split(/\r?\n/).slice(1).map(line => line.split(","));
+  assert.deepEqual(release.current_metal_r03_candidate.models, ["10box-metal", "7u60-metal", "7u84-metal"]);
+  assert.deepEqual(selected.models, ["3u84-metal"]);
+  assert.equal(choice.registry.file, selected.registry);
+  assert.equal(choice.preview.path, registry.preview.path);
+  for (const r of [selected, registry, checks]) {
+    assert.equal(r.revision, "METAL-3U84-R04");
+    assert.equal(r.production_approved, false);
+    assert.equal(r.physical_validation, false);
+    assert.equal(r.price_jpy, null);
+  }
+  assert.equal(checks.components, spec.assembly_solids);
+  assert.equal(checks.counts.bracket, spec.floor_brackets);
+  assert.equal(checks.counts.washer, spec.asa_washers);
+  assert.equal(audit.old_sheet_holes_filled, 12);
+  assert.equal(audit.quantities.prints[1], spec.print_audit.pieces);
+  const holes = rows("holes");
+  assert.equal(holes.length, spec.plate_holes);
+  assert.equal(holes.filter(r => +r[4] > +r[5]).length, spec.slots);
+  assert.equal(spec.side_tab_from_end_mm, 77);
+  for (const side of ["left", "right"]) {
+    const sideHoles = holes.filter(r => r[0] === "panel-" + side);
+    assert.deepEqual(sideHoles.map(([, k, x]) => [k, +x]).sort(),
+      [["lower",77],["rail",122],["rail",32],["upper",77]]);
+  }
+  const source = extract(models.find(m => m.key === "3u84"), registry, choice);
+  assert.deepEqual(source.map(p => p.id).sort(), rows("assembly").map(r => r[0]).sort());
+  for (const m of models.filter(m => m.registry)) {
+    const key = m.key === "10box-metal" ? m.key : m.key + "-metal";
+    const file = json(m.registry).models[key].download;
+    const data = readFileSync("public" + file.path);
+    assert.equal(data.length, file.bytes);
+    assert.equal(sha(data), file.sha256);
+    assert.ok(data.length < 25 * 1024 ** 2);
+  }
+});

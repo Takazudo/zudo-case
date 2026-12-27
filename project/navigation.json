@@ -1,5 +1,23 @@
 [
   {
+    "path": "10box-metal/files.mdx",
+    "title": "部品とファイル",
+    "description": "10box-metalのMETAL-R03の資料と表示部品。",
+    "sidebar_position": 20
+  },
+  {
+    "path": "10box-metal/index.mdx",
+    "title": "10box-metal",
+    "description": "10box-metalの現行仕様と確認事項。METAL-R03",
+    "sidebar_position": 21
+  },
+  {
+    "path": "10box-metal/preview.mdx",
+    "title": "3Dプレビュー",
+    "description": "10box-metalの本体、蓋、レールと分解表示。",
+    "sidebar_position": 10
+  },
+  {
     "path": "archive/index.mdx",
     "title": "アーカイブ",
     "description": "置き換わった旧版の設計・発注準備・検証記録を系列ごとに保存する。現行の作業には使わない履歴。",
@@ -273,7 +291,7 @@
   {
     "path": "development/doc-structure.mdx",
     "title": "文書の構成と旧URL",
-    "description": "７つの現行区分とアーカイブ、各ページの所有区分、旧URLから正式なページへの対応。",
+    "description": "13の現行区分とアーカイブ、各ページの所有区分、旧URLから正式なページへの対応。",
     "sidebar_position": 30
   },
   {
@@ -433,7 +451,7 @@
   {
     "path": "metal-case/design/index.mdx",
     "title": "設計",
-    "description": "10BOX-metal・7U60・3U84・7U84の設計候補R03、7U40の現行候補R15-NO-CORNER-BRACKETS-01と、平板・レール・長穴・ガード・載せ蓋・締結の設計。",
+    "description": "10BOX-metal・7U60・7U84のR03と3U84のR04、7U40の現行候補R15-NO-CORNER-BRACKETS-01と、平板・レール・長穴・ガード・載せ蓋・締結の設計。",
     "sidebar_position": 50
   },
   {
@@ -444,7 +462,7 @@
   },
   {
     "path": "metal-case/design/metal-r03.mdx",
-    "title": "60HP・84HPの金属ケース R03",
+    "title": "60HP・84HPの金属ケース R03・R04",
     "description": "10BOX-metal、7U 60HP、3U 84HP、7U 84HPのレールと外寸、段差のカバー、共通の脚、造形部品の分割位置を3Dで確認する。",
     "sidebar_position": 6
   },
@@ -518,8 +536,8 @@
   },
   {
     "path": "metal-case/index.mdx",
-    "title": "金属ケース",
-    "description": "アルミ平板とPA12部品の単トレーケース６機種。7U40はR15-NO-CORNER-BRACKETS-01、R03は60HP・84HPの4機種、3U60はR6本体＋R8載せ蓋の基準。",
+    "title": "金属ケースの比較・共通作業",
+    "description": "アルミ平板とPA12部品の単トレーケース６機種。7U40はR15-NO-CORNER-BRACKETS-01、R03は3機種、3U84はR04、3U60はR6本体＋R8載せ蓋の基準。",
     "sidebar_position": 20
   },
   {
@@ -612,7 +630,7 @@
   {
     "path": "metal-case/models/index.mdx",
     "title": "６機種の仕様",
-    "description": "金属ケース６機種の機種ごとの現行版の寸法・数量。7U40はR15-NO-CORNER-BRACKETS-01、R03は60HP・84HPの4機種、3U60はR6本体＋R8載せ蓋の基準。",
+    "description": "金属ケース６機種の機種ごとの現行版の寸法・数量。7U40はR15-NO-CORNER-BRACKETS-01、R03は3機種、3U84はR04、3U60はR6本体＋R8載せ蓋の基準。",
     "sidebar_position": 40
   },
   {
@@ -630,7 +648,7 @@
   {
     "path": "metal-case/resources/current-preview.mdx",
     "title": "現行のプレビュー",
-    "description": "60HP・84HPの4機種はR03、7U40はR15-NO-CORNER-BRACKETS-01、3U60はR8載せ蓋の3Dプレビュー。",
+    "description": "60HP・84HPのR03と3U84のR04、7U40はR15-NO-CORNER-BRACKETS-01、3U60はR8載せ蓋の3Dプレビュー。",
     "sidebar_position": 10
   },
   {
@@ -642,7 +660,7 @@
   {
     "path": "metal-case/resources/files.mdx",
     "title": "版別ファイルとダウンロード",
-    "description": "60HP・84HPの4機種のR03、7U40 R15、3U60のR6/R8参照データの現行ファイル一覧。",
+    "description": "60HP・84HPのR03と3U84のR04、7U40 R15、3U60のR6/R8参照データの現行ファイル一覧。",
     "sidebar_position": 30
   },
   {
@@ -1078,5 +1096,95 @@
     "description": "旧URLの互換ページ。正式なページは/docs/metal-case/verification/release/。",
     "sidebar_position": 999,
     "unlisted": true
+  },
+  {
+    "path": "zudo-block-metal-3u-60hp/files.mdx",
+    "title": "部品とファイル",
+    "description": "zudo-block-metal-3U-60HPのR6-SOURCE-FAMILY-01 + R8-SIMPLE-LID-PREVIEWの資料と表示部品。",
+    "sidebar_position": 20
+  },
+  {
+    "path": "zudo-block-metal-3u-60hp/index.mdx",
+    "title": "zudo-block-metal-3U-60HP",
+    "description": "zudo-block-metal-3U-60HPの現行仕様と確認事項。R6-SOURCE-FAMILY-01 + R8-SIMPLE-LID-PREVIEW",
+    "sidebar_position": 23
+  },
+  {
+    "path": "zudo-block-metal-3u-60hp/preview.mdx",
+    "title": "3Dプレビュー",
+    "description": "zudo-block-metal-3U-60HPの本体、蓋、レールと分解表示。",
+    "sidebar_position": 10
+  },
+  {
+    "path": "zudo-block-metal-3u-84hp/files.mdx",
+    "title": "部品とファイル",
+    "description": "zudo-block-metal-3U-84HPのMETAL-3U84-R04の資料と表示部品。",
+    "sidebar_position": 20
+  },
+  {
+    "path": "zudo-block-metal-3u-84hp/index.mdx",
+    "title": "zudo-block-metal-3U-84HP",
+    "description": "zudo-block-metal-3U-84HPの現行仕様と確認事項。METAL-3U84-R04",
+    "sidebar_position": 25
+  },
+  {
+    "path": "zudo-block-metal-3u-84hp/preview.mdx",
+    "title": "3Dプレビュー",
+    "description": "zudo-block-metal-3U-84HPの本体、蓋、レールと分解表示。",
+    "sidebar_position": 10
+  },
+  {
+    "path": "zudo-block-metal-7u-40hp/files.mdx",
+    "title": "部品とファイル",
+    "description": "zudo-block-metal-7U-40HPのR15-NO-CORNER-BRACKETS-01の資料と表示部品。",
+    "sidebar_position": 20
+  },
+  {
+    "path": "zudo-block-metal-7u-40hp/index.mdx",
+    "title": "zudo-block-metal-7U-40HP",
+    "description": "zudo-block-metal-7U-40HPの現行仕様と確認事項。R15-NO-CORNER-BRACKETS-01",
+    "sidebar_position": 22
+  },
+  {
+    "path": "zudo-block-metal-7u-40hp/preview.mdx",
+    "title": "3Dプレビュー",
+    "description": "zudo-block-metal-7U-40HPの本体、蓋、レールと分解表示。",
+    "sidebar_position": 10
+  },
+  {
+    "path": "zudo-block-metal-7u-60hp/files.mdx",
+    "title": "部品とファイル",
+    "description": "zudo-block-metal-7U-60HPのMETAL-R03の資料と表示部品。",
+    "sidebar_position": 20
+  },
+  {
+    "path": "zudo-block-metal-7u-60hp/index.mdx",
+    "title": "zudo-block-metal-7U-60HP",
+    "description": "zudo-block-metal-7U-60HPの現行仕様と確認事項。METAL-R03",
+    "sidebar_position": 24
+  },
+  {
+    "path": "zudo-block-metal-7u-60hp/preview.mdx",
+    "title": "3Dプレビュー",
+    "description": "zudo-block-metal-7U-60HPの本体、蓋、レールと分解表示。",
+    "sidebar_position": 10
+  },
+  {
+    "path": "zudo-block-metal-7u-84hp/files.mdx",
+    "title": "部品とファイル",
+    "description": "zudo-block-metal-7U-84HPのMETAL-R03の資料と表示部品。",
+    "sidebar_position": 20
+  },
+  {
+    "path": "zudo-block-metal-7u-84hp/index.mdx",
+    "title": "zudo-block-metal-7U-84HP",
+    "description": "zudo-block-metal-7U-84HPの現行仕様と確認事項。METAL-R03",
+    "sidebar_position": 26
+  },
+  {
+    "path": "zudo-block-metal-7u-84hp/preview.mdx",
+    "title": "3Dプレビュー",
+    "description": "zudo-block-metal-7U-84HPの本体、蓋、レールと分解表示。",
+    "sidebar_position": 10
   }
 ]

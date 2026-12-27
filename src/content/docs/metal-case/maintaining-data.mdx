@@ -13,7 +13,8 @@ sidebar_position: 85
 | 機種 | 指定 | 台帳 |
 |---|---|---|
 | 7U40 | R15-NO-CORNER-BRACKETS-01 | `project/release-state.json`の`current_metal_7u40_candidate` |
-| 10BOX-metal・7U60・3U84・7U84 | R03 | `project/metal-r03.json`・`current_metal_r03_candidate`。旧`models.7u60`は履歴 |
+| 3U84 | R04 | `project/metal-3u84-r04.json`・`current_metal_3u84_candidate` |
+| 10BOX-metal・7U60・7U84 | R03 | `project/metal-r03.json`・`current_metal_r03_candidate`。旧`models.7u60`は履歴 |
 | 3U60 | R6本体＋R8載せ蓋の基準 | `project/current-spec.json`の`models.3u60` |
 
 7U40のパッケージ・公開コピー・現行指定は`engineering/r15-no-corner-brackets-01/`から生成します。
@@ -47,7 +48,8 @@ R10・R9の表を作る生成スクリプト（`scripts/sync-fullset.mjs`、`scr
 
 `scripts/sync-reference-tables.mjs` は機種ごとに次の資料を読み、機種別ページ、比較表、BOMを生成します。
 
-- 10BOX-metal・7U60・3U84・7U84は `project/metal-r03.json` の各機種の値を使います。
+- 3U84は `project/metal-3u84-r04.json` と `engineering/metal-3u84-r04/manifest.json` を照合します。
+- 10BOX-metal・7U60・7U84は `project/metal-r03.json` の各機種の値を使います。
 - 3U60は `project/current-spec.json` のR6本体・R8載せ蓋の基準を使います。このファイルはR9のマニフェストがハッシュで固定しています。旧7U60の値は履歴として残します。
 - 7U40は `project/current-spec.json` の基準値と、`project/release-state.json` の `current_metal_7u40_candidate` が指すR15の部品マニフェスト・検証記録を使います。
 

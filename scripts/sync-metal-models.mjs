@@ -28,12 +28,24 @@ for (const [index, model] of models.entries()) {
   if (
     choice.production_approved !== false ||
     (registry &&
-      (!spec ||
+      (!spec || model.registry !== choice.registry.file ||
         registry.production_approved !== false ||
         registry.revision !== choice.revision))
   )
     throw Error("選択台帳と機種が一致しません " + key);
   const revision = choice.revision;
+  if (key === "3u84") {
+    const root = "engineering/metal-3u84-r04/";
+    emit("public/downloads/candidate/metal-3u84-r04", "3u84-metal-r04.zip", readFileSync(root + "3u84-metal-r04.zip"));
+    emit("public/previews", "metal-3u84-r04.html", `<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3U84 R04 左右側面図</title>
+<style>body{font:1rem/1.6 sans-serif;margin:4%;color:#182638}svg{width:100%;height:auto}</style>
+<h1>3U84 R04 左右側面図</h1>
+<p>左右とも、上下のタブ各1個を端から77 mmの位置に配置。橙はガード、青はレールの締結位置です。現物未検証・未見積・製造未承認。</p>
+${read(root + "out/3u84-metal/sides.svg")}</html>
+`);
+  }
   const parts = extract(model, registry, choice);
   if (spec && parts.length !== spec.assembly_solids)
     throw Error("部品数 " + key);
@@ -125,6 +137,11 @@ for (const [index, model] of models.entries()) {
     21 + index,
     [
       intro,
+      ...(key === "3u84" ? [
+        "左右の側板は奥行154 mm。上下に各1個、計4個のタブを両端から" + spec.side_tab_from_end_mm + " mm（Y=0）に置きます。上の丸穴は蓋を避けて3 mm下げたZ=74.5、下の長穴はZ=14.7です。レールの固定軸はY=±45 mmです。",
+        "上のM5×8は公称掛かり1.5 mmです。締付時の端部の浮き、回転、滑りと強度は実機で確認が必要です。",
+        download(registry.preview.path, "左右の側面図を拡大する"),
+      ] : []),
       "**" +
         revision +
         "**　" +
@@ -165,6 +182,7 @@ for (const [index, model] of models.entries()) {
     [
       "**" + label + "**　" + revision + "。製造未承認です。",
       links,
+      ...(key === "3u84" ? ["板穴30か所のうち長穴12か所。ASA座金50枚、M5×8は2本、M5×14は12本です。造形部品は合計74点です。"] : []),
       reference
         ? "R6本体の参考資料です。ガードは1.2 mmが主案、1.0 mmは比較用です。R8の蓋に製作用ファイルはありません。"
         : "同じ部品の別形式や部分セットを重複して数えないでください。",

@@ -158,7 +158,7 @@ return pages;
 // (legacy template). 7U40 is generated from the active selection
 // (release-state current_metal_7u40_candidate, R15-NO-CORNER-BRACKETS-01 since 2026-12-24)
 // and its parts manifest. The superseded R6/R9 7U40 tables and the old
-// comparison/BOM rows are written to one archive page. The four R03
+// comparison/BOM rows are written to one archive page. Three R03
 // candidates use project/metal-r03.json, including the current 7U60.
 // ---------------------------------------------------------------------------
 export const ARCHIVE_7U40 = "src/content/docs/archive/metal-case/models/7u40-r6-r9.mdx";
@@ -173,7 +173,7 @@ export async function loadCurrent7u40Inputs(root) {
   const params = await read(`${path.posix.dirname(out)}/parameters.json`);
   const manifest = await read(pointer.manifest_path);
   const w = manifest.washers;
-  return { r03: await read("project/metal-r03.json"), pointer, manifest, validation, lid: manifest.lid_fasteners, envelope: params.body, feet: params.feet, lidParams: params.lid,
+  return { r04: await read("project/metal-3u84-r04.json"), r03: await read("project/metal-r03.json"), pointer, manifest, validation, lid: manifest.lid_fasteners, envelope: params.body, feet: params.feet, lidParams: params.lid,
     washers: { outside: w.body_outside, brackets: w.bracket_inside, inside: w.body_upper_inside, lid: w.lid_wall } };
 }
 
@@ -186,7 +186,7 @@ export function renderReferencePages(spec, current) {
   const zen = n => String(n).replace(/[0-9]/g, d => String.fromCharCode(d.charCodeAt(0) + 0xfee0));
   const r03Source = "project/metal-r03.json";
   const r15Sources = "project/current-spec.json + project/release-state.json (current_metal_7u40_candidate)";
-  const head = (title, desc, pos, sources = r15Sources + " + " + r03Source) => `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(desc)}\nsidebar_position: ${pos}\n---\n\n{/* GENERATED: node scripts/sync-reference-tables.mjs / ${sources} */}\n\n`;
+  const head = (title, desc, pos, sources = r15Sources + " + " + r03Source + " + project/metal-3u84-r04.json") => `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(desc)}\nsidebar_position: ${pos}\n---\n\n{/* GENERATED: node scripts/sync-reference-tables.mjs / ${sources} */}\n\n`;
   const { pointer: c, manifest, validation, lid, envelope, feet, lidParams, washers: wb } = current;
   const short = c.revision.replace(/^(R\d+)-.*-(\d+)$/, "$1-$2");
   const slug = c.revision.toLowerCase();
@@ -217,7 +217,7 @@ export function renderReferencePages(spec, current) {
   const push = (rel, text) => pages.push({ rel: `src/content/docs/metal-case/${rel}`, text });
 
   push("models/3u60.mdx", byRel("models/3u60.mdx"));
-  const cases = Object.values(current.r03.models);
+  const cases = Object.values({ ...current.r03.models, ...current.r04.models });
   const design = "../design/metal-r03.mdx";
   const modelLink = m => link(current.r03.preview.path + "#" + m.preview_fragment, m.title);
   const wide = current.r03.models["7u60-metal"];
@@ -307,7 +307,7 @@ ${link(c.packages.source, `${short}の編集用ソースと出力`)}内の\`out/
     `| [${m7.label}](${overview("7u40")}) | ${c.revision} | ${dims(env)} | ${c.quantities.aluminum}（本体${c.quantities.aluminum - 1}＋蓋1） | ${counts.body_brackets} | ${counts.body_round_rail_holes} | PA12 ${c.quantities.pa12}個（本体${c.quantities.pa12_body}＋蓋${c.quantities.pa12_lid}） | ${f(c.pa12_volume_cm3.total)} |`,
   ];
   const ordered = [...cmpRows, ...cases.map(m =>
-    `| [${m.title}](${overview(m.preview_fragment)}) | R03 | ${dims(m.metal_mm)} | ${m.metal_plates_including_lid} | ${m.floor_brackets} | ZIP参照 | PA12 本体${m.pa12_body}＋蓋${m.pa12_lid} | — |`)];
+    `| [${m.title}](${overview(m.preview_fragment)}) | ${m.preview_fragment === "3u84" ? "R04" : "R03"} | ${dims(m.metal_mm)} | ${m.metal_plates_including_lid} | ${m.floor_brackets} | ZIP参照 | PA12 本体${m.pa12_body}＋蓋${m.pa12_lid} | — |`)];
   push("models/comparison.mdx", head("６機種の比較", "機種ごとの現行版と、その版での板・金具・樹脂部品の数量。", 40) + `
 ## 本体比較（機種ごとの現行版）
 
@@ -315,7 +315,7 @@ ${link(c.packages.source, `${short}の編集用ソースと出力`)}内の\`out/
 |---|---|---|---:|---:|---:|---|---:|
 ${ordered.join("\n")}
 
-[R03の4機種](${design})はレール長に25.4 mmを足した幅です。金具・ねじの内訳は各ZIPの hardware.csv を参照してください。体積欄の「—」は未掲載です。
+[R03の3機種と3U84 R04](${design})はレール長に25.4 mmを足した幅です。金具・ねじの内訳は各ZIPの hardware.csv を参照してください。体積欄の「—」は未掲載です。
 
 機種ごとに現行の版が異なる。7U40は${short}の値、3U60はR6本体・R8載せ蓋の基準値で、互いの寸法・数量を流用しない。どの版も製造承認ではない。旧R9候補の7U40行は[アーカイブ](../../archive/metal-case/models/7u40-r6-r9.mdx#旧３機種比較（7u40はr9候補値）)に保存している。
 
@@ -367,7 +367,7 @@ ${bomRows.join("\n")}
 
 7U40のファイル一式は${link(c.packages.pa12, "PA12")}、${link(c.packages.aluminum, "アルミ")}、${link(c.packages["home-print"], "家庭印刷の丸座金")}のZIP。各ZIPの\`START-HERE.md\`が数量と版の入口。STEP・STL・DXFは同じ部品の別形式で、数量を二重に数えない。
 
-## R03の4機種
+## R03の3機種と3U84 R04
 
 [設計候補の比較図](${design})と各ZIPの parts.csv、hardware.csv で内訳を照合します。10BOXの自宅造形の脚2本と連結板2枚は造形点数の外数です。
 
@@ -425,7 +425,7 @@ async function main() {
       return;
     }
 
-    console.log("OK: generated reference pages match project/current-spec.json, project/metal-r03.json and the selected 7U40 inputs.");
+    console.log("OK: generated reference pages match project/current-spec.json, project/metal-r03.json, project/metal-3u84-r04.json and the selected 7U40 inputs.");
     return;
   }
 
@@ -434,7 +434,7 @@ async function main() {
     await mkdir(path.dirname(destination), { recursive: true });
     await writeFile(destination, text);
   }
-  console.log(`Generated ${pages.length} reference pages from project/current-spec.json, project/metal-r03.json and the selected 7U40 inputs.`);
+  console.log(`Generated ${pages.length} reference pages from project/current-spec.json, project/metal-r03.json, project/metal-3u84-r04.json and the selected 7U40 inputs.`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(await realpath(process.argv[1])).href) {

@@ -7,7 +7,7 @@ import { startStaticServer } from "./lib/static-server.mjs";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const out = process.env.METAL_EVIDENCE || ".cache/metal-browser";
 mkdirSync(out, { recursive: true });
-const site = await startStaticServer({ root: "dist" });
+const site = await startStaticServer({ root: process.env.METAL_SITE || "dist" });
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM,
   args: ["--enable-unsafe-swiftshader"],
@@ -69,11 +69,22 @@ try {
         await stage.evaluate((e) => e.scrollIntoView({ block: "center" }));
         await page.waitForTimeout(800);
         await stage.getByRole("application").press("f");
+        await page.waitForTimeout(550);
         const metrics = await stage.evaluate((e) => {
           const c = e.querySelector("canvas"),
             s = getComputedStyle(e),
             h = getComputedStyle(document.querySelector("header"));
+          const nav = document.querySelector(innerWidth < 1024
+            ? "[data-zd-mobile-sidebar] nav[data-sidebar-context]"
+            : "aside nav[data-sidebar-context]");
+          const selected = nav.querySelectorAll('a[aria-current="page"]');
+          const row = [...nav.querySelectorAll('a[aria-current="false"]')].find(a =>
+            a.pathname === location.pathname.replace("/preview/", ""));
           return {
+            selection: selected.length,
+            row: row && [row.clientWidth, row.scrollWidth, row.clientHeight],
+            headerPadding: h.padding,
+            focus: getComputedStyle(e.querySelector('[role="application"]')).outline,
             overflow: document.documentElement.scrollWidth - innerWidth,
             canvas: [c.width, c.height],
             width: s.width,
@@ -85,6 +96,7 @@ try {
             header: h.height,
           };
         });
+        assert.equal(metrics.selection, 1);
         assert.equal(metrics.overflow, 0);
         assert.ok(metrics.canvas.every((n) => n > 0));
         const file = key + "-" + width + "-" + theme + ".jpg";
@@ -105,9 +117,7 @@ try {
     await page.setViewportSize({ width: 1440, height: 1040 });
   }
   const registry = JSON.parse(readFileSync("project/metal-r03.json"));
-  for (const model of models.filter(
-    (m) => m.registry === "project/metal-r03.json",
-  )) {
+  for (const model of models.filter(m => m.registry)) {
     const spec =
       registry.models[
         model.key === "10box-metal" ? model.key : model.key + "-metal"
@@ -117,7 +127,7 @@ try {
     );
     await page
       .locator(
-        'body[data-ready="' + model.slot + ":" + spec.assembly_solids + '"]',
+        'body[data-ready="' + (model.key === "3u84" ? 2 : model.slot) + ":" + spec.assembly_solids + '"]',
       )
       .waitFor();
     console.log("Legacy fragment", spec.preview_fragment, spec.assembly_solids);

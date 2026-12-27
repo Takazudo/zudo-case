@@ -9,14 +9,14 @@ const unpack = (base64) =>
 const read = (path) => readFileSync("public" + path, "utf8");
 
 export function extract({ key, slot }, registry, selection) {
-  const html = read(registry?.preview.path ?? selection.preview.path);
+  const html = registry?.mesh ? readFileSync(registry.mesh.path, "utf8") : read(registry?.preview.path ?? selection.preview.path);
   if (registry) {
-    if (sha(html) !== registry.preview.sha256)
+    if (sha(html) !== (registry.mesh ?? registry.preview).sha256)
       throw Error("Preview digest mismatch");
-    const raw = html
+    const raw = registry.mesh ? [html] : html
       .match(/const raw=\[([^\]]+)/)[1]
       .match(/[A-Za-z0-9+/=]{100,}/g);
-    const rows = unpack(raw[slot]);
+    const rows = unpack(raw[slot ?? 0]);
     return rows.map(([id, label, cat, color, , vertices, i]) => ({
       id,
       label,
