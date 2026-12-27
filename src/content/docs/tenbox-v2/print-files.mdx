@@ -1,24 +1,24 @@
 ---
 title: "10BOX-v2・印刷ファイルと数量"
-description: "現行10BOX-V2-FEEDBACK-R02の完全な印刷セット（全印刷部品のSTL・組立座標STEP・数量表）と、変更した10枚だけの保存パッケージ。"
+description: "現行10BOX-V2-FEEDBACK-R03の完全な印刷セット（全印刷部品のSTL・組立座標STEP・数量表）と、本体6枚・蓋の縁4枚の保存パッケージ。"
 sidebar_position: 20
 ---
 
-現行版10BOX-V2-FEEDBACK-R02の印刷ファイルです。**完全な印刷セット**だけで、現行の印刷部品をすべて用意できます。
+現行版10BOX-V2-FEEDBACK-R03の印刷ファイルです。**完全な印刷セット**だけで、現行の印刷部品をすべて用意できます。
 
-<PreviewLink path="/downloads/current/10box-v2-feedback-r02-full-set.zip">完全な印刷セットをダウンロード（10box-v2-feedback-r02-full-set.zip）</PreviewLink>
+<PreviewLink path="/downloads/current/10box-v2-feedback-r03-full-set.zip">完全な印刷セットをダウンロード（10box-v2-feedback-r03-full-set.zip）</PreviewLink>
 
 ## 印刷する部品と数量
 
 | STL（ZIP内） | 部品 | 印刷数 | 版 |
 |---|---|---:|---|
-| `stl/10box-v2-body-front-r02.stl` | 本体・前パネル | 1 | R02 |
-| `stl/10box-v2-body-back-r02.stl` | 本体・後パネル | 1 | R02 |
-| `stl/10box-v2-body-left-r02.stl` | 本体・左側板 | 1 | R02 |
-| `stl/10box-v2-body-right-r02.stl` | 本体・右側板 | 1 | R02 |
-| `stl/10box-v2-floor-common-r02.stl` | 共通底板（前後共通） | 2 | R02 |
-| `stl/10box-v2-lid-frontback-r02.stl` | 蓋の前後縁（共通） | 2 | R02 |
-| `stl/10box-v2-lid-sides-r02.stl` | 蓋の左右縁（共通） | 2 | R02 |
+| `stl/10box-v2-body-front-r03.stl` | 本体・前パネル | 1 | R03 |
+| `stl/10box-v2-body-back-r03.stl` | 本体・後パネル | 1 | R03 |
+| `stl/10box-v2-body-left-r03.stl` | 本体・左側板 | 1 | R03 |
+| `stl/10box-v2-body-right-r03.stl` | 本体・右側板 | 1 | R03 |
+| `stl/10box-v2-floor-common-r03.stl` | 共通底板（前後共通） | 2 | R03 |
+| `stl/10box-v2-lid-frontback-r03.stl` | 蓋の前後縁（共通） | 2 | R03 |
+| `stl/10box-v2-lid-sides-r03.stl` | 蓋の左右縁（共通） | 2 | R03 |
 | `stl/10box-v2-lid-top-single.stl` | 蓋の天板 317 × 290 × 5mm | 1 | 継続使用（形状は変更なし） |
 | `stl/10box-leg-base.stl` | スタンドの脚（左右共通） | 2 | 継続使用（元のSTL） |
 | `stl/10box-leg-connector.stl` | スタンドの連結パネル（前後共通） | 2 | 継続使用（元のSTL） |
@@ -26,7 +26,7 @@ sidebar_position: 20
 
 11ファイル・23個です。本体の左右側板は別形状で、それぞれ1枚です。共通底板・蓋の前後縁・蓋の左右縁は同じ形状を2枚ずつ使い、組立時に180°回します。鏡像印刷は不要です。
 
-蓋の天板は形状を変えていません。組立位置だけ20mm上がります。ZIPの天板STLは、組立座標で保存されていた天板を平行移動だけで印刷姿勢（Z0、広い面が下）へ置いたものです。
+蓋の天板は形状を変えていません。組立位置だけ10mm上がり、下面Z138mm、上面Z143mmになります。ZIPの天板STLは、組立座標で保存されていた天板を平行移動だけで印刷姿勢（Z0、広い面が下）へ置いたものです。
 
 ## ZIPの内容
 
@@ -34,19 +34,19 @@ sidebar_position: 20
 - `step/`：組立座標（X幅・Y前後・Z上）の12ファイル。新しい高さの天板と8mmスペーサーの参照形状を含みます。
 - `print-parts.csv`：印刷数・SHA-256・版。
 - `hardware-and-retained-parts.csv`：L字金具・ねじ・ナット・座金・レール・フレームなど、印刷しない部品の数量。
-- `evidence/r02-verification.json`：保存パッケージが記録した312項目の検査結果。
-- `evidence/fastener-schedule-r8-reference.json`：R02の入力として固定した以前の締結表。R02での変更（底板側のねじM5×12など）は[組立](./assembly.mdx)の表と検査結果が優先します。
+- `evidence/r03-verification.json`：保存パッケージが記録した312項目の検査結果。
+- `evidence/fastener-schedule-r8-reference.json`：R03の入力として固定した以前の締結表。現行の締結（底板側のねじM5×12など）は[組立](./assembly.mdx)の表と検査結果が優先します。
 - `README.md`：印刷と組立の要点。
 
 3MF（設定済みプロジェクト）は収録していません。以前の3MFは変更前の形状を含むため、現行のファイルとしては使いません。印刷姿勢と保存設定は[印刷配置と設定](./printing.mdx)を参照してください。
 
-## 変更した10枚だけの保存パッケージ
+## 本体6枚・蓋の縁4枚の保存パッケージ
 
-以前の版を印刷済みで、変更した部品だけを作り直す場合の補助ファイルです。完全なセットではありません（天板・スタンド・スペーサーを含みません）。
+直前の版から印刷形状を変更したのは、蓋の前後縁と左右縁の2形状・各2枚です。補助ZIPには本体6枚も含みます。天板・スタンド・スペーサーのSTLは完全な印刷セットに入っています。
 
-<PreviewLink path="/downloads/current/10box-v2-feedback-r02.zip">変更した10枚の保存パッケージをダウンロード（10box-v2-feedback-r02.zip）</PreviewLink>
+<PreviewLink path="/downloads/current/10box-v2-feedback-r03.zip">パネルと生成コードをダウンロード（10box-v2-feedback-r03.zip）</PreviewLink>
 
-保存したときのバイト列のままです（SHA-256 `51ae0cc7614e609bd3f829bb94da8ba5e1484ce8bdd673798b2c43db39aabbae`、10,135,214 bytes）。7形状のSTL、組立座標のSTEP11枚、確認画像、検査記録、生成コード（`source/`、Python 3.12.14 / CadQuery 2.7.0 / NumPy 2.3.5 / SciPy 1.17.0のlock付き）を含みます。
+保存したときのバイト列のままです（SHA-256 `d9354d1df46e04a51df95cf0a33eb3de224213196bf7cf2a30a1dd90595c3499`、9,617,441 bytes）。7形状のSTL、組立座標のSTEP11枚、202部品の配置済み組立データ、検査記録、生成コード（`source/`、Python 3.12.14 / CadQuery 2.7.0 / NumPy 2.3.5 / SciPy 1.17.0のlock付き）を含みます。
 
 ## 確認範囲
 

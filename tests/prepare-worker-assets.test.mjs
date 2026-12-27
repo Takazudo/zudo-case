@@ -182,7 +182,7 @@ test("preview host landing page lists only each project's current preview from t
   const metal7u40 = selection.selections.find((s) => s.project === "metal-case" && s.model === "7u40");
   assert.equal(metal7u40.revision, "R15-NO-CORNER-BRACKETS-01");
   const tenbox = selection.selections.find((s) => s.project === "tenbox-v2");
-  assert.equal(tenbox.revision, "10BOX-V2-FEEDBACK-R02");
+  assert.equal(tenbox.revision, "10BOX-V2-FEEDBACK-R03");
   assert.deepEqual(tenbox.registry, {file: "project/tenbox-v2/current.json", key: "current_revision"});
   const printed = selection.selections.find((s) => s.project === "printed-5mm");
   assert.equal(printed.revision, "P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01");

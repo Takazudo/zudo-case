@@ -167,7 +167,9 @@ async function standalone(id, spec, viewport, shotName) {
   // part selection by clicking the canvas
   await page.click('[data-view="front"]');
   await page.evaluate(() => document.querySelector('.viewer-stage').scrollIntoView({ block: 'center' }));
-  await page.waitForTimeout(100);
+  // The view preset updates the camera matrix on the next rendered frame.
+  // A fixed sleep can project the part with the previous camera on software GL.
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   const target = model.parts.find(part => part.group === 'body' && /front/.test(part.id)) || model.parts[0];
   const point = await page.evaluate(part => window.caseViewer.screenPoint(part), target.id);
   const hitElement = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.tagName, [point.x, point.y]);
@@ -218,13 +220,23 @@ async function standalone(id, spec, viewport, shotName) {
   s = await snapshot(page);
   const explodedMoved = s.offsets.filter(([part, , x, y, z]) => { const p = home.get(part); return p[0] !== x || p[1] !== y || p[2] !== z; }).length;
   check(s.explode === 1 && explodedMoved > 0 && s.dimensions.paused !== '', `${id}: exploded view moves ${explodedMoved} parts, dimensions paused`);
-  await page.screenshot({ path: join(outDir, `${shotName}-exploded.png`) }).catch(() => {});
+  // On narrow screens the lid controls are below the fold. Bring the model
+  // back into view for the screenshot and the following canvas controls.
+  await page.evaluate(() => document.querySelector('.viewer-stage').scrollIntoView({ block: 'center' }));
+  await page.screenshot({ path: join(outDir, `${shotName}-exploded.png`) });
   await page.$eval('#explode', input => { input.value = '0'; input.dispatchEvent(new Event('input', { bubbles: true })); });
   s = await snapshot(page);
   check(s.offsets.every(([part, , x, y, z]) => { const p = home.get(part); return p[0] === x && p[1] === y && p[2] === z; }) && s.dimensions.paused === '', `${id}: back to assembled exactly, dimensions resume`);
   await page.click('[data-action="dimensions"]');
 
   if (id === 'tenbox-v2') {
+    check(await page.locator('#spec-revision').textContent() === '10BOX-V2-FEEDBACK-R03'
+      && near(model.dimensions.closed[5], 143), 'tenbox-v2: R03 revision and closed roof height');
+    for (const suffix of ['', '-full-set']) {
+      const url = '/downloads/current/10box-v2-feedback-r02' + suffix + '.zip';
+      const response = await page.request.get(preview.origin + url, { maxRedirects: 0 });
+      check(response.status() === 404, url + ' retired without redirect', response.status());
+    }
     await page.uncheck('[data-stand-toggle]');
     s = await snapshot(page);
     const standCount = model.parts.filter(part => part.group === 'stand').length;

@@ -1,4 +1,4 @@
-// 10BOX-v2 viewer entry: explicit model adapter for the current 10BOX-V2-FEEDBACK-R02
+// 10BOX-v2 viewer entry: explicit model adapter for the current 10BOX-V2-FEEDBACK-R03
 // assembly (body, lid, rails, spacers and stand). The model JSON is loaded relative
 // to this module on the preview origin, never from the zzmod deployment.
 import { createScene } from './scene.js';

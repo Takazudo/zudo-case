@@ -15,7 +15,7 @@ const json = rel => JSON.parse(read(rel).toString('utf8'));
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const FAMILIES = {
   'printed-5mm': { registry: 'project/printed-5mm/current.json', revision: 'P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01', name: 'zudo-block-v2-7U40HP', parts: 234, viewer: '/previews/viewer/zudo-block-v2-7u40hp/' },
-  'tenbox-v2': { registry: 'project/tenbox-v2/current.json', revision: '10BOX-V2-FEEDBACK-R02', name: '10BOX-v2', parts: 202, viewer: '/previews/viewer/tenbox-v2/' },
+  'tenbox-v2': { registry: 'project/tenbox-v2/current.json', revision: '10BOX-V2-FEEDBACK-R03', name: '10BOX-v2', parts: 202, viewer: '/previews/viewer/tenbox-v2/' },
 };
 
 // Minimal ZIP reader (central directory; stored or deflated members).
@@ -149,13 +149,93 @@ test('zudo-block-v2-7U40HP has no vertical-corner bracket, fastener, pad or hole
   assert.equal(evidence.checks.filter(c => /^corner slot filled /.test(c.check) && c.passed).length, 16);
 });
 
+test('10BOX-v2 extends four straight walls and keeps every slot, window and fastening aligned', () => {
+  const registry = json(FAMILIES['tenbox-v2'].registry);
+  const input = read(registry.parent_package.path);
+  assert.equal(sha256(input), '51ae0cc7614e609bd3f829bb94da8ba5e1484ce8bdd673798b2c43db39aabbae');
+  const old = JSON.parse(zipMembers(input).get('evidence/assembly-model.json')());
+  const viewer = json(`public${registry.preview.model}`);
+  assert.deepEqual(viewer.dimensions.closed, [-168.7, -154, -3.5, 168.7, 154, 143]);
+  assert.deepEqual(registry.assembly.brackets, { body: 8, lid: 8 });
+  assert.equal(registry.assembly.wall_main_height_mm, 71);
+  assert.deepEqual(viewer.lidClearance, registry.assembly.lid_clearance);
+  const c = viewer.lidClearance;
+  assert.equal(c.roof_underside_z_mm, 138);
+  assert.equal(c.rail_plane_z_mm, 88.131103);
+  assert.ok(Math.abs(c.available_height_mm - 49.868897) < 1e-6);
+  assert.equal(c.height_above_panel_mm, 47.868897);
+  assert.ok(Math.abs(c.nominal_clearance_mm - 22.868897) < 1e-6);
+  const parts = new Map(viewer.parts.map(p => [p.id, p]));
+  assert.equal(parts.size, 202);
+  assert.equal(Object.keys(viewer.meshes).length, 202);
+  for (const p of old.parts) {
+    const current = parts.get(p.id);
+    assert.ok(current && !('source_matrix_z_up' in current), p.id);
+    const before = old.meshes[p.mesh], after = viewer.meshes[current.mesh];
+    // There are no vertices within the inserted straight span. Compare every
+    // feature point, including slot edges, without relying on triangulation order.
+    if (p.cat === 'lidEdges') {
+      const features = (mesh, rise) => {
+        const points = [];
+        for (let i = 0; i < mesh.p.length; i += 3) {
+          const [x, y, z] = mesh.p.slice(i, i + 3);
+          points.push([x, y, z > 82 ? z + rise : z].map(v => Math.round(v * 1e5)).join(','));
+        }
+        return points.sort();
+      };
+      assert.deepEqual(features(after, 0), features(before, 10), p.id);
+    } else {
+      assert.deepEqual(after.i, before.i, p.id);
+      const dz = p.group === 'lid' ? 10 : 0;
+      assert.equal(before.p.length, after.p.length);
+      assert.ok(before.p.every((v, i) => Math.abs(after.p[i] - v - (i % 3 === 2 ? dz : 0)) < 1e-6), p.id);
+    }
+  }
+});
+
+test('10BOX-v2 full set accounts for 23 printed and 179 other assembly parts', () => {
+  const registry = json(FAMILIES['tenbox-v2'].registry);
+  const files = zipMembers(read(`public${registry.downloads.full_set.path}`));
+  const names = [...files.keys()];
+  assert.equal(names.filter(n => n.endsWith('.stl')).length, 11);
+  assert.equal(names.filter(n => n.endsWith('.step')).length, 12);
+  const report = JSON.parse(files.get('evidence/r03-verification.json')());
+  for (const row of report.parts) assert.equal(sha256(files.get(row.step)()), row.sha256);
+  const printed = registry.print_catalogue;
+  assert.deepEqual(printed.filter(p => p.changed_in_current).map(p => p.id), ['lid-front-back', 'lid-sides']);
+  assert.equal(printed.reduce((sum, p) => sum + p.print_quantity, 0), 23);
+  assert.equal(new Set(printed.flatMap(p => p.assembly_part_ids)).size, 23);
+  const others = registry.hardware_and_retained_parts;
+  assert.equal(others.reduce((sum, p) => sum + p.quantity, 0), 179);
+  const rows = file => files.get(file)().toString().trimEnd().split('\n').slice(1);
+  assert.deepEqual(rows('print-parts.csv'), printed.map(p =>
+    [p.id, p.name, p.print_quantity, p.stl.member, p.stl.sha256, p.revision].join(',')));
+  assert.deepEqual(rows('hardware-and-retained-parts.csv'), others.map(p =>
+    [p.category, p.group, p.name, p.quantity].join(',')));
+});
+
+test('10BOX-v2 reader pages give current heights and unverified clearance estimates', () => {
+  const dir = 'src/content/docs/tenbox-v2';
+  const pages = readdirSync(path.join(root, dir)).filter(n => n.endsWith('.mdx'));
+  assert.equal(pages.length, 6);
+  for (const page of pages) {
+    const body = read(`${dir}/${page}`).toString();
+    assert.ok(body.includes(FAMILIES['tenbox-v2'].revision), page);
+    assert.doesNotMatch(body, /r02|Z\s*(?:128|133)|(?:39|12)\.868897|\b61mm|\b20mm|279\.943|255\.265/i, page);
+  }
+  const design = read(`${dir}/design-and-validation.mdx`).toString();
+  for (const term of ['71mm', 'Z138', 'Z143', '49.868897', '47.868897', '22.87', '4.87〜17.87', '未実施'])
+    assert.ok(design.includes(term), term);
+});
+
 // Retired publication for the two latest-only families.
 const RETIRED_PUBLIC = [
+  /^downloads\/current\/10box-v2-feedback-r02/i,
   /^previews\/printed-5mm-p\d/, /^previews\/tenbox-v2-r\d/,
   /^downloads\/candidate\/printed-5mm-/, /^downloads\/candidate\/tenbox-v2-/, /^downloads\/candidate\/10box-v2-/,
   /^downloads\/current\/7u40-5mm-bottom-tabs-/, /^downloads\/current\/zudo-block-v2-7u40hp-p7-/,
 ];
-const RETIRED_TEXT = /(?:printed-5mm-p[3-6][-.]|tenbox-v2-r[5-8][-.]|10box-v2-lid-frontback-connected|archive\/printed-5mm|archive\/tenbox-v2|R8-LID-LEDGE-01|P7-PRINTED-5MM|7u40-5mm-bottom-tabs|7u40hp-p7-|P6-PRINTED-5MM|P5-PRINTED-5MM|P4-PRINTED-5MM|P3-PRINTED-5MM)/;
+const RETIRED_TEXT = /(?:10BOX-V2-FEEDBACK-R02|10box-v2-feedback-r02|printed-5mm-p[3-6][-.]|tenbox-v2-r[5-8][-.]|10box-v2-lid-frontback-connected|archive\/printed-5mm|archive\/tenbox-v2|R8-LID-LEDGE-01|P7-PRINTED-5MM|7u40-5mm-bottom-tabs|7u40hp-p7-|P6-PRINTED-5MM|P5-PRINTED-5MM|P4-PRINTED-5MM|P3-PRINTED-5MM)/;
 
 function retiredPublicFiles(base) {
   return walk(base).map(file => path.relative(base, file).split(path.sep).join('/')).filter(rel => RETIRED_PUBLIC.some(re => re.test(rel)));

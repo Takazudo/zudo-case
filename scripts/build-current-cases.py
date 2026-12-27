@@ -517,11 +517,12 @@ def render_readme_7u40(catalogue, hardware, model):
 # --------------------------------------------------------------------------- 10BOX
 
 TB = ROOT / "engineering/tenbox-v2/current"
-TB_REVISION = "10BOX-V2-FEEDBACK-R02"
-TB_PACKAGE = TB / "package/10box-v2-feedback-r02.zip"
-TB_PACKAGE_SHA = "51ae0cc7614e609bd3f829bb94da8ba5e1484ce8bdd673798b2c43db39aabbae"
+TB_REVISION = "10BOX-V2-FEEDBACK-R03"
+TB_PACKAGE = TB / "package/10box-v2-feedback-r03.zip"
+TB_PACKAGE_SHA = "d9354d1df46e04a51df95cf0a33eb3de224213196bf7cf2a30a1dd90595c3499"
+TB_PARENT_SHA = "51ae0cc7614e609bd3f829bb94da8ba5e1484ce8bdd673798b2c43db39aabbae"
 TB_NAME = "10BOX-v2"
-TB_FULLSET = "10box-v2-feedback-r02-full-set.zip"
+TB_FULLSET = "10box-v2-feedback-r03-full-set.zip"
 TB_CATEGORIES = [
     ("sides", "左右の側板", "body"), ("ends", "前後パネル", "body"), ("floor", "底板", "body"), ("lidEdges", "蓋の縁", "lid"),
     ("lidRoof", "蓋の天板", "lid"), ("brackets", "L金具", "hardware"), ("hardware", "ネジ・ナット", "hardware"),
@@ -560,6 +561,24 @@ def build_tenbox():
     require(model_raw["units"] == "mm" and model_raw["coordinates"] == "X width / Y front-to-back / Z up", "assembly coordinates")
     require(len(model_raw["parts"]) == 202 and len(model_raw["meshes"]) == 202, "202 parts / meshes")
     require(verification["passed"] is True and len(verification["checks"]) == 312 and all(c.get("passed") for c in verification["checks"]), "312 checks")
+    parent = verification["parent_package"]
+    require(parent["path"] == rel(TB / "package/10box-v2-feedback-r02.zip")
+            and parent["sha256"] == sha256((ROOT / parent["path"]).read_bytes()) == TB_PARENT_SHA
+            and parent["additional_rise_mm"] == 10, "R02 parent package")
+    require(verification["revision"] == TB_REVISION and verification["production_approved"] is False
+            and model_raw["production_approved"] is False, "R03 verification scope")
+    lid = verification["lid"]
+    require(lid["wall_main_height_after_mm"] == 71 and len(lid["lid_hardware_records_to_translate"]) == 72,
+            "R03 walls and fasteners")
+    for name, z_min, z_max in (("front", 64.5, 142.99986), ("back", 64.5, 142.99986),
+                               ("left", 72.00019, 143), ("right", 72.00019, 143)):
+        part = next(p for p in model_raw["parts"] if p["id"] == f"lid-{name}")
+        require([round(z, 5) for z in part["box"][2::3]] == [z_min, z_max], f"lid-{name} seat/top")
+    clearance = model_raw["lidClearance"]
+    for key, expected in {"roof_underside_z_mm": 138, "rail_plane_z_mm": 88.131103,
+                          "available_height_mm": 49.868897, "height_above_panel_mm": 47.868897,
+                          "nominal_clearance_mm": 22.868897}.items():
+        require(abs(clearance[key] - expected) < 1e-6, key)
     for key, item in TB_RETAINED.items():
         require(sha256(item["path"].read_bytes()) == item["sha256"], f"retained input hash {key}")
 
@@ -577,7 +596,7 @@ def build_tenbox():
     by_id = {p["id"]: p for p in parts}
     brackets = collections.Counter(p["group"] for p in parts if p["cat"] == "brackets")
     require(brackets == {"body": 8, "lid": 8}, f"bracket counts {brackets}")
-    require(by_id["lid-top-single"]["box"][2] == 128 and by_id["lid-top-single"]["box"][5] == 133, "roof Z128/133")
+    require(by_id["lid-top-single"]["box"][2] == 138 and by_id["lid-top-single"]["box"][5] == 143, "roof Z138/143")
     removed = set(model_raw["changes"]["removed_brackets"])
     require(len(removed) == 10 and not removed & set(by_id), "ten lower front/back brackets removed")
     floor_pads = [p for p in parts if p["cat"] == "washers" and "floor washer" in p["name"]]
@@ -585,26 +604,26 @@ def build_tenbox():
     floor_bolts = [p for p in parts if p["id"].startswith("floor-bolt-")]
     require(len(floor_bolts) == 8 and all("M5×12" in p["name"] for p in floor_bolts), "eight M5x12 floor bolts")
 
-    # Lid roof: R8 roof STL raised 20 mm is the R02 assembly roof (shape unchanged).
+    # Lid roof: R8 roof STL raised 30 mm is the R03 assembly roof (shape unchanged).
     roof_stl = TB_RETAINED["lid-top"]["path"].read_bytes()
     roof_info = stl_info(roof_stl)
     require(roof_info["min_mm"] == [-158.5, -145.0, 108.0] and roof_info["max_mm"] == [158.5, 145.0, 113.0], "R8 roof bounds")
-    r02_roof = box_of(meshes[by_id["lid-top-single"]["mesh"]]["p"])
-    require([round(v, 3) for v in r02_roof] == [-158.5, -145.0, 128.0, 158.5, 145.0, 133.0], "R02 roof = R8 roof + 20 mm")
-    require(verification["reused_roof"] == {"shape_changed": False, "assembly_translation_mm": [0, 0, 20], "reprint_required": False}, "roof reuse")
+    r03_roof = box_of(meshes[by_id["lid-top-single"]["mesh"]]["p"])
+    require([round(v, 3) for v in r03_roof] == [-158.5, -145.0, 138.0, 158.5, 145.0, 143.0], "R03 roof = R8 roof + 30 mm")
+    require(verification["reused_roof"] == {"shape_changed": False, "assembly_translation_mm": [0, 0, 30], "reprint_required": False}, "roof reuse")
     roof_print = translate_stl(roof_stl, TB_RETAINED["lid-top"]["print_translation_mm"], b"10BOX-v2 lid-top-single print pose: R8 roof translated to Z0")
     roof_print_info = stl_info(roof_print)
     require(roof_print_info["min_mm"][2] == 0.0 and abs(roof_print_info["max_mm"][2] - 5.0) < 1e-4, "roof print pose")
 
     print_files = {row["file"]: row for row in verification["print_files"]}
     stl_rows = [
-        ("body-front", "本体・前パネル", "stl/10box-v2-body-front-r02.stl", ["body-front"]),
-        ("body-back", "本体・後パネル", "stl/10box-v2-body-back-r02.stl", ["body-back"]),
-        ("body-left", "本体・左側板", "stl/10box-v2-body-left-r02.stl", ["body-left"]),
-        ("body-right", "本体・右側板", "stl/10box-v2-body-right-r02.stl", ["body-right"]),
-        ("floor-common", "共通底板（前後共通）", "stl/10box-v2-floor-common-r02.stl", ["body-bottom-front", "body-bottom-back"]),
-        ("lid-front-back", "蓋の前後縁（共通）", "stl/10box-v2-lid-frontback-r02.stl", ["lid-front", "lid-back"]),
-        ("lid-sides", "蓋の左右縁（共通）", "stl/10box-v2-lid-sides-r02.stl", ["lid-left", "lid-right"]),
+        ("body-front", "本体・前パネル", "stl/10box-v2-body-front-r03.stl", ["body-front"]),
+        ("body-back", "本体・後パネル", "stl/10box-v2-body-back-r03.stl", ["body-back"]),
+        ("body-left", "本体・左側板", "stl/10box-v2-body-left-r03.stl", ["body-left"]),
+        ("body-right", "本体・右側板", "stl/10box-v2-body-right-r03.stl", ["body-right"]),
+        ("floor-common", "共通底板（前後共通）", "stl/10box-v2-floor-common-r03.stl", ["body-bottom-front", "body-bottom-back"]),
+        ("lid-front-back", "蓋の前後縁（共通）", "stl/10box-v2-lid-frontback-r03.stl", ["lid-front", "lid-back"]),
+        ("lid-sides", "蓋の左右縁（共通）", "stl/10box-v2-lid-sides-r03.stl", ["lid-left", "lid-right"]),
     ]
     members, catalogue = {}, []
     for shape_id, name, member, ids in stl_rows:
@@ -614,12 +633,12 @@ def build_tenbox():
         out = f"stl/{Path(member).name}"
         members[out] = data
         catalogue.append({"id": shape_id, "name": name, "print_quantity": len(ids), "optional": False, "role": "printed panel",
-                          "revision": TB_REVISION, "changed_in_current": True,
+                          "revision": TB_REVISION, "changed_in_current": shape_id in ("lid-front-back", "lid-sides"),
                           "stl": {"member": out, "sha256": sha256(data), "bytes": len(data), "source": f"{rel(TB_PACKAGE)}#{member}",
                                   "print_pose": "広い外側面を下、Z=0、45°（底板は−45°）配置済み。追加で回転させない。", **stl_info(data)},
                           "assembly_part_ids": ids, "assembly_boxes_mm": {pid: by_id[pid]["box"] for pid in ids}})
     retained_rows = [
-        ("lid-top", "蓋の天板（317×290×5 mm、形状は変更なし）", roof_print, "10box-v2-lid-top-single.stl", ["lid-top-single"], "R8-LID-LEDGE-01 (retained; assembly position +20 mm)",
+        ("lid-top", "蓋の天板（317×290×5 mm、形状は変更なし）", roof_print, "10box-v2-lid-top-single.stl", ["lid-top-single"], "R8-LID-LEDGE-01 (retained; assembly position +30 mm)",
          "R8の組立座標のSTLを(+158.5, +145, −108) mm平行移動してZ=0へ置いた印刷姿勢。形状は同一。"),
         ("stand", "スタンドの脚（左右共通）", TB_RETAINED["stand"]["path"].read_bytes(), "10box-leg-base.stl", ["stand-left", "stand-right"], "original supplied STL (retained)", None),
         ("stand-connector", "スタンドの連結パネル（前後共通）", TB_RETAINED["stand-connector"]["path"].read_bytes(), "10box-leg-connector.stl", ["stand-connector-front", "stand-connector-back"], "original supplied STL (retained)", None),
@@ -641,7 +660,7 @@ def build_tenbox():
         if name.startswith("step/"):
             members[name] = data
     members["step/spacer-8mm-reference.step"] = TB_RETAINED["spacer-step"]["path"].read_bytes()
-    members["evidence/r02-verification.json"] = package["evidence/verification.json"]
+    members["evidence/r03-verification.json"] = package["evidence/verification.json"]
     members["evidence/fastener-schedule-r8-reference.json"] = package["source/reference/fastener-schedule.json"]
 
     non_printed = collections.Counter()
@@ -690,12 +709,13 @@ def build_tenbox():
         "current_revision": TB_REVISION,
         "status": "current",
         "development_stage": "ongoing_prototype",
-        "selected_on": "2026-11-29",
+        "selected_on": "2026-12-27",
         "selection_basis": "explicit_user_instruction",
-        "issue": "https://github.com/Takazudo/zudo-case/issues/152",
+        "issue": "https://github.com/Takazudo/zudo-case/issues/175",
         "production_approved": False,
-        "publication_policy": "latest-only: superseded R5-R8 / R8-LID-LEDGE-01 reader pages, previews and downloads are no longer published",
-        "resource_bundle": BUNDLE,
+        "publication_policy": "latest-only: no superseded reader pages, previews or downloads",
+        "parent_package": parent,
+        "resource_bundle": {**BUNDLE, "role": "historical parent input only"},
         "selected_package": {"path": rel(TB_PACKAGE), "sha256": TB_PACKAGE_SHA, "bytes": len(package_bytes),
                              "recorded_checks": {"total": len(verification["checks"]), "passed": sum(1 for c in verification["checks"] if c.get("passed"))},
                              "toolchain": verification["toolchain"], "base_revision": verification["base_revision"]},
@@ -704,13 +724,13 @@ def build_tenbox():
         "assembly": {"records": len(parts), "meshes": len(meshes), "schema": model_raw["schema"], "bounds_mm": model["bounds"],
                      "closed_case_bounds_mm": model["dimensions"]["closed"], "coordinates": model["coordinates"],
                      "brackets": {"body": brackets["body"], "lid": brackets["lid"]}, "removed_brackets": sorted(removed),
-                     "roof_underside_z_mm": 128, "roof_top_z_mm": 133, "lid_clearance": model_raw["lidClearance"],
+                     "wall_main_height_mm": 71, "roof_underside_z_mm": 138, "roof_top_z_mm": 143, "lid_clearance": model_raw["lidClearance"],
                      "floor_protective_pads_added": 8, "floor_bolts": "M5×12 ×8 (was M5×10)"},
         "preview": {"path": "/previews/viewer/tenbox-v2/", "model": "/previews/viewer/models/tenbox-v2.json"},
         "downloads": {
-            "full_set": {"path": f"/downloads/current/{TB_FULLSET}", "role": "現行の完全な印刷・CADセット（全印刷部品のSTL、組立座標STEP、数量表、R02検証記録）"},
-            "replacement_panels": {"path": "/downloads/current/10box-v2-feedback-r02.zip", "sha256": TB_PACKAGE_SHA, "bytes": len(package_bytes),
-                                   "role": "補助: 変更した7形状・10枚だけの保存パッケージ（生成コード付き）。完全なセットではない。"},
+            "full_set": {"path": f"/downloads/current/{TB_FULLSET}", "role": "現行の完全な印刷・CADセット（全印刷部品のSTL、組立座標STEP、数量表、R03検証記録）"},
+            "replacement_panels": {"path": "/downloads/current/10box-v2-feedback-r03.zip", "sha256": TB_PACKAGE_SHA, "bytes": len(package_bytes),
+                                   "role": "本体6枚と蓋の縁4枚の保存パッケージ（7形状・生成コード付き）。印刷形状の変更は蓋の縁2形状・4枚。"},
         },
         "print_catalogue": catalogue,
         "hardware_and_retained_parts": hardware,
@@ -724,7 +744,7 @@ def build_tenbox():
         "registry": registry,
         "fullset_path": ROOT / "public/downloads/current" / TB_FULLSET,
         "fullset_members": members,
-        "copies": {ROOT / "public/downloads/current/10box-v2-feedback-r02.zip": package_bytes},
+        "copies": {ROOT / "public/downloads/current/10box-v2-feedback-r03.zip": package_bytes},
     }
 
 
@@ -745,8 +765,8 @@ def render_readme_tenbox(catalogue, hardware):
         lines.append(f"| `{row['stl']['member']}` | {row['name']} | {row['print_quantity']} | {row['revision']} |")
     lines += [
         "",
-        "R02の7形状は斜め45°（底板は−45°）の印刷姿勢で配置済みです。追加で回転させず、ベッドの中央へ置きます。底板はブリムなしが前提です。",
-        "天板・スタンド・スペーサーは形状を変えていません。天板は組立位置だけ20 mm上がります。",
+        "R03の7形状は斜め45°（底板は−45°）の印刷姿勢で配置済みです。追加で回転させず、ベッドの中央へ置きます。底板はブリムなしが前提です。",
+        "天板・スタンド・スペーサーは形状を変えていません。天板は組立位置だけ前版から10 mm上がり、下面Z138、上面Z143です。蓋の主壁は71 mmです。",
         "STLに素材・ノズル・ブリム・サポートの設定は入りません。",
         "",
         "## 組立",
@@ -766,8 +786,8 @@ def render_readme_tenbox(catalogue, hardware):
     for row in hardware:
         lines.append(f"| {row['category']} | {row['group']} | {row['name']} | {row['quantity']} |")
     lines += ["", "## 検証の範囲", ""] + [f"- {text}" for text in LIMITS] + [
-        "- `evidence/r02-verification.json`は保存パッケージが記録した312項目の検査結果です。",
-        "- `evidence/fastener-schedule-r8-reference.json`はR02の入力として固定したR8の締結表です。R02の変更（底板側M5×12など）は上の表とverificationが優先します。",
+        "- `evidence/r03-verification.json`は保存パッケージが記録した312項目の検査結果です。",
+        "- `evidence/fastener-schedule-r8-reference.json`はR03の入力として固定したR8の締結表です。現行の締結（底板側M5×12など）は上の表とverificationが優先します。",
         "",
         "元リポジトリ: https://github.com/Takazudo/zudo-case",
         "",
