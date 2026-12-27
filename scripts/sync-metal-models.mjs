@@ -203,3 +203,47 @@ ${read(root + "out/3u84-metal/sides.svg")}</html>
     ].join("\n\n"),
   );
 }
+
+// The shared comparison combines the selected revisions, never all rows of an old audit.
+const auditInputs = new Map([
+  ["METAL-R03", "public/downloads/candidate/metal-r03/print-audit.csv"],
+  ["METAL-3U84-R04", "engineering/metal-3u84-r04/out/print-audit.csv"],
+]);
+const auditUrl = "/downloads/candidate/metal-current/print-audit.csv";
+const csv = [];
+const table = [];
+let pieces = 0;
+for (const choice of choices.filter(s => s.project === "metal-case" && auditInputs.has(s.revision))) {
+  const registry = json(choice.registry.file);
+  const id = choice.registry.key.split(".")[1];
+  const { title, print_audit: audit } = registry.models[id];
+  const [header, ...lines] = read(auditInputs.get(choice.revision)).trimEnd().split(/\r?\n/);
+  if (!csv.length) csv.push(header);
+  const rows = lines.filter(line => line.startsWith(id + ","));
+  const count = rows.reduce((sum, line) => sum + Number(line.split(",")[2]), 0);
+  if (csv[0] !== header || registry.revision !== choice.revision ||
+      rows.length !== audit.files || count !== audit.pieces)
+    throw Error("造形監査と現行台帳の不一致 " + id);
+  csv.push(...rows);
+  pieces += count;
+  const longest = key => audit.longest_by_group_mm["PA12/" + key + "-"].toFixed(1);
+  table.push(`| ${title} | ${longest("body")} | ${longest("lid")} | ${audit.max_box_diagonal_mm.toFixed(2)} | ${count} |`);
+}
+if (table.length !== 4) throw Error("造形監査は4機種必要です");
+emit("public/downloads/candidate/metal-current", "print-audit.csv", csv.join("\n") + "\n");
+const designDir = docs + "/metal-case/design";
+const design = read(designDir + "/metal-r03.mdx");
+const block = /\{\/\* BEGIN print-audit \*\/\}[\s\S]*?\{\/\* END print-audit \*\/\}/;
+if (!block.test(design)) throw Error("造形監査の生成範囲がありません");
+const files = csv.length - 1;
+emit(designDir, "metal-r03.mdx", design.replace(block, `{/* BEGIN print-audit */}
+
+| 機種 | 本体最長辺 | 蓋最長辺 | 最大対角線 | 検査点数 |
+|---|---:|---:|---:|---:|
+${table.join("\n")}
+
+検査したSTLは${files}ファイル、各機種1台分で計${pieces}点です。自宅造形の脚と連結板は別に2ファイル、4点です。造形後の反りや、重ねた部分の収まりは試作で確認します。
+
+${download(auditUrl, "全" + files + "ファイルの寸法と数量を見る（CSV）")}
+
+{/* END print-audit */}`));

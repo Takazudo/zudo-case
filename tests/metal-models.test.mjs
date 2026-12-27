@@ -115,3 +115,33 @@ test("Only 3U84 uses R04 and its centered side mounts", () => {
     assert.ok(data.length < 25 * 1024 ** 2);
   }
 });
+
+test("Current print audit preserves selected CAD rows and totals, excluding the separate stand", () => {
+  const path = "/downloads/candidate/metal-current/print-audit.csv";
+  const page = readFileSync("src/content/docs/metal-case/design/metal-r03.mdx", "utf8");
+  const rows = file => readFileSync(file, "utf8").trimEnd().split(/\r?\n/).slice(1);
+  const current = rows("public" + path);
+  const old = rows("public/downloads/candidate/metal-r03/print-audit.csv");
+  const next = "engineering/metal-3u84-r04/out/print-audit.csv";
+  const manifest = json("engineering/metal-3u84-r04/manifest.json");
+  assert.equal(sha(readFileSync(next)), manifest.entries_sha256["print-audit.csv"]);
+  assert.deepEqual(current.filter(r => r.startsWith("3u84-metal,")), rows(next));
+  const other = r => !r.startsWith("3u84-metal,");
+  assert.deepEqual(current.filter(other), old.filter(other));
+  assert.equal(current.length, 100);
+  let total = 0;
+  for (const model of models.filter(m => m.registry)) {
+    const choice = choices.find(s => s.project === "metal-case" && s.model === model.key);
+    const id = choice.registry.key.split(".")[1];
+    const spec = json(choice.registry.file).models[id];
+    const selected = current.filter(r => r.startsWith(id + ","));
+    const qty = selected.reduce((sum, line) => sum + Number(line.split(",")[2]), 0);
+    assert.equal(selected.length, spec.print_audit.files);
+    assert.equal(qty, spec.print_audit.pieces);
+    total += qty;
+  }
+  assert.equal(total, 374);
+  assert.ok(page.includes("検査したSTLは100ファイル、各機種1台分で計" + total + "点"));
+  assert.ok(page.includes('path="' + path + '"'));
+  assert.ok(!page.includes("/metal-r03/print-audit.csv"));
+});
