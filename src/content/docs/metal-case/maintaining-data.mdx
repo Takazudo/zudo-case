@@ -4,7 +4,7 @@ description: "金属ケースの現行選択、生成表、見積の登録と選
 sidebar_position: 85
 ---
 
-金属ケース（3U60・7U40・7U60）の台帳を更新する保守担当向けの手順です。独立した家庭印刷、10BOX-v2、2WAYの仕様台帳には適用しません。編集方針は[文書・表・資産の更新](../development/maintenance.mdx)、設計の現状は[採用仕様とデータ状態](./status.mdx)を参照してください。
+金属ケース6機種の台帳を更新する保守担当向けの手順です。独立した家庭印刷、10BOX-v2、2WAYの仕様台帳には適用しません。編集方針は[文書・表・資産の更新](../development/maintenance.mdx)、設計の現状は[採用仕様とデータ状態](./status.mdx)を参照してください。
 
 ## 現行の選択
 
@@ -13,7 +13,8 @@ sidebar_position: 85
 | 機種 | 指定 | 台帳 |
 |---|---|---|
 | 7U40 | R15-NO-CORNER-BRACKETS-01 | `project/release-state.json`の`current_metal_7u40_candidate` |
-| 3U60・7U60 | R6本体＋R8載せ蓋の基準 | `project/current-spec.json`の`models.3u60`・`models.7u60` |
+| 10BOX-metal・7U60・3U84・7U84 | R03 | `project/metal-r03.json`・`current_metal_r03_candidate`。旧`models.7u60`は履歴 |
+| 3U60 | R6本体＋R8載せ蓋の基準 | `project/current-spec.json`の`models.3u60` |
 
 7U40のパッケージ・公開コピー・現行指定は`engineering/r15-no-corner-brackets-01/`から生成します。
 
@@ -38,13 +39,17 @@ pnpm test:r15
 | `release-state.json`の`candidate_revision`・`current_body_geometry` | 旧7U40候補（R9-FITFIX-01）。`current_body_geometry`の文字列の7U40部分も当時の記録 |
 | `release-state.json`の`current_lid_manufacturing` | 旧来の蓋候補指定（R9-FITFIX-01の蓋板・枠） |
 | `release-state.json`の`warning`・`candidate_files`・`lid_revision_candidates` | R9期の注意書きと候補ファイル一覧（R9-FITFIX-01・R9-LID-M5-01）。注意書きの「unapproved 7u40 candidate」も当時の記録 |
-| `release-state.json`の`current_design` | R6本体＋R8載せ蓋の基準。3U60・7U60では現行の基準だが、7U40の現行はR15-01 |
+| `release-state.json`の`current_design` | R6本体＋R8載せ蓋の基準。3U60では現行の基準だが、7U40の現行はR15-01 |
 
 R10・R9の表を作る生成スクリプト（`scripts/sync-fullset.mjs`、`scripts/sync-r9-doc-table.mjs`）は[アーカイブ](../archive/metal-case/index.mdx)のページへ書き込みます。`current_metal_7u40_candidate`には書き込みません。
 
 ## 数字の更新
 
-金属ケースの機種別ページ、比較表、BOMは`project/current-spec.json`から生成します。7U40の値は、`current_metal_7u40_candidate`が指すR15の部品manifestと検証記録を`scripts/sync-reference-tables.mjs`が読みます。
+`scripts/sync-reference-tables.mjs` は機種ごとに次の資料を読み、機種別ページ、比較表、BOMを生成します。
+
+- 10BOX-metal・7U60・3U84・7U84は `project/metal-r03.json` の各機種の値を使います。
+- 3U60は `project/current-spec.json` のR6本体・R8載せ蓋の基準を使います。このファイルはR9のマニフェストがハッシュで固定しています。旧7U60の値は履歴として残します。
+- 7U40は `project/current-spec.json` の基準値と、`project/release-state.json` の `current_metal_7u40_candidate` が指すR15の部品マニフェスト・検証記録を使います。
 
 ```sh
 node scripts/sync-reference-tables.mjs

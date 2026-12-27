@@ -1,0 +1,214 @@
+{
+  "revision": "METAL-R03",
+  "units": "mm",
+  "production_approved": false,
+  "physical_validation": false,
+  "price_jpy": null,
+  "preview": {
+    "path": "/previews/metal-r03.html",
+    "sha256": "01f657ff72061ff1e9ea0e6b007386ed7309324f946c38abdd97f5e607da853c"
+  },
+  "print_limit": {
+    "scope": "All supplied print files except the retained 10BOX-v2 home stand (two legs, two connectors).",
+    "failed_original_mm": 209.6,
+    "axis_exclusive_mm": 180,
+    "bounding_box_diagonal_exclusive_mm": 209.6
+  },
+  "models": {
+    "10box-metal": {
+      "title": "10BOX-metal",
+      "preview_fragment": "10box",
+      "download": {
+        "path": "/downloads/candidate/metal-r03/10box-metal.zip",
+        "bytes": 5845556,
+        "sha256": "b486de8284bfbde182befe3dd004c66afd4157ae86ecc5e1ef29549dc4e43b77"
+      },
+      "rail": {
+        "profile": "10BOX-v2 (2 single + 1 double)",
+        "quantity": 3,
+        "stock_mm": 305.0,
+        "cut_mm": 0
+      },
+      "side_stack_mm": [
+        1.6,
+        1.6,
+        8,
+        1.5
+      ],
+      "metal_mm": [
+        330.4,
+        294.0,
+        91
+      ],
+      "metal_plates_including_lid": 7,
+      "pa12_body": 16,
+      "pa12_lid": 8,
+      "floor_brackets": 12,
+      "plate_holes": 48,
+      "vents": 0,
+      "print_audit": {
+        "files": 26,
+        "pieces": 108,
+        "max_axis_mm": 147.0,
+        "max_vertex_distance_mm": 169.9947,
+        "max_box_diagonal_mm": 174.8737,
+        "longest_by_group_mm": {
+          "PA12/body-": 131.6,
+          "PA12/lid-": 147.0,
+          "home/": 15.0
+        },
+        "plate_features": 48
+      },
+      "stand_home": {
+        "10box-leg-base.stl": 2,
+        "10box-leg-connector.stl": 2
+      },
+      "assembly_solids": 294
+    },
+    "7u60-metal": {
+      "title": "7U 60HP",
+      "preview_fragment": "7u60",
+      "download": {
+        "path": "/downloads/candidate/metal-r03/7u60-metal.zip",
+        "bytes": 8335883,
+        "sha256": "b3e59081376b7afd9ae31e727040fea9013365b09a20f58b22155df4b866ac86"
+      },
+      "rail": {
+        "profile": "ZUDO nuts-v2 single",
+        "quantity": 6,
+        "stock_mm": 305.0,
+        "cut_mm": 0
+      },
+      "side_stack_mm": [
+        1.6,
+        1.6,
+        8,
+        1.5
+      ],
+      "metal_mm": [
+        330.4,
+        334.0,
+        91
+      ],
+      "metal_plates_including_lid": 6,
+      "pa12_body": 16,
+      "pa12_lid": 8,
+      "floor_brackets": 8,
+      "plate_holes": 44,
+      "vents": 0,
+      "print_audit": {
+        "files": 26,
+        "pieces": 96,
+        "max_axis_mm": 155.0,
+        "max_vertex_distance_mm": 170.9476,
+        "max_box_diagonal_mm": 175.7213,
+        "longest_by_group_mm": {
+          "PA12/body-": 138.6,
+          "PA12/lid-": 155.0,
+          "home/": 15.0
+        },
+        "plate_features": 44
+      },
+      "stand_home": {},
+      "assembly_solids": 280
+    },
+    "3u84-metal": {
+      "title": "3U 84HP",
+      "preview_fragment": "3u84",
+      "download": {
+        "path": "/downloads/candidate/metal-r03/3u84-metal.zip",
+        "bytes": 4197548,
+        "sha256": "289a91b46d41dcb8aefd30f83cce9240122e64568a5716a5345322dfd3dd3259"
+      },
+      "rail": {
+        "profile": "Gie-Tec 125013 0432",
+        "strip": "138049 0000",
+        "strip_mm": 426.7,
+        "quantity": 2,
+        "stock_mm": 432.0,
+        "cut_mm": 0
+      },
+      "side_stack_mm": [
+        1.6,
+        1.6,
+        8,
+        1.5
+      ],
+      "metal_mm": [
+        457.4,
+        154.0,
+        91
+      ],
+      "metal_plates_including_lid": 6,
+      "pa12_body": 12,
+      "pa12_lid": 8,
+      "floor_brackets": 8,
+      "plate_holes": 36,
+      "vents": 0,
+      "print_audit": {
+        "files": 22,
+        "pieces": 84,
+        "max_axis_mm": 179.6,
+        "max_vertex_distance_mm": 195.6802,
+        "max_box_diagonal_mm": 200.1534,
+        "longest_by_group_mm": {
+          "PA12/body-": 179.6,
+          "PA12/lid-": 171.0,
+          "home/": 15.0
+        },
+        "plate_features": 36
+      },
+      "stand_home": {},
+      "assembly_solids": 230
+    },
+    "7u84-metal": {
+      "title": "7U 84HP",
+      "preview_fragment": "7u84",
+      "download": {
+        "path": "/downloads/candidate/metal-r03/7u84-metal.zip",
+        "bytes": 8575538,
+        "sha256": "99ffacaa62d89abd1e9edd27eff9fd2e67db31d8b324c67fc16a9f83cb05ab2e"
+      },
+      "rail": {
+        "profile": "Gie-Tec 125013 0432",
+        "strip": "138049 0000",
+        "strip_mm": 426.7,
+        "quantity": 6,
+        "stock_mm": 432.0,
+        "cut_mm": 0
+      },
+      "side_stack_mm": [
+        1.6,
+        1.6,
+        8,
+        1.5
+      ],
+      "metal_mm": [
+        457.4,
+        334.0,
+        91
+      ],
+      "metal_plates_including_lid": 6,
+      "pa12_body": 16,
+      "pa12_lid": 8,
+      "floor_brackets": 8,
+      "plate_holes": 44,
+      "vents": 0,
+      "print_audit": {
+        "files": 26,
+        "pieces": 96,
+        "max_axis_mm": 179.6,
+        "max_vertex_distance_mm": 202.7194,
+        "max_box_diagonal_mm": 207.1873,
+        "longest_by_group_mm": {
+          "PA12/body-": 179.6,
+          "PA12/lid-": 171.0,
+          "home/": 15.0
+        },
+        "plate_features": 44
+      },
+      "stand_home": {},
+      "assembly_solids": 286
+    }
+  }
+}

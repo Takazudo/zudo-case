@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "snapshot": "2026-12-24",
+  "snapshot": "2026-12-27",
   "note": "文書のライフサイクルと現行版の選択。系列・機種・用途ごとに現行版を指定する。数値・形状・数量は各系列の台帳（registry）が持ち、この表は複製しない。現行の指定は製造承認ではない（production_approved はすべて false）。最大の版番号や新しい日付で自動選択しない。",
   "lifecycle": {
     "current_owners": ["overview", "metal-case", "printed-5mm", "tenbox-v2", "two-way", "shared", "development"],
@@ -33,20 +33,76 @@
       "label": "金属ケース 3U60",
       "registry": { "file": "project/current-spec.json", "key": "models.3u60" },
       "current_doc": "metal-case/models/3u60.mdx",
-      "preview": { "path": "/previews/r8-simple-lid.html", "label": "R6本体＋R8載せ蓋（3U60・7U60の基準）" },
+      "preview": { "path": "/previews/r8-simple-lid.html", "label": "R6本体＋R8載せ蓋（3U60の基準）" },
       "limitations": "R6 has nominal round holes and no final guard fit; R8 is a lid concept preview without manufacturing exports.",
       "production_approved": false
     },
     {
       "project": "metal-case",
+      "model": "10box-metal",
+      "purpose": "design-candidate",
+      "revision": "METAL-R03",
+      "label": "金属ケース 10BOX-metal",
+      "registry": {
+        "file": "project/metal-r03.json",
+        "key": "models.10box-metal"
+      },
+      "current_doc": "metal-case/design/metal-r03.mdx",
+      "preview": {
+        "path": "/previews/metal-r03.html",
+        "label": "R03（10BOX-metal・7U60・3U84・7U84）"
+      },
+      "production_approved": false
+    },
+    {
+      "project": "metal-case",
       "model": "7u60",
-      "purpose": "reference-baseline",
-      "revision": "R6-SOURCE-FAMILY-01 + R8-SIMPLE-LID-PREVIEW",
-      "label": "金属ケース 7U60",
-      "registry": { "file": "project/current-spec.json", "key": "models.7u60" },
-      "current_doc": "metal-case/models/7u60.mdx",
-      "preview": { "path": "/previews/r8-simple-lid.html", "label": "R6本体＋R8載せ蓋（3U60・7U60の基準）" },
-      "limitations": "R6 has nominal round holes and no final guard fit; R8 is a lid concept preview without manufacturing exports.",
+      "purpose": "design-candidate",
+      "revision": "METAL-R03",
+      "label": "金属ケース 7U 60HP",
+      "registry": {
+        "file": "project/metal-r03.json",
+        "key": "models.7u60-metal"
+      },
+      "current_doc": "metal-case/design/metal-r03.mdx",
+      "preview": {
+        "path": "/previews/metal-r03.html",
+        "label": "R03（10BOX-metal・7U60・3U84・7U84）"
+      },
+      "production_approved": false
+    },
+    {
+      "project": "metal-case",
+      "model": "3u84",
+      "purpose": "design-candidate",
+      "revision": "METAL-R03",
+      "label": "金属ケース 3U 84HP",
+      "registry": {
+        "file": "project/metal-r03.json",
+        "key": "models.3u84-metal"
+      },
+      "current_doc": "metal-case/design/metal-r03.mdx",
+      "preview": {
+        "path": "/previews/metal-r03.html",
+        "label": "R03（10BOX-metal・7U60・3U84・7U84）"
+      },
+      "production_approved": false
+    },
+    {
+      "project": "metal-case",
+      "model": "7u84",
+      "purpose": "design-candidate",
+      "revision": "METAL-R03",
+      "label": "金属ケース 7U 84HP",
+      "registry": {
+        "file": "project/metal-r03.json",
+        "key": "models.7u84-metal"
+      },
+      "current_doc": "metal-case/design/metal-r03.mdx",
+      "preview": {
+        "path": "/previews/metal-r03.html",
+        "label": "R03（10BOX-metal・7U60・3U84・7U84）"
+      },
       "production_approved": false
     },
     {

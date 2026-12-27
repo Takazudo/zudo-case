@@ -1,8 +1,10 @@
 ---
 title: "CADの再生成とソースデータ"
-description: "7U40 R15の編集できるCADソースと再構築、3U60・7U60のR6本体とR8プレビュー。生成環境と文書台帳を分ける。"
+description: "7U40 R15の編集できるCADソースと再構築、3U60のR6本体とR8プレビュー。生成環境と文書台帳を分ける。"
 sidebar_position: 40
 ---
+
+設計資料は[10BOX-metal・7U60・3U84・7U84の設計候補R03](../design/metal-r03.mdx)にまとめています。ソースは `engineering/metal-r03/`、再生成手順は同フォルダの README.md にあります。
 
 ## R15-NO-CORNER-BRACKETS-01（7U40）
 
@@ -41,13 +43,13 @@ R11-BUILD-FEEDBACK-04の`engineering/r11-build-feedback-04/`は、受け取っ�
 
 ## R6本体
 
-`engineering/r6-body/`は3U60・7U60の本体の基準で、提供されたZIPの内容を保持したフォルダーです。`design-parameters.json`、`build_geometry.py`、`source-data/`、`engineering/`、`stl/`があります。
+`engineering/r6-body/`は3U60の本体の基準で、提供されたZIPの内容を保持したフォルダーです。`design-parameters.json`、`build_geometry.py`、`source-data/`、`engineering/`、`stl/`があります。
 
 元READMEではCadQuery 2.7とezdxf等を用い、`build_geometry.py`の後に`package_preview.py`を実行する流れを記録しています。**文書のセットアップではこれらを自動実行しません。** ローカルの依存パッケージと出力先を確認してから、作業用コピーで実行します。
 
 ## R8プレビュー
 
-`engineering/r8-preview/`には元のREADME、`prepare_models.py`、`build.py`、`model-data.js`、`app.js`があります。3U60・7U60の載せ蓋の基準です。
+`engineering/r8-preview/`には元のREADME、`prepare_models.py`、`build.py`、`model-data.js`、`app.js`があります。3U60の載せ蓋の基準です。
 
 `prepare_models.py`は参照メッシュから表示形状を用意し、`build.py`は単一HTMLをまとめます。これを実行しても、発注用STL・STEP・DXFが揃うわけではありません。製作用のソリッド・穴・数量・公差を別に設計して保存する必要があります。
 

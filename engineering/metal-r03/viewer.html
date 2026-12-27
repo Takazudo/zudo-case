@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZUDO CASE · Metal R03 ｜ 60HP・84HP</title>
+<style>
+:root{--ink:#202726;--muted:#65706d;--rule:#d7dad4;--orange:#c95522;--paper:#fafaf6;--mono:ui-monospace,"SFMono-Regular",Menlo,monospace}*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:14px -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;margin:0}button,input{font:inherit;color:inherit;accent-color:var(--orange)}button{cursor:pointer;border:0;background:none;padding:9px 12px;border-radius:6px;font-size:13px;white-space:nowrap}button:hover{background:#e1e5df}button[aria-pressed=true]{background:#212a29;color:white}button:focus-visible,input:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+header,.brand,nav,.row,.views,.actions,.sub,.badge{display:flex;align-items:center}header{padding:0 26px;gap:36px;height:68px;border-bottom:1px solid var(--rule)}.brand{font-size:17px;font-weight:800;gap:10px;letter-spacing:.05em}.brand svg{width:31px;height:31px;color:var(--orange)}nav{gap:5px}nav button{padding:10px 18px;font-weight:600}.badge{margin-left:auto;font:11px var(--mono);letter-spacing:.05em;gap:12px}.badge b{color:#a24722;font:600 12px -apple-system,sans-serif;background:#f8e9dd;padding:6px 10px;border-radius:4px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 329px;min-height:600px;height:calc(100dvh - 68px)}#stage{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 46% 40%,#f5f5f0 0%,#e8ebe6 66%,#d8dfdb 100%)}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#status{position:absolute;inset:45% 20% auto;text-align:center;color:var(--muted)}.views,.actions{gap:3px;position:absolute;left:50%;transform:translateX(-50%);background:#ffffffd9;box-shadow:0 2px 14px #37443d12;border:1px solid #cfd5cf;padding:4px;border-radius:10px}.views{top:20px}.actions{bottom:24px}.actions button{font-size:12px}.vr{height:18px;width:1px;background:var(--rule);margin:0 4px}.sub{color:var(--muted);font:10px var(--mono);letter-spacing:.1em;gap:7px}.sub:before{content:"";display:inline-block;width:7px;height:7px;background:var(--orange)}
+aside{border-left:1px solid var(--rule);overflow:auto;padding:27px 23px 22px}h1{font-size:27px;letter-spacing:-.036em;line-height:1.1;margin:10px 0 7px}p{line-height:1.75;font-size:12px;color:var(--muted);margin:7px 0}h2{margin:0 0 11px;font-weight:700;font-size:13px}section{margin-top:19px;padding-top:17px;border-top:1px solid var(--rule)}.row{justify-content:space-between;gap:8px;font-size:12px;margin:9px 0}.row b{font:600 12px var(--mono);font-variant-numeric:tabular-nums}#overview{width:100%;background:#eff0eb;border-radius:8px;padding:8px 12px;margin:14px 0 9px}#overview svg{width:100%;display:block}#overview path,#overview rect{vector-effect:non-scaling-stroke}#overview text{font:11px var(--mono)}#details{min-height:3em;line-height:1.65;overflow-wrap:anywhere}#details strong{color:var(--ink)}.switches{display:grid;grid-template-columns:1fr 1fr;gap:10px 2px}.switches label,.row label{display:flex;gap:6px;align-items:center;font-size:12px;cursor:pointer}input{margin:0}input[type=range]{width:100%}.swatch{width:9px;height:9px;border-radius:2px}.hint{font-size:11px}.small{font:10px var(--mono);color:#6c7774}#selection{position:absolute;display:none;left:18px;bottom:88px;padding:11px 15px;border-left:3px solid var(--orange);background:#ffffffeb;box-shadow:0 3px 18px #21292215;max-width:94%;font-size:12px;line-height:1.7}#selection span{font:11px var(--mono);color:#5b6966}#selection.show{display:block}
+@media(max-width:860px){header{height:auto;min-height:62px;padding:11px 15px;gap:10px;flex-wrap:wrap}.brand{font-size:15px}.brand svg{width:24px;height:24px}.badge{font-size:10px;gap:6px}.badge b{font-size:10px}nav{order:3;width:100%}nav button{flex:1;padding:8px}main{display:block;height:auto}#stage{height:clamp(375px,60svh,665px)}aside{padding:20px;border-left:none;border-top:1px solid var(--rule)}.views{top:10px}.actions{bottom:12px}.views button,.actions button{font-size:11px;padding:8px}.vr{margin:0 1px}#overview{max-width:360px}#selection{bottom:66px;left:10px}h1{font-size:24px}}
+@media(max-width:370px){.views button,.actions button{padding:7px 6px}}
+#dims b{white-space:nowrap;text-align:right}#dims .row{font-size:11px}#dims .row b{font-size:11.5px}nav button{padding:10px 13px}nav button[aria-pressed=true]{background:#233a37}
+#overview{background:#edf0eb;padding:9px 12px}#overview text{font-size:10px}
+#zoomStep,#standOnly,#audit{font-size:12px;font-weight:600;padding:9px 12px;border:1px solid #c4cfc8;border-radius:5px}
+#zoomStep{color:#a03f14;border-color:#deb297}#zoomStep[aria-pressed=true]{color:white;background:#ae471c}
+#extras{display:flex;gap:6px;margin:12px 0 3px}
+#length{margin-top:17px;padding:14px;border:1px solid var(--rule);border-radius:7px}#length .row{margin:0 0 7px}
+#length b{font-size:14px;color:#21524c}#length p{margin:7px 0 0;font-size:11px}
+.track{height:6px;background:#e1e4de;position:relative;border-right:2px solid #bd5a2a;margin-top:10px}
+#fill{display:block;height:6px;background:#347366}.ends{display:flex;justify-content:space-between;font:10px var(--mono);color:#606863;margin-top:6px}.ends span:last-child{color:#983c19}
+#measure{background:#f1f2ec;color:#313e39;padding:11px 12px;position:absolute;bottom:85px;right:16px;border-radius:7px;font:11px var(--mono);line-height:1.7;box-shadow:0 0 0 1px #24382f16}
+#measure strong{display:block;font:600 13px -apple-system,sans-serif;color:#a34c23}
+#measure[hidden],#extras[hidden]{display:none}
+#selection{max-width:calc(100% - 32px);pointer-events:none}
+@media(max-width:1010px){header{gap:16px}nav button{padding:9px 8px}.views button,.actions button{font-size:12px;padding:9px}}
+@media(max-width:860px){nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}nav button{font-size:12px;padding:9px 2px}.views button,.actions button{padding:8px;font-size:11px}#measure{right:10px;bottom:65px;font-size:10px}#measure strong{font-size:11px}#selection.show~#measure{display:none}#overview{max-width:420px}}
+@media(max-width:480px){header{gap:9px;padding:12px 9px 9px}nav{gap:2px}nav button{font-size:11px}.views button,.actions button{padding:8px 7px}.views,.actions{gap:1px}.brand{font-size:14px}.brand svg{width:21px}#selection{font-size:11px}#selection span{font-size:10px}#stage{height:clamp(370px,55svh,520px)}}
+@media(max-width:360px){nav button{font-size:10px}.views button,.actions button{padding:8px 5px;font-size:10px}}
+</style></head>
+<body><header><div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3.3"><path d="M2 5h28L6 27h24M3 16h9m8 0h9"/></svg>ZUDO CASE</div>
+<nav aria-label="機種"><button data-model="0">10BOX</button><button data-model="1">7U 60HP</button><button data-model="2">3U 84HP</button><button data-model="3">7U 84HP</button></nav><div class="badge">METAL　/　R03 <b>現物未検証</b></div></header>
+<main><div id="stage"><canvas id="screen" aria-label="回転可能な組立モデル"></canvas><div id="status">CADを読み込んでいます</div>
+<div class="views" aria-label="組立状態"><button data-mode="open">本体</button><button data-mode="closed">蓋つき</button><button data-mode="explode">分解</button><button data-mode="frame">レール</button><button data-mode="shell">外箱</button><button data-mode="print">造形部品</button></div>
+<div class="actions" aria-label="視点"><button data-view="iso">斜め</button><button data-view="top">上面</button><button data-view="side">側面</button><button data-view="bottom">底面</button><i class="vr"></i><button id="out" aria-label="縮小">−</button><button id="in" aria-label="拡大">＋</button><button id="reset">全体</button></div><div id="selection"></div><div id="measure" hidden></div></div>
+<aside><div class="sub" id="series"></div><h1 id="title"></h1><p id="intro"></p>
+<div id="extras"><button id="zoomStep" data-mode="step">段差を拡大</button><button id="standOnly" data-mode="base">自宅造形の脚</button></div>
+<div id="overview"></div>
+<div id="dims"></div>
+<div id="length"><div class="row"><span>本体・蓋の造形最長辺</span><b id="longest"></b></div><div class="track"><span id="fill"></span></div><div class="ends"><span>0</span><span>旧一体品　209.6 mm</span></div><p id="safety"></p></div>
+<section><div class="row"><h2 style="margin:0">部品の表示</h2><label><input type="checkbox" id="colors">素材を色分け</label></div>
+<div class="switches" id="layers"></div>
+<div class="row"><span>分解量</span><b id="amount">0%</b></div><input id="spread" type="range" min="0" max="100" value="0" aria-label="分解量">
+<p class="hint">ドラッグで回転、ホイールで拡大。部品を選ぶと外接寸法を表示します。</p></section>
+<section><h2 id="lead"></h2><p id="details"></p><p id="limit"></p></section>
+</aside></main>
+<script>__THREE__</script>
+<script>
+const cards=__CARDS__,keys=['10box','7u60','3u84','7u84']
+const raw=['__TEN__','__SEVEN__','__SINGLE__','__WIDE__'], $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)]
+const layer={metal:['アルミ板','#769aac'],guard:['PA12','#d7743b'],lid:['蓋一式','#8e827b'],rail:['レール','#596473'],board:['PCB','#40877c'],mount:['フレーム固定','#bb9a57'],bracket:['L金具','#90749a'],screw:['締結部品','#a5a9a9'],stand:['スタンド','#786856'],strip:['M3ストリップ','#d39f47']}
+const group=c=>c.startsWith('lid')?'lid':({panels:'metal',corner:'guard',span:'guard',hardware:'screw',washer:'screw',brackets:'bracket',end:'rail',guide:'screw'})[c]||c
+const stage=$('stage'),canvas=$('screen')
+let model=Math.max(0,keys.indexOf(location.hash.slice(1))),mode='open',view='iso',objects=[],selected=null,options=[],generation=0,dist=0
+const T=THREE,cam=new T.OrthographicCamera(-300,300,300,-300,.1,5000),scene=new T.Scene(),casegroup=new T.Group()
+scene.add(casegroup);cam.up.set(0,0,1);cam.position.set(560,-690,480)
+const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true})
+renderer.setPixelRatio(Math.min(2,devicePixelRatio))
+renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.16
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap
+const pmrem=new T.PMREMGenerator(renderer)
+scene.environment=pmrem.fromScene(new RoomEnvironment(),.035).texture;scene.environmentIntensity=.65
+const light=new T.DirectionalLight(0xfffbef,2.55)
+light.position.set(-380,-460,820);light.castShadow=true
+Object.assign(light.shadow.camera,{left:-380,right:380,bottom:-380,top:380,near:30,far:1650});light.shadow.camera.updateProjectionMatrix()
+light.shadow.mapSize.set(2048,2048);light.shadow.normalBias=.16;light.shadow.bias=-.00009
+scene.add(light,new T.HemisphereLight(0xf6f9ff,0xdfdad4,.68))
+const rim=new T.DirectionalLight(0xdeedff,1.3);rim.position.set(200,400,185);scene.add(rim)
+const floor=new T.Mesh(new T.PlaneGeometry(3000,3000),new T.ShadowMaterial({opacity:.145}))
+floor.receiveShadow=true;scene.add(floor)
+const orbit=new OrbitControls(cam,canvas);orbit.enableDamping=false;orbit.enablePan=true;orbit.zoomSpeed=.84
+const render=()=>{floor.visible=cam.position.z>orbit.target.z+30 && !dist && !['frame','shell','step','print','base'].includes(mode);renderer.render(scene,cam)}
+orbit.addEventListener('change',render)
+function fit(){
+ if(!objects.length)return
+ const w=stage.clientWidth,h=stage.clientHeight
+ renderer.setSize(w,h,false)
+ let dir=new T.Vector3(...({iso:model===2?[330,-760,540]:model?[470,-620,525]:[650,-510,340],detail:[1,-.46,.16],side:[1,0,0],top:[0,-.00001,1],bottom:[0,-.00001,-1]})[view]).normalize()
+ cam.up.set(0,0,1);if(view==='top')cam.up.set(0,1,0);if(view==='bottom')cam.up.set(0,-1,0)
+ cam.position.copy(dir.clone().multiplyScalar(1200));cam.lookAt(0,0,0);cam.updateMatrixWorld()
+ casegroup.updateMatrixWorld(true)
+ const bbox=new T.Box3()
+ for(const o of objects)if(o.visible){
+  const b=o.userData.bb
+  const mat=new T.Matrix4().multiplyMatrices(cam.matrixWorldInverse,o.matrixWorld)
+  for(let x=0;x<2;x++)for(let y=0;y<2;y++)for(let z=0;z<2;z++)bbox.expandByPoint(new T.Vector3(b[x*3],b[1+y*3],b[2+z*3]).applyMatrix4(mat))
+ }
+ if(bbox.isEmpty()){render();return}
+ const mid=bbox.getCenter(new T.Vector3()).applyMatrix4(cam.matrixWorld),size=bbox.getSize(new T.Vector3())
+ const k=view==='detail'?Math.max(162/w,117/h):Math.max(size.x/(w*(w<550?.94:.90)),size.y/Math.max(90,h-(h<540?124:168)))
+ if(view==='detail'){mid.set(164,18,27);cam.zoom=1}
+ orbit.target.copy(mid);cam.position.copy(mid).addScaledVector(dir,1200)
+ Object.assign(cam,{left:-w*k/2,right:w*k/2,top:h*k/2,bottom:-h*k/2,zoom:1})
+ cam.updateProjectionMatrix();orbit.update();render()
+ all('[data-view]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.view===view))
+}
+orbit.addEventListener('start',()=>all('[data-view]').forEach(e=>e.setAttribute('aria-pressed','false')))
+function choose(o){
+ if(selected)selected.material.emissive.set(0)
+ selected=o
+ $('selection').classList.toggle('show',!!o)
+ if(o){
+  o.material.emissive.set(0x864522)
+  const d=o.userData,b=d.bb
+  const span=cards[model].sizes[d.id]
+  $('selection').innerHTML='<strong>'+d.label+'</strong><br><span>'+d.id+' · '+[0,1,2].map(i=>+(b[i+3]-b[i]).toFixed(2)).join(' × ')+' mm</span>'+(span?'<br>最長辺 '+span[0]+' mm　／　外接箱の対角 '+span[1].toFixed(1)+' mm':'')
+
+ }
+ render()
+}
+function move(reframe=true){
+ const visible=new Set(options.filter(o=>o.checked).map(o=>o.value))
+ dist=+$('spread').value/100
+ $('amount').innerText=Math.round(100*dist)+'%'
+ const tilted=!model&&visible.has('stand')&&view==='iso'&&dist===0&&!['base','print'].includes(mode)
+ const stats=cards[model],longest=Math.max(...Object.values(stats.sizes).map(r=>r[0]))
+ $('measure').hidden=!['print','step','base'].includes(mode)
+ $('measure').innerHTML=mode==='step'?'<strong>段差 36 mm　／　左右共通の処理</strong>後ろの下辺を折り返して板端を保護':mode==='base'?'<strong>10BOX-v2 共通　／　自宅造形</strong>脚 2点 ＋ 連結板 2点（橙色）':'<strong>橙色が最長部品　'+longest.toFixed(1)+' mm</strong>旧一体品より '+(209.6-longest).toFixed(1)+' mm 短縮'
+ casegroup.rotation.x=tilted?Math.atan(.24):0
+ floor.position.z=model?(visible.has('screw')?-9.1:-6.1):tilted?-8.1:visible.has('stand')?-43.2:-6.1
+ for(const o of objects){
+  let {g,b,c,bb,id,vec}=o.userData
+  o.visible=visible.has(g)&&(mode!=='print'||!!stats.sizes[id])
+  const col=$('colors').checked?layer[({lidFrame:'guard',lidMetal:'metal',lidHardware:'screw'})[c]||g][1]:b
+  const active=(mode==='print'&&stats.sizes[id]?.[0]===longest)||(mode==='step'&&id.startsWith('body-bottom-')&&id.includes('-back')&&(id.includes('right')||id.includes('left')))||(mode==='base'&&id.startsWith('stand-connector-'))
+  o.material.color.set(active?'#e66826':mode==='print'?(c==='corner'||id.includes('over')?'#38655f':c==='lidFrame'?'#716861':'#35414a'):col)
+
+  const x=(bb[0]+bb[3])/2,y=(bb[1]+bb[4])/2,z=(bb[2]+bb[5])/2
+  let [dx,dy,dz]=vec.map(k=>k*32)
+  if(g==='lid'){dx=x*.17;dy=y*.17;dz=146+(c==='lidMetal'?65:0)+(id.endsWith('plate-screw')?91:0)}
+  if(g==='stand'){dx=x*.35;dy=y*.3;dz=id.startsWith('stand-connector-')?-38:-101}
+  if(['rail','board','strip'].includes(g)){dz=(g==='strip'?120:79);dx=x*(g==='board'?.24:.07);dy=y*.18}
+  if(g==='mount'){dz=60;dx=x*.48;dy=y*.18}
+  if(g==='guard'){dx=x*.42;dy=y*.42;dz=z>70?31:z<30?-43:0}
+  if(g==='metal'){dx=x*.25;dy=y*.25;dz=id.includes('floor')?-59:0}
+  o.position.set(dx*dist,dy*dist,dz*dist)
+ }
+ if(selected&&!selected.visible)choose(null)
+ if(reframe)fit();else render()
+}
+function preset(m){
+ mode=m;choose(null)
+ if(m==='step')view='detail';else if(view==='detail'||m==='base')view='iso'
+ $('spread').value=m==='explode'?74:m==='print'?32:0
+ for(const o of options)o.checked=m==='base'?o.value==='stand':m==='print'?['guard','lid','screw','mount'].includes(o.value):m==='step'?['metal','guard','screw','bracket','mount'].includes(o.value):m==='frame'?['rail','board','mount','strip'].includes(o.value):m==='shell'?['metal','guard','screw','bracket'].includes(o.value):m==='open'?!['lid','stand'].includes(o.value):true
+ all('[data-mode]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.mode===m))
+ move()
+}
+function caption(){
+ const s=cards[model],wide=model>=2,mini=model===2,n=mini?2:model?6:3
+ const [w,d,h]=s.mm
+ $('extras').hidden=!!model
+ $('series').innerText='0'+(model+1)+'   /   '+['2 × 3U   ·   60HP','3U + 3U + 1U','1 × 3U','3U + 3U + 1U'][model]
+ $('title').innerText=['10BOX-metal','7U 60HP Metal','3U 84HP Metal','7U 84HP Metal'][model]
+ $('intro').innerText=['左右の段差をガードで覆い、通気スリットを左右8本ずつ削除。既存の中央ダブルレールを維持。','既存の305 mmレール6本をそのまま使用。側板と上下の分割ガードは7U40と共通。','既存の3U基板と無切断のGie-Tecレール2本。側面は中央継ぎ目のない短いガードに。','Gie-Tecレール6本を無切断で使用。7U60と側板を共通化し、前後板は3U84と共用。'][model]
+ const values=[['アルミ本体（mm）',s.mm.join(' × ')],[model?'蓋とねじを含む':'蓋付き・脚を除く',s.size.closed.join(' × ')],['アルミ板 / PA12 / L金具',[s.mat.metal,s.mat.nylon,s.mat.bracket].join(' / ')]]
+ $('dims').innerHTML=values.map(([k,v])=>'<div class="row"><span>'+k+'</span><b>'+v+'</b></div>').join('')
+ const lens=Object.values(s.sizes),a=Math.max(...lens.map(r=>r[0])),dd=Math.max(...lens.map(r=>r[1]))
+ $('fill').style.width=(100*a/209.6)+'%'
+ $('longest').textContent=a.toFixed(1)+' mm'
+ $('safety').textContent=lens.length+'点を照合。外接箱の対角も最大 '+dd.toFixed(1)+' mm。'+(model?'レールは造形対象外。':'自宅造形の脚と連結板は別集計。')
+ const lbl=wide?'GIE-TEC   /   432.0':'ZUDO   /   305.0'
+ $('overview').innerHTML='<svg viewBox="0 0 274 86"><path stroke="#526660" fill="none" d="M7 13v15m260-15v15M7 22h260M8 57v9h258v-9"/><g fill="#24463f"><rect x="7" y="32" width="4" height="23"/><rect x="263" y="32" width="4" height="23"/><rect x="18" y="34" width="3" height="19"/><rect x="253" y="34" width="3" height="19"/><rect x="21" y="37" width="232" height="13" rx="1"/></g><rect x="24" y="41" width="226" height="4" fill="'+(wide?'#d5b488':'#718c84')+'"/><g text-anchor="middle"><text x="137" y="12">BODY　'+w.toFixed(1)+' mm</text><text x="137" y="81" fill="#96390e">'+lbl+' mm</text></g></svg>'
+ $('lead').innerText=wide?'レールから幅を決める':model?'既存のレールを使用':'36 mm の段差'
+ $('details').innerHTML=wide?'<strong>432.0 ＋ 2 × 12.7 ＝ 457.4 mm</strong><br>片側はパダー1.6、フィクサー1.6、スペーサー8、側板1.5。426.7 mm のM3ストリップは左右各2.65 mm空けて中央に配置。':model?'ZUDO nuts-v2 60HPを6本流用。前後の板とガードを左右に広げ、左右の上辺と下辺は各114.6 mmの2分割を維持。':'後ろの下辺ガードが縦の板端まで回り込みます。追加穴はゼロ。段差の中央は開放したままです。'
+ $('limit').innerText=wide?'黒125013の溝・リップとパネルの当たりを現物確認。公開断面の品番は125010。':model?'レール端ねじは外から見える部分と基板の通過部のみ表示。':'脚2点と連結板2点は10BOX-v2と共通。自宅造形のため長さの制限から外しています。'
+}
+async function loadCase(n){
+ const token=++generation
+ $('status').style.display='block';$('selection').classList.remove('show');$('measure').hidden=true;document.body.dataset.ready=''
+ model=n;view='iso';caption()
+ all('[data-model]').forEach(e=>e.setAttribute('aria-pressed',+e.dataset.model===n))
+ const buffer=Uint8Array.from(atob(raw[n]),v=>v.charCodeAt(0))
+ const data=await new Response(new Blob([buffer]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+ if(token!==generation)return
+ choose(null)
+ for(const o of objects){casegroup.remove(o);o.geometry.dispose();o.material.dispose()}
+ objects=[]
+ for(const [id,label,c,col,vec,v,i,bb] of data){
+  const geo=new T.BufferGeometry()
+  geo.setAttribute('position',new T.Float32BufferAttribute(v.map(k=>k/1000),3));geo.setIndex(i);geo.computeVertexNormals()
+  const g=group(c),metal=['panels','lidMetal','brackets','strip','hardware','mount','end','lidHardware'].includes(c)||(model>=2&&c==='rail')
+  const mat=new T.MeshStandardMaterial({flatShading:true,metalness:metal?.56:.08,roughness:metal?.39:.74})
+  const o=new T.Mesh(geo,mat);o.castShadow=o.receiveShadow=true
+  o.userData={id,label,c,b:'#'+col,vec,g,bb}
+  casegroup.add(o);objects.push(o)
+ }
+ $('layers').innerHTML=Object.entries(layer).filter(([k])=>objects.some(o=>o.userData.g===k)).map(([k,v])=>'<label><input type="checkbox" value="'+k+'"><i class="swatch" style="background:'+v[1]+'"></i>'+v[0]+'</label>').join('')
+ options=all('#layers input');options.forEach(o=>o.onchange=()=>{mode='free';if(view==='detail')view='iso';all('[data-mode]').forEach(e=>e.setAttribute('aria-pressed','false'));move()})
+ $('status').style.display='none';preset('open');document.querySelector('aside').scrollTop=0
+ document.body.dataset.ready=model+':'+objects.length
+}
+all('[data-mode]').forEach(e=>e.onclick=()=>preset(e.dataset.mode))
+all('[data-view]').forEach(e=>e.onclick=()=>{view=e.dataset.view;move()})
+all('[data-model]').forEach(e=>e.onclick=()=>{const n=+e.dataset.model;if(location.hash.slice(1)===keys[n])loadCase(n);else location.hash=keys[n]})
+addEventListener('hashchange',()=>loadCase(Math.max(0,keys.indexOf(location.hash.slice(1)))))
+$('reset').onclick=()=>{view='iso';choose(null);move()}
+$('spread').oninput=()=>move()
+$('colors').onchange=()=>move(false)
+$('in').onclick=()=>{cam.zoom*=1.25;cam.updateProjectionMatrix();render()}
+$('out').onclick=()=>{cam.zoom/=1.25;cam.updateProjectionMatrix();render()}
+let start
+canvas.addEventListener('pointerdown',e=>start=[e.clientX,e.clientY])
+canvas.addEventListener('pointerup',e=>{
+ if(!start||Math.hypot(e.clientX-start[0],e.clientY-start[1])>5)return
+ const rect=canvas.getBoundingClientRect(),ray=new T.Raycaster()
+ ray.setFromCamera(new T.Vector2((e.clientX-rect.left)/rect.width*2-1,1-(e.clientY-rect.top)/rect.height*2),cam)
+ choose(ray.intersectObjects(objects.filter(o=>o.visible),false)[0]?.object||null)
+})
+addEventListener('keydown',e=>{if(e.key==='Escape')choose(null)})
+addEventListener('resize',fit)
+loadCase(model).catch(e=>{$('status').innerText='モデルを開けません。最新版のChromeで開いてください。';console.error(e)})
+</script></body></html>

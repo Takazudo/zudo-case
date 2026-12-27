@@ -37,7 +37,7 @@ ${m.candidate_interface ? `基本案のガード外形は${dims(m.candidate_inte
  page(`models/${m.id}.mdx`,m.label,description,i,`
 ## この機種
 
-${m.id==='7u40'?'**主な確認対象。** リュックへ入れて運ぶ用途を重視する40HPの３列ケース。':'３機種に共通する金属平板と独立レールの構造を使う。'} ${m.id==='3u60'?'レール２本の単列。':'3U＋3U＋1Uは同じ平面に並ぶ。上下二段のケースではない。'}
+${m.id==='7u40'?'**主な確認対象。** リュックへ入れて運ぶ用途を重視する40HPの３列ケース。':'金属平板と独立レールの構造を使う。'} ${m.id==='3u60'?'レール２本の単列。':'3U＋3U＋1Uは同じ平面に並ぶ。上下二段のケースではない。'}
 
 ![R6の組立形状](/assets/images/r6/${m.id}-assembled.png)
 
@@ -154,11 +154,12 @@ return pages;
 }
 
 // ---------------------------------------------------------------------------
-// Per-model current tables. 3U60/7U60 keep their R6 body + R8 lid baseline
+// Per-model current tables. 3U60 keeps the R6 body + R8 lid baseline
 // (legacy template). 7U40 is generated from the active selection
 // (release-state current_metal_7u40_candidate, R15-NO-CORNER-BRACKETS-01 since 2026-12-24)
 // and its parts manifest. The superseded R6/R9 7U40 tables and the old
-// comparison/BOM rows are written to one archive page.
+// comparison/BOM rows are written to one archive page. The four R03
+// candidates use project/metal-r03.json, including the current 7U60.
 // ---------------------------------------------------------------------------
 export const ARCHIVE_7U40 = "src/content/docs/archive/metal-case/models/7u40-r6-r9.mdx";
 
@@ -172,7 +173,7 @@ export async function loadCurrent7u40Inputs(root) {
   const params = await read(`${path.posix.dirname(out)}/parameters.json`);
   const manifest = await read(pointer.manifest_path);
   const w = manifest.washers;
-  return { pointer, manifest, validation, lid: manifest.lid_fasteners, envelope: params.body, feet: params.feet, lidParams: params.lid,
+  return { r03: await read("project/metal-r03.json"), pointer, manifest, validation, lid: manifest.lid_fasteners, envelope: params.body, feet: params.feet, lidParams: params.lid,
     washers: { outside: w.body_outside, brackets: w.bracket_inside, inside: w.body_upper_inside, lid: w.lid_wall } };
 }
 
@@ -183,7 +184,9 @@ export function renderReferencePages(spec, current) {
   const f = (n, d = 4) => Number(n.toFixed(d)).toString();
   const dims = a => a.map(n => f(n, 3)).join(" × ");
   const zen = n => String(n).replace(/[0-9]/g, d => String.fromCharCode(d.charCodeAt(0) + 0xfee0));
-  const head = (title, desc, pos, extra = "") => `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(desc)}\nsidebar_position: ${pos}\n${extra}---\n\n{/* GENERATED: node scripts/sync-reference-tables.mjs / project/current-spec.json + release-state current_metal_7u40_candidate */}\n\n`;
+  const r03Source = "project/metal-r03.json";
+  const r15Sources = "project/current-spec.json + project/release-state.json (current_metal_7u40_candidate)";
+  const head = (title, desc, pos, sources = r15Sources + " + " + r03Source) => `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(desc)}\nsidebar_position: ${pos}\n---\n\n{/* GENERATED: node scripts/sync-reference-tables.mjs / ${sources} */}\n\n`;
   const { pointer: c, manifest, validation, lid, envelope, feet, lidParams, washers: wb } = current;
   const short = c.revision.replace(/^(R\d+)-.*-(\d+)$/, "$1-$2");
   const slug = c.revision.toLowerCase();
@@ -214,9 +217,39 @@ export function renderReferencePages(spec, current) {
   const push = (rel, text) => pages.push({ rel: `src/content/docs/metal-case/${rel}`, text });
 
   push("models/3u60.mdx", byRel("models/3u60.mdx"));
-  push("models/7u60.mdx", byRel("models/7u60.mdx"));
+  const cases = Object.values(current.r03.models);
+  const design = "../design/metal-r03.mdx";
+  const modelLink = m => link(current.r03.preview.path + "#" + m.preview_fragment, m.title);
+  const wide = current.r03.models["7u60-metal"];
+  push("models/7u60.mdx", head("3U＋3U＋1U・60HP", "7U60の現行設計候補R03の寸法と数量。", 30, r03Source) + `
+## この機種
 
-  push("models/7u40.mdx", head("7U40・40HP", `7U40の現行設計候補${c.revision}の寸法と数量。製造承認ではない。`, 20) + `
+[金属ケース R03](${design}) の設計レビュー候補です。3U＋3U＋1Uを同一平面に並べ、既存の305 mmレール6本を使います。実機未検証・未見積もり・製造未承認です。
+
+## 寸法と数量
+
+金属本体は ${dims(wide.metal_mm)} mm。蓋込みのアルミ板は${wide.metal_plates_including_lid}枚、底のL金具は${wide.floor_brackets}個です。
+
+${modelLink(wide)} の3D表示 ／ ${link(wide.download.path, "設計資料ZIP")} ／ [ケース側BOM](../manufacturing/bom.mdx)
+
+## アルミ本体５枚
+
+R03では底のL金具だけで板を締結します。縦角の金具はありません。
+
+## ガード1.2mmの内訳
+
+1.2 mmは旧版の仕様です。R03の本体はPA12部品${wide.pa12_body}点で、側面の上下を各114.6 mmの2点に分けます。
+
+## 蓋はR8の表示寸法
+
+この見出しは旧版へのリンク用です。R03の蓋には同じZIPの蓋板と枠を組み合わせてください。
+
+## 根拠
+
+現行の形状と数量はR03の組立STEPと parts.csv を参照してください。旧R6本体・R8載せ蓋の値は[旧比較表](../../archive/metal-case/models/7u40-r6-r9.mdx)に残しています。
+`);
+
+  push("models/7u40.mdx", head("7U40・40HP", `7U40の現行設計候補${c.revision}の寸法と数量。製造承認ではない。`, 20, r15Sources) + `
 ## この機種
 
 **主な確認対象。** リュックへ入れて運ぶ用途を重視する40HPの３列ケース。3U＋3U＋1Uは同じ平面に並ぶ。上下二段のケースではない。現行は**${c.revision}**（CAD上のレビュー候補・現物未検証・製造承認なし）。実際の組立と造形の結果を反映した版で、設計の説明は[${short}の設計候補](../design/${slug}.mdx)を参照。
@@ -267,69 +300,79 @@ ${link(c.packages.source, `${short}の編集用ソースと出力`)}内の\`out/
 `);
 
   const legacyCmp = s => s.match(/\| 機種 \| アルミ外形mm[\s\S]*?\n\n/)[0];
-  const r6 = ["3u60", "7u60"].map(id => spec.models[id]);
+  const r6 = ["3u60"].map(id => spec.models[id]);
   const cmpRows = [
     ...r6.map(m => `| [${m.label}](./${m.id}.mdx) | R6本体＋R8載せ蓋（基準） | ${dims(m.metal_mm)} | 5＋蓋（R8は表示のみ） | ${m.hardware_counts.panelBracket} | ${m.hardware_counts.mountBolt} | ガード${m.guards.t1p2.partCount}個（1.2mm） | ${f(m.guards.t1p2.totalVolumeCm3)} |`),
     `| [${m7.label}](./7u40.mdx) | ${c.revision} | ${dims(env)} | ${c.quantities.aluminum}（本体${c.quantities.aluminum - 1}＋蓋1） | ${counts.body_brackets} | ${counts.body_round_rail_holes} | PA12 ${c.quantities.pa12}個（本体${c.quantities.pa12_body}＋蓋${c.quantities.pa12_lid}） | ${f(c.pa12_volume_cm3.total)} |`,
   ];
-  // keep model order 3u60, 7u40, 7u60
-  const ordered = [cmpRows[0], cmpRows[2], cmpRows[1]];
-  push("models/comparison.mdx", head("３機種の比較", "機種ごとの現行版と、その版での板・金具・樹脂部品の数量。", 40) + `
+  const ordered = [...cmpRows, ...cases.map(m =>
+    `| [${m.title}](${m.preview_fragment === "7u60" ? "./7u60.mdx" : design}) | R03 | ${dims(m.metal_mm)} | ${m.metal_plates_including_lid} | ${m.floor_brackets} | ZIP参照 | PA12 本体${m.pa12_body}＋蓋${m.pa12_lid} | — |`)];
+  push("models/comparison.mdx", head("６機種の比較", "機種ごとの現行版と、その版での板・金具・樹脂部品の数量。", 40) + `
 ## 本体比較（機種ごとの現行版）
 
 | 機種 | 現行の版 | アルミ外形 W×D×H mm | アルミ板 | L字金具 | ケース固定M5 | 樹脂部品 | 樹脂体積 cm³ |
 |---|---|---|---:|---:|---:|---|---:|
 ${ordered.join("\n")}
 
-機種ごとに現行の版が異なる。7U40は${short}の値、3U60と7U60はR6本体・R8載せ蓋の基準値で、互いの寸法・数量を流用しない。どの版も製造承認ではない。旧R9候補の7U40行は[アーカイブ](../../archive/metal-case/models/7u40-r6-r9.mdx#旧３機種比較（7u40はr9候補値）)に保存している。
+[R03の4機種](${design})はレール長に25.4 mmを足した幅です。金具・ねじの内訳は各ZIPの hardware.csv を参照してください。体積欄の「—」は未掲載です。
+
+機種ごとに現行の版が異なる。7U40は${short}の値、3U60はR6本体・R8載せ蓋の基準値で、互いの寸法・数量を流用しない。どの版も製造承認ではない。旧R9候補の7U40行は[アーカイブ](../../archive/metal-case/models/7u40-r6-r9.mdx#旧３機種比較（7u40はr9候補値）)に保存している。
 
 ## 共通部と差分
 
-40HPは実STL長204mm、60HPは305mm。HPの比で引き延ばしていない。３機種とも元のレール・fixer/padder PCB・8mmスペーサーで組むレールユニットを本体から独立させる。3U→7Uは前後方向を長くし、fixerを7Uへ交換、3U padder２個と1U padder１個を各側へ配置する。
+40HPは実STL長204mm、60HPは305mm。HPの比で引き延ばしていない。84HPは432mm。元のレール・fixer/padder PCB・8mmスペーサーで組むレールユニットを本体から独立させる。3U→7Uは前後方向を長くし、fixerを7Uへ交換、3U padder２個と1U padder１個を各側へ配置する。
 
-3U60と7U60のR6基準は、本体を丸穴とL字金具（3U60は16個、7U60は18個）とPA12ガードで組む。7U40の${short}は、PA12ガードの溝とリブで板を並べ、金属L字金具${counts.body_brackets}個とM5ねじ${counts.body_screw_sites}本で締める。長穴は${dims(c.body_slot_mm)}mm、上端${cut.body_upper_round_holes}か所は丸穴Ø${f(c.upper_round_hole_mm, 3)}。
+3U60のR6基準は、本体を丸穴とL字金具（3U60は16個）とPA12ガードで組む。7U40の${short}は、PA12ガードの溝とリブで板を並べ、金属L字金具${counts.body_brackets}個とM5ねじ${counts.body_screw_sites}本で締める。長穴は${dims(c.body_slot_mm)}mm、上端${cut.body_upper_round_holes}か所は丸穴Ø${f(c.upper_round_hole_mm, 3)}。
 
 ## 蓋と運搬
 
-全機種とも直線持ち上げ式の載せ蓋＋外周バンド２本。3U60と7U60はR8の表示用プレビューが基準で、製作用CADは未更新。7U40は${short}のアルミ蓋板とPA12蓋枠８個（四辺の内側ガイド）。ノブの高さ・締付時の天板のたわみ・実物の嵌合は未確認。
+全機種とも直線持ち上げ式の載せ蓋＋外周バンド２本。3U60はR8の表示用プレビューが基準で、製作用CADは未更新。7U40は${short}のアルミ蓋板とPA12蓋枠８個（四辺の内側ガイド）。ノブの高さ・締付時の天板のたわみ・実物の嵌合は未確認。
 
 機種間で同じ部品として注文できるかは、完成したCADのファイルと数量を照合して決める。似た外形だけで同一品へまとめない。
 
-出典：3U60・7U60は[R6サマリー](/evidence/r6-family-summary.json)と[R8パラメータ](/evidence/r8-preview-parameters.json)、7U40は${short}の\`out/parts-manifest.json\`と\`out/validation.json\`。
+出典：3U60は[R6サマリー](/evidence/r6-family-summary.json)と[R8パラメータ](/evidence/r8-preview-parameters.json)、7U40は${short}の\`out/parts-manifest.json\`と\`out/validation.json\`。
 `);
 
-  const row = (name, a, b, d, note) => `| ${name} | ${a} | ${b} | ${d} | ${note} |`;
+  const row = (name, a, b, note) => `| ${name} | ${a} | ${b} | ${note} |`;
   const hc = id => spec.models[id].hardware_counts;
-  const [h3, h6] = [hc("3u60"), hc("7u60")];
+  const h3 = hc("3u60");
   const bomRows = [
-    row("本体アルミ板", h3.aluminumPanel, sheets.filter(p => p.id.startsWith("panel-")).length, h6.aluminumPanel, "A5052 t1.5、黒アルマイト候補"),
-    row("蓋アルミ板", "R8表示のみ", sheets.filter(p => p.id === "lid-plate").length, "R8表示のみ", `7U40は${short}の蓋板（M5 ${counts.lid_plate_bolt_holes}穴）`),
-    row("L字ブラケット", h3.panelBracket, counts.body_brackets, h6.panelBracket, "在庫20×20×16mm、厚2mm（実測）"),
-    row("本体の板接合M5ネジ", h3.panelJointBolt, counts.body_screw_sites, h6.panelJointBolt, `R6は丸穴。${short}は長穴${dims(c.body_slot_mm)}が${cut.body_slots}、上端の丸穴Ø${f(c.upper_round_hole_mm, 3)}が${cut.body_upper_round_holes}。下中央の丸穴は${cut.side_lower_centers}。公称CADは${screws}`),
-    row("本体の板接合ナット", h3.panelJointNut, `${counts.body_screw_sites}（${nuts}）`, h6.panelJointNut, `${short}はすべて内側。M5×8の6本だけ通常ナット`),
-    row("本体の座金", h3.panelJointWasher, `${wb.outside + wb.inside + wb.brackets}（外側${wb.outside}＋上部内側${wb.inside}＋金具の下${wb.brackets}）`, h6.panelJointWasher, `${short}は家庭印刷ASA丸座金Ø15/Ø5/t1`),
-    row("蓋の組立ねじ（M5×12モデル）", "未定", `${lid.vertical_screws + lid.horizontal_screws}（天板${lid.vertical_screws}＋壁${lid.horizontal_screws}）`, "未定", "蓋の部品どうしの締結。本体へのロックではない"),
-    row("蓋のナイロンロックナット", "未定", lid.nuts, "未定", "蓋板と壁に使用"),
-    row("蓋の壁の座金", "—", lid.round_washers, "—", `${short}は家庭印刷ASA丸座金`),
-    row("ユニット→ケースM5", h3.mountBolt, counts.body_round_rail_holes, h6.mountBolt, `${short}の仮寸法は左右中央のみM5×22、ほか8本はM5×20`),
-    row("同ナット", h3.mountNut, h7.mountNut, h6.mountNut, "ケース外側。7U40はナイロンロック"),
-    row("内側8mmスペーサー", h3.innerSpacer, h7.innerSpacer, h6.innerSpacer, "内外径は模式値を含む"),
-    row("外側1mmナイロン座金", h3.outerWasher, h7.outerWasher, h6.outerWasher, "ユニット固定用"),
-    row("ゴム脚", h3.foot, h7.foot, h6.foot, `仮寸法。${short}はØ${f(feet.diameter, 3)}×高さ${f(feet.height, 3)}mmを表示。高さ3mmの脚座に貼付`),
-    row("PA12部品", `ガード${spec.models["3u60"].guards.t1p2.partCount}`, `${c.quantities.pa12}（本体${c.quantities.pa12_body}＋蓋${c.quantities.pa12_lid}）`, `ガード${spec.models["7u60"].guards.t1p2.partCount}`, `黒染めPA12-HP候補。R6は1.2mmガード、${short}は溝付きガード・蓋枠`),
+    row("本体アルミ板", h3.aluminumPanel, sheets.filter(p => p.id.startsWith("panel-")).length, "A5052 t1.5、黒アルマイト候補"),
+    row("蓋アルミ板", "R8表示のみ", sheets.filter(p => p.id === "lid-plate").length, `7U40は${short}の蓋板（M5 ${counts.lid_plate_bolt_holes}穴）`),
+    row("L字ブラケット", h3.panelBracket, counts.body_brackets, "在庫20×20×16mm、厚2mm（実測）"),
+    row("本体の板接合M5ネジ", h3.panelJointBolt, counts.body_screw_sites, `R6は丸穴。${short}は長穴${dims(c.body_slot_mm)}が${cut.body_slots}、上端の丸穴Ø${f(c.upper_round_hole_mm, 3)}が${cut.body_upper_round_holes}。下中央の丸穴は${cut.side_lower_centers}。公称CADは${screws}`),
+    row("本体の板接合ナット", h3.panelJointNut, `${counts.body_screw_sites}（${nuts}）`, `${short}はすべて内側。M5×8の6本だけ通常ナット`),
+    row("本体の座金", h3.panelJointWasher, `${wb.outside + wb.inside + wb.brackets}（外側${wb.outside}＋上部内側${wb.inside}＋金具の下${wb.brackets}）`, `${short}は家庭印刷ASA丸座金Ø15/Ø5/t1`),
+    row("蓋の組立ねじ（M5×12モデル）", "未定", `${lid.vertical_screws + lid.horizontal_screws}（天板${lid.vertical_screws}＋壁${lid.horizontal_screws}）`, "蓋の部品どうしの締結。本体へのロックではない"),
+    row("蓋のナイロンロックナット", "未定", lid.nuts, "蓋板と壁に使用"),
+    row("蓋の壁の座金", "—", lid.round_washers, `${short}は家庭印刷ASA丸座金`),
+    row("ユニット→ケースM5", h3.mountBolt, counts.body_round_rail_holes, `${short}の仮寸法は左右中央のみM5×22、ほか8本はM5×20`),
+    row("同ナット", h3.mountNut, h7.mountNut, "ケース外側。7U40はナイロンロック"),
+    row("内側8mmスペーサー", h3.innerSpacer, h7.innerSpacer, "内外径は模式値を含む"),
+    row("外側1mmナイロン座金", h3.outerWasher, h7.outerWasher, "ユニット固定用"),
+    row("ゴム脚", h3.foot, h7.foot, `仮寸法。${short}はØ${f(feet.diameter, 3)}×高さ${f(feet.height, 3)}mmを表示。高さ3mmの脚座に貼付`),
+    row("PA12部品", `ガード${spec.models["3u60"].guards.t1p2.partCount}`, `${c.quantities.pa12}（本体${c.quantities.pa12_body}＋蓋${c.quantities.pa12_lid}）`, `黒染めPA12-HP候補。R6は1.2mmガード、${short}は溝付きガード・蓋枠`),
   ];
   const legacyBom = byRel("manufacturing/bom.mdx");
   const keep = h => legacyBom.slice(legacyBom.indexOf(`## ${h}`)).split(/\n(?=## )/)[0].trim();
   push("manufacturing/bom.mdx", head("ケース側BOM", "機種ごとの現行版で、レールユニットの費用を除き、本体・蓋・バンドを分けて管理する。", 10) + `
 ## ケース１台分の部品
 
-機種ごとの現行版で生成した表。3U60と7U60はR6のhardwareCountsとR8の構成、7U40は[${c.revision}](../design/${slug}.mdx)の部品manifestと検証記録の数量。予備率、破損、予備金具は含めていない。**発注承認済みBOMではなく、数量確認の起点**。
+機種ごとの現行版で生成した表。3U60はR6のhardwareCountsとR8の構成、7U40は[${c.revision}](../design/${slug}.mdx)の部品manifestと検証記録の数量。予備率、破損、予備金具は含めていない。**発注承認済みBOMではなく、数量確認の起点**。
 
-| 部品 | 3U60（R6/R8） | 7U40（${c.revision}） | 7U60（R6/R8） | 仕様／状態 |
-|---|---:|---:|---:|---|
+| 部品 | 3U60（R6/R8） | 7U40（${c.revision}） | 仕様／状態 |
+|---|---:|---:|---|
 ${bomRows.join("\n")}
 
 7U40のファイル一式は${link(c.packages.pa12, "PA12")}、${link(c.packages.aluminum, "アルミ")}、${link(c.packages["home-print"], "家庭印刷の丸座金")}のZIP。各ZIPの\`START-HERE.md\`が数量と版の入口。STEP・STL・DXFは同じ部品の別形式で、数量を二重に数えない。
+
+## R03の4機種
+
+[設計候補の比較図](${design})と各ZIPの parts.csv、hardware.csv で内訳を照合します。10BOXの自宅造形の脚2本と連結板2枚は造形点数の外数です。
+
+| 機種別ZIP | レール | 板（蓋込み） | PA12本体＋蓋 | 底のL金具 | 加工穴 | 造形点数 |
+|---|---|---:|---:|---:|---:|---:|
+${cases.map(m => `| ${link(m.download.path, m.title)} | ${m.rail.stock_mm} mm × ${m.rail.quantity} | ${m.metal_plates_including_lid} | ${m.pa12_body}＋${m.pa12_lid} | ${m.floor_brackets} | ${m.plate_holes} | ${m.print_audit.pieces} |`).join("\n")}
 
 ${keep("レール費用の除外")}
 
@@ -345,7 +388,7 @@ ${keep("在庫と費用")}
   const fixLinks = t => t.replaceAll("](../design/history/", "](../design/").replaceAll("](../resources/", "](../../../metal-case/resources/").replaceAll("](../verification/", "](../../../metal-case/verification/").replaceAll("](./3u60.mdx)", "](../../../metal-case/models/3u60.mdx)").replaceAll("](./7u40.mdx)", "](../../../metal-case/models/7u40.mdx)").replaceAll("](./7u60.mdx)", "](../../../metal-case/models/7u60.mdx)");
   const oldCmp = legacyCmp(byRel("models/comparison.mdx"));
   const oldBomTable = legacyBom.match(/\| 部品 \| 3U60 \| 7U40[\s\S]*?\n\n/)[0];
-  pages.push({ rel: ARCHIVE_7U40, text: `---\ntitle: "旧7U40表（R6基準・R9候補）"\ndescription: "現行版に置き換わった7U40のR6基準の寸法・数量、R9-FITFIX-01候補、旧３機種比較とBOMの7U40列。"\nsidebar_position: 10\nsearch_exclude: true\n---\n\n{/* GENERATED: node scripts/sync-reference-tables.mjs / project/current-spec.json */}\n\n:::warning[アーカイブ（履歴）]\n\n7U40の旧表です。R6基準の値とR9-FITFIX-01候補の値は、R10一式とR11-BUILD-FEEDBACK-04を経て${c.revision}に置き換わりました。現在の作業には [7U40の現行の寸法と数量](../../../metal-case/models/7u40.mdx) と [ケース側BOM](../../../metal-case/manufacturing/bom.mdx) を使ってください。3U60・7U60のR6/R8基準は現行ページに残っています。\n\n:::\n\n${fixLinks(old7.trim())}\n\n## 旧３機種比較（7U40はR9候補値）\n\n${fixLinks(oldCmp.trim())}\n\n7U40の行はR9-FITFIX-01候補の生成値です。\n\n## 旧BOM（7U40はR6基準・R9候補注記）\n\n${oldBomTable.trim()}\n` });
+  pages.push({ rel: ARCHIVE_7U40, text: `---\ntitle: "旧7U40表（R6基準・R9候補）"\ndescription: "現行版に置き換わった7U40のR6基準の寸法・数量、R9-FITFIX-01候補、旧３機種比較とBOMの7U40列。"\nsidebar_position: 10\nsearch_exclude: true\n---\n\n{/* GENERATED: node scripts/sync-reference-tables.mjs / project/current-spec.json */}\n\n:::warning[アーカイブ（履歴）]\n\n7U40の旧表です。R6基準の値とR9-FITFIX-01候補の値は、R10一式とR11-BUILD-FEEDBACK-04を経て${c.revision}に置き換わりました。現在の作業には [7U40の現行の寸法と数量](../../../metal-case/models/7u40.mdx) と [ケース側BOM](../../../metal-case/manufacturing/bom.mdx) を使ってください。3U60のみR6/R8が現行です。7U60はR03へ移行しました。\n\n:::\n\n${fixLinks(old7.trim())}\n\n## 旧３機種比較（7U40はR9候補値）\n\n${fixLinks(oldCmp.trim())}\n\n7U40の行はR9-FITFIX-01候補の生成値です。\n\n## 旧BOM（7U40はR6基準・R9候補注記）\n\n${oldBomTable.trim()}\n` });
   return pages;
 }
 
@@ -374,14 +417,14 @@ async function main() {
     }
 
     if (drifted.length) {
-      console.error("Generated pages differ from project/current-spec.json:");
+      console.error("Generated pages differ from their source registries:");
       for (const rel of drifted) console.error(`- ${rel}`);
       console.error("Run node scripts/sync-reference-tables.mjs to regenerate them.");
       process.exitCode = 1;
       return;
     }
 
-    console.log("OK: generated reference pages match project/current-spec.json.");
+    console.log("OK: generated reference pages match project/current-spec.json, project/metal-r03.json and the selected 7U40 inputs.");
     return;
   }
 
@@ -390,7 +433,7 @@ async function main() {
     await mkdir(path.dirname(destination), { recursive: true });
     await writeFile(destination, text);
   }
-  console.log(`Generated ${pages.length} reference pages from project/current-spec.json.`);
+  console.log(`Generated ${pages.length} reference pages from project/current-spec.json, project/metal-r03.json and the selected 7U40 inputs.`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(await realpath(process.argv[1])).href) {
