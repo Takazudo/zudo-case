@@ -2,24 +2,31 @@
  "schema": "zudo-case-current-family-1",
  "family": "tenbox-v2",
  "display_name": "10BOX-v2",
- "current_revision": "10BOX-V2-FEEDBACK-R02",
+ "current_revision": "10BOX-V2-FEEDBACK-R03",
  "status": "current",
  "development_stage": "ongoing_prototype",
- "selected_on": "2026-11-29",
+ "selected_on": "2026-12-27",
  "selection_basis": "explicit_user_instruction",
- "issue": "https://github.com/Takazudo/zudo-case/issues/152",
+ "issue": "https://github.com/Takazudo/zudo-case/issues/175",
  "production_approved": false,
- "publication_policy": "latest-only: superseded R5-R8 / R8-LID-LEDGE-01 reader pages, previews and downloads are no longer published",
+ "publication_policy": "latest-only: no superseded reader pages, previews or downloads",
+ "parent_package": {
+  "commit": "3aa0f9dbc79f6d7f9499a9032bf294b703d09bd5",
+  "path": "engineering/tenbox-v2/current/package/10box-v2-feedback-r02.zip",
+  "sha256": "51ae0cc7614e609bd3f829bb94da8ba5e1484ce8bdd673798b2c43db39aabbae",
+  "additional_rise_mm": 10
+ },
  "resource_bundle": {
   "name": "zudo-case-current-agent-resources-20261129-r01.zip",
   "bytes": 13722142,
   "sha256": "13f5d9693e138850fa55d93d8a3dbbdcb506cc393418133a3e0d5558a54eeb29",
-  "index": "project/current-resources/resource-index-20261129-r01.json"
+  "index": "project/current-resources/resource-index-20261129-r01.json",
+  "role": "historical parent input only"
  },
  "selected_package": {
-  "path": "engineering/tenbox-v2/current/package/10box-v2-feedback-r02.zip",
-  "sha256": "51ae0cc7614e609bd3f829bb94da8ba5e1484ce8bdd673798b2c43db39aabbae",
-  "bytes": 10135214,
+  "path": "engineering/tenbox-v2/current/package/10box-v2-feedback-r03.zip",
+  "sha256": "d9354d1df46e04a51df95cf0a33eb3de224213196bf7cf2a30a1dd90595c3499",
+  "bytes": 9617441,
   "recorded_checks": {
    "total": 312,
    "passed": 312
@@ -91,7 +98,7 @@
    -41.821,
    177.5,
    154.0,
-   135.4
+   145.4
   ],
   "closed_case_bounds_mm": [
    -168.7,
@@ -99,7 +106,7 @@
    -3.5,
    168.7,
    154.0,
-   133.0
+   143.0
   ],
   "coordinates": "X width / Y front-to-back / Z up; mesh positions are placed assembly coordinates in mm",
   "brackets": {
@@ -118,19 +125,23 @@
    "bracket-front-6",
    "bracket-front-7"
   ],
-  "roof_underside_z_mm": 128,
-  "roof_top_z_mm": 133,
+  "wall_main_height_mm": 71,
+  "roof_underside_z_mm": 138,
+  "roof_top_z_mm": 143,
   "lid_clearance": {
-   "roof_underside_z_mm": 128,
+   "roof_underside_z_mm": 138,
    "rail_plane_z_mm": 88.131103,
-   "available_height_mm": 39.868897000000004,
+   "available_height_mm": 49.868897000000004,
    "assumed_panel_and_knob_height_mm": 27,
-   "nominal_clearance_mm": 12.868897000000004,
+   "nominal_clearance_mm": 22.868897000000004,
    "shortfall_mm": 0,
    "assumed_envelope_fits": true,
    "lid_geometry_changed": true,
-   "status": "Nominal CAD clearance after 20 mm lid extension; physical fit untested.",
+   "status": "Nominal CAD clearance above rail plane, panel 2 mm + installed knob projection 25 mm; physical fit untested.",
    "roof_geometry_changed": false,
+   "assumed_panel_mm": 2,
+   "assumed_knob_projection_mm": 25,
+   "height_above_panel_mm": 47.868897,
    "roof_placement_changed": true
   },
   "floor_protective_pads_added": 8,
@@ -139,22 +150,22 @@
  "preview": {
   "path": "/previews/viewer/tenbox-v2/",
   "model": "/previews/viewer/models/tenbox-v2.json",
-  "model_sha256": "719f99c9ad61dbf2ecdac9b738f9d29e6fa33b3b957087b53474536c7d345c5b",
-  "model_bytes": 7763497
+  "model_sha256": "edb33606ac2c585b5218cfa0c24d8e5f0fc8d5d766b55c739cef121b513beefd",
+  "model_bytes": 7782684
  },
  "downloads": {
   "full_set": {
-   "path": "/downloads/current/10box-v2-feedback-r02-full-set.zip",
-   "role": "現行の完全な印刷・CADセット（全印刷部品のSTL、組立座標STEP、数量表、R02検証記録）",
-   "sha256": "37b3dee21ff6484138e53b41312a98866b53f61bf56db10995eef79c51deb742",
-   "bytes": 1484092,
+   "path": "/downloads/current/10box-v2-feedback-r03-full-set.zip",
+   "role": "現行の完全な印刷・CADセット（全印刷部品のSTL、組立座標STEP、数量表、R03検証記録）",
+   "sha256": "f1f094c54aaaa1372bfe70894551681fefcf930a6e48bacf3ad44e6ff378f596",
+   "bytes": 1484174,
    "members": 28
   },
   "replacement_panels": {
-   "path": "/downloads/current/10box-v2-feedback-r02.zip",
-   "sha256": "51ae0cc7614e609bd3f829bb94da8ba5e1484ce8bdd673798b2c43db39aabbae",
-   "bytes": 10135214,
-   "role": "補助: 変更した7形状・10枚だけの保存パッケージ（生成コード付き）。完全なセットではない。"
+   "path": "/downloads/current/10box-v2-feedback-r03.zip",
+   "sha256": "d9354d1df46e04a51df95cf0a33eb3de224213196bf7cf2a30a1dd90595c3499",
+   "bytes": 9617441,
+   "role": "本体6枚と蓋の縁4枚の保存パッケージ（7形状・生成コード付き）。印刷形状の変更は蓋の縁2形状・4枚。"
   }
  },
  "print_catalogue": [
@@ -164,13 +175,13 @@
    "print_quantity": 1,
    "optional": false,
    "role": "printed panel",
-   "revision": "10BOX-V2-FEEDBACK-R02",
-   "changed_in_current": true,
+   "revision": "10BOX-V2-FEEDBACK-R03",
+   "changed_in_current": false,
    "stl": {
-    "member": "stl/10box-v2-body-front-r02.stl",
+    "member": "stl/10box-v2-body-front-r03.stl",
     "sha256": "dc5583b33435b840f6d2da463c57b422b283c793daf6a67fd937c2461cec42da",
     "bytes": 10284,
-    "source": "engineering/tenbox-v2/current/package/10box-v2-feedback-r02.zip#stl/10box-v2-body-front-r02.stl",
+    "source": "engineering/tenbox-v2/current/package/10box-v2-feedback-r03.zip#stl/10box-v2-body-front-r03.stl",
     "print_pose": "広い外側面を下、Z=0、45°（底板は−45°）配置済み。追加で回転させない。",
     "triangles": 204,
     "min_mm": [
@@ -209,13 +220,13 @@
    "print_quantity": 1,
    "optional": false,
    "role": "printed panel",
-   "revision": "10BOX-V2-FEEDBACK-R02",
-   "changed_in_current": true,
+   "revision": "10BOX-V2-FEEDBACK-R03",
+   "changed_in_current": false,
    "stl": {
-    "member": "stl/10box-v2-body-back-r02.stl",
+    "member": "stl/10box-v2-body-back-r03.stl",
     "sha256": "f1db0800fd279d0426b37f69b64b6c821c9f8758da4c32a7d1610b9b2c4950e6",
     "bytes": 456084,
-    "source": "engineering/tenbox-v2/current/package/10box-v2-feedback-r02.zip#stl/10box-v2-body-back-r02.stl",
+    "source": "engineering/tenbox-v2/current/package/10box-v2-feedback-r03.zip#stl/10box-v2-body-back-r03.stl",
     "print_pose": "広い外側面を下、Z=0、45°（底板は−45°）配置済み。追加で回転させない。",
     "triangles": 9120,
     "min_mm": [
@@ -254,13 +265,13 @@
    "print_quantity": 1,
    "optional": false,
    "role": "printed panel",
-   "revision": "10BOX-V2-FEEDBACK-R02",
-   "changed_in_current": true,
+   "revision": "10BOX-V2-FEEDBACK-R03",
+   "changed_in_current": false,
    "stl": {
-    "member": "stl/10box-v2-body-left-r02.stl",
+    "member": "stl/10box-v2-body-left-r03.stl",
     "sha256": "92f139c6f3c2d69945880965d52123eeb4f214e92aea84088cd95e1ac571ab46",
     "bytes": 552884,
-    "source": "engineering/tenbox-v2/current/package/10box-v2-feedback-r02.zip#stl/10box-v2-body-left-r02.stl",
+    "source": "engineering/tenbox-v2/current/package/10box-v2-feedback-r03.zip#stl/10box-v2-body-left-r03.stl",
     "print_pose": "広い外側面を下、Z=0、45°（底板は−45°）配置済み。追加で回転させない。",
     "triangles": 11056,
     "min_mm": [
@@ -299,13 +310,13 @@
    "print_quantity": 1,
    "optional": false,
    "role": "printed panel",
-   "revision": "10BOX-V2-FEEDBACK-R02",
-   "changed_in_current": true,
+   "revision": "10BOX-V2-FEEDBACK-R03",
+   "changed_in_current": false,
    "stl": {
-    "member": "stl/10box-v2-body-right-r02.stl",
+    "member": "stl/10box-v2-body-right-r03.stl",
     "sha256": "b7fe8fa4df5c6216140e607ad350edc8d17f330aa1deb9f5d8f3558af0b24bc7",
     "bytes": 552884,
-    "source": "engineering/tenbox-v2/current/package/10box-v2-feedback-r02.zip#stl/10box-v2-body-right-r02.stl",
+    "source": "engineering/tenbox-v2/current/package/10box-v2-feedback-r03.zip#stl/10box-v2-body-right-r03.stl",
     "print_pose": "広い外側面を下、Z=0、45°（底板は−45°）配置済み。追加で回転させない。",
     "triangles": 11056,
     "min_mm": [
@@ -344,13 +355,13 @@
    "print_quantity": 2,
    "optional": false,
    "role": "printed panel",
-   "revision": "10BOX-V2-FEEDBACK-R02",
-   "changed_in_current": true,
+   "revision": "10BOX-V2-FEEDBACK-R03",
+   "changed_in_current": false,
    "stl": {
-    "member": "stl/10box-v2-floor-common-r02.stl",
+    "member": "stl/10box-v2-floor-common-r03.stl",
     "sha256": "8df2c6caad72cade42d290be41e817ad75e8521245c8f2bd50e437fe48dad6da",
     "bytes": 82884,
-    "source": "engineering/tenbox-v2/current/package/10box-v2-feedback-r02.zip#stl/10box-v2-floor-common-r02.stl",
+    "source": "engineering/tenbox-v2/current/package/10box-v2-feedback-r03.zip#stl/10box-v2-floor-common-r03.stl",
     "print_pose": "広い外側面を下、Z=0、45°（底板は−45°）配置済み。追加で回転させない。",
     "triangles": 1656,
     "min_mm": [
@@ -398,13 +409,13 @@
    "print_quantity": 2,
    "optional": false,
    "role": "printed panel",
-   "revision": "10BOX-V2-FEEDBACK-R02",
+   "revision": "10BOX-V2-FEEDBACK-R03",
    "changed_in_current": true,
    "stl": {
-    "member": "stl/10box-v2-lid-frontback-r02.stl",
-    "sha256": "b70691bdd94a411f51caa39a321d88b24d98ea83a524a68c6a355451004720b9",
+    "member": "stl/10box-v2-lid-frontback-r03.stl",
+    "sha256": "47708db9af6b0ed95e485a66550b9388434cd1c73ce79bef610f03c0e31a81ea",
     "bytes": 19684,
-    "source": "engineering/tenbox-v2/current/package/10box-v2-feedback-r02.zip#stl/10box-v2-lid-frontback-r02.stl",
+    "source": "engineering/tenbox-v2/current/package/10box-v2-feedback-r03.zip#stl/10box-v2-lid-frontback-r03.stl",
     "print_pose": "広い外側面を下、Z=0、45°（底板は−45°）配置済み。追加で回転させない。",
     "triangles": 392,
     "min_mm": [
@@ -413,13 +424,13 @@
      0.0
     ],
     "max_mm": [
-     279.9435,
-     279.9435,
+     287.0146,
+     287.0146,
      10.0
     ],
     "size_mm": [
-     279.943,
-     279.943,
+     287.015,
+     287.015,
      10.0
     ]
    },
@@ -434,7 +445,7 @@
      64.5,
      163.70796,
      -140.0,
-     132.99986
+     142.99986
     ],
     "lid-back": [
      -163.70796,
@@ -442,7 +453,7 @@
      64.5,
      163.7,
      150.0,
-     132.99986
+     142.99986
     ]
    }
   },
@@ -452,13 +463,13 @@
    "print_quantity": 2,
    "optional": false,
    "role": "printed panel",
-   "revision": "10BOX-V2-FEEDBACK-R02",
+   "revision": "10BOX-V2-FEEDBACK-R03",
    "changed_in_current": true,
    "stl": {
-    "member": "stl/10box-v2-lid-sides-r02.stl",
-    "sha256": "0dd5f06c94178b173b75c4885e2cf38fa81f50a5e35f91ce6255c2fb6377ff27",
+    "member": "stl/10box-v2-lid-sides-r03.stl",
+    "sha256": "35eb25f4d4a92404d1e0f322b7a229948d9710e903d8901fe49add8a70b14e02",
     "bytes": 13684,
-    "source": "engineering/tenbox-v2/current/package/10box-v2-feedback-r02.zip#stl/10box-v2-lid-sides-r02.stl",
+    "source": "engineering/tenbox-v2/current/package/10box-v2-feedback-r03.zip#stl/10box-v2-lid-sides-r03.stl",
     "print_pose": "広い外側面を下、Z=0、45°（底板は−45°）配置済み。追加で回転させない。",
     "triangles": 272,
     "min_mm": [
@@ -467,13 +478,13 @@
      0.0
     ],
     "max_mm": [
-     255.2654,
-     255.2654,
+     262.3365,
+     262.3365,
      13.0
     ],
     "size_mm": [
-     255.265,
-     255.265,
+     262.336,
+     262.336,
      13.0
     ]
    },
@@ -488,7 +499,7 @@
      72.00019,
      -155.7,
      150.0,
-     133.0
+     143.0
     ],
     "lid-right": [
      155.7,
@@ -496,7 +507,7 @@
      72.00019,
      168.7,
      150.0,
-     133.0
+     143.0
     ]
    }
   },
@@ -506,7 +517,7 @@
    "print_quantity": 1,
    "optional": false,
    "role": "printed part (unchanged geometry)",
-   "revision": "R8-LID-LEDGE-01 (retained; assembly position +20 mm)",
+   "revision": "R8-LID-LEDGE-01 (retained; assembly position +30 mm)",
    "changed_in_current": false,
    "stl": {
     "member": "stl/10box-v2-lid-top-single.stl",
@@ -543,10 +554,10 @@
     "lid-top-single": [
      -158.5,
      -145.0,
-     128.0,
+     138.0,
      158.5,
      145.0,
-     133.0
+     143.0
     ]
    },
    "note": "R8の組立座標のSTLを(+158.5, +145, −108) mm平行移動してZ=0へ置いた印刷姿勢。形状は同一。"

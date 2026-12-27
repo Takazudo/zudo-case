@@ -8,7 +8,7 @@
 |---|---|---|
 | 金属ケース | 10BOX-metal・7U60・3U84・7U84はMETAL-R03。7U40はR15-NO-CORNER-BRACKETS-01（CADレビュー候補、現物未検証・価格未見積・未発注。実組立の結果から縦角のL金具とねじ穴をなくした版）、3U60はR6本体＋R8載せ蓋の基準 | [metal-case](src/content/docs/metal-case/index.mdx) |
 | zudo-block-v2-7U40HP | 7U40HP・5mm板の家庭印刷ケース。現行P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01（縦角のL金具なし、前後板・底板の下側タブ）。最新版だけを公開 | [printed-5mm](src/content/docs/printed-5mm/index.mdx)・[3Dプレビュー](src/content/docs/printed-5mm/preview.mdx) |
-| 10BOX-v2 | 二段3U60HPの独立系列。**現行版は10BOX-V2-FEEDBACK-R02**（底板の張り出し・側板の帯・蓋の窓・蓋を20mm高く）。10BOX-v2全体として試作・改良を継続中。最新版だけを公開 | [tenbox-v2](src/content/docs/tenbox-v2/index.mdx)・[印刷ファイル](src/content/docs/tenbox-v2/print-files.mdx) |
+| 10BOX-v2 | 二段3U60HPの独立系列。**現行版は10BOX-V2-FEEDBACK-R03**（蓋の主壁71mm、パネル上の配線余裕を記録）。10BOX-v2全体として試作・改良を継続中。最新版だけを公開 | [tenbox-v2](src/content/docs/tenbox-v2/index.mdx)・[印刷ファイル](src/content/docs/tenbox-v2/print-files.mdx) |
 | 2WAY | TW-01が作業版（A/B/Cはどれも現行の比較対象）、F5はその入力の不変の原資料。製造用CADではない | [two-way](src/content/docs/two-way/index.mdx) |
 | 共通部品・元データ | 家庭印刷8mmスペーサーHOME-PRINT-SPACER-01（外径・穴径は仮寸法）、元レール・PCBと出典 | [shared](src/content/docs/shared/index.mdx) |
 | アーカイブ | 置き換わった金属ケースの旧版の記録（7U40のR10以前など）。現行の作業には使わない | [archive](src/content/docs/archive/index.mdx) |

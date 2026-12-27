@@ -18,7 +18,7 @@
 
 ## 10BOX-v2（2 × 3U60HP）
 
-- `tenbox-v2/current/`：現行10BOX-V2-FEEDBACK-R02の保存パッケージと継続使用する部品の入力。最新版だけを公開。入口は[tenbox-v2/README.md](tenbox-v2/README.md)、現行の台帳は`../project/tenbox-v2/current.json`。zudo-block-v2-7U40HPとは別系列。
+- `tenbox-v2/current/`：現行10BOX-V2-FEEDBACK-R03の保存パッケージと継続使用する部品の入力。最新版だけを公開。入口は[tenbox-v2/README.md](tenbox-v2/README.md)、現行の台帳は`../project/tenbox-v2/current.json`。zudo-block-v2-7U40HPとは別系列。
 - `viewer/zzmod-reference/`：両系列の3Dプレビューが流用したzzmodの表示アプリの出典とハッシュ。
 
 ## 2WAY 実験設計
