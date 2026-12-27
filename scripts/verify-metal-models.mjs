@@ -74,9 +74,7 @@ try {
           const c = e.querySelector("canvas"),
             s = getComputedStyle(e),
             h = getComputedStyle(document.querySelector("header"));
-          const nav = document.querySelector(innerWidth < 1024
-            ? "[data-zd-mobile-sidebar] nav[data-sidebar-context]"
-            : "aside nav[data-sidebar-context]");
+          const nav = [...document.querySelectorAll("nav[data-sidebar-context]")].find(n => n.clientWidth > 0);
           const selected = nav.querySelectorAll('a[aria-current="page"]');
           const row = [...nav.querySelectorAll('a[aria-current="false"]')].find(a =>
             a.pathname === location.pathname.replace("/preview/", ""));
@@ -97,6 +95,7 @@ try {
           };
         });
         assert.equal(metrics.selection, 1);
+        assert.ok(metrics.row[0] > 0 && metrics.row[0] >= metrics.row[1]);
         assert.equal(metrics.overflow, 0);
         assert.ok(metrics.canvas.every((n) => n > 0));
         const file = key + "-" + width + "-" + theme + ".jpg";

@@ -367,6 +367,8 @@ ${bomRows.join("\n")}
 
 7U40のファイル一式は${link(c.packages.pa12, "PA12")}、${link(c.packages.aluminum, "アルミ")}、${link(c.packages["home-print"], "家庭印刷の丸座金")}のZIP。各ZIPの\`START-HERE.md\`が数量と版の入口。STEP・STL・DXFは同じ部品の別形式で、数量を二重に数えない。
 
+<span id="r03の4機種"></span>
+
 ## R03の3機種と3U84 R04
 
 [設計候補の比較図](${design})と各ZIPの parts.csv、hardware.csv で内訳を照合します。10BOXの自宅造形の脚2本と連結板2枚は造形点数の外数です。
