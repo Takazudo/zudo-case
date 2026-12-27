@@ -11,7 +11,7 @@
     "check:docs": "node scripts/check-docs.mjs",
     "sync:doc-routes": "node scripts/sync-doc-routes.mjs",
     "check:doc-routes": "node scripts/sync-doc-routes.mjs --check",
-    "test:doc-structure": "node --test tests/doc-structure.test.mjs tests/printed-navigation.test.mjs tests/site-imagery.test.mjs",
+    "test:doc-structure": "node --test tests/doc-structure.test.mjs tests/printed-navigation.test.mjs tests/site-imagery.test.mjs tests/metal-models.test.mjs",
     "check:r9": "node scripts/lib/r9-manifest-check.mjs",
     "check:r9-doc-table": "node scripts/sync-r9-doc-table.mjs --check",
     "check:r9-confirm": "node scripts/check-r9-confirm.mjs",
@@ -19,9 +19,9 @@
     "test:r9": "node --test tests/r9-manifest-check.test.mjs",
     "check:built-preview-links": "node scripts/check-built-preview-links.mjs",
     "check:built-doc-routes": "node scripts/check-built-doc-routes.mjs",
-    "check:tables": "node scripts/sync-reference-tables.mjs --check",
+    "check:tables": "node scripts/sync-reference-tables.mjs --check && node scripts/sync-metal-models.mjs --check",
     "check:assets": "node scripts/verify-assets.mjs",
-    "sync:tables": "node scripts/sync-reference-tables.mjs",
+    "sync:tables": "node scripts/sync-reference-tables.mjs && node scripts/sync-metal-models.mjs",
     "sync:r9-ledger": "node scripts/sync-r9-ledger.mjs",
     "test:setup": "node --test tests/setup.test.mjs",
     "dev": "node scripts/run-site.mjs dev",
@@ -72,6 +72,7 @@
     "test:current-cases": "node --test tests/current-cases.test.mjs",
     "test:case-viewer": "node --test tests/case-viewer.test.mjs",
     "test:case-viewer:browser": "node scripts/verify-case-viewer.mjs",
+    "test:metal:browser": "node scripts/verify-metal-models.mjs",
     "render:viewer-posters": "node scripts/render-viewer-posters.mjs",
     "test:case-navigation:browser": "python3 scripts/verify-case-navigation.py"
   },
@@ -79,7 +80,9 @@
     "@takazudo/zfb": "10.2.0",
     "@takazudo/zfb-md-wasm": "10.2.0",
     "@takazudo/zfb-runtime": "10.2.0",
+    "@takazudo/zudo-circuit-doc": "0.7.1",
     "@takazudo/zudo-doc": "^19.3.1",
+    "@takazudo/zudo-model-stage": "0.2.0",
     "zod": "^4.3.6"
   },
   "devDependencies": {

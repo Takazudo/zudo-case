@@ -1,3 +1,4 @@
+import { models } from "./src/navigation/metal-models.js";
 import { defineConfig } from "zfb/config";
 import { zudoDoc } from "@takazudo/zudo-doc/config";
 
@@ -45,7 +46,8 @@ export default defineConfig(
       {
         label: "ケース", path: "/docs/overview/start", categoryMatch: "overview",
         children: [
-          { label: "金属ケース", path: "/docs/metal-case", categoryMatch: "metal-case" },
+          ...models.map(({label, owner}) => ({label, path: "/docs/" + owner, categoryMatch: owner})),
+          { label: "金属ケースの比較・共通作業", path: "/docs/metal-case", categoryMatch: "metal-case" },
           { label: "zudo-block-v2-7U40HP", path: "/docs/printed-5mm", categoryMatch: "printed-5mm" },
           { label: "10BOX-v2", path: "/docs/tenbox-v2", categoryMatch: "tenbox-v2" },
           { label: "2WAY", path: "/docs/two-way", categoryMatch: "two-way" },

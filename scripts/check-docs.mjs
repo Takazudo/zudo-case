@@ -1,3 +1,4 @@
+import { loadRouteMap } from './sync-doc-routes.mjs';
 import { checkPlateGeometry } from './lib/ledger-checks.mjs';
 import { checkProjectState } from './lib/state-checks.mjs';
 import { extractDocumentUrls } from './lib/preview-links-check.mjs';
@@ -59,7 +60,7 @@ for(const p of all){
 for (const parent of groups.keys())
  if(parent!=='.')assert(await exists(path.join(docs,parent,'index.mdx')),`${parent}: カテゴリーindex.mdxなし`);
 errors.push(...checkNavigationOrder(nav));
-errors.push(...checkRouteMap(nav, await json('project/doc-routes.json')));
+errors.push(...checkRouteMap(nav, await loadRouteMap(root)));
 const s=await json('project/current-spec.json'), release=await json('project/release-state.json');
 errors.push(...checkPlateGeometry(s));
 for(const [key,m]of Object.entries(s.models)){
