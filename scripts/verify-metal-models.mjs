@@ -65,8 +65,10 @@ try {
         if (visiblePanel !== (width === 1440 || width === 1023)) {
           await stage.locator(".zcd-stage__header button").first().click();
         }
+        await stage.getByRole("application").press("f");
         await stage.evaluate((e) => e.scrollIntoView({ block: "center" }));
-        await page.waitForTimeout(350);
+        await page.waitForTimeout(800);
+        await stage.getByRole("application").press("f");
         const metrics = await stage.evaluate((e) => {
           const c = e.querySelector("canvas"),
             s = getComputedStyle(e),
@@ -90,7 +92,7 @@ try {
         const result = {
           key,
           theme,
-          width,
+          viewport: width,
           file,
           downloads,
           path: new URL(page.url()).pathname,
