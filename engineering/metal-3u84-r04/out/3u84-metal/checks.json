@@ -1,0 +1,1083 @@
+{
+  "model": "3u84-metal",
+  "units": "mm",
+  "revision": "METAL-3U84-R04",
+  "production_approved": false,
+  "physical_validation": false,
+  "price_jpy": null,
+  "components": 200,
+  "valid_single_solids": 200,
+  "counts": {
+    "metal": 6,
+    "nylon": 20,
+    "bracket": 6,
+    "washer": 50,
+    "fastener": 86,
+    "foot": 4,
+    "mount": 16,
+    "frame": 12
+  },
+  "features": {
+    "lower": 6,
+    "upper": 6,
+    "rail": 4,
+    "floor-front": 4,
+    "floor-side": 2,
+    "lid": 8
+  },
+  "tested_intersections": 548,
+  "retained_internal_pairs_excluded": 0,
+  "volume_threshold_mm3": 1e-05,
+  "collisions": [],
+  "withdrawals": [
+    {
+      "move": "body-corner--1--1",
+      "withdrawal_mm": [
+        0,
+        -40,
+        0
+      ],
+      "tests": 5,
+      "hits": []
+    },
+    {
+      "move": "body-corner--1-1",
+      "withdrawal_mm": [
+        0,
+        40,
+        0
+      ],
+      "tests": 5,
+      "hits": []
+    },
+    {
+      "move": "body-corner-1--1",
+      "withdrawal_mm": [
+        0,
+        -40,
+        0
+      ],
+      "tests": 5,
+      "hits": []
+    },
+    {
+      "move": "body-corner-1-1",
+      "withdrawal_mm": [
+        0,
+        40,
+        0
+      ],
+      "tests": 5,
+      "hits": []
+    },
+    {
+      "move": "body-bottom-front",
+      "withdrawal_mm": [
+        0,
+        -40,
+        0
+      ],
+      "tests": 12,
+      "hits": []
+    },
+    {
+      "move": "body-bottom-back",
+      "withdrawal_mm": [
+        0,
+        40,
+        0
+      ],
+      "tests": 12,
+      "hits": []
+    },
+    {
+      "move": "body-bottom-right",
+      "withdrawal_mm": [
+        40,
+        0,
+        0
+      ],
+      "tests": 4,
+      "hits": []
+    },
+    {
+      "move": "body-bottom-left",
+      "withdrawal_mm": [
+        -40,
+        0,
+        0
+      ],
+      "tests": 4,
+      "hits": []
+    },
+    {
+      "move": "body-top-front",
+      "withdrawal_mm": [
+        0,
+        0,
+        40
+      ],
+      "tests": 14,
+      "hits": []
+    },
+    {
+      "move": "body-top-back",
+      "withdrawal_mm": [
+        0,
+        0,
+        40
+      ],
+      "tests": 14,
+      "hits": []
+    },
+    {
+      "move": "body-top-right",
+      "withdrawal_mm": [
+        0,
+        0,
+        40
+      ],
+      "tests": 6,
+      "hits": []
+    },
+    {
+      "move": "body-top-left",
+      "withdrawal_mm": [
+        0,
+        0,
+        40
+      ],
+      "tests": 6,
+      "hits": []
+    },
+    {
+      "move": "lift assembled lid",
+      "withdrawal_mm": [
+        0,
+        0,
+        40
+      ],
+      "tests": 40,
+      "hits": []
+    }
+  ],
+  "mount_head_approach": [
+    {
+      "id": "mount-bolt--1-1",
+      "inward_travel_mm": 50,
+      "hits": []
+    },
+    {
+      "id": "mount-bolt--1-2",
+      "inward_travel_mm": 50,
+      "hits": []
+    },
+    {
+      "id": "mount-bolt-1-1",
+      "inward_travel_mm": 50,
+      "hits": []
+    },
+    {
+      "id": "mount-bolt-1-2",
+      "inward_travel_mm": 50,
+      "hits": []
+    }
+  ],
+  "overall_no_stand_mm": {
+    "open": [
+      475.2,
+      164.8,
+      101.0
+    ],
+    "closed": [
+      475.2,
+      164.8,
+      133.9
+    ]
+  },
+  "frame_envelope_mm": [
+    [
+      -220.6,
+      -67.26593,
+      57.66968250000001
+    ],
+    [
+      220.6,
+      67.26593,
+      89.5
+    ]
+  ],
+  "frame_envelope_obstacles": [],
+  "pa12_longest_xyz_mm": [
+    [
+      "body-top-front",
+      179.6
+    ],
+    [
+      "body-bottom-front",
+      179.6
+    ],
+    [
+      "body-top-back",
+      179.6
+    ],
+    [
+      "body-bottom-back",
+      179.6
+    ],
+    [
+      "body-top-right",
+      67.6
+    ],
+    [
+      "body-bottom-right",
+      67.6
+    ],
+    [
+      "body-top-left",
+      67.6
+    ],
+    [
+      "body-bottom-left",
+      67.6
+    ],
+    [
+      "body-corner--1--1",
+      161.6
+    ],
+    [
+      "body-corner--1-1",
+      161.6
+    ],
+    [
+      "body-corner-1--1",
+      161.6
+    ],
+    [
+      "body-corner-1-1",
+      161.6
+    ],
+    [
+      "lid-corner-fl",
+      164.3
+    ],
+    [
+      "lid-corner-fr",
+      164.3
+    ],
+    [
+      "lid-corner-br",
+      164.3
+    ],
+    [
+      "lid-corner-bl",
+      164.3
+    ],
+    [
+      "lid-middle-front",
+      171.0
+    ],
+    [
+      "lid-middle-right",
+      96.0
+    ],
+    [
+      "lid-middle-back",
+      171.0
+    ],
+    [
+      "lid-middle-left",
+      96.0
+    ]
+  ],
+  "failed_guard_limit_mm": 209.6,
+  "print_instances": [
+    {
+      "id": "body-top-front",
+      "extent_mm": [
+        179.6,
+        5.7,
+        25.0
+      ],
+      "max_axis_mm": 179.6,
+      "diagonal_mm": 181.4212
+    },
+    {
+      "id": "body-bottom-front",
+      "extent_mm": [
+        179.6,
+        28.1,
+        28.0
+      ],
+      "max_axis_mm": 179.6,
+      "diagonal_mm": 183.9287
+    },
+    {
+      "id": "body-top-back",
+      "extent_mm": [
+        179.6,
+        5.7,
+        25.0
+      ],
+      "max_axis_mm": 179.6,
+      "diagonal_mm": 181.4212
+    },
+    {
+      "id": "body-bottom-back",
+      "extent_mm": [
+        179.6,
+        28.1,
+        28.0
+      ],
+      "max_axis_mm": 179.6,
+      "diagonal_mm": 183.9287
+    },
+    {
+      "id": "body-top-right",
+      "extent_mm": [
+        5.7,
+        67.6,
+        28.0
+      ],
+      "max_axis_mm": 67.6,
+      "diagonal_mm": 73.3911
+    },
+    {
+      "id": "body-bottom-right",
+      "extent_mm": [
+        28.1,
+        67.6,
+        28.0
+      ],
+      "max_axis_mm": 67.6,
+      "diagonal_mm": 78.3797
+    },
+    {
+      "id": "body-top-left",
+      "extent_mm": [
+        5.7,
+        67.6,
+        28.0
+      ],
+      "max_axis_mm": 67.6,
+      "diagonal_mm": 73.3911
+    },
+    {
+      "id": "body-bottom-left",
+      "extent_mm": [
+        28.1,
+        67.6,
+        28.0
+      ],
+      "max_axis_mm": 67.6,
+      "diagonal_mm": 78.3797
+    },
+    {
+      "id": "body-corner--1--1",
+      "extent_mm": [
+        161.6,
+        65.9,
+        98.0
+      ],
+      "max_axis_mm": 161.6,
+      "diagonal_mm": 200.1534
+    },
+    {
+      "id": "body-corner--1-1",
+      "extent_mm": [
+        161.6,
+        65.9,
+        98.0
+      ],
+      "max_axis_mm": 161.6,
+      "diagonal_mm": 200.1534
+    },
+    {
+      "id": "body-corner-1--1",
+      "extent_mm": [
+        161.6,
+        65.9,
+        98.0
+      ],
+      "max_axis_mm": 161.6,
+      "diagonal_mm": 200.1534
+    },
+    {
+      "id": "body-corner-1-1",
+      "extent_mm": [
+        161.6,
+        65.9,
+        98.0
+      ],
+      "max_axis_mm": 161.6,
+      "diagonal_mm": 200.1534
+    },
+    {
+      "id": "washer-out-front-0",
+      "extent_mm": [
+        15.0,
+        1.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "washer-bracket-front-0",
+      "extent_mm": [
+        15.0,
+        1.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "washer-out-front-1",
+      "extent_mm": [
+        15.0,
+        1.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "washer-bracket-front-1",
+      "extent_mm": [
+        15.0,
+        1.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "washer-out-front-2",
+      "extent_mm": [
+        15.0,
+        1.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "washer-in-front-2",
+      "extent_mm": [
+        15.0,
+        1.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "washer-out-front-3",
+      "extent_mm": [
+        15.0,
+        1.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "washer-in-front-3",
+      "extent_mm": [
+        15.0,
+        1.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "washer-out-back-0",
+      "extent_mm": [
+        15.0,
+        1.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "washer-bracket-back-0",
+      "extent_mm": [
+        15.0,
+        1.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "washer-out-back-1",
+      "extent_mm": [
+        15.0,
+        1.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "washer-bracket-back-1",
+      "extent_mm": [
+        15.0,
+        1.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "washer-out-back-2",
+      "extent_mm": [
+        15.0,
+        1.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "washer-in-back-2",
+      "extent_mm": [
+        15.0,
+        1.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "washer-out-back-3",
+      "extent_mm": [
+        15.0,
+        1.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "washer-in-back-3",
+      "extent_mm": [
+        15.0,
+        1.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "washer-out-right-lower",
+      "extent_mm": [
+        1.0,
+        15.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "washer-bracket-right-lower",
+      "extent_mm": [
+        1.0,
+        15.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "washer-out-right-upper",
+      "extent_mm": [
+        1.0,
+        15.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "washer-out-left-lower",
+      "extent_mm": [
+        1.0,
+        15.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "washer-bracket-left-lower",
+      "extent_mm": [
+        1.0,
+        15.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "washer-out-left-upper",
+      "extent_mm": [
+        1.0,
+        15.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "washer-out-floor-0",
+      "extent_mm": [
+        15.0,
+        15.0,
+        1.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "washer-bracket-floor-0",
+      "extent_mm": [
+        15.0,
+        15.0,
+        1.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "washer-out-floor-1",
+      "extent_mm": [
+        15.0,
+        15.0,
+        1.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "washer-bracket-floor-1",
+      "extent_mm": [
+        15.0,
+        15.0,
+        1.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "washer-out-floor-2",
+      "extent_mm": [
+        15.0,
+        15.0,
+        1.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "washer-bracket-floor-2",
+      "extent_mm": [
+        15.0,
+        15.0,
+        1.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "washer-out-floor-3",
+      "extent_mm": [
+        15.0,
+        15.0,
+        1.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "washer-bracket-floor-3",
+      "extent_mm": [
+        15.0,
+        15.0,
+        1.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "washer-out-floor-side-left",
+      "extent_mm": [
+        15.0,
+        15.0,
+        1.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "washer-bracket-floor-side-left",
+      "extent_mm": [
+        15.0,
+        15.0,
+        1.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "washer-out-floor-side-right",
+      "extent_mm": [
+        15.0,
+        15.0,
+        1.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "washer-bracket-floor-side-right",
+      "extent_mm": [
+        15.0,
+        15.0,
+        1.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "lid-corner-fl",
+      "extent_mm": [
+        164.3,
+        50.1,
+        43.8
+      ],
+      "max_axis_mm": 164.3,
+      "diagonal_mm": 177.2652
+    },
+    {
+      "id": "lid-corner-fr",
+      "extent_mm": [
+        164.3,
+        50.1,
+        43.8
+      ],
+      "max_axis_mm": 164.3,
+      "diagonal_mm": 177.2652
+    },
+    {
+      "id": "lid-corner-br",
+      "extent_mm": [
+        164.3,
+        50.1,
+        43.8
+      ],
+      "max_axis_mm": 164.3,
+      "diagonal_mm": 177.2652
+    },
+    {
+      "id": "lid-corner-bl",
+      "extent_mm": [
+        164.3,
+        50.1,
+        43.8
+      ],
+      "max_axis_mm": 164.3,
+      "diagonal_mm": 177.2652
+    },
+    {
+      "id": "lid-middle-front",
+      "extent_mm": [
+        171.0,
+        14.0,
+        43.8
+      ],
+      "max_axis_mm": 171.0,
+      "diagonal_mm": 177.0747
+    },
+    {
+      "id": "lid-middle-right",
+      "extent_mm": [
+        14.0,
+        96.0,
+        43.8
+      ],
+      "max_axis_mm": 96.0,
+      "diagonal_mm": 106.4445
+    },
+    {
+      "id": "lid-middle-back",
+      "extent_mm": [
+        171.0,
+        14.0,
+        43.8
+      ],
+      "max_axis_mm": 171.0,
+      "diagonal_mm": 177.0747
+    },
+    {
+      "id": "lid-middle-left",
+      "extent_mm": [
+        14.0,
+        96.0,
+        43.8
+      ],
+      "max_axis_mm": 96.0,
+      "diagonal_mm": 106.4445
+    },
+    {
+      "id": "lid-joint-front-fl-wall-washer-outer",
+      "extent_mm": [
+        15.0,
+        1.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "lid-joint-front-fl-wall-washer-inner",
+      "extent_mm": [
+        15.0,
+        1.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "lid-joint-front-fr-wall-washer-outer",
+      "extent_mm": [
+        15.0,
+        1.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "lid-joint-front-fr-wall-washer-inner",
+      "extent_mm": [
+        15.0,
+        1.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "lid-joint-right-fr-wall-washer-outer",
+      "extent_mm": [
+        1.0,
+        15.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "lid-joint-right-fr-wall-washer-inner",
+      "extent_mm": [
+        1.0,
+        15.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "lid-joint-right-br-wall-washer-outer",
+      "extent_mm": [
+        1.0,
+        15.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "lid-joint-right-br-wall-washer-inner",
+      "extent_mm": [
+        1.0,
+        15.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "lid-joint-back-br-wall-washer-outer",
+      "extent_mm": [
+        15.0,
+        1.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "lid-joint-back-br-wall-washer-inner",
+      "extent_mm": [
+        15.0,
+        1.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "lid-joint-back-bl-wall-washer-outer",
+      "extent_mm": [
+        15.0,
+        1.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "lid-joint-back-bl-wall-washer-inner",
+      "extent_mm": [
+        15.0,
+        1.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "lid-joint-left-bl-wall-washer-outer",
+      "extent_mm": [
+        1.0,
+        15.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "lid-joint-left-bl-wall-washer-inner",
+      "extent_mm": [
+        1.0,
+        15.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "lid-joint-left-fl-wall-washer-outer",
+      "extent_mm": [
+        1.0,
+        15.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "lid-joint-left-fl-wall-washer-inner",
+      "extent_mm": [
+        1.0,
+        15.0,
+        15.0
+      ],
+      "max_axis_mm": 15.0,
+      "diagonal_mm": 21.2368
+    },
+    {
+      "id": "spacer--1-1",
+      "extent_mm": [
+        8.0,
+        10.0,
+        10.0
+      ],
+      "max_axis_mm": 10.0,
+      "diagonal_mm": 16.2481
+    },
+    {
+      "id": "spacer--1-2",
+      "extent_mm": [
+        8.0,
+        10.0,
+        10.0
+      ],
+      "max_axis_mm": 10.0,
+      "diagonal_mm": 16.2481
+    },
+    {
+      "id": "spacer-1-1",
+      "extent_mm": [
+        8.0,
+        10.0,
+        10.0
+      ],
+      "max_axis_mm": 10.0,
+      "diagonal_mm": 16.2481
+    },
+    {
+      "id": "spacer-1-2",
+      "extent_mm": [
+        8.0,
+        10.0,
+        10.0
+      ],
+      "max_axis_mm": 10.0,
+      "diagonal_mm": 16.2481
+    }
+  ],
+  "datum": {
+    "metal_mm": [
+      457.4,
+      154.0,
+      91
+    ],
+    "rail_stock_length_mm": 432.0,
+    "frame_width_mm": 438.4,
+    "frame_y_mm": [
+      -45.0,
+      45.0
+    ],
+    "frame_z_mm": 68.1894265,
+    "rail_cut_mm": 0,
+    "side_stack_mm": [
+      1.6,
+      1.6,
+      8,
+      1.5
+    ],
+    "width_from_rail_mm": 457.4,
+    "end_axes_yz": [
+      [
+        -61.267931999999995,
+        74.4696825
+      ],
+      [
+        61.26790600000001,
+        74.4696825
+      ]
+    ],
+    "pitches_mm": [
+      122.53583800000001
+    ],
+    "adjacent_rim_gaps": [],
+    "provisional_lip_to_panel_mm": [
+      0.31792
+    ],
+    "seat_z": 84.9696825,
+    "lid_clearance": 37.030317499999995,
+    "strip_length": 426.7,
+    "strip_holes": 84,
+    "strip_end_to_first": 2.53,
+    "strip_end_play": 2.65
+  },
+  "passed": true,
+  "limit": "Nominal review geometry only. No physical qualification. Withdrawal tests cover guards vs sheets and prior guards, lid vs complete body. Frame box excludes mounting hardware. No physical thread, tool or force test. See side-audit.json for nominal tool access."
+}
