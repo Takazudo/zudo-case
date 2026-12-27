@@ -154,11 +154,12 @@ return pages;
 }
 
 // ---------------------------------------------------------------------------
-// Per-model current tables. 3U60 keeps their R6 body + R8 lid baseline
+// Per-model current tables. 3U60 keeps the R6 body + R8 lid baseline
 // (legacy template). 7U40 is generated from the active selection
 // (release-state current_metal_7u40_candidate, R15-NO-CORNER-BRACKETS-01 since 2026-12-24)
 // and its parts manifest. The superseded R6/R9 7U40 tables and the old
-// comparison/BOM rows are written to one archive page.
+// comparison/BOM rows are written to one archive page. The four R03
+// candidates use project/metal-r03.json, including the current 7U60.
 // ---------------------------------------------------------------------------
 export const ARCHIVE_7U40 = "src/content/docs/archive/metal-case/models/7u40-r6-r9.mdx";
 
@@ -183,7 +184,9 @@ export function renderReferencePages(spec, current) {
   const f = (n, d = 4) => Number(n.toFixed(d)).toString();
   const dims = a => a.map(n => f(n, 3)).join(" × ");
   const zen = n => String(n).replace(/[0-9]/g, d => String.fromCharCode(d.charCodeAt(0) + 0xfee0));
-  const head = (title, desc, pos, extra = "") => `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(desc)}\nsidebar_position: ${pos}\n${extra}---\n\n{/* GENERATED: node scripts/sync-reference-tables.mjs / project/current-spec.json + release-state current_metal_7u40_candidate */}\n\n`;
+  const r03Source = "project/metal-r03.json";
+  const r15Sources = "project/current-spec.json + project/release-state.json (current_metal_7u40_candidate)";
+  const head = (title, desc, pos, sources = r15Sources + " + " + r03Source) => `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(desc)}\nsidebar_position: ${pos}\n---\n\n{/* GENERATED: node scripts/sync-reference-tables.mjs / ${sources} */}\n\n`;
   const { pointer: c, manifest, validation, lid, envelope, feet, lidParams, washers: wb } = current;
   const short = c.revision.replace(/^(R\d+)-.*-(\d+)$/, "$1-$2");
   const slug = c.revision.toLowerCase();
@@ -218,7 +221,7 @@ export function renderReferencePages(spec, current) {
   const design = "../design/metal-r03.mdx";
   const modelLink = m => link(current.r03.preview.path + "#" + m.preview_fragment, m.title);
   const wide = current.r03.models["7u60-metal"];
-  push("models/7u60.mdx", head("3U＋3U＋1U・60HP", "7U60の現行設計候補R03の寸法と数量。", 30) + `
+  push("models/7u60.mdx", head("3U＋3U＋1U・60HP", "7U60の現行設計候補R03の寸法と数量。", 30, r03Source) + `
 ## この機種
 
 [金属ケース R03](${design}) の設計レビュー候補です。3U＋3U＋1Uを同一平面に並べ、既存の305 mmレール6本を使います。実機未検証・未見積もり・製造未承認です。
@@ -246,7 +249,7 @@ R03では底のL金具だけで板を締結します。縦角の金具はあり�
 現行の形状と数量はR03の組立STEPと parts.csv を参照してください。旧R6本体・R8載せ蓋の値は[旧比較表](../../archive/metal-case/models/7u40-r6-r9.mdx)に残しています。
 `);
 
-  push("models/7u40.mdx", head("7U40・40HP", `7U40の現行設計候補${c.revision}の寸法と数量。製造承認ではない。`, 20) + `
+  push("models/7u40.mdx", head("7U40・40HP", `7U40の現行設計候補${c.revision}の寸法と数量。製造承認ではない。`, 20, r15Sources) + `
 ## この機種
 
 **主な確認対象。** リュックへ入れて運ぶ用途を重視する40HPの３列ケース。3U＋3U＋1Uは同じ平面に並ぶ。上下二段のケースではない。現行は**${c.revision}**（CAD上のレビュー候補・現物未検証・製造承認なし）。実際の組立と造形の結果を反映した版で、設計の説明は[${short}の設計候補](../design/${slug}.mdx)を参照。
@@ -414,14 +417,14 @@ async function main() {
     }
 
     if (drifted.length) {
-      console.error("Generated pages differ from project/current-spec.json:");
+      console.error("Generated pages differ from their source registries:");
       for (const rel of drifted) console.error(`- ${rel}`);
       console.error("Run node scripts/sync-reference-tables.mjs to regenerate them.");
       process.exitCode = 1;
       return;
     }
 
-    console.log("OK: generated reference pages match project/current-spec.json.");
+    console.log("OK: generated reference pages match project/current-spec.json, project/metal-r03.json and the selected 7U40 inputs.");
     return;
   }
 
@@ -430,7 +433,7 @@ async function main() {
     await mkdir(path.dirname(destination), { recursive: true });
     await writeFile(destination, text);
   }
-  console.log(`Generated ${pages.length} reference pages from project/current-spec.json.`);
+  console.log(`Generated ${pages.length} reference pages from project/current-spec.json, project/metal-r03.json and the selected 7U40 inputs.`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(await realpath(process.argv[1])).href) {

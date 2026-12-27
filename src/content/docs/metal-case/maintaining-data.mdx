@@ -45,7 +45,11 @@ R10・R9の表を作る生成スクリプト（`scripts/sync-fullset.mjs`、`scr
 
 ## 数字の更新
 
-金属ケースの機種別ページ、比較表、BOMは`project/current-spec.json`から生成します。7U40の値は、`current_metal_7u40_candidate`が指すR15の部品manifestと検証記録を`scripts/sync-reference-tables.mjs`が読みます。
+`scripts/sync-reference-tables.mjs` は機種ごとに次の資料を読み、機種別ページ、比較表、BOMを生成します。
+
+- 10BOX-metal・7U60・3U84・7U84は `project/metal-r03.json` の各機種の値を使います。
+- 3U60は `project/current-spec.json` のR6本体・R8載せ蓋の基準を使います。このファイルはR9のマニフェストがハッシュで固定しています。旧7U60の値は履歴として残します。
+- 7U40は `project/current-spec.json` の基準値と、`project/release-state.json` の `current_metal_7u40_candidate` が指すR15の部品マニフェスト・検証記録を使います。
 
 ```sh
 node scripts/sync-reference-tables.mjs
