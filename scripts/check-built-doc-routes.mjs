@@ -5,7 +5,7 @@
 import { readFile, readdir, access } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { anchorTarget, compatibilityRoutes, expectsSearch, lifecycleOf, routeFor } from './sync-doc-routes.mjs';
+import { loadRouteMap, anchorTarget, compatibilityRoutes, expectsSearch, lifecycleOf, routeFor } from './sync-doc-routes.mjs';
 
 const exists = async p => { try { await access(p); return true; } catch { return false; } };
 async function walk(dir) {
@@ -22,7 +22,7 @@ const decode = s => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#
 
 export async function checkBuiltDocRoutes(root, dist = path.join(root, 'dist')) {
   const errors = [];
-  const map = JSON.parse(await readFile(path.join(root, 'project/doc-routes.json'), 'utf8'));
+  const map = await loadRouteMap(root);
   const htmlFor = route => path.join(dist, decodeURIComponent(route).replace(/^\//, ''), 'index.html');
   const pages = new Map();
   for (const file of await walk(path.join(dist, 'docs'))) {

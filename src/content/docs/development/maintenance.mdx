@@ -21,12 +21,13 @@ sidebar_position: 20
 
 ## カテゴリの意味と境界
 
-以下は確定した**編集上の決定**です。仕様の採用・寸法の測定・製作承認とは別です。正式なページは８区分のどれか１つが所有します。７つの現行区分は各系列の最新の状態だけを持ち、置き換わった読み物は`archive/`が所有します（次の「現行とアーカイブ」）。
+以下は確定した**編集上の決定**です。仕様の採用・寸法の測定・製作承認とは別です。正式なページは14区分のどれか１つが所有します。13の現行区分は各系列の最新の状態だけを持ち、置き換わった読み物は`archive/`が所有します（次の「現行とアーカイブ」）。
 
 | 区分 | 読者と作業・含む内容 | 含めない内容・隣との境界 |
 |---|---|---|
 | `overview/` | ケースを選ぶ人の入口、系列をまたぐ短い状態要約、共通の用語 | 版別の印刷手順・数量・詳しい設計根拠は各系列へ。全体案内からリンクする |
-| `metal-case/` | 金属ケースを準備する人の６機種の現行版（7U40はR15-NO-CORNER-BRACKETS-01、10BOX-metal・7U60・3U84・7U84はR03、3U60はR6本体＋R8載せ蓋の基準）、見積、発注前確認、金属台帳保守 | R14・R13・R12・R11-04・R10・R9以前の7U40候補と旧手順は`archive/metal-case/`。zudo-block-v2-7U40HPや10BOX-v2の仕様は含めない。「10BOX式の載せ蓋」という方式名だけで10BOX-v2へ分類しない |
+| 金属の機種別６区分 | [10box-metal](../10box-metal/index.mdx) ／ [zudo-block-metal-7U-40HP](../zudo-block-metal-7u-40hp/index.mdx) ／ [zudo-block-metal-3U-60HP](../zudo-block-metal-3u-60hp/index.mdx) ／ [zudo-block-metal-7U-60HP](../zudo-block-metal-7u-60hp/index.mdx) ／ [zudo-block-metal-3U-84HP](../zudo-block-metal-3u-84hp/index.mdx) ／ [zudo-block-metal-7U-84HP](../zudo-block-metal-7u-84hp/index.mdx) の概要・現行仕様、専用3D、該当する部品・ファイル | 機種をまたぐ資料は金属ケース共通へ。製造承認と現行候補を区別する |
+| `metal-case/` | ６機種の比較・共通の組立と検証、既存URLの詳細資料（7U40はR15-NO-CORNER-BRACKETS-01、10BOX-metal・7U60・7U84はR03、3U84はR04、3U60はR6本体＋R8載せ蓋の基準）、見積、発注前確認、金属台帳保守 | R14・R13・R12・R11-04・R10・R9以前の7U40候補と旧手順は`archive/metal-case/`。zudo-block-v2-7U40HPや10BOX-v2の仕様は含めない。「10BOX式の載せ蓋」という方式名だけで10BOX-v2へ分類しない |
 | `printed-5mm/` | zudo-block-v2-7U40HP（7U40HP・5mm板の家庭印刷ケース）の最新版だけの設計・3Dプレビュー・印刷ファイル・組立・通気孔。内部IDとURLは`printed-5mm`のまま | 旧版のページ・プレビュー・ファイルは公開しない（最新版のみ）。独立した二段3U60HPの10BOX-v2、金属の数量・発注記録は含めない |
 | `tenbox-v2/` | 二段3U60HPの独立10BOX-v2。最新版だけの3Dプレビュー、印刷、組立、ファイル、設計根拠と検証限界 | 10BOX-v2全体が試作・改良中。旧版のページ・プレビュー・ファイルは公開しない（最新版のみ）。zudo-block-v2-7U40HPの改訂ではない |
 | `two-way/` | 2トレーの検討を読む人のTW-01作業版（A/B/Cはどれも現行の比較対象）と、その入力であるF5原資料の参照 | 製造用CADや単トレーの蓋仕様を置き換えない。F5は競合する現行版ではない |
@@ -60,7 +61,7 @@ sidebar_position: 20
 
 通常はファイルシステムの階層と、リンク先を持つカテゴリの行をそのまま使います。ヘッダーの「ケース」は全体案内への入口で、金属・zudo-block-v2-7U40HP・10BOX-v2・2WAYを選べます。これはヘッダーだけのグループで、サイドバーに架空の親は作りません。行き先の所有はURL先頭と固有の`categoryMatch`で決まります。
 
-`overview`・`metal-case`・`tenbox-v2`・`two-way`・`shared`・`development`は`src/sidebars.js`の`items: []`と`scopeRoot: "configured"`で、その系列の実際の根を上限にします。初回表示とRestoreは系列全体、Broadenはそこを越えません。短い平坦な区分に狭い`initialPath`を足しません。
+金属の機種別６区分と`overview`・`metal-case`・`tenbox-v2`・`two-way`・`shared`・`development`は`src/sidebars.js`の`items: []`と`scopeRoot: "configured"`で、その系列の実際の根を上限にします。初回表示とRestoreは系列全体、Broadenはそこを越えません。短い平坦な区分に狭い`initialPath`を足しません。
 
 **zudo-block-v2-7U40HPの編集ツリー（決定）:** `printed-5mm`の現行ページは平坦なURLのまま、`src/navigation/printed-tree.js`の編集ツリーでリンク付きの入口の下に設計を置き、その下に3Dプレビュー・印刷ファイル・組立・通気孔を置きます。旧版の行はありません。ページ追加時はメンバー表にも加え、正式ページがちょうど１回ずつ現れることを検査します。
 
@@ -79,6 +80,12 @@ sidebar_position: 20
 金属の表と製作・見積台帳の更新手順は[金属ケースの台帳・製作データを保守する](../metal-case/maintaining-data.mdx#数字の更新)へ移しました。金属用`project/current-spec.json`を他系列の仕様に流用しません。zudo-block-v2-7U40HPと10BOX-v2の現行版・数量・出力と検証は`project/printed-5mm/current.json`と`project/tenbox-v2/current.json`を参照します（`python3 scripts/build-current-cases.py`で生成し、`--check`で照合）。保存パッケージ内のREADMEや状態表示は受領時のバイト列のまま保全し、台帳の代わりに使いません。2WAYは系列の台帳を参照します。
 
 ## 生成物の所有
+
+機種を選んだあとに再び一覧で切り替える手間を省くため、金属の６機種は独立した最上位区分とします。`src/navigation/metal-models.js` の表示名・URL・参照台帳・格納順がヘッダーとサイドバーの入力です。`loadRouteMap` は原本のルート台帳に各機種の index・preview・files を追加し、所有表、検索、前後リンクの検査に同じ一覧を渡します。旧プレビューとダウンロードは従来のURLで保全します。
+
+`pnpm sync:tables` は比較表の後で `scripts/sync-metal-models.mjs` を実行します。選択した機種の組立メッシュだけを抽出して、部品ID・mm・Z上向きを保持したGLBとSHA-256付きstage定義を生成します。軸変換は表示時に一度だけ行います。機種を更新するときは対応する参照台帳と格納順を確認し、部品数・ID・境界と対象外の機種に差分がないことを確認します。`pnpm check:tables` は生成物をバイト比較します。3Dはレビュー表示用で、色や分解距離は実測値ではありません。
+
+既存のGraphiteに circuit-doc の mdx-extras、islands、styles.css を追加します。回路のカタログ生成や初期化は行いません。
 
 | 対象 | 編集元・再生成コマンド |
 |---|---|

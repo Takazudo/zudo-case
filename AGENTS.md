@@ -6,7 +6,7 @@ This is a Japanese zudo-doc MDX documentation workspace for several independent 
 
 ## Global rules (all families)
 
-- Families are independent: metal case (`metal-case`, R6–R15; 7U40 current R15-NO-CORNER-BRACKETS-01, 10BOX-metal/7U60/3U84/7U84 METAL-R03 review candidates, 3U60 current R6 body + R8 lid concept), zudo-block-v2-7U40HP home-printed 5mm case (`printed-5mm`, current P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01, latest-only), independent two-frame 10BOX-v2 (`tenbox-v2`, current 10BOX-V2-FEEDBACK-R03, latest-only), 2WAY study (`two-way`, F5/TW-01) and shared parts/source data (`shared`). A candidate in one family never changes another family's geometry, quantities, packages or order records.
+- Families are independent: metal case (`metal-case`, R6–R15; 7U40 current R15-NO-CORNER-BRACKETS-01, 10BOX-metal/7U60/7U84 METAL-R03 and 3U84 METAL-3U84-R04 review candidates, 3U60 current R6 body + R8 lid concept), zudo-block-v2-7U40HP home-printed 5mm case (`printed-5mm`, current P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01, latest-only), independent two-frame 10BOX-v2 (`tenbox-v2`, current 10BOX-V2-FEEDBACK-R03, latest-only), 2WAY study (`two-way`, F5/TW-01) and shared parts/source data (`shared`). A candidate in one family never changes another family's geometry, quantities, packages or order records.
 - Nothing is production-approved. `engineering/release` has no approved files and `production_approved` stays `false`. Software checks, watertight meshes or browser previews are not physical validation or approval.
 - Preserve design semantics, approval state, CAD, binaries, provenance, quantities and history. Keep old source folders/ZIPs and preserved manifests immutable; work in a new revision and record input/output hashes.
 - Follow the source precedence order and the price discipline in the metal section; they apply to every family. Do not promote estimates, schematic previews or assistant commentary into measured or tested facts.
@@ -19,7 +19,7 @@ These rules apply to the metal family only. The interlocking-tab prohibition doe
 
 ### Preserve the adopted design
 
-- Six metal-case models. For 10BOX-metal, 7U60, 3U84 and 7U84 use `project/metal-r03.json` and `engineering/metal-r03/README.md`. The R6/R8 7U60 data is historical. The stepped 10BOX-metal has six body plates. Priority is `7u40` for backpack transport. 7U means 3U + 3U + 1U in ONE plane.
+- Six metal-case models. For 3U84 use `project/metal-3u84-r04.json` and `engineering/metal-3u84-r04/README.md`. For 10BOX-metal, 7U60 and 7U84 use `project/metal-r03.json` and `engineering/metal-r03/README.md`. The R6/R8 7U60 data is historical. The stepped 10BOX-metal has six body plates. Priority is `7u40` for backpack transport. 7U means 3U + 3U + 1U in ONE plane.
 - Five independent aluminum body plates plus the lid sheet (six sheets in the 7U40 R15 set), nominal 1.5mm, candidate A5052 black anodized. No old thick-panel interlocking tabs in the metal family.
 - Existing 20×20×16mm metal L brackets (8 around the floor in the current 7U40 R15 set; none at the vertical corners). Thickness measured 2mm; 2.2mm is a modeling allowance, NOT a measured value.
 - User wants positional tolerance absorbed by slotted holes + clamping. Do not demand exact matching round holes as the only solution. Slot directions and travel still need a manufacturing decision.

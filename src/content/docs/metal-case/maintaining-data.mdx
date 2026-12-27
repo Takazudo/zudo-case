@@ -13,7 +13,8 @@ sidebar_position: 85
 | 機種 | 指定 | 台帳 |
 |---|---|---|
 | 7U40 | R15-NO-CORNER-BRACKETS-01 | `project/release-state.json`の`current_metal_7u40_candidate` |
-| 10BOX-metal・7U60・3U84・7U84 | R03 | `project/metal-r03.json`・`current_metal_r03_candidate`。旧`models.7u60`は履歴 |
+| 3U84 | R04 | `project/metal-3u84-r04.json`・`current_metal_3u84_candidate` |
+| 10BOX-metal・7U60・7U84 | R03 | `project/metal-r03.json`・`current_metal_r03_candidate`。旧`models.7u60`は履歴 |
 | 3U60 | R6本体＋R8載せ蓋の基準 | `project/current-spec.json`の`models.3u60` |
 
 7U40のパッケージ・公開コピー・現行指定は`engineering/r15-no-corner-brackets-01/`から生成します。
@@ -47,13 +48,21 @@ R10・R9の表を作る生成スクリプト（`scripts/sync-fullset.mjs`、`scr
 
 `scripts/sync-reference-tables.mjs` は機種ごとに次の資料を読み、機種別ページ、比較表、BOMを生成します。
 
-- 10BOX-metal・7U60・3U84・7U84は `project/metal-r03.json` の各機種の値を使います。
+- 3U84は `project/metal-3u84-r04.json` と `engineering/metal-3u84-r04/manifest.json` を照合します。
+- 10BOX-metal・7U60・7U84は `project/metal-r03.json` の各機種の値を使います。
 - 3U60は `project/current-spec.json` のR6本体・R8載せ蓋の基準を使います。このファイルはR9のマニフェストがハッシュで固定しています。旧7U60の値は履歴として残します。
 - 7U40は `project/current-spec.json` の基準値と、`project/release-state.json` の `current_metal_7u40_candidate` が指すR15の部品マニフェスト・検証記録を使います。
 
+形状を変えたときは、対象機種のCADソースから組立メッシュを含む出力を再生成し、台帳の参照先・版・ハッシュと `src/navigation/metal-models.js` の入力指定を照合します。表示用の入力は機種ごとに、台帳が指すメッシュまたはプレビュー内の組立データです。
+
+`pnpm sync:tables` は上記の表に続いて `scripts/sync-metal-models.mjs` を実行し、6機種の概要・3Dプレビュー・部品とファイルの各ページと、`public/models/` 配下の機種別GLB・stage定義を同期します。変更した機種の部品ID・組立座標・単位と、対象外の機種に意図しない差分がないことを確認します。
+
 ```sh
-node scripts/sync-reference-tables.mjs
-node scripts/check-docs.mjs
+pnpm sync:tables
+pnpm sync:doc-routes
+pnpm check:tables
+pnpm check:doc-routes
+pnpm check:docs
 ```
 
 台帳の数値はCADの出力から読み取った値です。CAD変更後に出力と照合して台帳を更新します。図面を変えずに台帳だけ変えて「製作済み」としません。生成対象ファイルの先頭コメントにも編集元を記載します。

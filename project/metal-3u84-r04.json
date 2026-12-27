@@ -1,0 +1,69 @@
+{
+  "revision": "METAL-3U84-R04",
+  "units": "mm",
+  "production_approved": false,
+  "physical_validation": false,
+  "price_jpy": null,
+  "preview": {
+    "path": "/previews/metal-3u84-r04.html"
+  },
+  "models": {
+    "3u84-metal": {
+      "title": "3U 84HP",
+      "preview_fragment": "3u84",
+      "download": {
+        "path": "/downloads/candidate/metal-3u84-r04/3u84-metal-r04.zip",
+        "bytes": 4338565,
+        "sha256": "f6372a90fc1e1c4fb28a9868ef7983eacaa4c61904eb829dd1e09145caa68323"
+      },
+      "rail": {
+        "profile": "Gie-Tec 125013 0432",
+        "strip": "138049 0000",
+        "strip_mm": 426.7,
+        "quantity": 2,
+        "stock_mm": 432.0,
+        "cut_mm": 0
+      },
+      "side_stack_mm": [
+        1.6,
+        1.6,
+        8,
+        1.5
+      ],
+      "metal_mm": [
+        457.4,
+        154.0,
+        91
+      ],
+      "metal_plates_including_lid": 6,
+      "pa12_body": 12,
+      "pa12_lid": 8,
+      "floor_brackets": 6,
+      "plate_holes": 30,
+      "vents": 0,
+      "print_audit": {
+        "files": 22,
+        "pieces": 74,
+        "max_axis_mm": 179.6,
+        "max_vertex_distance_mm": 195.762,
+        "max_box_diagonal_mm": 200.1534,
+        "longest_by_group_mm": {
+          "PA12/body-": 179.6,
+          "PA12/lid-": 171.0,
+          "home/": 15.0
+        },
+        "plate_features": 30
+      },
+      "stand_home": {},
+      "assembly_solids": 200,
+      "side_tab_from_end_mm": 77,
+      "slots": 12,
+      "asa_washers": 50
+    }
+  },
+  "mesh": {
+    "path": "engineering/metal-3u84-r04/out/3u84-metal/viewer.b64",
+    "bytes": 901612,
+    "sha256": "fd24b84f28d1cb501e1323ba874bd9041d5c39778e211d7e0b122097b740bec0"
+  }
+}

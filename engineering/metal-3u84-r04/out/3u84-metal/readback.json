@@ -1,0 +1,396 @@
+[
+  {
+    "id": "panel-front",
+    "dxf_features": 4,
+    "dxf_reextruded_difference_mm3": 0.0,
+    "step_readback": true,
+    "step_volume_delta_mm3": 7.275957614183426e-12
+  },
+  {
+    "id": "panel-back",
+    "dxf_features": 4,
+    "dxf_reextruded_difference_mm3": 0.0,
+    "step_readback": true,
+    "step_volume_delta_mm3": 7.275957614183426e-12
+  },
+  {
+    "id": "panel-right",
+    "dxf_features": 4,
+    "dxf_reextruded_difference_mm3": 0.0,
+    "step_readback": true,
+    "step_volume_delta_mm3": 0.0
+  },
+  {
+    "id": "panel-left",
+    "dxf_features": 4,
+    "dxf_reextruded_difference_mm3": 0.0,
+    "step_readback": true,
+    "step_volume_delta_mm3": 0.0
+  },
+  {
+    "id": "panel-floor",
+    "dxf_features": 6,
+    "dxf_reextruded_difference_mm3": 0.0,
+    "step_readback": true,
+    "step_volume_delta_mm3": 0.0
+  },
+  {
+    "id": "body-top-front",
+    "watertight": true,
+    "winding_consistent": true,
+    "positive_volume": true,
+    "vertices": 1586,
+    "triangles": 3184,
+    "bbox_error_mm": 6.1035156022626325e-06,
+    "volume_error_mm3": 0.040244073596113594,
+    "cad_volume_mm3": 6530.69142406551,
+    "edge_incidence_histogram": {
+      "2": 4776
+    },
+    "step_readback": true,
+    "step_volume_delta_mm3": 1.4551915228366852e-11
+  },
+  {
+    "id": "body-bottom-front",
+    "watertight": true,
+    "winding_consistent": true,
+    "positive_volume": true,
+    "vertices": 1608,
+    "triangles": 3228,
+    "bbox_error_mm": 6.1035156022626325e-06,
+    "volume_error_mm3": 0.04692069244993036,
+    "cad_volume_mm3": 10620.418858960957,
+    "edge_incidence_histogram": {
+      "2": 4842
+    },
+    "step_readback": true,
+    "step_volume_delta_mm3": 2.1827872842550278e-11
+  },
+  {
+    "id": "body-top-back",
+    "watertight": true,
+    "winding_consistent": true,
+    "positive_volume": true,
+    "vertices": 1586,
+    "triangles": 3184,
+    "bbox_error_mm": 6.1035156022626325e-06,
+    "volume_error_mm3": 0.04010515996014874,
+    "cad_volume_mm3": 6530.691424065508,
+    "edge_incidence_histogram": {
+      "2": 4776
+    },
+    "step_readback": true,
+    "step_volume_delta_mm3": 1.8189894035458565e-11
+  },
+  {
+    "id": "body-bottom-back",
+    "watertight": true,
+    "winding_consistent": true,
+    "positive_volume": true,
+    "vertices": 1608,
+    "triangles": 3228,
+    "bbox_error_mm": 6.1035156022626325e-06,
+    "volume_error_mm3": 0.04695760703179985,
+    "cad_volume_mm3": 10620.418858960957,
+    "edge_incidence_histogram": {
+      "2": 4842
+    },
+    "step_readback": true,
+    "step_volume_delta_mm3": 9.094947017729282e-12
+  },
+  {
+    "id": "body-top-right",
+    "watertight": true,
+    "winding_consistent": true,
+    "positive_volume": true,
+    "vertices": 1064,
+    "triangles": 2132,
+    "bbox_error_mm": 1.5258789005656581e-06,
+    "volume_error_mm3": 0.03337743584779673,
+    "cad_volume_mm3": 3477.2308475171194,
+    "edge_incidence_histogram": {
+      "2": 3198
+    },
+    "step_readback": true,
+    "step_volume_delta_mm3": 5.4569682106375694e-12
+  },
+  {
+    "id": "body-bottom-right",
+    "watertight": true,
+    "winding_consistent": true,
+    "positive_volume": true,
+    "vertices": 828,
+    "triangles": 1660,
+    "bbox_error_mm": 1.5258789005656581e-06,
+    "volume_error_mm3": 0.05060809022961621,
+    "cad_volume_mm3": 4821.115983755094,
+    "edge_incidence_histogram": {
+      "2": 2490
+    },
+    "step_readback": true,
+    "step_volume_delta_mm3": 6.366462912410498e-12
+  },
+  {
+    "id": "body-top-left",
+    "watertight": true,
+    "winding_consistent": true,
+    "positive_volume": true,
+    "vertices": 1064,
+    "triangles": 2132,
+    "bbox_error_mm": 1.5258789005656581e-06,
+    "volume_error_mm3": 0.03330824879685679,
+    "cad_volume_mm3": 3477.230847517119,
+    "edge_incidence_histogram": {
+      "2": 3198
+    },
+    "step_readback": true,
+    "step_volume_delta_mm3": 4.547473508864641e-12
+  },
+  {
+    "id": "body-bottom-left",
+    "watertight": true,
+    "winding_consistent": true,
+    "positive_volume": true,
+    "vertices": 828,
+    "triangles": 1660,
+    "bbox_error_mm": 1.5258789005656581e-06,
+    "volume_error_mm3": 0.05052386661827768,
+    "cad_volume_mm3": 4821.1159837550895,
+    "edge_incidence_histogram": {
+      "2": 2490
+    },
+    "step_readback": true,
+    "step_volume_delta_mm3": 7.275957614183426e-12
+  },
+  {
+    "id": "body-corner--1--1",
+    "watertight": true,
+    "winding_consistent": true,
+    "positive_volume": true,
+    "vertices": 1534,
+    "triangles": 3080,
+    "bbox_error_mm": 6.103515630684342e-06,
+    "volume_error_mm3": 0.016618377310805954,
+    "cad_volume_mm3": 20244.581034024508,
+    "edge_incidence_histogram": {
+      "2": 4620
+    },
+    "step_readback": true,
+    "step_volume_delta_mm3": 6.912159733474255e-11
+  },
+  {
+    "id": "body-corner--1-1",
+    "watertight": true,
+    "winding_consistent": true,
+    "positive_volume": true,
+    "vertices": 1534,
+    "triangles": 3080,
+    "bbox_error_mm": 6.103515630684342e-06,
+    "volume_error_mm3": 0.022872961813845905,
+    "cad_volume_mm3": 20244.58103402455,
+    "edge_incidence_histogram": {
+      "2": 4620
+    },
+    "step_readback": true,
+    "step_volume_delta_mm3": 9.094947017729282e-11
+  },
+  {
+    "id": "body-corner-1--1",
+    "watertight": true,
+    "winding_consistent": true,
+    "positive_volume": true,
+    "vertices": 1534,
+    "triangles": 3080,
+    "bbox_error_mm": 6.103515630684342e-06,
+    "volume_error_mm3": 0.012357162930129562,
+    "cad_volume_mm3": 20244.58103402449,
+    "edge_incidence_histogram": {
+      "2": 4620
+    },
+    "step_readback": true,
+    "step_volume_delta_mm3": 1.0550138540565968e-10
+  },
+  {
+    "id": "body-corner-1-1",
+    "watertight": true,
+    "winding_consistent": true,
+    "positive_volume": true,
+    "vertices": 1534,
+    "triangles": 3080,
+    "bbox_error_mm": 6.103515630684342e-06,
+    "volume_error_mm3": 0.018611746440001298,
+    "cad_volume_mm3": 20244.581034024464,
+    "edge_incidence_histogram": {
+      "2": 4620
+    },
+    "step_readback": true,
+    "step_volume_delta_mm3": 4.729372449219227e-11
+  },
+  {
+    "id": "lid-corner-fl",
+    "watertight": true,
+    "winding_consistent": true,
+    "positive_volume": true,
+    "vertices": 1074,
+    "triangles": 2160,
+    "bbox_error_mm": 3.0517578295530257e-06,
+    "volume_error_mm3": 0.05903122771633207,
+    "cad_volume_mm3": 20306.455233343317,
+    "edge_incidence_histogram": {
+      "2": 3240
+    },
+    "step_readback": true,
+    "step_volume_delta_mm3": 2.9103830456733704e-11
+  },
+  {
+    "id": "lid-corner-fr",
+    "watertight": true,
+    "winding_consistent": true,
+    "positive_volume": true,
+    "vertices": 1074,
+    "triangles": 2160,
+    "bbox_error_mm": 3.0517578295530257e-06,
+    "volume_error_mm3": 0.059627744241879554,
+    "cad_volume_mm3": 20306.455233343346,
+    "edge_incidence_histogram": {
+      "2": 3240
+    },
+    "step_readback": true,
+    "step_volume_delta_mm3": 8.003553375601768e-11
+  },
+  {
+    "id": "lid-corner-br",
+    "watertight": true,
+    "winding_consistent": true,
+    "positive_volume": true,
+    "vertices": 1074,
+    "triangles": 2160,
+    "bbox_error_mm": 3.0517578295530257e-06,
+    "volume_error_mm3": 0.05873811856508837,
+    "cad_volume_mm3": 20306.455233343466,
+    "edge_incidence_histogram": {
+      "2": 3240
+    },
+    "step_readback": true,
+    "step_volume_delta_mm3": 1.0913936421275139e-10
+  },
+  {
+    "id": "lid-corner-bl",
+    "watertight": true,
+    "winding_consistent": true,
+    "positive_volume": true,
+    "vertices": 1074,
+    "triangles": 2160,
+    "bbox_error_mm": 3.0517578295530257e-06,
+    "volume_error_mm3": 0.0581416021741461,
+    "cad_volume_mm3": 20306.455233343364,
+    "edge_incidence_histogram": {
+      "2": 3240
+    },
+    "step_readback": true,
+    "step_volume_delta_mm3": 3.637978807091713e-12
+  },
+  {
+    "id": "lid-middle-front",
+    "watertight": true,
+    "winding_consistent": true,
+    "positive_volume": true,
+    "vertices": 1072,
+    "triangles": 2156,
+    "bbox_error_mm": 7.629394502828291e-07,
+    "volume_error_mm3": 0.059006134233641205,
+    "cad_volume_mm3": 16398.12023334335,
+    "edge_incidence_histogram": {
+      "2": 3234
+    },
+    "step_readback": true,
+    "step_volume_delta_mm3": 7.275957614183426e-12
+  },
+  {
+    "id": "lid-middle-right",
+    "watertight": true,
+    "winding_consistent": true,
+    "positive_volume": true,
+    "vertices": 1072,
+    "triangles": 2156,
+    "bbox_error_mm": 7.629394502828291e-07,
+    "volume_error_mm3": 0.05937373871802265,
+    "cad_volume_mm3": 7862.370233343363,
+    "edge_incidence_histogram": {
+      "2": 3234
+    },
+    "step_readback": true,
+    "step_volume_delta_mm3": 3.637978807091713e-12
+  },
+  {
+    "id": "lid-middle-back",
+    "watertight": true,
+    "winding_consistent": true,
+    "positive_volume": true,
+    "vertices": 1072,
+    "triangles": 2156,
+    "bbox_error_mm": 7.629394502828291e-07,
+    "volume_error_mm3": 0.059824356339959195,
+    "cad_volume_mm3": 16398.12023334337,
+    "edge_incidence_histogram": {
+      "2": 3234
+    },
+    "step_readback": true,
+    "step_volume_delta_mm3": 1.0913936421275139e-11
+  },
+  {
+    "id": "lid-middle-left",
+    "watertight": true,
+    "winding_consistent": true,
+    "positive_volume": true,
+    "vertices": 1072,
+    "triangles": 2156,
+    "bbox_error_mm": 7.629394502828291e-07,
+    "volume_error_mm3": 0.059168364562538045,
+    "cad_volume_mm3": 7862.370233343363,
+    "edge_incidence_histogram": {
+      "2": 3234
+    },
+    "step_readback": true,
+    "step_volume_delta_mm3": 1.1823431123048067e-11
+  },
+  {
+    "id": "lid-plate",
+    "dxf_features": 8,
+    "dxf_reextruded_difference_mm3": 0.0,
+    "step_readback": true,
+    "step_volume_delta_mm3": 0.0
+  },
+  {
+    "id": "washer-15x5-t1",
+    "watertight": true,
+    "winding_consistent": true,
+    "positive_volume": true,
+    "vertices": 504,
+    "triangles": 1008,
+    "bbox_error_mm": 0.002331135096028447,
+    "volume_error_mm3": 0.06509433943131171,
+    "cad_volume_mm3": 157.07963267948966,
+    "edge_incidence_histogram": {
+      "2": 1512
+    },
+    "step_readback": true,
+    "step_volume_delta_mm3": 3.439026841078885e-12
+  },
+  {
+    "id": "spacer-8mm",
+    "watertight": true,
+    "winding_consistent": true,
+    "positive_volume": true,
+    "vertices": 504,
+    "triangles": 1008,
+    "bbox_error_mm": 0.0015544891357421875,
+    "volume_error_mm3": 0.18160820215672402,
+    "cad_volume_mm3": 438.25217517577613,
+    "edge_incidence_histogram": {
+      "2": 1512
+    },
+    "step_readback": true,
+    "step_volume_delta_mm3": 9.549694368615746e-12
+  }
+]

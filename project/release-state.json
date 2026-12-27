@@ -1,4 +1,15 @@
 {
+  "current_metal_3u84_candidate": {
+    "revision": "METAL-3U84-R04",
+    "registry": "project/metal-3u84-r04.json",
+    "manifest_path": "engineering/metal-3u84-r04/manifest.json",
+    "models": [
+      "3u84-metal"
+    ],
+    "production_approved": false,
+    "physical_validation": false,
+    "price_jpy": null
+  },
   "current_metal_r03_candidate": {
     "revision": "METAL-R03",
     "registry": "project/metal-r03.json",
@@ -7,7 +18,6 @@
     "models": [
       "10box-metal",
       "7u60-metal",
-      "3u84-metal",
       "7u84-metal"
     ],
     "production_approved": false,

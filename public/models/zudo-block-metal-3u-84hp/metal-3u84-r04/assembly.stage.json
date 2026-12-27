@@ -1,0 +1,3078 @@
+{
+  "version": 1,
+  "title": "zudo-block-metal-3U-84HP",
+  "sources": [
+    {
+      "id": "case",
+      "url": "assembly.glb",
+      "unit": "mm",
+      "up": "z",
+      "sha256": "7dccffe52826c8a84547b6e8afa91dc0f321fcaad8700f59df150cb6a3e26694"
+    }
+  ],
+  "filters": [
+    {
+      "id": "aluminium",
+      "label": "アルミ板",
+      "match": [
+        "panel-front",
+        "panel-back",
+        "panel-right",
+        "panel-left",
+        "panel-floor",
+        "lid-plate"
+      ]
+    },
+    {
+      "id": "pa12",
+      "label": "PA12",
+      "match": [
+        "body-top-front",
+        "body-bottom-front",
+        "body-top-back",
+        "body-bottom-back",
+        "body-top-right",
+        "body-bottom-right",
+        "body-top-left",
+        "body-bottom-left",
+        "body-corner--1--1",
+        "body-corner--1-1",
+        "body-corner-1--1",
+        "body-corner-1-1",
+        "lid-corner-fl",
+        "lid-corner-fr",
+        "lid-corner-br",
+        "lid-corner-bl",
+        "lid-middle-front",
+        "lid-middle-right",
+        "lid-middle-back",
+        "lid-middle-left"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "id": "panels",
+      "label": "本体アルミ板",
+      "match": [
+        "panel-front",
+        "panel-back",
+        "panel-right",
+        "panel-left",
+        "panel-floor"
+      ],
+      "explode": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "span",
+      "label": "辺ガード",
+      "match": [
+        "body-top-front",
+        "body-bottom-front",
+        "body-top-back",
+        "body-bottom-back",
+        "body-top-right",
+        "body-bottom-right",
+        "body-top-left",
+        "body-bottom-left"
+      ],
+      "explode": [
+        0,
+        -9,
+        0
+      ]
+    },
+    {
+      "id": "corner",
+      "label": "角ガード",
+      "match": [
+        "body-corner--1--1",
+        "body-corner--1-1",
+        "body-corner-1--1",
+        "body-corner-1-1"
+      ],
+      "explode": [
+        0,
+        -18,
+        0
+      ]
+    },
+    {
+      "id": "brackets",
+      "label": "L金具",
+      "match": [
+        "bracket-front-0",
+        "bracket-front-1",
+        "bracket-back-0",
+        "bracket-back-1",
+        "bracket-right-center",
+        "bracket-left-center"
+      ],
+      "explode": [
+        0,
+        -27,
+        0
+      ]
+    },
+    {
+      "id": "washer",
+      "label": "座金",
+      "match": [
+        "washer-out-front-0",
+        "washer-bracket-front-0",
+        "washer-out-front-1",
+        "washer-bracket-front-1",
+        "washer-out-front-2",
+        "washer-in-front-2",
+        "washer-out-front-3",
+        "washer-in-front-3",
+        "washer-out-back-0",
+        "washer-bracket-back-0",
+        "washer-out-back-1",
+        "washer-bracket-back-1",
+        "washer-out-back-2",
+        "washer-in-back-2",
+        "washer-out-back-3",
+        "washer-in-back-3",
+        "washer-out-right-lower",
+        "washer-bracket-right-lower",
+        "washer-out-right-upper",
+        "washer-out-left-lower",
+        "washer-bracket-left-lower",
+        "washer-out-left-upper",
+        "washer-out-floor-0",
+        "washer-bracket-floor-0",
+        "washer-out-floor-1",
+        "washer-bracket-floor-1",
+        "washer-out-floor-2",
+        "washer-bracket-floor-2",
+        "washer-out-floor-3",
+        "washer-bracket-floor-3",
+        "washer-out-floor-side-left",
+        "washer-bracket-floor-side-left",
+        "washer-out-floor-side-right",
+        "washer-bracket-floor-side-right"
+      ],
+      "explode": [
+        0,
+        -36,
+        0
+      ]
+    },
+    {
+      "id": "hardware",
+      "label": "本体締結",
+      "match": [
+        "head-front-0",
+        "shaft-front-0",
+        "nut-front-0",
+        "head-front-1",
+        "shaft-front-1",
+        "nut-front-1",
+        "head-front-2",
+        "shaft-front-2",
+        "nut-front-2",
+        "head-front-3",
+        "shaft-front-3",
+        "nut-front-3",
+        "head-back-0",
+        "shaft-back-0",
+        "nut-back-0",
+        "head-back-1",
+        "shaft-back-1",
+        "nut-back-1",
+        "head-back-2",
+        "shaft-back-2",
+        "nut-back-2",
+        "head-back-3",
+        "shaft-back-3",
+        "nut-back-3",
+        "head-right-lower",
+        "shaft-right-lower",
+        "nut-right-lower",
+        "head-right-upper",
+        "shaft-right-upper",
+        "nut-right-upper",
+        "head-left-lower",
+        "shaft-left-lower",
+        "nut-left-lower",
+        "head-left-upper",
+        "shaft-left-upper",
+        "nut-left-upper",
+        "head-floor-0",
+        "shaft-floor-0",
+        "nut-floor-0",
+        "head-floor-1",
+        "shaft-floor-1",
+        "nut-floor-1",
+        "head-floor-2",
+        "shaft-floor-2",
+        "nut-floor-2",
+        "head-floor-3",
+        "shaft-floor-3",
+        "nut-floor-3",
+        "head-floor-side-left",
+        "shaft-floor-side-left",
+        "nut-floor-side-left",
+        "head-floor-side-right",
+        "shaft-floor-side-right",
+        "nut-floor-side-right"
+      ],
+      "explode": [
+        0,
+        -45,
+        0
+      ]
+    },
+    {
+      "id": "guide",
+      "label": "ゴム脚（仮）",
+      "match": [
+        "foot--1--1",
+        "foot--1-1",
+        "foot-1--1",
+        "foot-1-1"
+      ],
+      "explode": [
+        0,
+        -54,
+        0
+      ]
+    },
+    {
+      "id": "lidFrame",
+      "label": "蓋枠",
+      "match": [
+        "lid-corner-fl",
+        "lid-corner-fr",
+        "lid-corner-br",
+        "lid-corner-bl",
+        "lid-middle-front",
+        "lid-middle-right",
+        "lid-middle-back",
+        "lid-middle-left"
+      ],
+      "explode": [
+        0,
+        125,
+        0
+      ]
+    },
+    {
+      "id": "lidMetal",
+      "label": "蓋板",
+      "match": [
+        "lid-plate"
+      ],
+      "explode": [
+        0,
+        130,
+        0
+      ]
+    },
+    {
+      "id": "lidHardware",
+      "label": "蓋の締結",
+      "match": [
+        "lid-joint-front-fl-plate-screw",
+        "lid-joint-front-fl-plate-nut",
+        "lid-joint-front-fl-wall-screw",
+        "lid-joint-front-fl-wall-nut",
+        "lid-joint-front-fl-wall-washer-outer",
+        "lid-joint-front-fl-wall-washer-inner",
+        "lid-joint-front-fr-plate-screw",
+        "lid-joint-front-fr-plate-nut",
+        "lid-joint-front-fr-wall-screw",
+        "lid-joint-front-fr-wall-nut",
+        "lid-joint-front-fr-wall-washer-outer",
+        "lid-joint-front-fr-wall-washer-inner",
+        "lid-joint-right-fr-plate-screw",
+        "lid-joint-right-fr-plate-nut",
+        "lid-joint-right-fr-wall-screw",
+        "lid-joint-right-fr-wall-nut",
+        "lid-joint-right-fr-wall-washer-outer",
+        "lid-joint-right-fr-wall-washer-inner",
+        "lid-joint-right-br-plate-screw",
+        "lid-joint-right-br-plate-nut",
+        "lid-joint-right-br-wall-screw",
+        "lid-joint-right-br-wall-nut",
+        "lid-joint-right-br-wall-washer-outer",
+        "lid-joint-right-br-wall-washer-inner",
+        "lid-joint-back-br-plate-screw",
+        "lid-joint-back-br-plate-nut",
+        "lid-joint-back-br-wall-screw",
+        "lid-joint-back-br-wall-nut",
+        "lid-joint-back-br-wall-washer-outer",
+        "lid-joint-back-br-wall-washer-inner",
+        "lid-joint-back-bl-plate-screw",
+        "lid-joint-back-bl-plate-nut",
+        "lid-joint-back-bl-wall-screw",
+        "lid-joint-back-bl-wall-nut",
+        "lid-joint-back-bl-wall-washer-outer",
+        "lid-joint-back-bl-wall-washer-inner",
+        "lid-joint-left-bl-plate-screw",
+        "lid-joint-left-bl-plate-nut",
+        "lid-joint-left-bl-wall-screw",
+        "lid-joint-left-bl-wall-nut",
+        "lid-joint-left-bl-wall-washer-outer",
+        "lid-joint-left-bl-wall-washer-inner",
+        "lid-joint-left-fl-plate-screw",
+        "lid-joint-left-fl-plate-nut",
+        "lid-joint-left-fl-wall-screw",
+        "lid-joint-left-fl-wall-nut",
+        "lid-joint-left-fl-wall-washer-outer",
+        "lid-joint-left-fl-wall-washer-inner"
+      ],
+      "explode": [
+        0,
+        135,
+        0
+      ]
+    },
+    {
+      "id": "mount",
+      "label": "取付部品",
+      "match": [
+        "spacer--1-1",
+        "mount-bolt--1-1",
+        "mount-washer--1-1",
+        "mount-nut--1-1",
+        "spacer--1-2",
+        "mount-bolt--1-2",
+        "mount-washer--1-2",
+        "mount-nut--1-2",
+        "spacer-1-1",
+        "mount-bolt-1-1",
+        "mount-washer-1-1",
+        "mount-nut-1-1",
+        "spacer-1-2",
+        "mount-bolt-1-2",
+        "mount-washer-1-2",
+        "mount-nut-1-2"
+      ],
+      "explode": [
+        0,
+        -90,
+        0
+      ]
+    },
+    {
+      "id": "board",
+      "label": "基板",
+      "match": [
+        "fixer--1",
+        "fixer-1",
+        "padder--1",
+        "padder-1"
+      ],
+      "explode": [
+        0,
+        60,
+        0
+      ]
+    },
+    {
+      "id": "rail",
+      "label": "レール",
+      "match": [
+        "profile-1",
+        "profile-2"
+      ],
+      "explode": [
+        0,
+        60,
+        0
+      ]
+    },
+    {
+      "id": "strip",
+      "label": "ナットバー",
+      "match": [
+        "strip-1",
+        "strip-2"
+      ],
+      "explode": [
+        0,
+        -117,
+        0
+      ]
+    },
+    {
+      "id": "end",
+      "label": "端部",
+      "match": [
+        "end--1-1",
+        "end-1-1",
+        "end--1-2",
+        "end-1-2"
+      ],
+      "explode": [
+        0,
+        -126,
+        0
+      ]
+    }
+  ],
+  "parts": {
+    "panel-front": {
+      "label": "前板 · A5052 t1.5",
+      "facts": [
+        [
+          "部品ID",
+          "panel-front"
+        ],
+        [
+          "区分",
+          "本体アルミ板"
+        ]
+      ]
+    },
+    "panel-back": {
+      "label": "後板 · A5052 t1.5",
+      "facts": [
+        [
+          "部品ID",
+          "panel-back"
+        ],
+        [
+          "区分",
+          "本体アルミ板"
+        ]
+      ]
+    },
+    "panel-right": {
+      "label": "右側板 · A5052 t1.5",
+      "facts": [
+        [
+          "部品ID",
+          "panel-right"
+        ],
+        [
+          "区分",
+          "本体アルミ板"
+        ]
+      ]
+    },
+    "panel-left": {
+      "label": "左側板 · A5052 t1.5",
+      "facts": [
+        [
+          "部品ID",
+          "panel-left"
+        ],
+        [
+          "区分",
+          "本体アルミ板"
+        ]
+      ]
+    },
+    "panel-floor": {
+      "label": "底板 · A5052 t1.5",
+      "facts": [
+        [
+          "部品ID",
+          "panel-floor"
+        ],
+        [
+          "区分",
+          "本体アルミ板"
+        ]
+      ]
+    },
+    "body-top-front": {
+      "label": "前板 上辺",
+      "facts": [
+        [
+          "部品ID",
+          "body-top-front"
+        ],
+        [
+          "区分",
+          "辺ガード"
+        ]
+      ]
+    },
+    "body-bottom-front": {
+      "label": "前板 下辺",
+      "facts": [
+        [
+          "部品ID",
+          "body-bottom-front"
+        ],
+        [
+          "区分",
+          "辺ガード"
+        ]
+      ]
+    },
+    "body-top-back": {
+      "label": "後板 上辺",
+      "facts": [
+        [
+          "部品ID",
+          "body-top-back"
+        ],
+        [
+          "区分",
+          "辺ガード"
+        ]
+      ]
+    },
+    "body-bottom-back": {
+      "label": "後板 下辺",
+      "facts": [
+        [
+          "部品ID",
+          "body-bottom-back"
+        ],
+        [
+          "区分",
+          "辺ガード"
+        ]
+      ]
+    },
+    "body-top-right": {
+      "label": "右側板 上辺",
+      "facts": [
+        [
+          "部品ID",
+          "body-top-right"
+        ],
+        [
+          "区分",
+          "辺ガード"
+        ]
+      ]
+    },
+    "body-bottom-right": {
+      "label": "右側板 下辺",
+      "facts": [
+        [
+          "部品ID",
+          "body-bottom-right"
+        ],
+        [
+          "区分",
+          "辺ガード"
+        ]
+      ]
+    },
+    "body-top-left": {
+      "label": "左側板 上辺",
+      "facts": [
+        [
+          "部品ID",
+          "body-top-left"
+        ],
+        [
+          "区分",
+          "辺ガード"
+        ]
+      ]
+    },
+    "body-bottom-left": {
+      "label": "左側板 下辺",
+      "facts": [
+        [
+          "部品ID",
+          "body-bottom-left"
+        ],
+        [
+          "区分",
+          "辺ガード"
+        ]
+      ]
+    },
+    "body-corner--1--1": {
+      "label": "コーナーガード -1/-1",
+      "facts": [
+        [
+          "部品ID",
+          "body-corner--1--1"
+        ],
+        [
+          "区分",
+          "角ガード"
+        ]
+      ]
+    },
+    "body-corner--1-1": {
+      "label": "コーナーガード -1/+1",
+      "facts": [
+        [
+          "部品ID",
+          "body-corner--1-1"
+        ],
+        [
+          "区分",
+          "角ガード"
+        ]
+      ]
+    },
+    "body-corner-1--1": {
+      "label": "コーナーガード +1/-1",
+      "facts": [
+        [
+          "部品ID",
+          "body-corner-1--1"
+        ],
+        [
+          "区分",
+          "角ガード"
+        ]
+      ]
+    },
+    "body-corner-1-1": {
+      "label": "コーナーガード +1/+1",
+      "facts": [
+        [
+          "部品ID",
+          "body-corner-1-1"
+        ],
+        [
+          "区分",
+          "角ガード"
+        ]
+      ]
+    },
+    "bracket-front-0": {
+      "label": "補強L金具 20×20×16 / t2",
+      "facts": [
+        [
+          "部品ID",
+          "bracket-front-0"
+        ],
+        [
+          "区分",
+          "L金具"
+        ]
+      ]
+    },
+    "bracket-front-1": {
+      "label": "補強L金具 20×20×16 / t2",
+      "facts": [
+        [
+          "部品ID",
+          "bracket-front-1"
+        ],
+        [
+          "区分",
+          "L金具"
+        ]
+      ]
+    },
+    "bracket-back-0": {
+      "label": "補強L金具 20×20×16 / t2",
+      "facts": [
+        [
+          "部品ID",
+          "bracket-back-0"
+        ],
+        [
+          "区分",
+          "L金具"
+        ]
+      ]
+    },
+    "bracket-back-1": {
+      "label": "補強L金具 20×20×16 / t2",
+      "facts": [
+        [
+          "部品ID",
+          "bracket-back-1"
+        ],
+        [
+          "区分",
+          "L金具"
+        ]
+      ]
+    },
+    "bracket-right-center": {
+      "label": "補強L金具 20×20×16 / t2",
+      "facts": [
+        [
+          "部品ID",
+          "bracket-right-center"
+        ],
+        [
+          "区分",
+          "L金具"
+        ]
+      ]
+    },
+    "bracket-left-center": {
+      "label": "補強L金具 20×20×16 / t2",
+      "facts": [
+        [
+          "部品ID",
+          "bracket-left-center"
+        ],
+        [
+          "区分",
+          "L金具"
+        ]
+      ]
+    },
+    "washer-out-front-0": {
+      "label": "外側丸ワッシャー Ø15 / Ø5 / t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-front-0"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "head-front-0": {
+      "label": "外側M5低頭ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "head-front-0"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "shaft-front-0": {
+      "label": "M5×14 ねじ軸",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-front-0"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "nut-front-0": {
+      "label": "M5 ナイロンロックナット / h5 仮",
+      "facts": [
+        [
+          "部品ID",
+          "nut-front-0"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "washer-bracket-front-0": {
+      "label": "L金具と板の間の丸ワッシャー t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-front-0"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "washer-out-front-1": {
+      "label": "外側丸ワッシャー Ø15 / Ø5 / t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-front-1"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "head-front-1": {
+      "label": "外側M5低頭ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "head-front-1"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "shaft-front-1": {
+      "label": "M5×14 ねじ軸",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-front-1"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "nut-front-1": {
+      "label": "M5 ナイロンロックナット / h5 仮",
+      "facts": [
+        [
+          "部品ID",
+          "nut-front-1"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "washer-bracket-front-1": {
+      "label": "L金具と板の間の丸ワッシャー t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-front-1"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "washer-out-front-2": {
+      "label": "外側丸ワッシャー Ø15 / Ø5 / t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-front-2"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "head-front-2": {
+      "label": "外側M5低頭ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "head-front-2"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "shaft-front-2": {
+      "label": "M5×13 ねじ軸",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-front-2"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "nut-front-2": {
+      "label": "M5 ナイロンロックナット / h5 仮",
+      "facts": [
+        [
+          "部品ID",
+          "nut-front-2"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "washer-in-front-2": {
+      "label": "前後上端の内側丸ワッシャー t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-in-front-2"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "washer-out-front-3": {
+      "label": "外側丸ワッシャー Ø15 / Ø5 / t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-front-3"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "head-front-3": {
+      "label": "外側M5低頭ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "head-front-3"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "shaft-front-3": {
+      "label": "M5×13 ねじ軸",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-front-3"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "nut-front-3": {
+      "label": "M5 ナイロンロックナット / h5 仮",
+      "facts": [
+        [
+          "部品ID",
+          "nut-front-3"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "washer-in-front-3": {
+      "label": "前後上端の内側丸ワッシャー t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-in-front-3"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "washer-out-back-0": {
+      "label": "外側丸ワッシャー Ø15 / Ø5 / t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-back-0"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "head-back-0": {
+      "label": "外側M5低頭ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "head-back-0"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "shaft-back-0": {
+      "label": "M5×14 ねじ軸",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-back-0"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "nut-back-0": {
+      "label": "M5 ナイロンロックナット / h5 仮",
+      "facts": [
+        [
+          "部品ID",
+          "nut-back-0"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "washer-bracket-back-0": {
+      "label": "L金具と板の間の丸ワッシャー t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-back-0"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "washer-out-back-1": {
+      "label": "外側丸ワッシャー Ø15 / Ø5 / t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-back-1"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "head-back-1": {
+      "label": "外側M5低頭ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "head-back-1"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "shaft-back-1": {
+      "label": "M5×14 ねじ軸",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-back-1"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "nut-back-1": {
+      "label": "M5 ナイロンロックナット / h5 仮",
+      "facts": [
+        [
+          "部品ID",
+          "nut-back-1"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "washer-bracket-back-1": {
+      "label": "L金具と板の間の丸ワッシャー t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-back-1"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "washer-out-back-2": {
+      "label": "外側丸ワッシャー Ø15 / Ø5 / t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-back-2"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "head-back-2": {
+      "label": "外側M5低頭ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "head-back-2"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "shaft-back-2": {
+      "label": "M5×13 ねじ軸",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-back-2"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "nut-back-2": {
+      "label": "M5 ナイロンロックナット / h5 仮",
+      "facts": [
+        [
+          "部品ID",
+          "nut-back-2"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "washer-in-back-2": {
+      "label": "前後上端の内側丸ワッシャー t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-in-back-2"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "washer-out-back-3": {
+      "label": "外側丸ワッシャー Ø15 / Ø5 / t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-back-3"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "head-back-3": {
+      "label": "外側M5低頭ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "head-back-3"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "shaft-back-3": {
+      "label": "M5×13 ねじ軸",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-back-3"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "nut-back-3": {
+      "label": "M5 ナイロンロックナット / h5 仮",
+      "facts": [
+        [
+          "部品ID",
+          "nut-back-3"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "washer-in-back-3": {
+      "label": "前後上端の内側丸ワッシャー t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-in-back-3"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "washer-out-right-lower": {
+      "label": "外側丸ワッシャー Ø15 / Ø5 / t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-right-lower"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "head-right-lower": {
+      "label": "外側M5低頭ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "head-right-lower"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "shaft-right-lower": {
+      "label": "M5×14 ねじ軸",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-right-lower"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "nut-right-lower": {
+      "label": "M5 ナイロンロックナット / h5 仮",
+      "facts": [
+        [
+          "部品ID",
+          "nut-right-lower"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "washer-bracket-right-lower": {
+      "label": "L金具と板の間の丸ワッシャー t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-right-lower"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "washer-out-right-upper": {
+      "label": "外側丸ワッシャー Ø15 / Ø5 / t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-right-upper"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "head-right-upper": {
+      "label": "外側M5低頭ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "head-right-upper"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "shaft-right-upper": {
+      "label": "M5×8 ねじ軸",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-right-upper"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "nut-right-upper": {
+      "label": "M5 通常ナット / h4 仮",
+      "facts": [
+        [
+          "部品ID",
+          "nut-right-upper"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "washer-out-left-lower": {
+      "label": "外側丸ワッシャー Ø15 / Ø5 / t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-left-lower"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "head-left-lower": {
+      "label": "外側M5低頭ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "head-left-lower"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "shaft-left-lower": {
+      "label": "M5×14 ねじ軸",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-left-lower"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "nut-left-lower": {
+      "label": "M5 ナイロンロックナット / h5 仮",
+      "facts": [
+        [
+          "部品ID",
+          "nut-left-lower"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "washer-bracket-left-lower": {
+      "label": "L金具と板の間の丸ワッシャー t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-left-lower"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "washer-out-left-upper": {
+      "label": "外側丸ワッシャー Ø15 / Ø5 / t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-left-upper"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "head-left-upper": {
+      "label": "外側M5低頭ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "head-left-upper"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "shaft-left-upper": {
+      "label": "M5×8 ねじ軸",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-left-upper"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "nut-left-upper": {
+      "label": "M5 通常ナット / h4 仮",
+      "facts": [
+        [
+          "部品ID",
+          "nut-left-upper"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "washer-out-floor-0": {
+      "label": "外側丸ワッシャー Ø15 / Ø5 / t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-floor-0"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "head-floor-0": {
+      "label": "外側M5低頭ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "head-floor-0"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "shaft-floor-0": {
+      "label": "M5×14 ねじ軸",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-floor-0"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "nut-floor-0": {
+      "label": "M5 ナイロンロックナット / h5 仮",
+      "facts": [
+        [
+          "部品ID",
+          "nut-floor-0"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "washer-bracket-floor-0": {
+      "label": "L金具と板の間の丸ワッシャー t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-floor-0"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "washer-out-floor-1": {
+      "label": "外側丸ワッシャー Ø15 / Ø5 / t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-floor-1"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "head-floor-1": {
+      "label": "外側M5低頭ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "head-floor-1"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "shaft-floor-1": {
+      "label": "M5×14 ねじ軸",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-floor-1"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "nut-floor-1": {
+      "label": "M5 ナイロンロックナット / h5 仮",
+      "facts": [
+        [
+          "部品ID",
+          "nut-floor-1"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "washer-bracket-floor-1": {
+      "label": "L金具と板の間の丸ワッシャー t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-floor-1"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "washer-out-floor-2": {
+      "label": "外側丸ワッシャー Ø15 / Ø5 / t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-floor-2"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "head-floor-2": {
+      "label": "外側M5低頭ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "head-floor-2"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "shaft-floor-2": {
+      "label": "M5×14 ねじ軸",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-floor-2"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "nut-floor-2": {
+      "label": "M5 ナイロンロックナット / h5 仮",
+      "facts": [
+        [
+          "部品ID",
+          "nut-floor-2"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "washer-bracket-floor-2": {
+      "label": "L金具と板の間の丸ワッシャー t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-floor-2"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "washer-out-floor-3": {
+      "label": "外側丸ワッシャー Ø15 / Ø5 / t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-floor-3"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "head-floor-3": {
+      "label": "外側M5低頭ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "head-floor-3"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "shaft-floor-3": {
+      "label": "M5×14 ねじ軸",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-floor-3"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "nut-floor-3": {
+      "label": "M5 ナイロンロックナット / h5 仮",
+      "facts": [
+        [
+          "部品ID",
+          "nut-floor-3"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "washer-bracket-floor-3": {
+      "label": "L金具と板の間の丸ワッシャー t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-floor-3"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "washer-out-floor-side-left": {
+      "label": "外側丸ワッシャー Ø15 / Ø5 / t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-floor-side-left"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "head-floor-side-left": {
+      "label": "外側M5低頭ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "head-floor-side-left"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "shaft-floor-side-left": {
+      "label": "M5×14 ねじ軸",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-floor-side-left"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "nut-floor-side-left": {
+      "label": "M5 ナイロンロックナット / h5 仮",
+      "facts": [
+        [
+          "部品ID",
+          "nut-floor-side-left"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "washer-bracket-floor-side-left": {
+      "label": "L金具と板の間の丸ワッシャー t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-floor-side-left"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "washer-out-floor-side-right": {
+      "label": "外側丸ワッシャー Ø15 / Ø5 / t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-floor-side-right"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "head-floor-side-right": {
+      "label": "外側M5低頭ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "head-floor-side-right"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "shaft-floor-side-right": {
+      "label": "M5×14 ねじ軸",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-floor-side-right"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "nut-floor-side-right": {
+      "label": "M5 ナイロンロックナット / h5 仮",
+      "facts": [
+        [
+          "部品ID",
+          "nut-floor-side-right"
+        ],
+        [
+          "区分",
+          "本体締結"
+        ]
+      ]
+    },
+    "washer-bracket-floor-side-right": {
+      "label": "L金具と板の間の丸ワッシャー t1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-floor-side-right"
+        ],
+        [
+          "区分",
+          "座金"
+        ]
+      ]
+    },
+    "foot--1--1": {
+      "label": "貼付ゴム脚 Ø10 × 3（仮）",
+      "facts": [
+        [
+          "部品ID",
+          "foot--1--1"
+        ],
+        [
+          "区分",
+          "ゴム脚（仮）"
+        ]
+      ]
+    },
+    "foot--1-1": {
+      "label": "貼付ゴム脚 Ø10 × 3（仮）",
+      "facts": [
+        [
+          "部品ID",
+          "foot--1-1"
+        ],
+        [
+          "区分",
+          "ゴム脚（仮）"
+        ]
+      ]
+    },
+    "foot-1--1": {
+      "label": "貼付ゴム脚 Ø10 × 3（仮）",
+      "facts": [
+        [
+          "部品ID",
+          "foot-1--1"
+        ],
+        [
+          "区分",
+          "ゴム脚（仮）"
+        ]
+      ]
+    },
+    "foot-1-1": {
+      "label": "貼付ゴム脚 Ø10 × 3（仮）",
+      "facts": [
+        [
+          "部品ID",
+          "foot-1-1"
+        ],
+        [
+          "区分",
+          "ゴム脚（仮）"
+        ]
+      ]
+    },
+    "lid-corner-fl": {
+      "label": "蓋枠 corner-fl",
+      "facts": [
+        [
+          "部品ID",
+          "lid-corner-fl"
+        ],
+        [
+          "区分",
+          "蓋枠"
+        ]
+      ]
+    },
+    "lid-corner-fr": {
+      "label": "蓋枠 corner-fr",
+      "facts": [
+        [
+          "部品ID",
+          "lid-corner-fr"
+        ],
+        [
+          "区分",
+          "蓋枠"
+        ]
+      ]
+    },
+    "lid-corner-br": {
+      "label": "蓋枠 corner-br",
+      "facts": [
+        [
+          "部品ID",
+          "lid-corner-br"
+        ],
+        [
+          "区分",
+          "蓋枠"
+        ]
+      ]
+    },
+    "lid-corner-bl": {
+      "label": "蓋枠 corner-bl",
+      "facts": [
+        [
+          "部品ID",
+          "lid-corner-bl"
+        ],
+        [
+          "区分",
+          "蓋枠"
+        ]
+      ]
+    },
+    "lid-middle-front": {
+      "label": "蓋枠 middle-front",
+      "facts": [
+        [
+          "部品ID",
+          "lid-middle-front"
+        ],
+        [
+          "区分",
+          "蓋枠"
+        ]
+      ]
+    },
+    "lid-middle-right": {
+      "label": "蓋枠 middle-right",
+      "facts": [
+        [
+          "部品ID",
+          "lid-middle-right"
+        ],
+        [
+          "区分",
+          "蓋枠"
+        ]
+      ]
+    },
+    "lid-middle-back": {
+      "label": "蓋枠 middle-back",
+      "facts": [
+        [
+          "部品ID",
+          "lid-middle-back"
+        ],
+        [
+          "区分",
+          "蓋枠"
+        ]
+      ]
+    },
+    "lid-middle-left": {
+      "label": "蓋枠 middle-left",
+      "facts": [
+        [
+          "部品ID",
+          "lid-middle-left"
+        ],
+        [
+          "区分",
+          "蓋枠"
+        ]
+      ]
+    },
+    "lid-plate": {
+      "label": "蓋板 · A5052 t1.5",
+      "facts": [
+        [
+          "部品ID",
+          "lid-plate"
+        ],
+        [
+          "区分",
+          "蓋板"
+        ]
+      ]
+    },
+    "lid-joint-front-fl-plate-screw": {
+      "label": "蓋板 M5×12 ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-front-fl-plate-screw"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-front-fl-plate-nut": {
+      "label": "蓋板 内側M5ナイロンロックナット",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-front-fl-plate-nut"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-front-fl-wall-screw": {
+      "label": "蓋壁 継ぎ目M5×12ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-front-fl-wall-screw"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-front-fl-wall-nut": {
+      "label": "蓋壁 内側M5ナイロンロックナット",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-front-fl-wall-nut"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-front-fl-wall-washer-outer": {
+      "label": "蓋壁 外側丸ワッシャー",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-front-fl-wall-washer-outer"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-front-fl-wall-washer-inner": {
+      "label": "蓋壁 内側丸ワッシャー",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-front-fl-wall-washer-inner"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-front-fr-plate-screw": {
+      "label": "蓋板 M5×12 ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-front-fr-plate-screw"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-front-fr-plate-nut": {
+      "label": "蓋板 内側M5ナイロンロックナット",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-front-fr-plate-nut"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-front-fr-wall-screw": {
+      "label": "蓋壁 継ぎ目M5×12ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-front-fr-wall-screw"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-front-fr-wall-nut": {
+      "label": "蓋壁 内側M5ナイロンロックナット",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-front-fr-wall-nut"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-front-fr-wall-washer-outer": {
+      "label": "蓋壁 外側丸ワッシャー",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-front-fr-wall-washer-outer"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-front-fr-wall-washer-inner": {
+      "label": "蓋壁 内側丸ワッシャー",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-front-fr-wall-washer-inner"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-right-fr-plate-screw": {
+      "label": "蓋板 M5×12 ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-right-fr-plate-screw"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-right-fr-plate-nut": {
+      "label": "蓋板 内側M5ナイロンロックナット",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-right-fr-plate-nut"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-right-fr-wall-screw": {
+      "label": "蓋壁 継ぎ目M5×12ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-right-fr-wall-screw"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-right-fr-wall-nut": {
+      "label": "蓋壁 内側M5ナイロンロックナット",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-right-fr-wall-nut"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-right-fr-wall-washer-outer": {
+      "label": "蓋壁 外側丸ワッシャー",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-right-fr-wall-washer-outer"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-right-fr-wall-washer-inner": {
+      "label": "蓋壁 内側丸ワッシャー",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-right-fr-wall-washer-inner"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-right-br-plate-screw": {
+      "label": "蓋板 M5×12 ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-right-br-plate-screw"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-right-br-plate-nut": {
+      "label": "蓋板 内側M5ナイロンロックナット",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-right-br-plate-nut"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-right-br-wall-screw": {
+      "label": "蓋壁 継ぎ目M5×12ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-right-br-wall-screw"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-right-br-wall-nut": {
+      "label": "蓋壁 内側M5ナイロンロックナット",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-right-br-wall-nut"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-right-br-wall-washer-outer": {
+      "label": "蓋壁 外側丸ワッシャー",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-right-br-wall-washer-outer"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-right-br-wall-washer-inner": {
+      "label": "蓋壁 内側丸ワッシャー",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-right-br-wall-washer-inner"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-back-br-plate-screw": {
+      "label": "蓋板 M5×12 ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-back-br-plate-screw"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-back-br-plate-nut": {
+      "label": "蓋板 内側M5ナイロンロックナット",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-back-br-plate-nut"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-back-br-wall-screw": {
+      "label": "蓋壁 継ぎ目M5×12ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-back-br-wall-screw"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-back-br-wall-nut": {
+      "label": "蓋壁 内側M5ナイロンロックナット",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-back-br-wall-nut"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-back-br-wall-washer-outer": {
+      "label": "蓋壁 外側丸ワッシャー",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-back-br-wall-washer-outer"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-back-br-wall-washer-inner": {
+      "label": "蓋壁 内側丸ワッシャー",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-back-br-wall-washer-inner"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-back-bl-plate-screw": {
+      "label": "蓋板 M5×12 ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-back-bl-plate-screw"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-back-bl-plate-nut": {
+      "label": "蓋板 内側M5ナイロンロックナット",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-back-bl-plate-nut"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-back-bl-wall-screw": {
+      "label": "蓋壁 継ぎ目M5×12ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-back-bl-wall-screw"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-back-bl-wall-nut": {
+      "label": "蓋壁 内側M5ナイロンロックナット",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-back-bl-wall-nut"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-back-bl-wall-washer-outer": {
+      "label": "蓋壁 外側丸ワッシャー",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-back-bl-wall-washer-outer"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-back-bl-wall-washer-inner": {
+      "label": "蓋壁 内側丸ワッシャー",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-back-bl-wall-washer-inner"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-left-bl-plate-screw": {
+      "label": "蓋板 M5×12 ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-left-bl-plate-screw"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-left-bl-plate-nut": {
+      "label": "蓋板 内側M5ナイロンロックナット",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-left-bl-plate-nut"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-left-bl-wall-screw": {
+      "label": "蓋壁 継ぎ目M5×12ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-left-bl-wall-screw"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-left-bl-wall-nut": {
+      "label": "蓋壁 内側M5ナイロンロックナット",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-left-bl-wall-nut"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-left-bl-wall-washer-outer": {
+      "label": "蓋壁 外側丸ワッシャー",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-left-bl-wall-washer-outer"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-left-bl-wall-washer-inner": {
+      "label": "蓋壁 内側丸ワッシャー",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-left-bl-wall-washer-inner"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-left-fl-plate-screw": {
+      "label": "蓋板 M5×12 ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-left-fl-plate-screw"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-left-fl-plate-nut": {
+      "label": "蓋板 内側M5ナイロンロックナット",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-left-fl-plate-nut"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-left-fl-wall-screw": {
+      "label": "蓋壁 継ぎ目M5×12ねじ",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-left-fl-wall-screw"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-left-fl-wall-nut": {
+      "label": "蓋壁 内側M5ナイロンロックナット",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-left-fl-wall-nut"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-left-fl-wall-washer-outer": {
+      "label": "蓋壁 外側丸ワッシャー",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-left-fl-wall-washer-outer"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "lid-joint-left-fl-wall-washer-inner": {
+      "label": "蓋壁 内側丸ワッシャー",
+      "facts": [
+        [
+          "部品ID",
+          "lid-joint-left-fl-wall-washer-inner"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "spacer--1-1": {
+      "label": "スペーサー 8 mm",
+      "facts": [
+        [
+          "部品ID",
+          "spacer--1-1"
+        ],
+        [
+          "区分",
+          "取付部品"
+        ]
+      ]
+    },
+    "mount-bolt--1-1": {
+      "label": "フレーム M5×20",
+      "facts": [
+        [
+          "部品ID",
+          "mount-bolt--1-1"
+        ],
+        [
+          "区分",
+          "取付部品"
+        ]
+      ]
+    },
+    "mount-washer--1-1": {
+      "label": "レール用外座金 Ø10 × 1",
+      "facts": [
+        [
+          "部品ID",
+          "mount-washer--1-1"
+        ],
+        [
+          "区分",
+          "取付部品"
+        ]
+      ]
+    },
+    "mount-nut--1-1": {
+      "label": "外側 M5ナイロンロックナット",
+      "facts": [
+        [
+          "部品ID",
+          "mount-nut--1-1"
+        ],
+        [
+          "区分",
+          "取付部品"
+        ]
+      ]
+    },
+    "spacer--1-2": {
+      "label": "スペーサー 8 mm",
+      "facts": [
+        [
+          "部品ID",
+          "spacer--1-2"
+        ],
+        [
+          "区分",
+          "取付部品"
+        ]
+      ]
+    },
+    "mount-bolt--1-2": {
+      "label": "フレーム M5×20",
+      "facts": [
+        [
+          "部品ID",
+          "mount-bolt--1-2"
+        ],
+        [
+          "区分",
+          "取付部品"
+        ]
+      ]
+    },
+    "mount-washer--1-2": {
+      "label": "レール用外座金 Ø10 × 1",
+      "facts": [
+        [
+          "部品ID",
+          "mount-washer--1-2"
+        ],
+        [
+          "区分",
+          "取付部品"
+        ]
+      ]
+    },
+    "mount-nut--1-2": {
+      "label": "外側 M5ナイロンロックナット",
+      "facts": [
+        [
+          "部品ID",
+          "mount-nut--1-2"
+        ],
+        [
+          "区分",
+          "取付部品"
+        ]
+      ]
+    },
+    "spacer-1-1": {
+      "label": "スペーサー 8 mm",
+      "facts": [
+        [
+          "部品ID",
+          "spacer-1-1"
+        ],
+        [
+          "区分",
+          "取付部品"
+        ]
+      ]
+    },
+    "mount-bolt-1-1": {
+      "label": "フレーム M5×20",
+      "facts": [
+        [
+          "部品ID",
+          "mount-bolt-1-1"
+        ],
+        [
+          "区分",
+          "取付部品"
+        ]
+      ]
+    },
+    "mount-washer-1-1": {
+      "label": "レール用外座金 Ø10 × 1",
+      "facts": [
+        [
+          "部品ID",
+          "mount-washer-1-1"
+        ],
+        [
+          "区分",
+          "取付部品"
+        ]
+      ]
+    },
+    "mount-nut-1-1": {
+      "label": "外側 M5ナイロンロックナット",
+      "facts": [
+        [
+          "部品ID",
+          "mount-nut-1-1"
+        ],
+        [
+          "区分",
+          "取付部品"
+        ]
+      ]
+    },
+    "spacer-1-2": {
+      "label": "スペーサー 8 mm",
+      "facts": [
+        [
+          "部品ID",
+          "spacer-1-2"
+        ],
+        [
+          "区分",
+          "取付部品"
+        ]
+      ]
+    },
+    "mount-bolt-1-2": {
+      "label": "フレーム M5×20",
+      "facts": [
+        [
+          "部品ID",
+          "mount-bolt-1-2"
+        ],
+        [
+          "区分",
+          "取付部品"
+        ]
+      ]
+    },
+    "mount-washer-1-2": {
+      "label": "レール用外座金 Ø10 × 1",
+      "facts": [
+        [
+          "部品ID",
+          "mount-washer-1-2"
+        ],
+        [
+          "区分",
+          "取付部品"
+        ]
+      ]
+    },
+    "mount-nut-1-2": {
+      "label": "外側 M5ナイロンロックナット",
+      "facts": [
+        [
+          "部品ID",
+          "mount-nut-1-2"
+        ],
+        [
+          "区分",
+          "取付部品"
+        ]
+      ]
+    },
+    "fixer--1": {
+      "label": "3U Fixer · t1.6",
+      "facts": [
+        [
+          "部品ID",
+          "fixer--1"
+        ],
+        [
+          "区分",
+          "基板"
+        ]
+      ]
+    },
+    "fixer-1": {
+      "label": "3U Fixer · t1.6",
+      "facts": [
+        [
+          "部品ID",
+          "fixer-1"
+        ],
+        [
+          "区分",
+          "基板"
+        ]
+      ]
+    },
+    "padder--1": {
+      "label": "3U Padder · t1.6",
+      "facts": [
+        [
+          "部品ID",
+          "padder--1"
+        ],
+        [
+          "区分",
+          "基板"
+        ]
+      ]
+    },
+    "padder-1": {
+      "label": "3U Padder · t1.6",
+      "facts": [
+        [
+          "部品ID",
+          "padder-1"
+        ],
+        [
+          "区分",
+          "基板"
+        ]
+      ]
+    },
+    "profile-1": {
+      "label": "Gie-Tec Profile 1 · 432 mm / 1",
+      "facts": [
+        [
+          "部品ID",
+          "profile-1"
+        ],
+        [
+          "区分",
+          "レール"
+        ]
+      ]
+    },
+    "strip-1": {
+      "label": "M3 · 84穴 · 426.7 mm / 1",
+      "facts": [
+        [
+          "部品ID",
+          "strip-1"
+        ],
+        [
+          "区分",
+          "ナットバー"
+        ]
+      ]
+    },
+    "end--1-1": {
+      "label": "レール端 M5×20（仮）",
+      "facts": [
+        [
+          "部品ID",
+          "end--1-1"
+        ],
+        [
+          "区分",
+          "端部"
+        ]
+      ]
+    },
+    "end-1-1": {
+      "label": "レール端 M5×20（仮）",
+      "facts": [
+        [
+          "部品ID",
+          "end-1-1"
+        ],
+        [
+          "区分",
+          "端部"
+        ]
+      ]
+    },
+    "profile-2": {
+      "label": "Gie-Tec Profile 1 · 432 mm / 2",
+      "facts": [
+        [
+          "部品ID",
+          "profile-2"
+        ],
+        [
+          "区分",
+          "レール"
+        ]
+      ]
+    },
+    "strip-2": {
+      "label": "M3 · 84穴 · 426.7 mm / 2",
+      "facts": [
+        [
+          "部品ID",
+          "strip-2"
+        ],
+        [
+          "区分",
+          "ナットバー"
+        ]
+      ]
+    },
+    "end--1-2": {
+      "label": "レール端 M5×20（仮）",
+      "facts": [
+        [
+          "部品ID",
+          "end--1-2"
+        ],
+        [
+          "区分",
+          "端部"
+        ]
+      ]
+    },
+    "end-1-2": {
+      "label": "レール端 M5×20（仮）",
+      "facts": [
+        [
+          "部品ID",
+          "end-1-2"
+        ],
+        [
+          "区分",
+          "端部"
+        ]
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "assembled",
+      "label": "組立"
+    },
+    {
+      "id": "body",
+      "label": "本体",
+      "layers": {
+        "lidFrame": "hide",
+        "lidMetal": "hide",
+        "lidHardware": "hide"
+      }
+    },
+    {
+      "id": "lid",
+      "label": "蓋",
+      "layers": {
+        "panels": "hide",
+        "span": "hide",
+        "corner": "hide",
+        "brackets": "hide",
+        "washer": "hide",
+        "hardware": "hide",
+        "guide": "hide",
+        "mount": "hide",
+        "board": "hide",
+        "rail": "hide",
+        "strip": "hide",
+        "end": "hide"
+      }
+    },
+    {
+      "id": "explode",
+      "label": "分解",
+      "explode": 1
+    },
+    {
+      "id": "rail",
+      "label": "レール",
+      "layers": {
+        "panels": "hide",
+        "span": "hide",
+        "corner": "hide",
+        "brackets": "hide",
+        "washer": "hide",
+        "hardware": "hide",
+        "guide": "hide",
+        "lidFrame": "hide",
+        "lidMetal": "hide",
+        "lidHardware": "hide",
+        "mount": "hide",
+        "end": "hide"
+      }
+    }
+  ]
+}
