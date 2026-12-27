@@ -32,6 +32,7 @@ import {
 } from "@takazudo/zudo-doc/route-context";
 import { createChromeLoader } from "@takazudo/zudo-doc/chrome";
 import { chromeBindings } from "virtual:zudo-doc-chrome-bindings";
+import "../lib/_circuit-doc-islands";
 import type { DocPageBaseProps, DocRouteProps } from "@takazudo/zudo-doc/doc-page-props";
 
 const payload = routeContext as unknown as RouteContextPayload;

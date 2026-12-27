@@ -5,13 +5,14 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { checkNavigationOrder, checkRouteMap, siblingGroup } from '../scripts/lib/doc-structure-checks.mjs';
-import { ARCHIVE_OWNER, GENERATED_MARK, baselineSources, compatibilityRoutes, expectsSearch, frontmatter, isCompatibility, lifecycleOf, renderRoutePages, routeFor } from '../scripts/sync-doc-routes.mjs';
+import { models } from '../src/navigation/metal-models.js';
+import { loadRouteMap, ARCHIVE_OWNER, GENERATED_MARK, baselineSources, compatibilityRoutes, expectsSearch, frontmatter, isCompatibility, lifecycleOf, renderRoutePages, routeFor } from '../scripts/sync-doc-routes.mjs';
 import { renderReferencePages, loadCurrent7u40Inputs, ARCHIVE_7U40 } from '../scripts/sync-reference-tables.mjs';
 import { sidebars } from '../src/sidebars.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const docs = path.join(root, 'src/content/docs');
-const SECTIONS = ['overview', 'metal-case', 'printed-5mm', 'tenbox-v2', 'two-way', 'shared', 'development', 'archive'];
+const SECTIONS = ['overview', ...models.map(m=>m.owner), 'metal-case', 'printed-5mm', 'tenbox-v2', 'two-way', 'shared', 'development', 'archive'];
 
 async function walk(dir) {
   const out = [];
@@ -30,7 +31,7 @@ async function inventory() {
   }
   return nav;
 }
-const map = JSON.parse(await readFile(path.join(root, 'project/doc-routes.json'), 'utf8'));
+const map = await loadRouteMap(root);
 const doc = (p, pos, extra = {}) => ({ path: p, sidebar_position: pos, body: '', ...extra });
 
 test('a category index is ordered among its parent siblings', () => {
@@ -75,13 +76,13 @@ test('every baseline document is accounted for and the generated pages are curre
 
 test('independent sections own every canonical page and nested header destination', async () => {
   const config = await readFile(path.join(root, 'zfb.config.ts'), 'utf8');
-  const header = vm.runInNewContext(`(${config.match(/headerNav:\s*(\[[\s\S]*?\]),\n    headerRightItems/)[1]})`);
+  const header = vm.runInNewContext(`(${config.match(/headerNav:\s*(\[[\s\S]*?\]),\n    headerRightItems/)[1]})`, { models });
   const allItems = items => items.flatMap(item => [item, ...allItems(item.children ?? [])]);
   const owners = allItems(header).filter(item => item.categoryMatch).map(item => item.categoryMatch);
   assert.deepEqual(Array.from(owners), SECTIONS);
   assert.equal(header[0].label, 'ケース');
   assert.equal(header[0].path, '/docs/overview/start');
-  assert.deepEqual(Array.from(header[0].children, item => item.categoryMatch), ['metal-case', 'printed-5mm', 'tenbox-v2', 'two-way']);
+  assert.deepEqual(Array.from(header[0].children, item => item.categoryMatch), [...models.map(m=>m.owner), 'metal-case', 'printed-5mm', 'tenbox-v2', 'two-way']);
   assert.equal(header.filter(item => item.categoryMatch === 'overview').length, 1);
   assert.equal(header.find(item => item.path === '/files').versioned, false);
   for (const section of SECTIONS) {

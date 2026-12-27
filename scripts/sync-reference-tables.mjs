@@ -301,12 +301,13 @@ ${link(c.packages.source, `${short}の編集用ソースと出力`)}内の\`out/
 
   const legacyCmp = s => s.match(/\| 機種 \| アルミ外形mm[\s\S]*?\n\n/)[0];
   const r6 = ["3u60"].map(id => spec.models[id]);
+  const overview = id => "../../" + (id === "10box" ? "10box-metal" : "zudo-block-metal-" + id.replace("u","u-") + "hp") + "/index.mdx";
   const cmpRows = [
-    ...r6.map(m => `| [${m.label}](./${m.id}.mdx) | R6本体＋R8載せ蓋（基準） | ${dims(m.metal_mm)} | 5＋蓋（R8は表示のみ） | ${m.hardware_counts.panelBracket} | ${m.hardware_counts.mountBolt} | ガード${m.guards.t1p2.partCount}個（1.2mm） | ${f(m.guards.t1p2.totalVolumeCm3)} |`),
-    `| [${m7.label}](./7u40.mdx) | ${c.revision} | ${dims(env)} | ${c.quantities.aluminum}（本体${c.quantities.aluminum - 1}＋蓋1） | ${counts.body_brackets} | ${counts.body_round_rail_holes} | PA12 ${c.quantities.pa12}個（本体${c.quantities.pa12_body}＋蓋${c.quantities.pa12_lid}） | ${f(c.pa12_volume_cm3.total)} |`,
+    ...r6.map(m => `| [${m.label}](${overview(m.id)}) | R6本体＋R8載せ蓋（基準） | ${dims(m.metal_mm)} | 5＋蓋（R8は表示のみ） | ${m.hardware_counts.panelBracket} | ${m.hardware_counts.mountBolt} | ガード${m.guards.t1p2.partCount}個（1.2mm） | ${f(m.guards.t1p2.totalVolumeCm3)} |`),
+    `| [${m7.label}](${overview("7u40")}) | ${c.revision} | ${dims(env)} | ${c.quantities.aluminum}（本体${c.quantities.aluminum - 1}＋蓋1） | ${counts.body_brackets} | ${counts.body_round_rail_holes} | PA12 ${c.quantities.pa12}個（本体${c.quantities.pa12_body}＋蓋${c.quantities.pa12_lid}） | ${f(c.pa12_volume_cm3.total)} |`,
   ];
   const ordered = [...cmpRows, ...cases.map(m =>
-    `| [${m.title}](${m.preview_fragment === "7u60" ? "./7u60.mdx" : design}) | R03 | ${dims(m.metal_mm)} | ${m.metal_plates_including_lid} | ${m.floor_brackets} | ZIP参照 | PA12 本体${m.pa12_body}＋蓋${m.pa12_lid} | — |`)];
+    `| [${m.title}](${overview(m.preview_fragment)}) | R03 | ${dims(m.metal_mm)} | ${m.metal_plates_including_lid} | ${m.floor_brackets} | ZIP参照 | PA12 本体${m.pa12_body}＋蓋${m.pa12_lid} | — |`)];
   push("models/comparison.mdx", head("６機種の比較", "機種ごとの現行版と、その版での板・金具・樹脂部品の数量。", 40) + `
 ## 本体比較（機種ごとの現行版）
 

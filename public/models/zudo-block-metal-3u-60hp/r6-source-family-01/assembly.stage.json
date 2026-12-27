@@ -1,0 +1,1581 @@
+{
+  "version": 1,
+  "title": "zudo-block-metal-3U-60HP",
+  "sources": [
+    {
+      "id": "case",
+      "url": "assembly.glb",
+      "unit": "mm",
+      "up": "z",
+      "sha256": "912503e57317be183c16f39c2b93b9a041b1629e6b026774592dd2db540dfb64"
+    }
+  ],
+  "filters": [
+    {
+      "id": "aluminium",
+      "label": "アルミ板",
+      "match": [
+        "3u60-metal-bottom",
+        "3u60-metal-left",
+        "3u60-metal-right",
+        "3u60-metal-front",
+        "3u60-metal-back",
+        "3u60-lid-plate"
+      ]
+    },
+    {
+      "id": "pa12",
+      "label": "PA12",
+      "match": [
+        "3u60-t1p2-guard-01",
+        "3u60-t1p2-guard-02",
+        "3u60-t1p2-guard-03",
+        "3u60-t1p2-guard-04",
+        "3u60-t1p2-guard-05",
+        "3u60-t1p2-guard-06",
+        "3u60-t1p2-guard-07",
+        "3u60-t1p2-guard-08",
+        "3u60-t1p2-guard-09",
+        "3u60-t1p2-guard-10",
+        "3u60-t1p2-guard-11",
+        "3u60-t1p2-guard-12",
+        "3u60-simple-frame-FR",
+        "3u60-simple-frame-FL",
+        "3u60-simple-frame-BL",
+        "3u60-simple-frame-BR"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "id": "metal",
+      "label": "本体アルミ板",
+      "match": [
+        "3u60-metal-bottom",
+        "3u60-metal-left",
+        "3u60-metal-right",
+        "3u60-metal-front",
+        "3u60-metal-back"
+      ],
+      "explode": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "brackets",
+      "label": "L金具",
+      "match": [
+        "3u60-bracket-01",
+        "3u60-bracket-02",
+        "3u60-bracket-03",
+        "3u60-bracket-04",
+        "3u60-bracket-05",
+        "3u60-bracket-06",
+        "3u60-bracket-07",
+        "3u60-bracket-08",
+        "3u60-bracket-09",
+        "3u60-bracket-10",
+        "3u60-bracket-11",
+        "3u60-bracket-12",
+        "3u60-bracket-13",
+        "3u60-bracket-14",
+        "3u60-bracket-15",
+        "3u60-bracket-16"
+      ],
+      "explode": [
+        0,
+        -9,
+        0
+      ]
+    },
+    {
+      "id": "rails",
+      "label": "レール",
+      "match": [
+        "3u60-rail-1",
+        "3u60-rail-2",
+        "3u60-fixer--1",
+        "3u60-padder--1-row0",
+        "3u60-fixer-1",
+        "3u60-padder-1-row0"
+      ],
+      "explode": [
+        0,
+        60,
+        0
+      ]
+    },
+    {
+      "id": "spacers",
+      "label": "スペーサー",
+      "match": [
+        "3u60-spacer--1-1",
+        "3u60-outer-washer--1-1",
+        "3u60-spacer--1-2",
+        "3u60-outer-washer--1-2",
+        "3u60-spacer-1-1",
+        "3u60-outer-washer-1-1",
+        "3u60-spacer-1-2",
+        "3u60-outer-washer-1-2"
+      ],
+      "explode": [
+        0,
+        -27,
+        0
+      ]
+    },
+    {
+      "id": "fasteners",
+      "label": "締結部品",
+      "match": [
+        "3u60-mount-bolt--1-1",
+        "3u60-mount-nut--1-1",
+        "3u60-mount-bolt--1-2",
+        "3u60-mount-nut--1-2",
+        "3u60-mount-bolt-1-1",
+        "3u60-mount-nut-1-1",
+        "3u60-mount-bolt-1-2",
+        "3u60-mount-nut-1-2"
+      ],
+      "explode": [
+        0,
+        -36,
+        0
+      ]
+    },
+    {
+      "id": "feet",
+      "label": "脚",
+      "match": [
+        "3u60-foot--1--1",
+        "3u60-foot--1-1",
+        "3u60-foot-1--1",
+        "3u60-foot-1-1"
+      ],
+      "explode": [
+        0,
+        -45,
+        0
+      ]
+    },
+    {
+      "id": "guards",
+      "label": "ガード",
+      "match": [
+        "3u60-t1p2-guard-01",
+        "3u60-t1p2-guard-02",
+        "3u60-t1p2-guard-03",
+        "3u60-t1p2-guard-04",
+        "3u60-t1p2-guard-05",
+        "3u60-t1p2-guard-06",
+        "3u60-t1p2-guard-07",
+        "3u60-t1p2-guard-08",
+        "3u60-t1p2-guard-09",
+        "3u60-t1p2-guard-10",
+        "3u60-t1p2-guard-11",
+        "3u60-t1p2-guard-12"
+      ],
+      "explode": [
+        0,
+        -54,
+        0
+      ]
+    },
+    {
+      "id": "lidFrame",
+      "label": "蓋枠",
+      "match": [
+        "3u60-simple-frame-FR",
+        "3u60-simple-frame-FL",
+        "3u60-simple-frame-BL",
+        "3u60-simple-frame-BR"
+      ],
+      "explode": [
+        0,
+        125,
+        0
+      ]
+    },
+    {
+      "id": "locator",
+      "label": "蓋の位置決め",
+      "match": [
+        "3u60-locator-FR",
+        "3u60-locator-FL",
+        "3u60-locator-BL",
+        "3u60-locator-BR"
+      ],
+      "explode": [
+        0,
+        130,
+        0
+      ]
+    },
+    {
+      "id": "lidGasket",
+      "label": "蓋の当たり材",
+      "match": [
+        "3u60-lid-seat-前右",
+        "3u60-lid-seat-前左",
+        "3u60-lid-seat-後左",
+        "3u60-lid-seat-後右"
+      ],
+      "explode": [
+        0,
+        135,
+        0
+      ]
+    },
+    {
+      "id": "lidMetal",
+      "label": "蓋板",
+      "match": [
+        "3u60-lid-plate"
+      ],
+      "explode": [
+        0,
+        140,
+        0
+      ]
+    },
+    {
+      "id": "lidHardware",
+      "label": "蓋の締結",
+      "match": [
+        "3u60-lid-top-nut-0",
+        "3u60-lid-top-washer-0",
+        "3u60-lid-top-bolt-0",
+        "3u60-lid-top-nut-1",
+        "3u60-lid-top-washer-1",
+        "3u60-lid-top-bolt-1",
+        "3u60-lid-top-nut-2",
+        "3u60-lid-top-washer-2",
+        "3u60-lid-top-bolt-2",
+        "3u60-lid-top-nut-3",
+        "3u60-lid-top-washer-3",
+        "3u60-lid-top-bolt-3",
+        "3u60-lid-top-nut-4",
+        "3u60-lid-top-washer-4",
+        "3u60-lid-top-bolt-4",
+        "3u60-lid-top-nut-5",
+        "3u60-lid-top-washer-5",
+        "3u60-lid-top-bolt-5",
+        "3u60-lid-top-nut-6",
+        "3u60-lid-top-washer-6",
+        "3u60-lid-top-bolt-6",
+        "3u60-lid-top-nut-7",
+        "3u60-lid-top-washer-7",
+        "3u60-lid-top-bolt-7"
+      ],
+      "explode": [
+        0,
+        145,
+        0
+      ]
+    }
+  ],
+  "parts": {
+    "3u60-metal-bottom": {
+      "label": "底板",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-metal-bottom"
+        ],
+        [
+          "区分",
+          "本体アルミ板"
+        ]
+      ]
+    },
+    "3u60-metal-left": {
+      "label": "左側板",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-metal-left"
+        ],
+        [
+          "区分",
+          "本体アルミ板"
+        ]
+      ]
+    },
+    "3u60-metal-right": {
+      "label": "右側板",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-metal-right"
+        ],
+        [
+          "区分",
+          "本体アルミ板"
+        ]
+      ]
+    },
+    "3u60-bracket-01": {
+      "label": "Lブラケット 01",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-bracket-01"
+        ],
+        [
+          "区分",
+          "L金具"
+        ]
+      ]
+    },
+    "3u60-bracket-02": {
+      "label": "Lブラケット 02",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-bracket-02"
+        ],
+        [
+          "区分",
+          "L金具"
+        ]
+      ]
+    },
+    "3u60-bracket-03": {
+      "label": "Lブラケット 03",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-bracket-03"
+        ],
+        [
+          "区分",
+          "L金具"
+        ]
+      ]
+    },
+    "3u60-bracket-04": {
+      "label": "Lブラケット 04",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-bracket-04"
+        ],
+        [
+          "区分",
+          "L金具"
+        ]
+      ]
+    },
+    "3u60-bracket-05": {
+      "label": "Lブラケット 05",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-bracket-05"
+        ],
+        [
+          "区分",
+          "L金具"
+        ]
+      ]
+    },
+    "3u60-bracket-06": {
+      "label": "Lブラケット 06",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-bracket-06"
+        ],
+        [
+          "区分",
+          "L金具"
+        ]
+      ]
+    },
+    "3u60-bracket-07": {
+      "label": "Lブラケット 07",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-bracket-07"
+        ],
+        [
+          "区分",
+          "L金具"
+        ]
+      ]
+    },
+    "3u60-bracket-08": {
+      "label": "Lブラケット 08",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-bracket-08"
+        ],
+        [
+          "区分",
+          "L金具"
+        ]
+      ]
+    },
+    "3u60-bracket-09": {
+      "label": "Lブラケット 09",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-bracket-09"
+        ],
+        [
+          "区分",
+          "L金具"
+        ]
+      ]
+    },
+    "3u60-bracket-10": {
+      "label": "Lブラケット 10",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-bracket-10"
+        ],
+        [
+          "区分",
+          "L金具"
+        ]
+      ]
+    },
+    "3u60-bracket-11": {
+      "label": "Lブラケット 11",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-bracket-11"
+        ],
+        [
+          "区分",
+          "L金具"
+        ]
+      ]
+    },
+    "3u60-bracket-12": {
+      "label": "Lブラケット 12",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-bracket-12"
+        ],
+        [
+          "区分",
+          "L金具"
+        ]
+      ]
+    },
+    "3u60-bracket-13": {
+      "label": "Lブラケット 13",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-bracket-13"
+        ],
+        [
+          "区分",
+          "L金具"
+        ]
+      ]
+    },
+    "3u60-bracket-14": {
+      "label": "Lブラケット 14",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-bracket-14"
+        ],
+        [
+          "区分",
+          "L金具"
+        ]
+      ]
+    },
+    "3u60-bracket-15": {
+      "label": "Lブラケット 15",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-bracket-15"
+        ],
+        [
+          "区分",
+          "L金具"
+        ]
+      ]
+    },
+    "3u60-bracket-16": {
+      "label": "Lブラケット 16",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-bracket-16"
+        ],
+        [
+          "区分",
+          "L金具"
+        ]
+      ]
+    },
+    "3u60-rail-1": {
+      "label": "レール 1 / 3U",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-rail-1"
+        ],
+        [
+          "区分",
+          "レール"
+        ]
+      ]
+    },
+    "3u60-rail-2": {
+      "label": "レール 2 / 3U",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-rail-2"
+        ],
+        [
+          "区分",
+          "レール"
+        ]
+      ]
+    },
+    "3u60-fixer--1": {
+      "label": "左 fixer3u",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-fixer--1"
+        ],
+        [
+          "区分",
+          "レール"
+        ]
+      ]
+    },
+    "3u60-padder--1-row0": {
+      "label": "左 3U padder",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-padder--1-row0"
+        ],
+        [
+          "区分",
+          "レール"
+        ]
+      ]
+    },
+    "3u60-spacer--1-1": {
+      "label": "左 取付1 8mmスペーサー",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-spacer--1-1"
+        ],
+        [
+          "区分",
+          "スペーサー"
+        ]
+      ]
+    },
+    "3u60-outer-washer--1-1": {
+      "label": "左 取付1 外1mmワッシャー",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-outer-washer--1-1"
+        ],
+        [
+          "区分",
+          "スペーサー"
+        ]
+      ]
+    },
+    "3u60-mount-bolt--1-1": {
+      "label": "左 取付1 内側M5固定ボルト",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-mount-bolt--1-1"
+        ],
+        [
+          "区分",
+          "締結部品"
+        ]
+      ]
+    },
+    "3u60-mount-nut--1-1": {
+      "label": "左 取付1 外側ロックナット",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-mount-nut--1-1"
+        ],
+        [
+          "区分",
+          "締結部品"
+        ]
+      ]
+    },
+    "3u60-spacer--1-2": {
+      "label": "左 取付2 8mmスペーサー",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-spacer--1-2"
+        ],
+        [
+          "区分",
+          "スペーサー"
+        ]
+      ]
+    },
+    "3u60-outer-washer--1-2": {
+      "label": "左 取付2 外1mmワッシャー",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-outer-washer--1-2"
+        ],
+        [
+          "区分",
+          "スペーサー"
+        ]
+      ]
+    },
+    "3u60-mount-bolt--1-2": {
+      "label": "左 取付2 内側M5固定ボルト",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-mount-bolt--1-2"
+        ],
+        [
+          "区分",
+          "締結部品"
+        ]
+      ]
+    },
+    "3u60-mount-nut--1-2": {
+      "label": "左 取付2 外側ロックナット",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-mount-nut--1-2"
+        ],
+        [
+          "区分",
+          "締結部品"
+        ]
+      ]
+    },
+    "3u60-fixer-1": {
+      "label": "右 fixer3u",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-fixer-1"
+        ],
+        [
+          "区分",
+          "レール"
+        ]
+      ]
+    },
+    "3u60-padder-1-row0": {
+      "label": "右 3U padder",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-padder-1-row0"
+        ],
+        [
+          "区分",
+          "レール"
+        ]
+      ]
+    },
+    "3u60-spacer-1-1": {
+      "label": "右 取付1 8mmスペーサー",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-spacer-1-1"
+        ],
+        [
+          "区分",
+          "スペーサー"
+        ]
+      ]
+    },
+    "3u60-outer-washer-1-1": {
+      "label": "右 取付1 外1mmワッシャー",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-outer-washer-1-1"
+        ],
+        [
+          "区分",
+          "スペーサー"
+        ]
+      ]
+    },
+    "3u60-mount-bolt-1-1": {
+      "label": "右 取付1 内側M5固定ボルト",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-mount-bolt-1-1"
+        ],
+        [
+          "区分",
+          "締結部品"
+        ]
+      ]
+    },
+    "3u60-mount-nut-1-1": {
+      "label": "右 取付1 外側ロックナット",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-mount-nut-1-1"
+        ],
+        [
+          "区分",
+          "締結部品"
+        ]
+      ]
+    },
+    "3u60-spacer-1-2": {
+      "label": "右 取付2 8mmスペーサー",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-spacer-1-2"
+        ],
+        [
+          "区分",
+          "スペーサー"
+        ]
+      ]
+    },
+    "3u60-outer-washer-1-2": {
+      "label": "右 取付2 外1mmワッシャー",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-outer-washer-1-2"
+        ],
+        [
+          "区分",
+          "スペーサー"
+        ]
+      ]
+    },
+    "3u60-mount-bolt-1-2": {
+      "label": "右 取付2 内側M5固定ボルト",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-mount-bolt-1-2"
+        ],
+        [
+          "区分",
+          "締結部品"
+        ]
+      ]
+    },
+    "3u60-mount-nut-1-2": {
+      "label": "右 取付2 外側ロックナット",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-mount-nut-1-2"
+        ],
+        [
+          "区分",
+          "締結部品"
+        ]
+      ]
+    },
+    "3u60-foot--1--1": {
+      "label": "貼付式黒ゴム脚",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-foot--1--1"
+        ],
+        [
+          "区分",
+          "脚"
+        ]
+      ]
+    },
+    "3u60-foot--1-1": {
+      "label": "貼付式黒ゴム脚",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-foot--1-1"
+        ],
+        [
+          "区分",
+          "脚"
+        ]
+      ]
+    },
+    "3u60-foot-1--1": {
+      "label": "貼付式黒ゴム脚",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-foot-1--1"
+        ],
+        [
+          "区分",
+          "脚"
+        ]
+      ]
+    },
+    "3u60-foot-1-1": {
+      "label": "貼付式黒ゴム脚",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-foot-1-1"
+        ],
+        [
+          "区分",
+          "脚"
+        ]
+      ]
+    },
+    "3u60-t1p2-guard-01": {
+      "label": "上端U字ガード 1",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-t1p2-guard-01"
+        ],
+        [
+          "区分",
+          "ガード"
+        ]
+      ]
+    },
+    "3u60-t1p2-guard-02": {
+      "label": "上端U字ガード 2",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-t1p2-guard-02"
+        ],
+        [
+          "区分",
+          "ガード"
+        ]
+      ]
+    },
+    "3u60-t1p2-guard-03": {
+      "label": "前後下辺・半分 1",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-t1p2-guard-03"
+        ],
+        [
+          "区分",
+          "ガード"
+        ]
+      ]
+    },
+    "3u60-t1p2-guard-04": {
+      "label": "前後下辺・半分 2",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-t1p2-guard-04"
+        ],
+        [
+          "区分",
+          "ガード"
+        ]
+      ]
+    },
+    "3u60-t1p2-guard-05": {
+      "label": "前後下辺・半分 3",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-t1p2-guard-05"
+        ],
+        [
+          "区分",
+          "ガード"
+        ]
+      ]
+    },
+    "3u60-t1p2-guard-06": {
+      "label": "前後下辺・半分 4",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-t1p2-guard-06"
+        ],
+        [
+          "区分",
+          "ガード"
+        ]
+      ]
+    },
+    "3u60-t1p2-guard-07": {
+      "label": "左右下辺ガード 1",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-t1p2-guard-07"
+        ],
+        [
+          "区分",
+          "ガード"
+        ]
+      ]
+    },
+    "3u60-t1p2-guard-08": {
+      "label": "左右下辺ガード 2",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-t1p2-guard-08"
+        ],
+        [
+          "区分",
+          "ガード"
+        ]
+      ]
+    },
+    "3u60-t1p2-guard-09": {
+      "label": "縦辺コーナーガード 1",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-t1p2-guard-09"
+        ],
+        [
+          "区分",
+          "ガード"
+        ]
+      ]
+    },
+    "3u60-t1p2-guard-10": {
+      "label": "縦辺コーナーガード 2",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-t1p2-guard-10"
+        ],
+        [
+          "区分",
+          "ガード"
+        ]
+      ]
+    },
+    "3u60-t1p2-guard-11": {
+      "label": "縦辺コーナーガード 3",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-t1p2-guard-11"
+        ],
+        [
+          "区分",
+          "ガード"
+        ]
+      ]
+    },
+    "3u60-t1p2-guard-12": {
+      "label": "縦辺コーナーガード 4",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-t1p2-guard-12"
+        ],
+        [
+          "区分",
+          "ガード"
+        ]
+      ]
+    },
+    "3u60-metal-front": {
+      "label": "前板 / 蓋ロック穴なし",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-metal-front"
+        ],
+        [
+          "区分",
+          "本体アルミ板"
+        ]
+      ]
+    },
+    "3u60-metal-back": {
+      "label": "後板 / 蓋ロック穴なし",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-metal-back"
+        ],
+        [
+          "区分",
+          "本体アルミ板"
+        ]
+      ]
+    },
+    "3u60-simple-frame-FR": {
+      "label": "蓋PA12枠 / FR",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-simple-frame-FR"
+        ],
+        [
+          "区分",
+          "蓋枠"
+        ]
+      ]
+    },
+    "3u60-locator-FR": {
+      "label": "前後の位置決め用差し込み / FR",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-locator-FR"
+        ],
+        [
+          "区分",
+          "蓋の位置決め"
+        ]
+      ]
+    },
+    "3u60-simple-frame-FL": {
+      "label": "蓋PA12枠 / FL",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-simple-frame-FL"
+        ],
+        [
+          "区分",
+          "蓋枠"
+        ]
+      ]
+    },
+    "3u60-locator-FL": {
+      "label": "前後の位置決め用差し込み / FL",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-locator-FL"
+        ],
+        [
+          "区分",
+          "蓋の位置決め"
+        ]
+      ]
+    },
+    "3u60-simple-frame-BL": {
+      "label": "蓋PA12枠 / BL",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-simple-frame-BL"
+        ],
+        [
+          "区分",
+          "蓋枠"
+        ]
+      ]
+    },
+    "3u60-locator-BL": {
+      "label": "前後の位置決め用差し込み / BL",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-locator-BL"
+        ],
+        [
+          "区分",
+          "蓋の位置決め"
+        ]
+      ]
+    },
+    "3u60-simple-frame-BR": {
+      "label": "蓋PA12枠 / BR",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-simple-frame-BR"
+        ],
+        [
+          "区分",
+          "蓋枠"
+        ]
+      ]
+    },
+    "3u60-locator-BR": {
+      "label": "前後の位置決め用差し込み / BR",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-locator-BR"
+        ],
+        [
+          "区分",
+          "蓋の位置決め"
+        ]
+      ]
+    },
+    "3u60-lid-seat-前右": {
+      "label": "蓋の当たり材 / 前右",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-lid-seat-前右"
+        ],
+        [
+          "区分",
+          "蓋の当たり材"
+        ]
+      ]
+    },
+    "3u60-lid-seat-前左": {
+      "label": "蓋の当たり材 / 前左",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-lid-seat-前左"
+        ],
+        [
+          "区分",
+          "蓋の当たり材"
+        ]
+      ]
+    },
+    "3u60-lid-seat-後左": {
+      "label": "蓋の当たり材 / 後左",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-lid-seat-後左"
+        ],
+        [
+          "区分",
+          "蓋の当たり材"
+        ]
+      ]
+    },
+    "3u60-lid-seat-後右": {
+      "label": "蓋の当たり材 / 後右",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-lid-seat-後右"
+        ],
+        [
+          "区分",
+          "蓋の当たり材"
+        ]
+      ]
+    },
+    "3u60-lid-plate": {
+      "label": "蓋のアルミ天板 / 黒アルマイト",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-lid-plate"
+        ],
+        [
+          "区分",
+          "蓋板"
+        ]
+      ]
+    },
+    "3u60-lid-top-nut-0": {
+      "label": "天板組立M3ナット 1",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-lid-top-nut-0"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "3u60-lid-top-washer-0": {
+      "label": "天板組立M3ワッシャー 1",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-lid-top-washer-0"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "3u60-lid-top-bolt-0": {
+      "label": "天板組立M3×6（候補） 1",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-lid-top-bolt-0"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "3u60-lid-top-nut-1": {
+      "label": "天板組立M3ナット 2",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-lid-top-nut-1"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "3u60-lid-top-washer-1": {
+      "label": "天板組立M3ワッシャー 2",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-lid-top-washer-1"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "3u60-lid-top-bolt-1": {
+      "label": "天板組立M3×6（候補） 2",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-lid-top-bolt-1"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "3u60-lid-top-nut-2": {
+      "label": "天板組立M3ナット 3",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-lid-top-nut-2"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "3u60-lid-top-washer-2": {
+      "label": "天板組立M3ワッシャー 3",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-lid-top-washer-2"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "3u60-lid-top-bolt-2": {
+      "label": "天板組立M3×6（候補） 3",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-lid-top-bolt-2"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "3u60-lid-top-nut-3": {
+      "label": "天板組立M3ナット 4",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-lid-top-nut-3"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "3u60-lid-top-washer-3": {
+      "label": "天板組立M3ワッシャー 4",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-lid-top-washer-3"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "3u60-lid-top-bolt-3": {
+      "label": "天板組立M3×6（候補） 4",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-lid-top-bolt-3"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "3u60-lid-top-nut-4": {
+      "label": "天板組立M3ナット 5",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-lid-top-nut-4"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "3u60-lid-top-washer-4": {
+      "label": "天板組立M3ワッシャー 5",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-lid-top-washer-4"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "3u60-lid-top-bolt-4": {
+      "label": "天板組立M3×6（候補） 5",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-lid-top-bolt-4"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "3u60-lid-top-nut-5": {
+      "label": "天板組立M3ナット 6",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-lid-top-nut-5"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "3u60-lid-top-washer-5": {
+      "label": "天板組立M3ワッシャー 6",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-lid-top-washer-5"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "3u60-lid-top-bolt-5": {
+      "label": "天板組立M3×6（候補） 6",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-lid-top-bolt-5"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "3u60-lid-top-nut-6": {
+      "label": "天板組立M3ナット 7",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-lid-top-nut-6"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "3u60-lid-top-washer-6": {
+      "label": "天板組立M3ワッシャー 7",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-lid-top-washer-6"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "3u60-lid-top-bolt-6": {
+      "label": "天板組立M3×6（候補） 7",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-lid-top-bolt-6"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "3u60-lid-top-nut-7": {
+      "label": "天板組立M3ナット 8",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-lid-top-nut-7"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "3u60-lid-top-washer-7": {
+      "label": "天板組立M3ワッシャー 8",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-lid-top-washer-7"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    },
+    "3u60-lid-top-bolt-7": {
+      "label": "天板組立M3×6（候補） 8",
+      "facts": [
+        [
+          "部品ID",
+          "3u60-lid-top-bolt-7"
+        ],
+        [
+          "区分",
+          "蓋の締結"
+        ]
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "assembled",
+      "label": "組立"
+    },
+    {
+      "id": "body",
+      "label": "本体",
+      "layers": {
+        "lidFrame": "hide",
+        "locator": "hide",
+        "lidGasket": "hide",
+        "lidMetal": "hide",
+        "lidHardware": "hide"
+      }
+    },
+    {
+      "id": "lid",
+      "label": "蓋",
+      "layers": {
+        "metal": "hide",
+        "brackets": "hide",
+        "rails": "hide",
+        "spacers": "hide",
+        "fasteners": "hide",
+        "feet": "hide",
+        "guards": "hide"
+      }
+    },
+    {
+      "id": "explode",
+      "label": "分解",
+      "explode": 1
+    },
+    {
+      "id": "rail",
+      "label": "レール",
+      "layers": {
+        "metal": "hide",
+        "brackets": "hide",
+        "spacers": "hide",
+        "fasteners": "hide",
+        "feet": "hide",
+        "guards": "hide",
+        "lidFrame": "hide",
+        "locator": "hide",
+        "lidGasket": "hide",
+        "lidMetal": "hide",
+        "lidHardware": "hide"
+      }
+    }
+  ]
+}

@@ -1,19 +1,20 @@
 ---
 title: "文書の構成と旧URL"
-description: "７つの現行区分とアーカイブ、各ページの所有区分、旧URLから正式なページへの対応。"
+description: "13の現行区分とアーカイブ、各ページの所有区分、旧URLから正式なページへの対応。"
 sidebar_position: 30
 ---
 
 ## 区分
 
-正式なページは次の８区分のどれか１つが所有します。７つの現行区分は各系列の最新の状態だけを持ち、置き換わった旧版の読み物は`archive/`が所有します。現行版の指定は`project/current-selection.json`にあり、方針は[文書・表・資産の更新](./maintenance.mdx#現行とアーカイブ)にあります。
+正式なページは次の14区分のどれか１つが所有します。13の現行区分は各系列の最新の状態だけを持ち、置き換わった旧版の読み物は`archive/`が所有します。現行版の指定は`project/current-selection.json`にあり、方針は[文書・表・資産の更新](./maintenance.mdx#現行とアーカイブ)にあります。
 
 | 区分 | 内容 |
 |---|---|
 | 全体案内（`overview/`） | 系列の選び方、全体の状態、用語 |
-| 金属ケース（`metal-case/`） | 金属ケース6機種の現行版（10BOX-metal・7U60・3U84・7U84はR03、7U40はR15、3U60はR6本体＋R8載せ蓋の基準）。状態、機種、設計、製作、検証、データ |
-| 家庭印刷ケース（`printed-5mm/`） | 7U40・5mmの現行P6 |
-| 10BOX-v2（`tenbox-v2/`） | 二段3U60HPの独立した家庭印刷ケース。最新版R8-LID-LEDGE-01 |
+| 金属の機種別６区分 | [６機種の入口](../metal-case/models/index.mdx)から進む独立した現行仕様・3D・部品とファイル |
+| 金属ケースの比較・共通作業（`metal-case/`） | 金属ケース6機種の現行版（10BOX-metal・7U60・3U84・7U84はR03、7U40はR15、3U60はR6本体＋R8載せ蓋の基準）。状態、機種、設計、製作、検証、データ |
+| 家庭印刷ケース（`printed-5mm/`） | 7U40・5mmの現行P8 |
+| 10BOX-v2（`tenbox-v2/`） | 二段3U60HPの独立した家庭印刷ケース。最新版10BOX-V2-FEEDBACK-R03 |
 | 2WAY 実験設計（`two-way/`） | TW-01の作業版（A/B/C）とその入力であるF5原資料の参照 |
 | 共通部品・元データ（`shared/`） | 複数の系列で使う部品と元データ |
 | 開発・保守（`development/`） | サイトの起動、更新手順、この表 |
@@ -21,7 +22,7 @@ sidebar_position: 30
 
 ## 旧URL
 
-2026-11-06の再編前に公開していたURL（基準URL）は、すべて開ける状態で残しています。その後の移動で変わったURLは、同じ正式ページの別名（aliases）として残します。どちらの旧URLも検索・サイドバー・カテゴリ一覧に出ない互換ページになり、最終的な正式ページと旧見出しの移動先へ直接つながります。この表と互換ページは`project/doc-routes.json`から`node scripts/sync-doc-routes.mjs`で生成します。この表は文書の所有と移動の記録で、物理仕様の台帳ではありません。
+2026-11-06の再編前に公開していたURL（基準URL）は、すべて開ける状態で残しています。その後の移動で変わったURLは、同じ正式ページの別名（aliases）として残します。どちらの旧URLも検索・サイドバー・カテゴリ一覧に出ない互換ページになり、最終的な正式ページと旧見出しの移動先へ直接つながります。この表と互換ページは`project/doc-routes.json`と`src/navigation/metal-models.js`から`node scripts/sync-doc-routes.mjs`で生成します。この表は文書の所有と移動の記録で、物理仕様の台帳ではありません。
 
 扱いの意味: **維持**は同じURLのまま、**移動**は新しいURLへ移し旧URLを互換ページにしたもの、**移動・履歴**は以前の履歴区分へ移したもの、**アーカイブへ移動**は置き換わった旧版を`archive/`へ移したもの、**分割**は内容の一部を別ページへ移したもの、**新規**は再編で追加したページです。
 
@@ -29,6 +30,9 @@ sidebar_position: 30
 
 | 旧URL | 所有 | 正式なページ | 扱い |
 |---|---|---|---|
+| — | 10box-metal | [部品とファイル](../10box-metal/files.mdx) | 新規 |
+| — | 10box-metal | [10box-metal](../10box-metal/index.mdx) | 新規 |
+| — | 10box-metal | [3Dプレビュー](../10box-metal/preview.mdx) | 新規 |
 | — | アーカイブ | [アーカイブ](../archive/index.mdx) | 新規 |
 | `/docs/metal-case/design/history/` | アーカイブ | [7U40の旧候補（R14・R13・R12・R11・R10・R9系）](../archive/metal-case/design/index.mdx) | アーカイブへ移動 |
 | `/docs/design/r10-fullset-01/`<br />`/docs/metal-case/design/r10-fullset-01/` | アーカイブ | [R10・7U40一式の試作準備](../archive/metal-case/design/r10-fullset-01.mdx) | アーカイブへ移動 |
@@ -67,7 +71,7 @@ sidebar_position: 30
 | — | 金属ケース | [60HP・84HPの金属ケース R03](../metal-case/design/metal-r03.mdx) | 新規：60HP・84HPの4機種の設計候補 |
 | — | 金属ケース | [7U40 R15-NO-CORNER-BRACKETS-01](../metal-case/design/r15-no-corner-brackets-01.mdx) | 新規：7U40の現行設計候補R15-NO-CORNER-BRACKETS-01 |
 | `/docs/design/rail-stack/` | 金属ケース | [実レール・PCB・8mmスペーサー](../metal-case/design/rail-stack.mdx) | 移動 |
-| — | 金属ケース | [金属ケース](../metal-case/index.mdx) | 新規 |
+| — | 金属ケース | [金属ケースの比較・共通作業](../metal-case/index.mdx) | 新規 |
 | — | 金属ケース | [金属ケースの台帳・製作データを保守する](../metal-case/maintaining-data.mdx) | 新規 |
 | `/docs/manufacturing/aluminum-order/` | 金属ケース | [アルミ板の見積・発注条件](../metal-case/manufacturing/aluminum-order.mdx) | 移動 |
 | `/docs/manufacturing/bands-suppliers/` | 金属ケース | [調達先と運搬バンドの候補](../metal-case/manufacturing/bands-suppliers.mdx) | 移動 |
@@ -120,5 +124,20 @@ sidebar_position: 30
 | `/docs/two-way/rail-frame/` | 2WAY 実験設計 | [元レール・PCBフレーム](../two-way/rail-frame.mdx) | 維持 |
 | `/docs/two-way/resources/` | 2WAY 実験設計 | [TW-01 ダウンロード](../two-way/resources.mdx) | 維持 |
 | `/docs/two-way/verification/` | 2WAY 実験設計 | [検証記録と次の現物開発](../two-way/verification.mdx) | 維持 |
+| — | zudo-block-metal-3U-60HP | [部品とファイル](../zudo-block-metal-3u-60hp/files.mdx) | 新規 |
+| — | zudo-block-metal-3U-60HP | [zudo-block-metal-3U-60HP](../zudo-block-metal-3u-60hp/index.mdx) | 新規 |
+| — | zudo-block-metal-3U-60HP | [3Dプレビュー](../zudo-block-metal-3u-60hp/preview.mdx) | 新規 |
+| — | zudo-block-metal-3U-84HP | [部品とファイル](../zudo-block-metal-3u-84hp/files.mdx) | 新規 |
+| — | zudo-block-metal-3U-84HP | [zudo-block-metal-3U-84HP](../zudo-block-metal-3u-84hp/index.mdx) | 新規 |
+| — | zudo-block-metal-3U-84HP | [3Dプレビュー](../zudo-block-metal-3u-84hp/preview.mdx) | 新規 |
+| — | zudo-block-metal-7U-40HP | [部品とファイル](../zudo-block-metal-7u-40hp/files.mdx) | 新規 |
+| — | zudo-block-metal-7U-40HP | [zudo-block-metal-7U-40HP](../zudo-block-metal-7u-40hp/index.mdx) | 新規 |
+| — | zudo-block-metal-7U-40HP | [3Dプレビュー](../zudo-block-metal-7u-40hp/preview.mdx) | 新規 |
+| — | zudo-block-metal-7U-60HP | [部品とファイル](../zudo-block-metal-7u-60hp/files.mdx) | 新規 |
+| — | zudo-block-metal-7U-60HP | [zudo-block-metal-7U-60HP](../zudo-block-metal-7u-60hp/index.mdx) | 新規 |
+| — | zudo-block-metal-7U-60HP | [3Dプレビュー](../zudo-block-metal-7u-60hp/preview.mdx) | 新規 |
+| — | zudo-block-metal-7U-84HP | [部品とファイル](../zudo-block-metal-7u-84hp/files.mdx) | 新規 |
+| — | zudo-block-metal-7U-84HP | [zudo-block-metal-7U-84HP](../zudo-block-metal-7u-84hp/index.mdx) | 新規 |
+| — | zudo-block-metal-7U-84HP | [3Dプレビュー](../zudo-block-metal-7u-84hp/preview.mdx) | 新規 |
 
 {/* DOC-ROUTES-END */}
