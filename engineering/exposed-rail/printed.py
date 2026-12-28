@@ -1,4 +1,4 @@
-"""Independent P8 STEP derivative. Lower side-slot travel requires confirmation."""
+"""P8 derivative with full vertical screw adjustment in both side panels."""
 
 from hashlib import sha256
 from pathlib import Path
@@ -24,7 +24,7 @@ def end_panel(old, sign):
     return base.fuse(panel.cut(*cuts)).clean()
 
 
-def side_panel(old, sign, slot_end):
+def side_panel(old, sign):
     x = 115.7 * sign
     base = old.intersect(block(x - 4, -180, -5, 8, 360, 13))
     contour = [
@@ -62,15 +62,11 @@ def side_panel(old, sign, slot_end):
             .extrude(6)
             .val()
         )
-        if slot_end == "flat":
-            slot = slot.intersect(block(x - 4, u - 6, 0, 8, 12, 23))
-        elif slot_end != "round":
-            raise ValueError(slot_end)
         cuts.append(slot)
     return base.fuse(panel.cut(*cuts)).clean()
 
 
-def build(slot_end):
+def build():
     if sha256(SOURCE.read_bytes()).hexdigest() != DIGEST:
         raise ValueError("P8 digest mismatch")
     parts = {}
@@ -86,44 +82,78 @@ def build(slot_end):
             (1, "wall-back", "wall-right", "floor-2"),
         ]:
             parts[end] = end_panel(load(end), sign)
-            parts[side] = side_panel(load(side), sign, slot_end)
+            parts[side] = side_panel(load(side), sign)
             pads = [
                 block(sx * 98.2 - 13, sign * 150.5 - 13, -4.5, 26, 26, 4.5)
                 for sx in (-1, 1)
             ]
-            parts[floor] = load(floor).fuse(*pads).clean()
+            # The side brackets use the 12.2 mm bore station. Keep full travel
+            # in the horizontal floor slots, shifting X inward by 3.2 mm.
+            plate = load(floor)
+            for sx in (-1, 1):
+                for y in (sign * 25, sign * 126.5):
+                    plug = block(sx * 103.2 - 5.5, y - 3, 0, 11, 6, 5)
+                    slot = (
+                        cq.Workplane("XY", origin=(sx * 100, y, -1))
+                        .slot2D(10.5, 5.5)
+                        .extrude(7)
+                        .val()
+                    )
+                    before = plate.Volume()
+                    plate = plate.fuse(plug).cut(slot).clean()
+                    if abs(plate.Volume() - before) > 0.00001:
+                        raise ValueError((floor, sx, y))
+            parts[floor] = plate.fuse(*pads).clean()
     return parts
 
 
-def check_slots():
-    """Measure the unresolved slot-end discrepancy without exporting a default."""
-    flat = build("flat")
-    rounded = build("round")
-    for parts in (flat, rounded):
-        for name, shape in parts.items():
-            if not shape.isValid() or len(shape.Solids()) != 1:
-                raise ValueError(name)
-            if name.startswith("floor"):
-                for key, wall in parts.items():
-                    if (
-                        key.startswith("wall")
-                        and shape.intersect(wall).Volume() > 0.00001
-                    ):
-                        raise ValueError((name, key))
-    for name in ("wall-left", "wall-right"):
-        caps = flat[name].cut(rounded[name]).Solids()
-        if len(caps) != 4:
+def check_slots(parts):
+    for name, shape in parts.items():
+        if not shape.isValid() or len(shape.Solids()) != 1:
             raise ValueError(name)
-        for cap in caps:
-            limits = cap.BoundingBox()
-            if (
-                abs(limits.zmin - 23) > 0.00001
-                or abs(limits.zmax - 23.45) > 0.00001
-                or abs(cap.Volume() - 4.60204534) > 0.00001
+        if name.startswith("floor"):
+            for key, wall in parts.items():
+                if key.startswith("wall") and shape.intersect(wall).Volume() > 0.00001:
+                    raise ValueError((name, key))
+    for side, sign in (("wall-left", -1), ("wall-right", 1)):
+        x = 115.7 * sign
+        for u in (-126.5, -25, 25, 126.5):
+            # Measure the actual void in a transverse panel coupon.
+            void = block(x - 2.5, u - 4, 12, 5, 8, 12).cut(parts[side])
+            b = void.BoundingBox()
+            values = (b.xlen, b.ylen, b.zmin, b.zmax, b.zlen, (b.ymin + b.ymax) / 2)
+            if len(void.Solids()) != 1 or any(
+                abs(a - b) > 0.00001
+                for a, b in zip(values, (5, 5.5, 12.95, 23.45, 10.5, u))
             ):
-                raise ValueError((name, limits.zmin, limits.zmax, cap.Volume()))
-        print(name, len(caps), "slot ends, 0.45 mm / 4.602045 mm³ each")
+                raise ValueError((side, u, values))
+            for z in (15.7, 18.2, 20.7):
+                screw = cq.Solid.makeCylinder(2.5, 6, (x - 3, u, z), (1, 0, 0))
+                if abs(screw.distance(parts[side]) - 0.25) > 0.00001:
+                    raise ValueError((side, u, z))
+            print(side, u, values, flush=True)
+
+
+def export(directory):
+    import json
+
+    from build import save
+
+    directory.mkdir(exist_ok=True)
+    model = "printed-5mm"
+    if (directory / model).exists():
+        raise FileExistsError(directory / model)
+    parts = build()
+    check_slots(parts)
+    records = [save(directory, model, n, s, False) for n, s in parts.items()]
+    (directory / model / "manifest.json").write_text(
+        json.dumps(records, indent=2) + "\n"
+    )
 
 
 if __name__ == "__main__":
-    check_slots()
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("directory", type=Path)
+    export(parser.parse_args().directory)

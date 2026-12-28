@@ -12,9 +12,7 @@ import numpy as np
 
 import tenbox
 from guards import small_washer_check, tenbox_guards, washer
-from roofs import PROFILES, roofs
 from sheets import SHEETS, panels
-from walls import walls
 
 
 def check(condition, detail):
@@ -95,6 +93,9 @@ def save(directory, model, name, shape, lid):
 
 
 def run(out):
+    from roofs import PROFILES, roofs
+    from walls import walls
+
     out.mkdir(parents=True, exist_ok=False)
     rows = []
     common = tenbox.build()

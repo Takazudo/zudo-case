@@ -35,13 +35,16 @@ const labels = {
   cap: "蓋樹脂外座金 Ø15",
 };
 
-function category(id, kind, depth, points, printed) {
+function category(id, kind, depth, points, printed, role) {
   if (depth)
     return (
       { lidRoof: "roof", lidEdges: "edge", splice: "edge", polymer: "cap" }[
         kind
       ] ?? "bolts"
     );
+  if (role === "基板") return "pcb";
+  if (role === "レール・ストリップ") return "rail";
+  if (role === "ガード") return "guards";
   if (kind === "polymer") {
     const spans = [0, 1, 2].map((axis) => {
       const a = points.filter((_, k) => k % 3 === axis);
@@ -51,6 +54,7 @@ function category(id, kind, depth, points, printed) {
     if (![12, 15].includes(diameter)) throw Error(id);
     return diameter === 12 ? "small" : "polymer";
   }
+  if (role === "スペーサー" || /ねじ|ナット/.test(role)) return "parts";
   if (
     /fixer|padder|frame3u|pad3u/i.test(id) ||
     ["railPCB", "board"].includes(kind)
@@ -105,9 +109,11 @@ function definition(title, parts, bytes) {
       explode: 1,
     });
   }
-  scene("rail", "レールと基板", (p) => ["rail", "pcb"].includes(p.cat));
-  scene("bottom", "底面", (p) => !p.depth, { view: "bottom" });
-  scene("side", "側面", (p) => !p.depth, { view: "right" });
+  {
+    scene("rail", "レールと基板", (p) => ["rail", "pcb"].includes(p.cat));
+    scene("bottom", "底面", (p) => !p.depth, { view: "bottom" });
+    scene("side", "側面", (p) => !p.depth, { view: "right" });
+  }
   const result = {
     version: 1,
     title,
@@ -120,6 +126,18 @@ function definition(title, parts, bytes) {
         sha256: sha(bytes),
       },
     ],
+    filters: [
+      ["aluminium", "アルミ板", "アルミ板"],
+      ["pa12", "PA12", "ガード"],
+      ["print", "自宅造形", "自宅造形"],
+      ["washers", "樹脂外座金", "樹脂外座金"],
+    ]
+      .map(([id, label, role]) => ({
+        id,
+        label,
+        match: parts.filter((p) => p.role === role).map((p) => p.id),
+      }))
+      .filter((f) => f.match.length),
     layers,
     scenes,
     parts: Object.fromEntries(
@@ -129,7 +147,7 @@ function definition(title, parts, bytes) {
           label: labels[p.cat] + " · " + p.id,
           facts: [
             ["部品ID", p.id],
-            ["区分", labels[p.cat]],
+            ["区分", p.role],
             ["組立", p.depth ? p.depth + " mm 蓋" : "本体"],
           ],
         },
@@ -147,16 +165,16 @@ const records = JSON.parse(
   readFileSync(new URL("references.json", import.meta.url)),
 );
 mkdirSync(out);
-for (const [i, { model, digest }] of records.entries()) {
-  const bytes = readFileSync(join(input, i + ".gz"));
-  if (sha(bytes) !== digest) throw Error(model + " assembly digest");
+for (const [i, { model }] of records.entries()) {
+  const bytes = readFileSync(join(input, model, "native.gz"));
   const parts = JSON.parse(gunzipSync(bytes)).map(
-    ([id, kind, h, , p, indices]) => {
+    ([id, kind, h, role, p, indices]) => {
       const depth = Number(h);
       if (![0, 30, 50].includes(depth)) throw Error(id);
-      const cat = category(id, kind, depth, p, i === 2 || i === 7);
+      const cat = category(id, kind, depth, p, i === 2 || i === 7, role);
       return {
         id,
+        role,
         cat,
         p,
         i: indices,
@@ -166,9 +184,15 @@ for (const [i, { model, digest }] of records.entries()) {
       };
     },
   );
+  if (parts.length !== [379, 383, 308, 389, 293, 327, 421, 279][i])
+    throw Error(model + " part count");
   const payload = glb(parts);
   if (payload.length >= 25 * 1024 * 1024) throw Error("Asset size: " + model);
-  const stage = definition(model, parts, payload);
+  const stage = definition(
+    model === "printed-5mm" ? "zudo-block-v2-7U40HP" : model,
+    parts,
+    payload,
+  );
   const dir = join(out, model);
   mkdirSync(dir);
   writeFileSync(join(dir, "assembly.glb"), payload);
