@@ -180,7 +180,7 @@ test("preview host landing page lists only each project's current preview from t
   assert.ok(html.includes("https://zudo-case.zudolab.dev/docs/archive/"));
   assert.ok(html.includes("zudo-block-v2-7U40HP・10BOX-v2は最新版だけを公開します"));
   const metal7u40 = selection.selections.find((s) => s.project === "metal-case" && s.model === "7u40");
-  assert.equal(metal7u40.revision, "EXPOSED-RAIL-01");
+  assert.equal(metal7u40.revision, "EXPOSED-RAIL-02");
   const tenbox = selection.selections.find((s) => s.project === "tenbox-v2");
   assert.equal(tenbox.revision, "EXPOSED-RAIL-01");
   assert.deepEqual(tenbox.registry, {file: "project/tenbox-v2/current.json", key: "current_revision"});

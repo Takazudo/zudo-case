@@ -13,13 +13,18 @@ sys.path.insert(0, str(ROOT / "r15-no-corner-brackets-01"))
 from revision.export_io import dxf
 
 # Half width, half depth, rim, lower front/back bracket station.
-SHEETS = {
+BASE_SHEETS = {
     "7u40-metal": (114.7, 167, 65, 59.5),
     "7u60-metal": (165.2, 167, 65, 59.5),
     "7u84-metal": (228.7, 167, 80, 80),
     "3u60-metal": (165.2, 77, 80, 56.1),
     "3u84-metal": (228.7, 77, 80, 80),
     "10box-metal": (165.2, 147, 80, 56),
+}
+# Only the sheet edge and the seating plane move. Fasteners use the original datum.
+SHEETS = {
+    m: (x, y, h if m == "10box-metal" else h + 1.5, j)
+    for m, (x, y, h, j) in BASE_SHEETS.items()
 }
 SIGNS = (-1, 1)
 THICKNESS = 1.5
@@ -29,7 +34,9 @@ def patterns(model):
     x, y, rim, j = SHEETS[model]
     stepped = model == "10box-metal"
     short = model.startswith("3u")
-    high = 66.8205295 if stepped else 65.5 if short else rim - 11.8105735
+    high = (
+        66.8205295 if stepped else 65.5 if short else BASE_SHEETS[model][2] - 11.8105735
+    )
     side = [-82, -31, 31, 82] if stepped else [0] if short else [-95, 95]
     rail = (
         [-111.3282775, -20.1877435, 20.184265, 111.3247985]

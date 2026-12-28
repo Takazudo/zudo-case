@@ -235,7 +235,7 @@ test("Metal R03 and 3U84 R04 contribute four distinct candidates to the archived
   const bom = archived.find(p => p.rel.endsWith("/bom.mdx")).text;
   assert.equal(comparison.split("\n").filter(line => line.startsWith("| [")).length, 6);
   for (const page of pages.filter(p => !p.rel.includes("/archive/"))) {
-    assert.match(page.text, /EXPOSED-RAIL-01/);
+    assert.match(page.text, /EXPOSED-RAIL-02/);
     assert.doesNotMatch(page.text, /R15-NO-CORNER|R6本体|R03の3機種|metal-r03\//);
   }
   const next = metal.find(s => s.model === "3u84");

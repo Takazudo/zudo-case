@@ -1,6 +1,8 @@
 # ZUDO CASE: local agent handoff
 
-## 現行設計候補 EXPOSED-RAIL-01
+## 現行設計候補
+
+金属の3U・7UはEXPOSED-RAIL-02です。取付軸を動かさず四方の壁を1.5 mm延ばし、ガードの下縁を座金の位置で切り欠かずに通します。10BOX-metalと自宅造形2機種はEXPOSED-RAIL-01を維持します。
 
 金属6機種と自宅造形2機種の選択は `project/current-selection.json`、形状・配布物は `project/exposed-rail.json` と各系列の台帳を参照。再生成手順は `engineering/exposed-rail/README.md`。各機種の3Dページで自宅造形の浅蓋30 mm・深蓋50 mmを選択できます。寸法はモジュールパネル表面から天板内面までです。10BOX両機種は同じ高さの蓋を共用します。現物・スライス未検証、製造・発注・リリース未承認です。
 
@@ -12,7 +14,7 @@ This is a Japanese zudo-doc MDX documentation workspace for several independent 
 
 ## Global rules (all families)
 
-- EXPOSED-RAIL-01 is the selected design candidate for the six metal models and the two independent latest-only home-print families. Retain their native input packages. Keep 2WAY and shared references separate.
+- Use EXPOSED-RAIL-02 for the five 3U/7U metal models. Keep EXPOSED-RAIL-01 for 10BOX-metal and the two latest-only home-print families. Retain their native input packages. Keep 2WAY and shared references separate.
 - Nothing is production-approved. `engineering/release` has no approved files and `production_approved` stays `false`. Software checks, watertight meshes or browser previews are not physical validation or approval.
 - Preserve design semantics, approval state, CAD, binaries, provenance, quantities and history. Keep old source folders/ZIPs and preserved manifests immutable; work in a new revision and record input/output hashes.
 - Follow the source precedence order and the price discipline in the metal section; they apply to every family. Do not promote estimates, schematic previews or assistant commentary into measured or tested facts.

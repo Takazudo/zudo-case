@@ -10,17 +10,19 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REVISION = "EXPOSED-RAIL-01"
+REVISION = "EXPOSED-RAIL-02"
+PREVIOUS = json.loads((ROOT / "project/exposed-rail-01.json").read_bytes())
+RETAINED = {"10box-metal", "printed-5mm", "tenbox-v2"}
 SOURCE = ROOT / "engineering/exposed-rail"
 # Wall top and module face Z, in assembly mm.
 DATUM = {
-    "7u40-metal": (65, 76.5),
-    "7u60-metal": (65, 76.5),
+    "7u40-metal": (66.5, 76.5),
+    "7u60-metal": (66.5, 76.5),
     "printed-5mm": (67.5, 80),
     "10box-metal": (80, 90.131),
-    "3u60-metal": (80, 91.4),
-    "3u84-metal": (80, 86.970),
-    "7u84-metal": (80, 87.005),
+    "3u60-metal": (81.5, 91.4),
+    "3u84-metal": (81.5, 86.970),
+    "7u84-metal": (81.5, 87.005),
     "tenbox-v2": (80, 90.131),
 }
 NAMES = {"printed-5mm": "zudo-block-v2-7U40HP", "tenbox-v2": "10BOX-v2"}
@@ -122,7 +124,7 @@ def compatibility(key, rows, blob):
         schema="zudo-case-viewer-model-1",
         family=key,
         display_name=NAMES[key],
-        revision=REVISION,
+        revision=PREVIOUS["revision"],
         units="mm",
         up="+Z",
         production_approved=False,
@@ -250,18 +252,30 @@ def verify_print_list(key, archive, rows):
 
 
 def build(key, check):
+    previous = PREVIOUS["models"][key]
+    old_zip = ROOT / ("public" + previous["download"]["path"])
+    require(digest(old_zip.read_bytes()) == previous["download"]["sha256"], old_zip)
+    old_stage = ROOT / ("public" + previous["stage"])
+    with zipfile.ZipFile(old_zip) as prior:
+        old = json.loads(prior.read("manifest.json"))
+        require(digest(old_stage.read_bytes()) == old["stage_sha256"], old_stage)
+        require(digest(old_stage.with_name("assembly.glb").read_bytes())
+                == previous["glb_sha256"] == old["glb_sha256"], key)
+        baseline = sheets(prior.read("BOM.csv"))
+        holes = prior.read(key + "/holes.csv") if key not in NAMES else None
+    revision = previous["revision"] if key in RETAINED else REVISION
     printed = key in NAMES
     folder = "current" if printed else "candidate/exposed-rail"
-    url = f"/downloads/{folder}/{key}-{REVISION.lower()}.zip"
+    url = f"/downloads/{folder}/{key}-{revision.lower()}.zip"
     data = (ROOT / ("public" + url)).read_bytes()
     require(len(data) < 25 * 1024**2, key)
-    path = f"/models/exposed-rail/{key}/assembly.stage.json"
+    path = previous["stage"] if key in RETAINED else f"/models/exposed-rail-02/{key}/assembly.stage.json"
     stage = ROOT / ("public" + path)
     blob = stage.with_name("assembly.glb").read_bytes()
     require(len(blob) < 25 * 1024**2, key)
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
         manifest = json.loads(archive.read("manifest.json"))
-        require(manifest["model"] == key and manifest["revision"] == REVISION, key)
+        require(manifest["model"] == key and manifest["revision"] == revision, key)
         for field in (
             "production_approved",
             "physical_validation",
@@ -284,16 +298,17 @@ def build(key, check):
             key,
         )
         require(manifest["stage_sha256"] == digest(stage.read_bytes()), key)
-        require(
-            manifest["inventory_sha256"]
-            == digest((SOURCE / "placements.csv").read_bytes()),
-            key,
-        )
-        require(
-            manifest["inputs_sha256"]
-            == {p.name: digest(p.read_bytes()) for p in SOURCE.glob("*.py")},
-            key,
-        )
+        if key not in RETAINED:
+            require(
+                manifest["inventory_sha256"]
+                == digest((SOURCE / "placements.csv").read_bytes()),
+                key,
+            )
+            require(
+                manifest["inputs_sha256"]
+                == {p.name: digest(p.read_bytes()) for p in SOURCE.glob("*.py")},
+                key,
+            )
         files = manifest["files"]
         require(len(files) + 1 == len(archive.namelist()), key)
         for name, sha in files.items():
@@ -318,7 +333,13 @@ def build(key, check):
                     row["part"],
                 )
         if not printed:
+            require(holes == archive.read(key + "/holes.csv"), key)
             verify_panel_axes(key, archive, rows)
+        for before, after in zip(baseline, rows, strict=True):
+            fields = set(before)
+            if after["part"].startswith(("body-top-", "body-corner-", "panel-")) or "-lid-edge-" in after["part"]:
+                fields -= {"step_sha256", "stl_sha256"}
+            require(all(before[k] == after[k] for k in fields), after["part"])
         catalogue = []
         for r in verify_print_list(key, archive, rows):
             name = r["stl"]
@@ -336,7 +357,7 @@ def build(key, check):
             )
     wall, panel = DATUM[key]
     entry = dict(
-        revision=REVISION,
+        revision=revision,
         production_approved=False,
         physical_validation=False,
         price_jpy=None,
@@ -353,6 +374,8 @@ def build(key, check):
             path=url, bytes=len(data), sha256=digest(data), members=len(files) + 1
         ),
     )
+    if key in RETAINED:
+        require(entry == previous, key)
     if printed:
         name = NAMES[key]
         slug = "tenbox-v2" if key == "tenbox-v2" else name.lower()
@@ -364,7 +387,7 @@ def build(key, check):
             schema="zudo-case-current-family-2",
             family=key,
             display_name=name,
-            current_revision=REVISION,
+            current_revision=revision,
             production_approved=False,
             publication_policy="latest-only",
             source="engineering/exposed-rail/placements.csv",

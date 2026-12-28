@@ -1,7 +1,6 @@
 import { readFileSync } from "node:fs";
 const json = (p) => JSON.parse(readFileSync(p));
 const data = json("project/exposed-rail.json");
-const revision = data.revision;
 const pending =
   "設計候補です。スライス・実造形・現物の嵌合・強度・輸送試験は未実施です。未見積・製造未承認です。";
 const lid =
@@ -30,6 +29,7 @@ export function syncCandidates(models, emit) {
     const printed = ["printed-5mm", "tenbox-v2"].includes(key);
     const id = key === "10box-metal" || printed ? key : key + "-metal";
     const m = data.models[id];
+    const revision = m.revision;
     const ten = key.includes("box");
     const files = printed ? "print-files" : "files";
     const dir = "src/content/docs/" + owner;
@@ -77,7 +77,10 @@ export function syncCandidates(models, emit) {
         ? "本体も蓋も外径15 mmを使います。"
         : "本体の" +
           m.small_washers +
-          "か所だけ外径12 mmです。6機種計34か所で周囲の別の造形部品まで外周から1 mm以上を確保します。照合メッシュで最短1.311 mm、真円を囲む96角柱で1.307 mmです。局所的な逃げ加工はありません。");
+          "か所だけ外径12 mmです。6機種計34か所で周囲の別の造形部品まで外周から1 mm以上を確保します。" +
+          (ten
+            ? "真円と下タブの最短距離は設計軸で約1.326 mmです。"
+            : "四方の壁を1.5 mm延ばして取付軸と座面を分け、板端に5 mmかぶるガードを座金の上でも切り欠かずに通します。設計軸での真円とガードの隙間は約1.311 mmです。"));
     const dims = [
       "| 組立座標・配置数 | 値 |",
       "|---|---:|",

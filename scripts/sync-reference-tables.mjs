@@ -391,19 +391,19 @@ ${keep("在庫と費用")}
   const fixLinks = t => t.replaceAll("](../design/history/", "](../design/").replaceAll("](../resources/", "](../../../metal-case/resources/").replaceAll("](../verification/", "](../../../metal-case/verification/").replaceAll("](./3u60.mdx)", "](../../../metal-case/models/3u60.mdx)").replaceAll("](./7u40.mdx)", "](../../../metal-case/models/7u40.mdx)").replaceAll("](./7u60.mdx)", "](../../../metal-case/models/7u60.mdx)");
   const oldCmp = legacyCmp(byRel("models/comparison.mdx"));
   const oldBomTable = legacyBom.match(/\| 部品 \| 3U60 \| 7U40[\s\S]*?\n\n/)[0];
-  pages.push({ rel: ARCHIVE_7U40, text: `---\ntitle: "旧7U40表（R6基準・R9候補）"\ndescription: "現行版に置き換わった7U40のR6基準の寸法・数量、R9-FITFIX-01候補、旧３機種比較とBOMの7U40列。"\nsidebar_position: 10\nsearch_exclude: true\n---\n\n{/* GENERATED: node scripts/sync-reference-tables.mjs / project/current-spec.json */}\n\n:::warning[アーカイブ（履歴）]\n\n7U40の旧表です。R6基準の値とR9-FITFIX-01候補の値は、R10一式とR11-BUILD-FEEDBACK-04を経て${c.revision}に置き換わりました。現在の作業には [7U40の現行の寸法と数量](../../../metal-case/models/7u40.mdx) と [ケース側BOM](../../../metal-case/manufacturing/bom.mdx) を使ってください。現行の設計候補はEXPOSED-RAIL-01です。\n\n:::\n\n${fixLinks(old7.trim())}\n\n## 旧３機種比較（7U40はR9候補値）\n\n${fixLinks(oldCmp.trim())}\n\n7U40の行はR9-FITFIX-01候補の生成値です。\n\n## 旧BOM（7U40はR6基準・R9候補注記）\n\n${oldBomTable.trim()}\n` });
+  pages.push({ rel: ARCHIVE_7U40, text: `---\ntitle: "旧7U40表（R6基準・R9候補）"\ndescription: "現行版に置き換わった7U40のR6基準の寸法・数量、R9-FITFIX-01候補、旧３機種比較とBOMの7U40列。"\nsidebar_position: 10\nsearch_exclude: true\n---\n\n{/* GENERATED: node scripts/sync-reference-tables.mjs / project/current-spec.json */}\n\n:::warning[アーカイブ（履歴）]\n\n7U40の旧表です。R6基準の値とR9-FITFIX-01候補の値は、R10一式とR11-BUILD-FEEDBACK-04を経て${c.revision}に置き換わりました。現在の作業には [7U40の現行の寸法と数量](../../../metal-case/models/7u40.mdx) と [ケース側BOM](../../../metal-case/manufacturing/bom.mdx) を使ってください。現行の設計候補はEXPOSED-RAIL-02です。\n\n:::\n\n${fixLinks(old7.trim())}\n\n## 旧３機種比較（7U40はR9候補値）\n\n${fixLinks(oldCmp.trim())}\n\n7U40の行はR9-FITFIX-01候補の生成値です。\n\n## 旧BOM（7U40はR6基準・R9候補注記）\n\n${oldBomTable.trim()}\n` });
   // Keep the earlier row calculations reproducible under their original anchors.
   for (const [index, page] of [...pages].entries()) {
     if (page.rel === ARCHIVE_7U40) continue;
     const candidate = current.exposed;
-    if (candidate.production_approved !== false || candidate.revision !== "EXPOSED-RAIL-01") throw Error("露出レール台帳の版と承認状態を確認してください");
+    if (candidate.production_approved !== false || candidate.revision !== "EXPOSED-RAIL-02") throw Error("露出レール台帳の版と承認状態を確認してください");
     const model = page.rel.match(/models\/(\du\d+)\.mdx$/)?.[1];
     const rows = Object.entries(candidate.models).filter(([id]) => model ? id === model + "-metal" : id.endsWith("-metal"));
     if (rows.length !== (model ? 1 : 6)) throw Error(page.rel);
     const table = rows.map(([id,m])=>{
       const owner = id === "10box-metal" ? id : "zudo-block-metal-" + id.slice(0,2) + "-" + id.slice(2,4) + "hp";
       const name = id === "10box-metal" ? "10BOX-metal" : id.slice(0,4).toUpperCase();
-      return `| [${name}](../../${owner}/index.mdx) | ${m.wall_top_mm} | ${m.panel_z_mm} | ${m.roof_inside_mm.join(" / ")} | ${m.small_washers} | ${[0,30,50].map(d => m.brackets[d]).join(" / ")} | ${[0,30,50].map(d=>m.placements[d]).join(" / ")} | [部品表・CAD](../../${owner}/files.mdx) |`;
+      return `| [${name}](../../${owner}/index.mdx) | ${m.revision} | ${m.wall_top_mm} | ${m.panel_z_mm} | ${m.roof_inside_mm.join(" / ")} | ${m.small_washers} | ${[0,30,50].map(d => m.brackets[d]).join(" / ")} | ${[0,30,50].map(d=>m.placements[d]).join(" / ")} | [部品表・CAD](../../${owner}/files.mdx) |`;
     }).join("\n");
     const split = page.text.indexOf("*/}") + 3;
     const archive = page.rel.replace("/docs/metal-case/", "/docs/archive/metal-case/");
@@ -419,28 +419,28 @@ ${keep("在庫と費用")}
 
 :::warning[アーカイブ（履歴）]
 
-掲載時点の数量と設計です。現在の仕様は[EXPOSED-RAIL-01](../../../metal-case/models/comparison.mdx)で確認してください。
+掲載時点の数量と設計です。現在の仕様は[EXPOSED-RAIL-02](../../../metal-case/models/comparison.mdx)で確認してください。
 
 :::${prior}` });
     const intro = page.text.slice(0,split)
-      .replace(/^description:.*$/m, 'description: "EXPOSED-RAIL-01の取付寸法、配置数と部品表。"')
+      .replace(/^description:.*$/m, 'description: "EXPOSED-RAIL-02の取付寸法、配置数と部品表。"')
       .replace(/sync-reference-tables.mjs \/ .+? \*\/}/, "sync-reference-tables.mjs / project/exposed-rail.json */}");
     const anchors = record.anchors.map(id => `<span id="${id}"></span>`).join("\n");
     const oldLink = path.posix.relative(path.posix.dirname(page.rel), archive);
     page.text = intro + `
 
-## ${page.rel.endsWith("/comparison.mdx") ? "本体比較（機種ごとの現行版）" : "設計候補 EXPOSED-RAIL-01"}
+## ${page.rel.endsWith("/comparison.mdx") ? "本体比較（機種ごとの現行版）" : "設計候補 EXPOSED-RAIL-02"}
 
-EXPOSED-RAIL-01では本体の上縁を下げてレールを露出させ、浅蓋と深蓋を自宅造形します。単位はmmです。パネル表面から天板内面まで30または50で、浅蓋と深蓋は択一です。配置数は表示部品の数で、発注数量は未確定です。
+金属3U・7UはEXPOSED-RAIL-02です。取付軸を保ったまま四方の壁を1.5延ばし、上縁を切り欠かずに座金との隙間を確保します。10BOX-metalはEXPOSED-RAIL-01を継続します。全機種でレールを露出させ、浅蓋と深蓋を自宅造形します。単位はmmです。パネル表面から天板内面まで30または50で、浅蓋と深蓋は択一です。配置数は表示部品の数で、発注数量は未確定です。
 
-| 機種 | 上縁Z | パネル面Z | 天板内面Z 浅 / 深 | 外径12の樹脂外座金数 | L金具 本体 / 浅 / 深 | 配置数 本体 / 浅 / 深 | 資料 |
-|---|---:|---:|---:|---:|---:|---:|---|
+| 機種 | 版 | 上縁Z | パネル面Z | 天板内面Z 浅 / 深 | 外径12の樹脂外座金数 | L金具 本体 / 浅 / 深 | 配置数 本体 / 浅 / 深 | 資料 |
+|---|---|---:|---:|---:|---:|---:|---:|---|
 ${table}
 
 ZIPのBOM.csvは配置ごと、quantities.csvは原型と用途ごとの数量です。lid_mmの0に30または50の一方を加えます。home_printが1の原型をprint-parts.csvに収録しています。製造未承認です。
 
 ${anchors}
-
+${page.rel.endsWith("/comparison.mdx") ? "" : '<span id="設計候補-exposed-rail-01"></span>\n'}
 [旧版の表（アーカイブ）](${oldLink})
 `;
   }
