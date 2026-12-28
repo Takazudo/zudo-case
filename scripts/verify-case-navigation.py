@@ -229,7 +229,7 @@ def exercise_current_metal(page, width):
                  "manufacturing/print-order", "verification/before-order"]:
         visit(page, f"/docs/metal-case/{slug}/")
         body = page.locator("main").inner_text()
-        check(f"{width} {slug} selected revision", "EXPOSED-RAIL-01" in body)
+        check(f"{width} {slug} selected revision", "EXPOSED-RAIL-02" in body)
         check(f"{width} {slug} excludes superseded guidance",
               all(old not in body for old in ("R15-NO-CORNER", "R6本体", "黒アルマイトのアルミ１枚")))
         if slug == "manufacturing/bom":

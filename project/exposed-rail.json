@@ -1,5 +1,5 @@
 {
-  "revision": "EXPOSED-RAIL-01",
+  "revision": "EXPOSED-RAIL-02",
   "production_approved": false,
   "physical_validation": false,
   "slicer_validation": false,
@@ -8,11 +8,11 @@
   "price_jpy": null,
   "models": {
     "7u40-metal": {
-      "revision": "EXPOSED-RAIL-01",
+      "revision": "EXPOSED-RAIL-02",
       "production_approved": false,
       "physical_validation": false,
       "price_jpy": null,
-      "wall_top_mm": 65,
+      "wall_top_mm": 66.5,
       "panel_z_mm": 76.5,
       "roof_inside_mm": [
         106.5,
@@ -29,21 +29,21 @@
         "30": 8,
         "50": 8
       },
-      "stage": "/models/exposed-rail/7u40-metal/assembly.stage.json",
-      "glb_sha256": "a34529c09cfba3a1ea14a715cb91d330ec45992c4e8a5b184d2d7a4b9f6f4881",
+      "stage": "/models/exposed-rail-02/7u40-metal/assembly.stage.json",
+      "glb_sha256": "130dce7bdb748408d7db2d13770db4abce1f7532a0677878d43334d6cd42917b",
       "download": {
-        "path": "/downloads/candidate/exposed-rail/7u40-metal-exposed-rail-01.zip",
-        "bytes": 13745667,
-        "sha256": "0d0d81852f8250efff07834c22abab21aa68fa4f041312a211d2d58d97b9318d",
+        "path": "/downloads/candidate/exposed-rail/7u40-metal-exposed-rail-02.zip",
+        "bytes": 13643421,
+        "sha256": "618f8cdf5c1b29e16a3438f13cdc5d07fb0c0e9152d3644491a33bdca7aba255",
         "members": 146
       }
     },
     "7u60-metal": {
-      "revision": "EXPOSED-RAIL-01",
+      "revision": "EXPOSED-RAIL-02",
       "production_approved": false,
       "physical_validation": false,
       "price_jpy": null,
-      "wall_top_mm": 65,
+      "wall_top_mm": 66.5,
       "panel_z_mm": 76.5,
       "roof_inside_mm": [
         106.5,
@@ -60,12 +60,12 @@
         "30": 8,
         "50": 8
       },
-      "stage": "/models/exposed-rail/7u60-metal/assembly.stage.json",
-      "glb_sha256": "9f9aa41df84a0849957d7394f058be232512866bc18d602e200fef62a4d1e14b",
+      "stage": "/models/exposed-rail-02/7u60-metal/assembly.stage.json",
+      "glb_sha256": "59ff17b613cd7465a542bb43be55d5131eb512eeda98808e395c4cc9c8b26b87",
       "download": {
-        "path": "/downloads/candidate/exposed-rail/7u60-metal-exposed-rail-01.zip",
-        "bytes": 14453365,
-        "sha256": "babfb0111a0b354a76f5a93b9e8ac11020d9f4eecd2d6233e07825290e5f84e6",
+        "path": "/downloads/candidate/exposed-rail/7u60-metal-exposed-rail-02.zip",
+        "bytes": 14355602,
+        "sha256": "88ddcfb8801ce0e58f982ffc39064e7ce507f3b14daf94d87ab92fe2c8af5271",
         "members": 154
       }
     },
@@ -132,11 +132,11 @@
       }
     },
     "3u60-metal": {
-      "revision": "EXPOSED-RAIL-01",
+      "revision": "EXPOSED-RAIL-02",
       "production_approved": false,
       "physical_validation": false,
       "price_jpy": null,
-      "wall_top_mm": 80,
+      "wall_top_mm": 81.5,
       "panel_z_mm": 91.4,
       "roof_inside_mm": [
         121.4,
@@ -153,21 +153,21 @@
         "30": 8,
         "50": 8
       },
-      "stage": "/models/exposed-rail/3u60-metal/assembly.stage.json",
-      "glb_sha256": "5606a51a38fc035f4bc82346e82728b70d320cc2d26dbe181d39fd3beae755bb",
+      "stage": "/models/exposed-rail-02/3u60-metal/assembly.stage.json",
+      "glb_sha256": "96c83b9cb6a4b1c16ac6feb22bb4d0818dc7638044ff35dac72e03556f7cf840",
       "download": {
-        "path": "/downloads/candidate/exposed-rail/3u60-metal-exposed-rail-01.zip",
-        "bytes": 5261884,
-        "sha256": "2c2d4cd654ebcfc55a96421d1e030b9fbd5759a769d731213a533d19804f2505",
+        "path": "/downloads/candidate/exposed-rail/3u60-metal-exposed-rail-02.zip",
+        "bytes": 5208076,
+        "sha256": "3218cf04bb0b5fb2013201b11f3d5bf51aa4a3642022bd5e80985a73f25cc480",
         "members": 112
       }
     },
     "3u84-metal": {
-      "revision": "EXPOSED-RAIL-01",
+      "revision": "EXPOSED-RAIL-02",
       "production_approved": false,
       "physical_validation": false,
       "price_jpy": null,
-      "wall_top_mm": 80,
+      "wall_top_mm": 81.5,
       "panel_z_mm": 86.97,
       "roof_inside_mm": [
         116.97,
@@ -184,21 +184,21 @@
         "30": 8,
         "50": 8
       },
-      "stage": "/models/exposed-rail/3u84-metal/assembly.stage.json",
-      "glb_sha256": "43db3d7775afd11119c79ec400821ef5eb354d71a1c6343cc3b78760be81b458",
+      "stage": "/models/exposed-rail-02/3u84-metal/assembly.stage.json",
+      "glb_sha256": "62a92c9aad338b2c3c7f5286eb007d9a95b294a0fb7d4845e942c13f934205b6",
       "download": {
-        "path": "/downloads/candidate/exposed-rail/3u84-metal-exposed-rail-01.zip",
-        "bytes": 7241409,
-        "sha256": "4bca0001de106a25f42f74c883b3603e2ec67900c7361c0106c8a708e12e7269",
+        "path": "/downloads/candidate/exposed-rail/3u84-metal-exposed-rail-02.zip",
+        "bytes": 7187420,
+        "sha256": "79c1bc02aec931f5f423876df27283c8e34a3eb8bc1266f56bdb24e762ead788",
         "members": 132
       }
     },
     "7u84-metal": {
-      "revision": "EXPOSED-RAIL-01",
+      "revision": "EXPOSED-RAIL-02",
       "production_approved": false,
       "physical_validation": false,
       "price_jpy": null,
-      "wall_top_mm": 80,
+      "wall_top_mm": 81.5,
       "panel_z_mm": 87.005,
       "roof_inside_mm": [
         117.005,
@@ -215,12 +215,12 @@
         "30": 8,
         "50": 8
       },
-      "stage": "/models/exposed-rail/7u84-metal/assembly.stage.json",
-      "glb_sha256": "bc33e7bda61723c5c941365af1fd1d3d9c41daa7c12d19609d805cc0e77075e5",
+      "stage": "/models/exposed-rail-02/7u84-metal/assembly.stage.json",
+      "glb_sha256": "d413e76759d06c628349c81637605c2bd7cefaf1367afe755cac9d3fcc86d229",
       "download": {
-        "path": "/downloads/candidate/exposed-rail/7u84-metal-exposed-rail-01.zip",
-        "bytes": 19628446,
-        "sha256": "88cef8d1e4cdafa92fd4a08d4c47cb40ca4265d9cd461d66f84422caa94182d2",
+        "path": "/downloads/candidate/exposed-rail/7u84-metal-exposed-rail-02.zip",
+        "bytes": 19540473,
+        "sha256": "55ff7fbaff4c80cf879a18b39064f8427c2892e2f6579f4ffd1aaa3cf2e47b79",
         "members": 182
       }
     },

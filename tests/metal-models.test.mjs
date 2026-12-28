@@ -202,7 +202,7 @@ test("eight selected ModelStage views correspond to the native assembly registry
   const release = json(
     "project/release-state.json",
   ).current_exposed_rail_candidate;
-  assert.equal(release.revision, "EXPOSED-RAIL-01");
+  assert.equal(release.revision, "EXPOSED-RAIL-02");
   assert.equal(registry.revision, release.revision);
   for (const obj of [release, registry]) {
     for (const flag of [
@@ -237,7 +237,6 @@ test("eight selected ModelStage views correspond to the native assembly registry
     .slice(1);
   assert.equal(inventory.length, 2779);
   for (const choice of current) {
-    assert.equal(choice.revision, registry.revision);
     assert.equal(choice.production_approved, false);
     const key =
       choice.project === "metal-case"
@@ -245,6 +244,17 @@ test("eight selected ModelStage views correspond to the native assembly registry
         : choice.project;
     const [body, lid, small] = expected[key];
     const m = registry.models[key];
+    const retained = ["10box-metal", "printed-5mm", "tenbox-v2"].includes(key);
+    assert.equal(choice.revision, retained ? "EXPOSED-RAIL-01" : "EXPOSED-RAIL-02");
+    assert.equal(m.revision, choice.revision);
+    const before = json("project/exposed-rail-01.json").models[key];
+    if (retained) assert.deepEqual(m, before);
+    else {
+      assert.equal(m.wall_top_mm, before.wall_top_mm + 1.5);
+      assert.deepEqual(m.roof_inside_mm, before.roof_inside_mm);
+      assert.equal(m.panel_z_mm, before.panel_z_mm);
+      assert.ok(choice.superseded.includes(before.revision));
+    }
     assert.equal(m.production_approved, false);
     assert.deepEqual(m.placements, { 0: body, 30: lid, 50: lid });
     assert.equal(m.small_washers, small);

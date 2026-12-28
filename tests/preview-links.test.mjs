@@ -48,7 +48,7 @@ test('missing markdown, frame/component, and generated preview targets fail', as
     const spec = JSON.parse(await readFile(new URL('../project/current-spec.json', import.meta.url), 'utf8'));
     const pages = renderReferencePages(spec, await loadCurrent7u40Inputs(fileURLToPath(new URL('../', import.meta.url))));
     const active = pages.find(page => page.rel === 'src/content/docs/metal-case/models/7u40.mdx').text;
-    assert.ok(active.includes('EXPOSED-RAIL-01') && !active.includes('R15-NO-CORNER'));
+    assert.ok(active.includes('EXPOSED-RAIL-02') && !active.includes('R15-NO-CORNER'));
     const generated = pages.find(page => page.rel.endsWith('archive/metal-case/models/7u40.mdx')).text;
     assert.deepEqual((await missingPreviewTargets(generated, dir)).sort(), ['/downloads/candidate/R15-NO-CORNER-BRACKETS-01-source.zip', '/previews/r15-no-corner-brackets-01.html']);
     const archived = pages.find(page => page.rel === ARCHIVE_7U40).text;

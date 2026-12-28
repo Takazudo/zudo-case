@@ -10,7 +10,7 @@ sidebar_position: 85
 
 文書が現行として示す版は`project/current-selection.json`の`selections`で、系列・機種・用途ごとに指定します。最大の版番号や新しい日付で自動的に選びません。指定は製造承認ではありません。
 
-EXPOSED-RAIL-01は `project/exposed-rail.json` と `project/release-state.json` の `current_exposed_rail_candidate` で管理します。8機種の組立STEP・STL・3D表示の再生成手順は `engineering/exposed-rail/README.md` にあります。
+EXPOSED-RAIL-02は `project/exposed-rail.json` と `project/release-state.json` の `current_exposed_rail_candidate` で管理します。8機種の組立STEP・STL・3D表示の再生成手順は `engineering/exposed-rail/README.md` にあります。
 
 ### 保存版の入力台帳
 
@@ -50,7 +50,7 @@ R10・R9の表を作る生成スクリプト（`scripts/sync-fullset.mjs`、`scr
 
 ## 数字の更新
 
-EXPOSED-RAIL-01の配置表と原型からZIPを再生成し、`pnpm build:current-cases` で部品表・造形区分・ハッシュを照合して `project/exposed-rail.json` を更新します。機能区分と自宅造形の対象は別です。本体と選んだ蓋の数量を個別に確認します。
+EXPOSED-RAIL-02の配置表と原型からZIPを再生成し、`pnpm build:current-cases` で部品表・造形区分・ハッシュを照合して `project/exposed-rail.json` を更新します。機能区分と自宅造形の対象は別です。本体と選んだ蓋の数量を個別に確認します。
 
 `scripts/sync-reference-tables.mjs` は現行の表をこの台帳から作ります。従来の機種別台帳と `project/current-spec.json` は[アーカイブの表](../archive/metal-case/models/comparison.mdx)の生成に使います。R9がハッシュで固定する資料は変更しません。
 

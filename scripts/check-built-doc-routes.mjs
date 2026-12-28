@@ -75,7 +75,7 @@ export async function checkBuiltDocRoutes(root, dist = path.join(root, 'dist')) 
   // URLs survive a revision. Hiding only the archive URLs would miss stale tables.
   for (const item of search.filter(x => x.url.startsWith('/docs/metal-case/'))) {
     const copy = [item.title, item.description, item.body].join(' ');
-    if (!copy.includes('EXPOSED-RAIL-01')) errors.push(item.url + ': missing selected revision');
+    if (!copy.includes('EXPOSED-RAIL-02')) errors.push(item.url + ': missing selected revision');
     if (/黒アルマイトのアルミ１枚|現行の7U40はR15|R15-NO-CORNER-BRACKETS-01が現行|R03の3機種と3U84-R04/.test(copy))
       errors.push(item.url + ': indexed superseded metal instructions');
     if (/\/(manufacturing\/bom|models\/(comparison|3u60))\/?$/.test(item.url)) {

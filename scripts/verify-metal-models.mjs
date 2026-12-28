@@ -41,7 +41,7 @@ try {
     const stage = page.locator('.zcd-stage[data-stage-phase="ready"]');
     await stage.waitFor();
     assert.equal(assets.length, 2);
-    assert.ok(assets.every((url) => url.includes("/models/exposed-rail/" + (key === "10box-metal" ? key : key + "-metal") + "/")));
+    assert.ok(assets.every((url) => url.includes((key === "10box-metal" ? "/models/exposed-rail/10box-metal/" : "/models/exposed-rail-02/" + key + "-metal/"))));
     const panel = stage.locator(".zcd-stage__filters");
     for (const name of ["アルミ板", "PA12"]) {
       const button = panel.getByRole("button", { name, exact: true });
