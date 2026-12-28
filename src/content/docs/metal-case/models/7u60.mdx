@@ -1,46 +1,27 @@
 ---
 title: "3U＋3U＋1U・60HP"
-description: "EXPOSED-RAIL-01の取付寸法、配置数と保存版の資料。"
+description: "EXPOSED-RAIL-01の取付寸法、配置数と部品表。"
 sidebar_position: 30
 ---
 
-{/* GENERATED: node scripts/sync-reference-tables.mjs / project/metal-r03.json */}
+{/* GENERATED: node scripts/sync-reference-tables.mjs / project/exposed-rail.json */}
 
 ## 設計候補 EXPOSED-RAIL-01
 
-本体の上縁を下げてレールを露出させ、浅蓋と深蓋を自宅造形します。単位はmmです。パネル表面から天板内面まで30または50で、浅蓋と深蓋は択一です。配置数は表示部品の数で、発注数量は未確定です。
+EXPOSED-RAIL-01では本体の上縁を下げてレールを露出させ、浅蓋と深蓋を自宅造形します。単位はmmです。パネル表面から天板内面まで30または50で、浅蓋と深蓋は択一です。配置数は表示部品の数で、発注数量は未確定です。
 
-| 機種 | 上縁Z | パネル面Z | 天板内面Z 浅 / 深 | 外径12の樹脂外座金数 | 配置数 本体 / 浅 / 深 | 資料 |
-|---|---:|---:|---:|---:|---:|---|
-| [7U60](../../zudo-block-metal-7u-60hp/index.mdx) | 65 | 76.5 | 106.5 / 126.5 | 8 | 223 / 80 / 80 | [部品表・CAD](../../zudo-block-metal-7u-60hp/files.mdx) |
+| 機種 | 上縁Z | パネル面Z | 天板内面Z 浅 / 深 | 外径12の樹脂外座金数 | L金具 本体 / 浅 / 深 | 配置数 本体 / 浅 / 深 | 資料 |
+|---|---:|---:|---:|---:|---:|---:|---|
+| [7U60](../../zudo-block-metal-7u-60hp/index.mdx) | 65 | 76.5 | 106.5 / 126.5 | 8 | 8 / 8 / 8 | 223 / 80 / 80 | [部品表・CAD](../../zudo-block-metal-7u-60hp/files.mdx) |
 
-## 保存版の資料
+ZIPのBOM.csvは配置ごと、quantities.csvは原型と用途ごとの数量です。lid_mmの0に30または50の一方を加えます。home_printが1の原型をprint-parts.csvに収録しています。製造未承認です。
 
-以下の数量・形状・見積条件は保存版に限ります。
+<span id="保存版の資料"></span>
+<span id="この機種"></span>
+<span id="寸法と数量"></span>
+<span id="アルミ本体５枚"></span>
+<span id="ガード1-2mmの内訳"></span>
+<span id="蓋はr8の表示寸法"></span>
+<span id="根拠"></span>
 
-
-## この機種
-
-[金属ケース R03](../design/metal-r03.mdx) の設計レビュー候補です。3U＋3U＋1Uを同一平面に並べ、既存の305 mmレール6本を使います。実機未検証・未見積もり・製造未承認です。
-
-## 寸法と数量
-
-金属本体は 330.4 × 334 × 91 mm。蓋込みのアルミ板は6枚、底のL金具は8個です。
-
-<PreviewLink path="/previews/metal-r03.html#7u60">7U 60HP</PreviewLink> の3D表示 ／ <PreviewLink path="/downloads/candidate/metal-r03/7u60-metal.zip">設計資料ZIP</PreviewLink> ／ [ケース側BOM](../manufacturing/bom.mdx)
-
-## アルミ本体５枚
-
-R03では底のL金具だけで板を締結します。縦角の金具はありません。
-
-## ガード1.2mmの内訳
-
-1.2 mmは旧版の仕様です。R03の本体はPA12部品16点で、側面の上下を各114.6 mmの2点に分けます。
-
-## 蓋はR8の表示寸法
-
-この見出しは旧版へのリンク用です。R03の蓋には同じZIPの蓋板と枠を組み合わせてください。
-
-## 根拠
-
-当時の採用版の形状と数量はR03の組立STEPと parts.csv を参照してください。旧R6本体・R8載せ蓋の値は[旧比較表](../../archive/metal-case/models/7u40-r6-r9.mdx)に残しています。
+[旧版の表（アーカイブ）](../../archive/metal-case/models/7u60.mdx)

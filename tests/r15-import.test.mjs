@@ -88,7 +88,7 @@ test('the preview and the installation guide agree on which nuts face out', () =
   }
   assert.doesNotMatch(html, /縦角とレール枠は外側/);
   assert.match(html, /レール枠は外側、ほかは内側/);
-  const guide = read('src/content/docs/metal-case/design/fasteners-feet.mdx').toString('utf8');
+  const guide = read('src/content/docs/archive/metal-case/design/fasteners-feet.mdx').toString('utf8');
   assert.match(guide, /レール枠のナットだけを外側に置きます/);
 });
 

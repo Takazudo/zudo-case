@@ -1,56 +1,24 @@
 ---
 title: "現行のプレビュー"
-description: "8機種の3D表示と保存版のプレビュー。"
+description: "EXPOSED-RAIL-01の現行のプレビュー。"
 sidebar_position: 10
 ---
 
-金属ケースの現行のプレビューです。zudo-block-v2-7U40HPは[3Dプレビュー](../../printed-5mm/preview.mdx)、10BOX-v2は[3Dプレビュー](../../tenbox-v2/preview.mdx)、2WAYは[TW-01 ワークベンチ](../../two-way/preview.mdx)を参照してください。
+**EXPOSED-RAIL-01**（設計候補・製造未承認）
+
+各機種の3D表示で本体、浅蓋、深蓋、分解、レールと基板を切り替えます。
 
 [10box-metal](../../10box-metal/preview.mdx) ／ [zudo-block-metal-7U-40HP](../../zudo-block-metal-7u-40hp/preview.mdx) ／ [zudo-block-metal-3U-60HP](../../zudo-block-metal-3u-60hp/preview.mdx) ／ [zudo-block-metal-7U-60HP](../../zudo-block-metal-7u-60hp/preview.mdx) ／ [zudo-block-metal-3U-84HP](../../zudo-block-metal-3u-84hp/preview.mdx) ／ [zudo-block-metal-7U-84HP](../../zudo-block-metal-7u-84hp/preview.mdx)
 
-機種別の3D表示でEXPOSED-RAIL-01の本体、浅蓋・深蓋、分解、レールと基板を確認できます。以下は保存版の表示と操作方法です。
+[自宅造形7U40](../../printed-5mm/preview.mdx) ／ [10BOX-v2](../../tenbox-v2/preview.mdx)
+
+[機種別の寸法と3D表示](../models/comparison.mdx) ／ [部品表とCAD](../manufacturing/bom.mdx)
 
 <span id="60hp・84hpの4機種（r03）"></span>
+<span id="60hp・84hpの4機種（r03・r04）"></span>
+<span id="7u40：r15-no-corner-brackets-01"></span>
+<span id="3u60：r8載せ蓋"></span>
+<span id="操作する"></span>
+<span id="表示の意味"></span>
 
-## 60HP・84HPの4機種（R03・R04）
-
-[10BOX-metal・7U60・7U84のR03と3U84のR04](../design/metal-r03.mdx)で寸法・部品表と照合できます。
-
-<PreviewLink path="/previews/metal-r03.html#10box">10BOX-metal</PreviewLink> ／ <PreviewLink path="/previews/metal-r03.html#7u60">7U60</PreviewLink> ／ <PreviewLink path="/previews/metal-3u84-r04.html">3U84 R04側面図</PreviewLink> ／ <PreviewLink path="/previews/metal-r03.html#7u84">7U84</PreviewLink>
-
-## 7U40：R15-NO-CORNER-BRACKETS-01
-
-<PreviewLink path="/previews/r15-no-corner-brackets-01.html">R15-NO-CORNER-BRACKETS-01のプレビューを別タブで開く</PreviewLink>
-
-設計の内容とファイルは[R15-NO-CORNER-BRACKETS-01](../design/r15-no-corner-brackets-01.mdx)にあります。
-
-## 3U60：R8載せ蓋
-
-<PreviewLink path="/previews/r8-simple-lid.html">R8載せ蓋のプレビューを別タブで開く</PreviewLink>
-
-:::warning[R8は3U60の参照用]
-
-R8は**7U40の表示から始まります**。「ケースを選択」で「3U / 60HP」を選んでください。保存版の基準として使うのは3U60だけです。7U60は<PreviewLink path="/previews/metal-r03.html#7u60">R03の7U60</PreviewLink>、7U40は[R15](../design/r15-no-corner-brackets-01.mdx)で確認してください。
-
-:::
-
-## 操作する
-
-どちらも単一HTMLをプレビュー用サイトで配信しています。埋め込み枠が狭い場合は別タブで確認します。左ドラッグで回転、右ドラッグで移動、ホイール（スクロール）で拡大します。
-
-- R15：L金具の断面を含む20のビューを切り替えられます。パネル・ガード・金具・元のレール類の表示を切り替えてすき間を確認できます。CADのメッシュと描画処理を埋め込んでいます。
-- R8：約4.7MB。WebGL2とDecompressionStreamに対応するブラウザーが必要です。持ち上げスライダー、天板/外板の透過、差し込み部の色分け、断面の拡大、ノブ25mmの仮領域が使えます。
-
-## 表示の意味
-
-R15の分解距離と断面の端は説明用です。「左右の分割」「上端の4本」「上中央」「脚座」「金具の座金」で各部の形状を確認できます。全体表示のレール系66点中、中央2軸のねじ・外側座金・ナット計6点を合わせ耳に対応させました。
-
-R8の「日常」はバンドなしの載せ蓋、「運搬」は外周バンド２本、「使用中」は蓋を真上へ外した状態です。バンドの解除や締付力のシミュレーションはなく、バックル、弾性、重なり、天板のたわみは模式化していません。クリックで部品名を確認できますが、その表示形状が発注用CADであるという意味ではありません。
-
-:::warning[R8に発注データはない]
-
-R8ソースの`manufacturingFilesUpdated`は`false`です。この版には製作用STL・STEP・DXFがありません。3U60の天板・位置決め部は製作形状への作り直しが必要です。
-
-:::
-
-R8の編集するソースは`engineering/r8-preview/`。<a href="/evidence/r8-original-readme.md">元README</a>と[元manifest](/evidence/r8-original-manifest.json)も同梱しています。
+[旧版の記録（アーカイブ）](../../archive/metal-case/resources/current-preview.mdx)

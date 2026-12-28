@@ -14,6 +14,20 @@ from assemble import HERE, LIMIT, RECORDS, assets, check, read_rows, sha, zip_me
 REVISION = "EXPOSED-RAIL-01"
 
 
+# A fitting's function does not specify how each family obtains it.
+PRINT_FITTINGS = {
+    "printed-5mm": {"shim-20x12", "inner-10-5.5"},
+    "tenbox-v2": {"spacer-8"},
+}
+
+
+def home_print(model, role, step):
+    master = Path(step)
+    if master.parent.as_posix() == "aux/fittings":
+        return master.stem in PRINT_FITTINGS.get(model, ())
+    return role in ("自宅造形", "樹脂外座金")
+
+
 def package(root, assembly, stage, out, model):
     inventory = HERE / "placements.csv"
     rows = [r for r in read_rows(inventory) if r["model"] == model]
@@ -33,14 +47,17 @@ def package(root, assembly, stage, out, model):
     quantities = Counter((r["lid_mm"], r["role"], r["step"]) for r in rows)
     table = io.StringIO()
     writer = csv.writer(table, lineterminator="\n")
-    writer.writerow(["lid_mm", "role", "step", "quantity"])
-    writer.writerows((*k, v) for k, v in sorted(quantities.items()))
+    writer.writerow(["lid_mm", "role", "step", "quantity", "home_print"])
+    writer.writerows(
+        (depth, role, step, qty, int(home_print(model, role, step)))
+        for (depth, role, step), qty in sorted(quantities.items())
+    )
     files["quantities.csv"] = table.getvalue().encode()
     table = io.StringIO()
     writer = csv.writer(table, lineterminator="\n")
     writer.writerow(["lid_mm", "role", "stl", "quantity"])
     for (depth, role, step), qty in sorted(quantities.items()):
-        if role in ("自宅造形", "樹脂外座金"):
+        if home_print(model, role, step):
             writer.writerow(
                 [depth, role, Path(step).with_suffix(".stl").as_posix(), qty]
             )

@@ -224,6 +224,26 @@ def exercise_metal_7u40(page, width):
     page.screenshot(path=str(OUT / f"r15-foot-{width}.png"))
 
 
+def exercise_current_metal(page, width):
+    for slug in ["design/lid-bands", "manufacturing", "manufacturing/bom",
+                 "manufacturing/print-order", "verification/before-order"]:
+        visit(page, f"/docs/metal-case/{slug}/")
+        body = page.locator("main").inner_text()
+        check(f"{width} {slug} selected revision", "EXPOSED-RAIL-01" in body)
+        check(f"{width} {slug} excludes superseded guidance",
+              all(old not in body for old in ("R15-NO-CORNER", "R6本体", "黒アルマイトのアルミ１枚")))
+        if slug == "manufacturing/bom":
+            row = page.locator("main tr").filter(has_text="3U60")
+            expect(row).to_have_count(1)
+            expect(row.locator("td").nth(5)).to_have_text("6 / 8 / 8")
+            checks.append(f"{width} current 3U60 brackets by assembly")
+        links = nav_hrefs(sidebar(page, width))
+        check(f"{width} {slug} active sidebar excludes archive and former design pages",
+              "/docs/metal-case/" + slug in links and not any(
+                  "/archive/" in link or link.endswith(("/metal-r03", "/r15-no-corner-brackets-01"))
+                  for link in links))
+
+
 def exercise_archive(page, width):
     visit(page, "/docs/archive/")
     expect(page.locator('main a[href^="/docs/archive/metal-case"]').first).to_be_visible()
@@ -234,8 +254,8 @@ def exercise_archive(page, width):
     checks.append(f"{width} archive landing links only the metal-case archive")
     visit(page, "/docs/archive/metal-case/design/r10-fullset-01/")
     check(f"{width} archived R10 page shows the archive banner", page.locator("text=アーカイブ（履歴）").count() > 0)
-    check(f"{width} archived R10 page points to current R15", page.locator('main a[href*="/docs/metal-case/design/r15-no-corner-brackets-01"]').count() > 0)
-    for current in ["/docs/metal-case/design/r15-no-corner-brackets-01/", "/docs/printed-5mm/ventilation/"]:
+    check(f"{width} archived R10 page points to current 7U40", page.locator('main a[href*="/docs/metal-case/models/7u40"]').count() > 0)
+    for current in ["/docs/metal-case/models/7u40/", "/docs/printed-5mm/ventilation/"]:
         visit(page, current)
         pager = page.locator("[data-doc-pager] a[href]").evaluate_all("links => links.map(a => new URL(a.href).pathname)")
         check(f"{width} {current} prev/next stays out of the archive", not any(href.startswith("/docs/archive") for href in pager))
@@ -287,6 +307,7 @@ def main():
                 exercise_printed(page, width)
                 exercise_sections(page, width)
                 exercise_origin(page, width)
+                exercise_current_metal(page, width)
                 exercise_archive(page, width)
                 if width == 1440:
                     exercise_search(page)

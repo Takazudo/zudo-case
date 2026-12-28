@@ -9,8 +9,8 @@
   "downloads": {
     "full_set": {
       "path": "/downloads/current/tenbox-v2-exposed-rail-01.zip",
-      "bytes": 8006129,
-      "sha256": "855b1f4f90a5d2d6f9863ed471ff6e429f3080d71e5e7a7eec0de98b789c8b00",
+      "bytes": 8006179,
+      "sha256": "28b77e184ec1a6f9e0d2484548acee5c6c4fc597f0ee00b2a8e3012f95ae4a37",
       "members": 92
     }
   },
@@ -31,6 +31,16 @@
     }
   },
   "print_catalogue": [
+    {
+      "id": "spacer-8",
+      "lid_mm": 0,
+      "print_quantity": 8,
+      "stl": {
+        "member": "aux/fittings/spacer-8.stl",
+        "sha256": "219cece3f91e93a566943f8a479150c81c54d24b55ee826b25cec59f684b18e9",
+        "bytes": 100884
+      }
+    },
     {
       "id": "washer-15",
       "lid_mm": 0,

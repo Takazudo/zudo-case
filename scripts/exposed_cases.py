@@ -1,6 +1,7 @@
 """Verify the current CAD bundles and derive printed compatibility views from GLB."""
 
 import csv
+from collections import Counter
 import hashlib
 import io
 import json
@@ -197,6 +198,57 @@ def verify_panel_axes(key, archive, rows):
     )
 
 
+# Independent assembly totals (body, one shallow lid, one deep lid).
+PRINT_COUNTS = {
+    "printed-5mm": (56, 38, 38),
+    "tenbox-v2": (42, 21, 21),
+    "7u40-metal": (36, 22, 22),
+    "7u60-metal": (36, 24, 24),
+    "7u84-metal": (36, 32, 32),
+    "10box-metal": (42, 21, 21),
+    "3u60-metal": (22, 22, 22),
+    "3u84-metal": (22, 30, 30),
+}
+
+
+def verify_print_list(key, archive, rows):
+    quantities = sheets(archive.read("quantities.csv"))
+    actual = sheets(archive.read("print-parts.csv"))
+    expected = Counter((r["lid_mm"], r["role"], r["step"]) for r in rows)
+    require(len(quantities) == len(expected), key)
+    wanted = {}
+    fittings = {
+        "printed-5mm": {"shim-20x12": (16, 8, 8), "inner-10-5.5": (8, 8, 8)},
+        "tenbox-v2": {"spacer-8": (8, 0, 0)},
+    }.get(key, {})
+    for r in quantities:
+        depth, role, step = r["lid_mm"], r["role"], r["step"]
+        qty = int(r["quantity"])
+        require(qty > 0 and qty == expected.pop((depth, role, step), None), step)
+        include = role in ("自宅造形", "樹脂外座金") or Path(step).stem in fittings
+        require(r["home_print"] == str(int(include)), step)
+        if include:
+            wanted[depth, role, step[:-5] + ".stl"] = qty
+    require(not expected and len(actual) == len(wanted), key)
+    for r in actual:
+        require(wanted.pop((r["lid_mm"], r["role"], r["stl"]), None)
+                == int(r["quantity"]), r["stl"])
+    for depth, total in zip(("0", "30", "50"), PRINT_COUNTS[key]):
+        counts = Counter()
+        for r in actual:
+            if r["lid_mm"] == depth:
+                counts[Path(r["stl"]).stem] += int(r["quantity"])
+        require(sum(counts.values()) == total, (key, depth, counts))
+        for name, values in fittings.items():
+            require(counts[name] == values[("0", "30", "50").index(depth)], name)
+        if key == "printed-5mm":
+            require(counts["spacer-8"] == 0, key)
+    if key == "printed-5mm":
+        require(sum(r["step"] == "aux/fittings/spacer-8.step" and r["lid_mm"] == "0"
+                    for r in rows) == 10, key)
+    return actual
+
+
 def build(key, check):
     printed = key in NAMES
     folder = "current" if printed else "candidate/exposed-rail"
@@ -268,7 +320,7 @@ def build(key, check):
         if not printed:
             verify_panel_axes(key, archive, rows)
         catalogue = []
-        for r in sheets(archive.read("print-parts.csv")):
+        for r in verify_print_list(key, archive, rows):
             name = r["stl"]
             catalogue.append(
                 dict(
@@ -293,6 +345,8 @@ def build(key, check):
         roof_inside_mm=[round(panel + h, 3) for h in (30, 50)],
         small_washers=sum(r["step"] == "resin/washer-12.step" for r in rows),
         placements=manifest["placements"],
+        brackets={d: sum(r["lid_mm"] == d and r["role"] == "L金具" for r in rows)
+                  for d in ("0", "30", "50")},
         stage=path,
         glb_sha256=digest(blob),
         download=dict(

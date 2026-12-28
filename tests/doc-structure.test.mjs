@@ -235,11 +235,14 @@ test('generated documents are written to canonical metal-case pages', async () =
   const spec = JSON.parse(await readFile(path.join(root, 'project/current-spec.json'), 'utf8'));
   const canonical = new Set(map.entries.map(e => `src/content/docs/${e.canonical}`));
   const pages = renderReferencePages(spec, await loadCurrent7u40Inputs(root));
-  assert.deepEqual(pages.map(p => p.rel).sort(), [...['bom', 'models/3u60', 'models/7u40', 'models/7u60', 'models/comparison'].map(x => `src/content/docs/metal-case/${x === 'bom' ? 'manufacturing/bom' : x}.mdx`), ARCHIVE_7U40].sort());
+  assert.deepEqual(pages.map(p => p.rel).sort(), [...['bom', 'models/3u60', 'models/7u40', 'models/7u60', 'models/comparison'].flatMap(x => ["", "archive/"].map(prefix => `src/content/docs/${prefix}metal-case/${x === 'bom' ? 'manufacturing/bom' : x}.mdx`)), ARCHIVE_7U40].sort());
   // The current 7U40 table comes from the active selection; R6/R9 values live only in the archive page.
   const current7u40 = pages.find(p => p.rel.endsWith('metal-case/models/7u40.mdx')).text;
   assert.match(current7u40, /設計候補 EXPOSED-RAIL-01/);
-  assert.match(current7u40, /当時の採用版は\*\*R15-NO-CORNER-BRACKETS-01\*\*/);
+  assert.doesNotMatch(current7u40, /R15-NO-CORNER-BRACKETS-01/);
+  const archived = pages.find(p => p.rel.endsWith('archive/metal-case/models/7u40.mdx')).text;
+  assert.match(archived, /R15-NO-CORNER-BRACKETS-01/);
+  assert.match(archived, /search_exclude: true/);
   assert.doesNotMatch(current7u40, /R9-FITFIX-01の製作候補|R6基準のアルミ本体/);
   assert.match(pages.find(p => p.rel === ARCHIVE_7U40).text, /search_exclude: true/);
   for (const p of pages) {

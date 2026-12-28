@@ -282,3 +282,32 @@ test('built output (when present) has no retired family pages, previews or downl
     assert.doesNotMatch(text, /docs\/archive\/(?:printed-5mm|tenbox-v2)|previews\/(?:printed-5mm-p\d|tenbox-v2-r\d)|downloads\/candidate\/(?:printed-5mm|tenbox-v2|10box-v2)/, path.relative(root, file));
   }
 });
+
+test('each selected lid reconciles with body quantities and family-specific printed fittings', () => {
+  for (const [key, family] of Object.entries(FAMILIES)) {
+    const registry = json(family.registry);
+    const zip = zipMembers(read('public' + registry.downloads.full_set.path));
+    const rows = name => zip.get(name)().toString('utf8').trimEnd().split('\n').slice(1).map(line => line.split(','));
+    const quantities = rows('quantities.csv');
+    const printed = rows('print-parts.csv');
+    const small = key === 'printed-5mm';
+    const frame = quantities.find(([, , step]) => step.endsWith('/spacer-8.step'));
+    assert.deepEqual(frame.slice(3), small ? ['10', '0'] : ['8', '1']);
+    for (const lid of ['30', '50']) {
+      const include = ([depth]) => depth === '0' || depth === lid;
+      const expected = quantities.filter(include).filter(r => r[4] === '1')
+        .map(([depth, role, step, qty]) => [depth, role, step.replace(/\.step$/, '.stl'), qty]);
+      const actual = printed.filter(include);
+      assert.deepEqual(actual, expected, key + ' ' + lid);
+      for (const depth of ['0', lid]) {
+        const selected = actual.filter(r => r[0] === depth);
+        const count = file => selected.reduce((n, r) => n + (r[2].endsWith('/' + file + '.stl') ? Number(r[3]) : 0), 0);
+        assert.equal(count('spacer-8'), !small && depth === '0' ? 8 : 0);
+        assert.equal(count('shim-20x12'), small ? (depth === '0' ? 16 : 8) : 0);
+        assert.equal(count('inner-10-5.5'), small ? 8 : 0);
+        assert.equal(selected.reduce((n, r) => n + Number(r[3]), 0),
+          small ? (depth === '0' ? 56 : 38) : (depth === '0' ? 42 : 21));
+      }
+    }
+  }
+});

@@ -149,10 +149,10 @@ test("Only 3U84 uses R04 and its centered side mounts", () => {
   }
 });
 
-test("Current print audit preserves selected CAD rows and totals, excluding the separate stand", () => {
+test("Archived print audit preserves selected CAD rows and totals, excluding the separate stand", () => {
   const path = "/downloads/candidate/metal-current/print-audit.csv";
   const page = readFileSync(
-    "src/content/docs/metal-case/design/metal-r03.mdx",
+    "src/content/docs/archive/metal-case/design/metal-r03.mdx",
     "utf8",
   );
   const rows = (file) =>

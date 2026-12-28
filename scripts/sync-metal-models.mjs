@@ -84,7 +84,7 @@ for (const choice of choices.filter(s => s.project === "metal-case" && auditInpu
 }
 if (table.length !== 4) throw Error("造形監査は4機種必要です");
 emit("public/downloads/candidate/metal-current", "print-audit.csv", csv.join("\n") + "\n");
-const designDir = docs + "/metal-case/design";
+const designDir = docs + "/archive/metal-case/design";
 const design = read(designDir + "/metal-r03.mdx");
 const block = /\{\/\* BEGIN print-audit \*\/\}[\s\S]*?\{\/\* END print-audit \*\/\}/;
 if (!block.test(design)) throw Error("造形監査の生成範囲がありません");

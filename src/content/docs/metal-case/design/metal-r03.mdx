@@ -1,106 +1,25 @@
 ---
-title: "60HP・84HPの金属ケース R03・R04"
-description: "10BOX-metal、7U 60HP、3U 84HP、7U 84HPのレールと外寸、段差のカバー、共通の脚、造形部品の分割位置を3Dで確認する。"
-sidebar_position: 6
+title: "旧版・60HP・84HPの金属ケース R03・R04（移動済み）"
+description: "旧URLの互換ページ。正式なページは/docs/archive/metal-case/design/metal-r03/。"
+sidebar_position: 999
+unlisted: true
 ---
 
-**手持ちのレールを切らずに使えるよう、レールの全長から金属本体の幅を決めました。** 60HPは従来の305 mm、84HPはGie-Tecの432 mmが基準です。10BOX-metalには、自宅で造形できる10BOX-v2の脚と連結板をそのまま使います。
+{/* GENERATED: node scripts/sync-doc-routes.mjs / project/doc-routes.json */}
 
-:::warning[試作前の設計候補]
+:::note[このページは移動しました]
 
-各機種のZIPは形状と組み合わせを確認するための資料です。実機での組立、発熱、強度の確認と見積もりが残っています。発注用データとしては未承認です。
+正式なページ: **[旧版・60HP・84HPの金属ケース R03・R04](../../archive/metal-case/design/metal-r03.mdx)**
+
+旧URLを残すための互換ページです。本文は移動先だけで管理します。
 
 :::
 
-## 機種を選ぶ
-
-機種名を押すと、その機種を3Dで開きます。寸法は金属本体の幅 × 奥行 × 高さで、単位はmmです。ガード、ねじ、蓋、脚を含めた寸法は各ZIPの `README.md` で確認できます。10BOXの外寸は着脱式スタンドを外した状態です。
-
-| 3Dで開く | 金属本体 | レール | 設計データ |
-|---|---|---|---|
-| [10BOX-metal](../../10box-metal/preview.mdx) | 330.4 × 294 × 91 | シングル2本と中央ダブル1本 | <PreviewLink path="/downloads/candidate/metal-r03/10box-metal.zip">10BOX用ZIP</PreviewLink> |
-| [7U 60HP](../../zudo-block-metal-7u-60hp/preview.mdx) | 330.4 × 334 × 91 | 既存シングル6本 | <PreviewLink path="/downloads/candidate/metal-r03/7u60-metal.zip">7U60用ZIP</PreviewLink> |
-| [3U 84HP](../../zudo-block-metal-3u-84hp/preview.mdx) | 457.4 × 154 × 91 | Gie-Tec 2本 | <PreviewLink path="/downloads/candidate/metal-3u84-r04/3u84-metal-r04.zip">3U84 R04用ZIP</PreviewLink> |
-| [7U 84HP](../../zudo-block-metal-7u-84hp/preview.mdx) | 457.4 × 334 × 91 | Gie-Tec 6本 | <PreviewLink path="/downloads/candidate/metal-r03/7u84-metal.zip">7U84用ZIP</PreviewLink> |
-
-10BOXは3U 60HPが2列で、前後の底に段差があります。7Uは3U・3U・1Uを同一平面に並べます。「レール」で列の配置を、「組立」と「分解」で外箱と蓋の関係を確認できます。
-
-以下の比較表示とPDFはR03の記録です。3U84の側面は旧配置のままです。現行の締結位置は[3U84 R04の仕様と左右側面図](../../zudo-block-metal-3u-84hp/index.mdx)で確認してください。
-
-<PreviewLink path="/previews/metal-r03.html">R03の4機種を切り替えて比較する</PreviewLink>
-
-<PreviewLink path="/downloads/candidate/metal-r03/zudo-case-metal-r03.pdf">R03の4機種の比較図と実寸照合図をPDFで開く</PreviewLink>
-
-## 10BOXの脚は現行品を使う
-
-10BOXの3Dプレビューで「脚と底板」を選ぶと、左右共通の脚2本と前後共通の連結板2枚の取付位置を底面から確認できます。すでに10BOX-v2のスタンドがあれば、新たに造形する部品はありません。脚を分割するためのねじ、ナット、座金も不要です。
-
-![一体の脚2本に、橙色で示した前後の連結板2枚を取り付けた状態](/images/metal-case/metal-r03/10box-stand.png)
-
-初めて造形する場合は、10BOX用ZIPの `10box-metal/stand-home/` を使います。どちらも[10BOX-v2](../../tenbox-v2/preview.mdx)の元のSTLとファイルの内容が一致します。数量と照合用のハッシュは同じフォルダの `quantities.csv` にあります。
-
-| 自宅造形の部品 | 数量 | 長辺 |
-|---|---:|---:|
-| `10box-leg-base.stl` | 2本 | 301.867 mm |
-| `10box-leg-connector.stl` | 2枚 | 266.4904 mm |
-
-## 10BOXの段差を覆う
-
-36 mmの段差で見えていた左右の板端を、後ろ側の下辺ガードで覆いました。ガードの端を上へ伸ばし、内側に7.5 mm折り返しています。厚さは3 mmです。左右とも既存の留め具2か所で固定します。底板の間の中央は開いたままです。
-
-![橙色の下辺ガードが段差の縦の板端まで回り込み、側板には取付穴だけが残る](/images/metal-case/metal-r03/10box-edge.png)
-
-10BOXの3Dプレビューで「段差」を選び、側面を拡大すると折り返しと上の合わせ目を確認できます。加工費を抑えるために、側板の通気スリットを左右8本ずつ、計16本なくしました。残る片側10穴はすべて取付用です。実機では発熱の大きいモジュールを載せて温度を確認します。
-
-## レールの全長と本体幅
-
-レールの端から外側へ、パダー基板1.6 mm、フィクサー基板1.6 mm、スペーサー8 mm、アルミ側板1.5 mmの順に重なります。片側12.7 mmなので、両側を合わせると**金属本体幅はレール全長＋25.4 mm**です。
-
-| 呼び幅 | レール全長 | 基板込みの幅 | 本体内幅 | 金属本体幅 |
-|---|---:|---:|---:|---:|
-| 60HP | 305.0 | 311.4 | 327.4 | 330.4 |
-| 84HP | 432.0 | 438.4 | 454.4 | 457.4 |
-
-60HPは10BOX-v2の既存ユニットと、7U 60HP用のZUDO nuts-v2をそれぞれ流用します。84HPは黒のGie-Tec Profile 1（125013 0432）に、M3ストリップ（138049 0000）を1本ずつ入れます。ストリップの設計長は426.7 mmです。中央に置くと左右の余白は各2.65 mmです。
-
-<PreviewLink path="/downloads/candidate/metal-r03/gie-tec-84hp-A4.pdf">84HPレールの実寸照合図を開く（A4）</PreviewLink>
-
-印刷倍率は100%にして、まず基準線が100 mmあることを確かめます。公開断面図の品番は125010です。手持ちの黒い125013で、全長、リップ、溝、M5穴芯、端ねじの底付き、ストリップの実長と両端の穴位置を確認してください。84HPのパネル幅やストリップ長で外箱の幅を決めると、レールが収まりません。
-
-## 細長いガードの分割
-
-旧7U40で造形に失敗した一体ガードの長辺は209.6 mmでした。7U 60HPと7U 84HPの側面では、[7U40のR15](./r15-no-corner-brackets-01.mdx)と同じく、上下のガードをそれぞれ114.6 mmの2点に分けて中央で重ねます。
-
-![7U 84HPの側面。上下のガードは緑色と橙色の2点に分かれ、中央で重なる](/images/metal-case/metal-r03/7u84-guards.png)
-
-従来のR03比較画面で「造形部品」を選ぶと、各機種で最も長い部品が橙色になります。本体、蓋、座金、スペーサーは長辺を180 mm未満に抑え、斜めに測っても旧一体品より短くなるよう、外接直方体の対角線も209.6 mm未満に収めました。
-
-{/* BEGIN print-audit */}
-
-| 機種 | 本体最長辺 | 蓋最長辺 | 最大対角線 | 検査点数 |
-|---|---:|---:|---:|---:|
-| 10BOX-metal | 131.6 | 147.0 | 174.87 | 108 |
-| 7U 60HP | 138.6 | 155.0 | 175.72 | 96 |
-| 3U 84HP | 179.6 | 171.0 | 200.15 | 74 |
-| 7U 84HP | 179.6 | 171.0 | 207.19 | 96 |
-
-検査したSTLは100ファイル、各機種1台分で計374点です。自宅造形の脚と連結板は別に2ファイル、4点です。造形後の反りや、重ねた部分の収まりは試作で確認します。
-
-<PreviewLink path="/downloads/candidate/metal-current/print-audit.csv">全100ファイルの寸法と数量を見る（CSV）</PreviewLink>
-
-{/* END print-audit */}
-
-## 部品表と組立時の注意
-
-各ZIPには組立STEP、板のDXF、単品STEP、造形用STLと検査記録が入っています。数量は `parts.csv`、金具と流用品は `hardware.csv`、穴位置は `holes.csv`、ねじの掛かりは `joints.csv` で確認できます。
-
-| 1台分 | 蓋を含むアルミ板 | PA12の本体＋蓋 | 底のL金具 | 板の全加工穴 |
-|---|---:|---:|---:|---:|
-| 10BOX-metal | 7枚 | 16＋8点 | 12個 | 48穴 |
-| 7U 60HP | 6枚 | 16＋8点 | 8個 | 44穴 |
-| 3U 84HP | 6枚 | 12＋8点 | 6個 | 30穴 |
-| 7U 84HP | 6枚 | 16＋8点 | 8個 | 44穴 |
-
-60HPの2機種はR01から蓋板の4穴を移動しています。蓋板と枠はR02かR03の組み合わせで使ってください。前後板と側板の縦角にL金具はありません。試作では、前後板の内倒れ、直角、M5×8の掛かり、スタンドの安定性も確認します。
-
-[発注前の確認](../verification/before-order.mdx) ／ [組立試験](../verification/assemble-test.mdx)
+| 旧URLの見出しアンカー | 移動先 |
+|---|---|
+| <span id="機種を選ぶ"></span>`#機種を選ぶ` | [機種を選ぶ](../../archive/metal-case/design/metal-r03.mdx#機種を選ぶ) |
+| <span id="10boxの脚は現行品を使う"></span>`#10boxの脚は現行品を使う` | [10boxの脚は現行品を使う](../../archive/metal-case/design/metal-r03.mdx#10boxの脚は現行品を使う) |
+| <span id="10boxの段差を覆う"></span>`#10boxの段差を覆う` | [10boxの段差を覆う](../../archive/metal-case/design/metal-r03.mdx#10boxの段差を覆う) |
+| <span id="レールの全長と本体幅"></span>`#レールの全長と本体幅` | [レールの全長と本体幅](../../archive/metal-case/design/metal-r03.mdx#レールの全長と本体幅) |
+| <span id="細長いガードの分割"></span>`#細長いガードの分割` | [細長いガードの分割](../../archive/metal-case/design/metal-r03.mdx#細長いガードの分割) |
+| <span id="部品表と組立時の注意"></span>`#部品表と組立時の注意` | [部品表と組立時の注意](../../archive/metal-case/design/metal-r03.mdx#部品表と組立時の注意) |

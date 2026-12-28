@@ -9,8 +9,8 @@
   "downloads": {
     "full_set": {
       "path": "/downloads/current/printed-5mm-exposed-rail-01.zip",
-      "bytes": 11773507,
-      "sha256": "90e9211a67d180d735a71a7afb6909f4ff674c7e4158e3f4508489deaccf842a",
+      "bytes": 11773590,
+      "sha256": "959c313121fec98d4d95ff487bd910a22b86b320cde423b7e5bce8ddd7a8f99e",
       "members": 94
     }
   },
@@ -31,6 +31,26 @@
     }
   },
   "print_catalogue": [
+    {
+      "id": "inner-10-5.5",
+      "lid_mm": 0,
+      "print_quantity": 8,
+      "stl": {
+        "member": "aux/fittings/inner-10-5.5.stl",
+        "sha256": "5de86e2f56f20ccd6d92f395663d0353297416ff6f2bd9a4a3a0565da478a96a",
+        "bytes": 100884
+      }
+    },
+    {
+      "id": "shim-20x12",
+      "lid_mm": 0,
+      "print_quantity": 16,
+      "stl": {
+        "member": "aux/fittings/shim-20x12.stl",
+        "sha256": "ca89d504552e59f6f7b88613bcbb8d60fabf92d760554892f0fdd7d99ce31696",
+        "bytes": 101284
+      }
+    },
     {
       "id": "washer-15",
       "lid_mm": 0,
@@ -102,6 +122,26 @@
       }
     },
     {
+      "id": "inner-10-5.5",
+      "lid_mm": 30,
+      "print_quantity": 8,
+      "stl": {
+        "member": "aux/fittings/inner-10-5.5.stl",
+        "sha256": "5de86e2f56f20ccd6d92f395663d0353297416ff6f2bd9a4a3a0565da478a96a",
+        "bytes": 100884
+      }
+    },
+    {
+      "id": "shim-20x12",
+      "lid_mm": 30,
+      "print_quantity": 8,
+      "stl": {
+        "member": "aux/fittings/shim-20x12.stl",
+        "sha256": "ca89d504552e59f6f7b88613bcbb8d60fabf92d760554892f0fdd7d99ce31696",
+        "bytes": 101284
+      }
+    },
+    {
       "id": "washer-15",
       "lid_mm": 30,
       "print_quantity": 16,
@@ -169,6 +209,26 @@
         "member": "printed-5mm/30-lid-top-2.stl",
         "sha256": "276ee96a215e7ee5a72a0380000f1cf55e2a1da0b62235840b605397c606d8b2",
         "bytes": 233084
+      }
+    },
+    {
+      "id": "inner-10-5.5",
+      "lid_mm": 50,
+      "print_quantity": 8,
+      "stl": {
+        "member": "aux/fittings/inner-10-5.5.stl",
+        "sha256": "5de86e2f56f20ccd6d92f395663d0353297416ff6f2bd9a4a3a0565da478a96a",
+        "bytes": 100884
+      }
+    },
+    {
+      "id": "shim-20x12",
+      "lid_mm": 50,
+      "print_quantity": 8,
+      "stl": {
+        "member": "aux/fittings/shim-20x12.stl",
+        "sha256": "ca89d504552e59f6f7b88613bcbb8d60fabf92d760554892f0fdd7d99ce31696",
+        "bytes": 101284
       }
     },
     {

@@ -125,6 +125,10 @@ export function syncCandidates(models, emit) {
     const rows = printed
       ? [
           "## 自宅造形する原型",
+          "quantities.csv の home_print が1の行が print-parts.csv の対象です。機能を示す role とは別に判定します。",
+          ten
+            ? "本体42点に8 mmスペーサー8点を含み、浅蓋・深蓋のいずれか21点を加えて計63点です。"
+            : "本体56点にはシム16点と内座金8点を含みます。フレーム用の8 mmスペーサー10点は別途用意します。浅蓋・深蓋のいずれか38点（シム・内座金各8点を含む）を加えて計94点です。",
           "| 組立 | STL | 数量 |\n|---|---|---:|\n" +
             registry.print_catalogue
               .map(

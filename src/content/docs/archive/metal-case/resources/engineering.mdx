@@ -1,0 +1,71 @@
+---
+title: "旧版・CADの再生成とソースデータ"
+description: "8機種の設計候補と保存した金属ケース各版の再生成手順。"
+sidebar_position: 124
+search_exclude: true
+---
+
+:::warning[アーカイブ（履歴）]
+
+以下は従来の金属ケースの記録です。現在の寸法と部品は[EXPOSED-RAIL-01](../../../metal-case/models/comparison.mdx)を参照してください。
+
+:::
+
+## 保存版の入力
+
+保存版の設計資料は[10BOX-metal・7U60・7U84のR03と3U84のR04](../design/metal-r03.mdx)にまとめています。ソースは `engineering/metal-r03/`、再生成手順は同フォルダの README.md にあります。
+
+## R15-NO-CORNER-BRACKETS-01（7U40）
+
+`engineering/r15-no-corner-brackets-01/`に7U40の保存版を置いています。受け取ったアーカイブの展開ではなく、このリポジトリで編集して生成するCADソースです。
+
+| パス | 内容 |
+|---|---|
+| `parameters.json`・`build.py`・`revision/` | 編集できるCADソース。形状、検査、プレビューをここから生成する |
+| `out/` | 現行の出力（STEP/STL/DXF、`parts-manifest.json`、`panel-hole-map.csv`、`validation.json`、組立経路と元レール一式との干渉の検査記録）。実物を作るときはここから |
+| `package.py`・`packages/`・`packages-manifest.json` | `out/`から配布用ZIP（PA12・アルミ・家庭印刷）を、フォルダー全体から元データZIPを決定的に作る。各ZIPのSHA-256とメンバーの記録 |
+| `engineering/r11-build-feedback-04/source/reference/` | R10・R11の基準入力。複製せずここから直接読むので、再構築に必要。**変更しない** |
+| `engineering/r14-bracket-01/out/` | 板と蓋枠の形状比較に必要な保存版 |
+
+CADの再構築（CadQuery 2.7.0、NumPy 2.3.5、ezdxf 1.4.5）は改訂フォルダーの中で実行します。
+
+```sh
+cd engineering/r15-no-corner-brackets-01
+python3 build.py --verify
+mv out/preview.html ../../public/previews/r15-no-corner-brackets-01.html
+```
+
+`python3 build.py --verify`は検査・書き出し・プレビューをまとめて行います。`python3 build.py --preview-only`は製造用の書き出しなしでプレビューだけを作ります。`out/preview.html`はコミットせず、公開コピーだけを置きます。
+
+配布ZIPを作り直し、公開コピーと台帳の指定を更新するときは次を実行します。
+
+```sh
+python3 engineering/r15-no-corner-brackets-01/package.py
+pnpm sync:r15
+pnpm check:r15
+pnpm test:r15
+```
+
+これらのコマンドはアップロード・発注・印刷を行いません。`pnpm check:r15`は数量・穴・体積・外形とハッシュを受け入れた値と照合するだけで、機械設計の妥当性や現物の確認ではありません。形状を変えた場合は新しい版として扱い、保存済みの報告を最新とみなしません。
+
+R11-BUILD-FEEDBACK-04の`engineering/r11-build-feedback-04/`は、受け取ったソースと出力を当時のまま保存したフォルダーです。R15が基準入力を読むので、移動・編集しません。`pnpm check:r11`は保存した内容の照合だけを行い、台帳へは書き込みません。
+
+## R6本体
+
+`engineering/r6-body/`は3U60の本体の基準で、提供されたZIPの内容を保持したフォルダーです。`design-parameters.json`、`build_geometry.py`、`source-data/`、`engineering/`、`stl/`があります。
+
+元READMEではCadQuery 2.7とezdxf等を用い、`build_geometry.py`の後に`package_preview.py`を実行する流れを記録しています。**文書のセットアップではこれらを自動実行しません。** ローカルの依存パッケージと出力先を確認してから、作業用コピーで実行します。
+
+## R8プレビュー
+
+`engineering/r8-preview/`には元のREADME、`prepare_models.py`、`build.py`、`model-data.js`、`app.js`があります。3U60の載せ蓋の基準です。
+
+`prepare_models.py`は参照メッシュから表示形状を用意し、`build.py`は単一HTMLをまとめます。これを実行しても、発注用STL・STEP・DXFが揃うわけではありません。製作用のソリッド・穴・数量・公差を別に設計して保存する必要があります。
+
+元レール・PCBの固定コミットと扱いは系列共通の[元レール・PCBと出典](../../../shared/rail-pcb-sources.mdx)にまとめています。
+
+## 文書とCADを混同しない
+
+`project/current-spec.json`と`project/release-state.json`は文書の表と状態を揃える台帳で、CADジェネレーターの入力そのものではありません。CADを変えたら出力から台帳を読み直します。ドキュメントだけ数値を変えて「反映済み」としません。
+
+次の作業は[金属ケースの次工程](../design/next-steps.mdx)、台帳の更新は[台帳・製作データの保守](../../../metal-case/maintaining-data.mdx)へ。

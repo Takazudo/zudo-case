@@ -44,22 +44,17 @@ pnpm test:r15
 | `release-state.json`の`candidate_revision`・`current_body_geometry` | 旧7U40候補（R9-FITFIX-01）。`current_body_geometry`の文字列の7U40部分も当時の記録 |
 | `release-state.json`の`current_lid_manufacturing` | 旧来の蓋候補指定（R9-FITFIX-01の蓋板・枠） |
 | `release-state.json`の`warning`・`candidate_files`・`lid_revision_candidates` | R9期の注意書きと候補ファイル一覧（R9-FITFIX-01・R9-LID-M5-01）。注意書きの「unapproved 7u40 candidate」も当時の記録 |
-| `release-state.json`の`current_design` | R6本体＋R8載せ蓋の基準。3U60の保存版の基準だが、7U40の現行はR15-01 |
+| `release-state.json`の`current_design` | R6本体＋R8載せ蓋の基準。保存版の参照用 |
 
 R10・R9の表を作る生成スクリプト（`scripts/sync-fullset.mjs`、`scripts/sync-r9-doc-table.mjs`）は[アーカイブ](../archive/metal-case/index.mdx)のページへ書き込みます。`current_metal_7u40_candidate`には書き込みません。
 
 ## 数字の更新
 
-`scripts/sync-reference-tables.mjs` は機種ごとに次の資料を読み、機種別ページ、比較表、BOMを生成します。
+EXPOSED-RAIL-01の配置表と原型からZIPを再生成し、`pnpm build:current-cases` で部品表・造形区分・ハッシュを照合して `project/exposed-rail.json` を更新します。機能区分と自宅造形の対象は別です。本体と選んだ蓋の数量を個別に確認します。
 
-- 3U84は `project/metal-3u84-r04.json` と `engineering/metal-3u84-r04/manifest.json` を照合します。
-- 10BOX-metal・7U60・7U84は `project/metal-r03.json` の各機種の値を使います。
-- 3U60は `project/current-spec.json` のR6本体・R8載せ蓋の基準を使います。このファイルはR9のマニフェストがハッシュで固定しています。旧7U60の値は履歴として残します。
-- 7U40は `project/current-spec.json` の基準値と、`project/release-state.json` の `current_metal_7u40_candidate` が指すR15の部品マニフェスト・検証記録を使います。
+`scripts/sync-reference-tables.mjs` は現行の表をこの台帳から作ります。従来の機種別台帳と `project/current-spec.json` は[アーカイブの表](../archive/metal-case/models/comparison.mdx)の生成に使います。R9がハッシュで固定する資料は変更しません。
 
-形状を変えたときは、対象機種のCADソースから組立メッシュを含む出力を再生成し、台帳の参照先・版・ハッシュと `src/navigation/metal-models.js` の入力指定を照合します。表示用の入力は機種ごとに、台帳が指すメッシュまたはプレビュー内の組立データです。
-
-`pnpm sync:tables` は上記の表に続いて `scripts/sync-metal-models.mjs` を実行し、6機種の概要・3Dプレビュー・部品とファイルの各ページと、`public/models/` 配下の機種別GLB・stage定義を同期します。変更した機種の部品ID・組立座標・単位と、対象外の機種に意図しない差分がないことを確認します。
+`pnpm sync:tables` で機種別の概要・3Dプレビュー・部品ページを同期します。現行のGLBとstage定義の生成手順は `engineering/exposed-rail/README.md` にあります。部品ID・組立座標・単位と、対象外の機種の差分を確認します。
 
 ```sh
 pnpm sync:tables
