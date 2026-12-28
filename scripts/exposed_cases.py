@@ -144,6 +144,59 @@ def compatibility(key, rows, blob):
     )
 
 
+def verify_panel_axes(key, archive, rows):
+    """Recover sheet origins independently from the exported binary STL vertices."""
+    washers = {}
+    for row in rows:
+        if row["role"] == "樹脂外座金" and row["lid_mm"] == "0":
+            pose = json.loads(row["transform_mm"])
+            axis = next(i for i in range(3) if abs(pose[i][0]) == 1)
+            washers[row["part"]] = (axis, [r[3] for r in pose])
+    bounds = {}
+    offsets = []
+    for hole in sheets(archive.read(key + "/holes.csv")):
+        panel = hole["panel"]
+        if panel not in bounds:
+            data = archive.read(f"{key}/{panel}.stl")
+            points = [
+                face[i : i + 3]
+                for face in struct.iter_unpack("<12fH", data[84:])
+                for i in (3, 6, 9)
+            ]
+            bounds[panel] = [(min(p), max(p)) for p in zip(*points)]
+        box = bounds[panel]
+        axis = next(i for i, (lo, hi) in enumerate(box) if abs(hi - lo - 1.5) < 0.0001)
+        lo, hi = box[axis]
+        dims = [i for i in range(3) if i != axis]
+        target = [
+            box[i][0] + float(hole[field]) for i, field in zip(dims, ("u_mm", "v_mm"))
+        ]
+        matches = []
+        for name, (index, origin) in washers.items():
+            if index != axis or not lo - 10 < origin[axis] < hi + 10:
+                continue
+            error = sum((origin[i] - t) ** 2 for i, t in zip(dims, target)) ** 0.5
+            if error < 0.02:
+                matches.append((name, error))
+        require(len(matches) == 1, (key, hole, matches))
+        name, error = matches[0]
+        del washers[name]
+        offsets.append(error)
+    require(not washers, (key, list(washers)))
+    require(
+        len(offsets)
+        == {
+            "10box-metal": 38,
+            "3u60-metal": 22,
+            "3u84-metal": 22,
+            "7u40-metal": 36,
+            "7u60-metal": 36,
+            "7u84-metal": 36,
+        }[key],
+        key,
+    )
+
+
 def build(key, check):
     printed = key in NAMES
     folder = "current" if printed else "candidate/exposed-rail"
@@ -212,6 +265,8 @@ def build(key, check):
                     files[row["step"][:-4] + suffix] == row[suffix + "_sha256"],
                     row["part"],
                 )
+        if not printed:
+            verify_panel_axes(key, archive, rows)
         catalogue = []
         for r in sheets(archive.read("print-parts.csv")):
             name = r["stl"]
