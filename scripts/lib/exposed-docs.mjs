@@ -6,6 +6,8 @@ const pending =
   "設計候補です。スライス・実造形・現物の嵌合・強度・輸送試験は未実施です。未見積・製造未承認です。";
 const lid =
   "浅蓋30 mm・深蓋50 mmは厚さ2 mmのモジュールパネル表面から天板内面までの距離です。蓋は自宅造形で、分割天板は台形の継ぎ手でつなぎます。上から載せる方式で、ロックはありません。";
+const floorFit =
+  "前後の底板は各336.8 × 154 × 5 mmです。平置きで0.01°ずつ回して照合した範囲では、317 × 290 mmに収まりません。長辺を接地させて41.70°回すと投影は約254.79 × 227.78 mm、高さ154 mmです。これは投影の比較だけです。接地の安定性、サポート、反り、シート端の制約は未確認です。";
 const fit =
   "H2Dで造形実績のある317 × 290 × 5 mmの天板を基準に、蓋部品の投影を指定姿勢で照合しました。10BOX天板の余白は0 mmです。lid-placement.jsonの回転と移動を適用し、使用シートの端と隅、ブリムの余地をスライサーで確認してください。3MFは含みません。";
 const common =
@@ -151,6 +153,7 @@ export function syncCandidates(models, emit) {
       washer,
       ...rows,
       fit,
+      ...(ten && printed ? [floorFit] : []),
       pending,
     );
     if (printed) {
@@ -173,7 +176,7 @@ export function syncCandidates(models, emit) {
         detail,
         pending,
       );
-      if (ten) page("printing", "造形姿勢", links, fit, common, pending);
+      if (ten) page("printing", "造形姿勢", links, fit, floorFit, common, pending);
       else
         page(
           "ventilation",

@@ -410,7 +410,7 @@ ${keep("在庫と費用")}
     const prior = page.text.slice(split).replaceAll("現行","当時の採用版");
     page.text = intro + `
 
-## 設計候補 EXPOSED-RAIL-01
+## ${page.rel.endsWith("/comparison.mdx") ? "本体比較（機種ごとの現行版）" : "設計候補 EXPOSED-RAIL-01"}
 
 本体の上縁を下げてレールを露出させ、浅蓋と深蓋を自宅造形します。単位はmmです。パネル表面から天板内面まで30または50で、浅蓋と深蓋は択一です。配置数は表示部品の数で、発注数量は未確定です。
 
