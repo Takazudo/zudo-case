@@ -11,7 +11,7 @@ from zipfile import ZipFile
 
 from assemble import HERE, LIMIT, RECORDS, assets, check, read_rows, sha, zip_member
 
-REVISION = "EXPOSED-RAIL-01"
+REVISION = "EXPOSED-RAIL-02"
 
 
 # A fitting's function does not specify how each family obtains it.
@@ -80,9 +80,23 @@ def package(root, assembly, stage, out, model):
         glb_sha256=sha(stage / model / "assembly.glb"),
         files={name: sha256(data).hexdigest() for name, data in sorted(files.items())},
     )
+    # Keep the provenance of unchanged releases. Rebuild every payload and
+    # compare it with the immutable published manifest before reusing its metadata.
+    if model in {"10box-metal", "printed-5mm", "tenbox-v2"}:
+        repo = HERE.parents[1]
+        prior = json.loads((repo / "project/exposed-rail-01.json").read_text())[
+            "models"
+        ][model]
+        path = repo / ("public" + prior["download"]["path"])
+        check(sha(path) == prior["download"]["sha256"], path)
+        with ZipFile(path) as archive:
+            old = json.loads(archive.read("manifest.json"))
+        for field in ("revision", "inventory_sha256", "inputs_sha256"):
+            manifest[field] = old[field]
+        check(manifest == old, model)
     files["manifest.json"] = (json.dumps(manifest, indent=2) + "\n").encode()
     out.mkdir(exist_ok=True, parents=True)
-    target = out / f"{model}-{REVISION.lower()}.zip"
+    target = out / f"{model}-{manifest['revision'].lower()}.zip"
     with ZipFile(target, "x") as archive:
         for name, data in sorted(files.items()):
             zip_member(archive, name, data)

@@ -3,6 +3,7 @@
 import cadquery as cq
 
 from roofs import PROFILES
+from sheets import SHEETS
 from tenbox import block
 
 
@@ -40,7 +41,7 @@ def fingers(model, side):
 def walls(model, depth):
     x, y, panel = PROFILES[model]
     roof = panel + depth
-    seat = {"7u40-metal": 65, "7u60-metal": 65, "printed-5mm": 67.5}.get(model, 80)
+    seat = 67.5 if model == "printed-5mm" else SHEETS[model][2]
     parts = {}
     for side in (False, True):
         half = y + 5.3 if side else x + 0.3
