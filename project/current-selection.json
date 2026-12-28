@@ -1,12 +1,23 @@
 {
   "schema_version": 1,
-  "snapshot": "2026-12-27",
+  "snapshot": "2026-12-28",
   "note": "文書のライフサイクルと現行版の選択。系列・機種・用途ごとに現行版を指定する。数値・形状・数量は各系列の台帳（registry）が持ち、この表は複製しない。現行の指定は製造承認ではない（production_approved はすべて false）。最大の版番号や新しい日付で自動選択しない。",
   "lifecycle": {
-    "current_owners": ["overview", "metal-case", "printed-5mm", "tenbox-v2", "two-way", "shared", "development"],
+    "current_owners": [
+      "overview",
+      "metal-case",
+      "printed-5mm",
+      "tenbox-v2",
+      "two-way",
+      "shared",
+      "development"
+    ],
     "archive_owner": "archive",
     "archive_entry": "archive/index.mdx",
-    "latest_only_projects": ["printed-5mm", "tenbox-v2"],
+    "latest_only_projects": [
+      "printed-5mm",
+      "tenbox-v2"
+    ],
     "search_policy": "current pages and archive landing pages (archive/index.mdx, archive/<project>/index.mdx) are searchable; other archive pages use zudo-doc search_exclude: true",
     "routes": "project/doc-routes.json"
   },
@@ -15,14 +26,243 @@
       "project": "metal-case",
       "model": "7u40",
       "purpose": "design-candidate",
+      "revision": "EXPOSED-RAIL-01",
+      "label": "金属ケース 7U40",
+      "registry": {
+        "file": "project/exposed-rail.json",
+        "key": "models.7u40-metal"
+      },
+      "current_doc": "zudo-block-metal-7u-40hp/index.mdx",
+      "preview": {
+        "path": "/docs/zudo-block-metal-7u-40hp/preview/",
+        "label": "金属ケース 7U40 3D"
+      },
+      "archive_doc": "archive/metal-case/index.mdx",
+      "superseded": [
+        "R15-NO-CORNER-BRACKETS-01",
+        "R14-BRACKET-01",
+        "R13-BUILD-FEEDBACK-01",
+        "R12-BUILD-FEEDBACK-01",
+        "R11-BUILD-FEEDBACK-04",
+        "R10-FULLSET-01",
+        "R9-LID-M5-01",
+        "R9-FITFIX-01",
+        "R9-PROTOTYPE-01",
+        "R8/R7/R6 7U40 material"
+      ],
+      "production_approved": false
+    },
+    {
+      "project": "metal-case",
+      "model": "3u60",
+      "purpose": "design-candidate",
+      "revision": "EXPOSED-RAIL-01",
+      "label": "金属ケース 3U60",
+      "registry": {
+        "file": "project/exposed-rail.json",
+        "key": "models.3u60-metal"
+      },
+      "current_doc": "zudo-block-metal-3u-60hp/index.mdx",
+      "preview": {
+        "path": "/docs/zudo-block-metal-3u-60hp/preview/",
+        "label": "金属ケース 3U60 3D"
+      },
+      "production_approved": false,
+      "superseded": [
+        "R6-SOURCE-FAMILY-01 + R8-SIMPLE-LID-PREVIEW"
+      ]
+    },
+    {
+      "project": "metal-case",
+      "model": "10box-metal",
+      "purpose": "design-candidate",
+      "revision": "EXPOSED-RAIL-01",
+      "label": "金属ケース 10BOX-metal",
+      "registry": {
+        "file": "project/exposed-rail.json",
+        "key": "models.10box-metal"
+      },
+      "current_doc": "10box-metal/index.mdx",
+      "preview": {
+        "path": "/docs/10box-metal/preview/",
+        "label": "金属ケース 10BOX-metal 3D"
+      },
+      "production_approved": false,
+      "superseded": [
+        "METAL-R03"
+      ]
+    },
+    {
+      "project": "metal-case",
+      "model": "7u60",
+      "purpose": "design-candidate",
+      "revision": "EXPOSED-RAIL-01",
+      "label": "金属ケース 7U 60HP",
+      "registry": {
+        "file": "project/exposed-rail.json",
+        "key": "models.7u60-metal"
+      },
+      "current_doc": "zudo-block-metal-7u-60hp/index.mdx",
+      "preview": {
+        "path": "/docs/zudo-block-metal-7u-60hp/preview/",
+        "label": "金属ケース 7U 60HP 3D"
+      },
+      "production_approved": false,
+      "superseded": [
+        "METAL-R03"
+      ]
+    },
+    {
+      "project": "metal-case",
+      "model": "3u84",
+      "purpose": "design-candidate",
+      "revision": "EXPOSED-RAIL-01",
+      "label": "金属ケース 3U 84HP",
+      "registry": {
+        "file": "project/exposed-rail.json",
+        "key": "models.3u84-metal"
+      },
+      "current_doc": "zudo-block-metal-3u-84hp/index.mdx",
+      "preview": {
+        "path": "/docs/zudo-block-metal-3u-84hp/preview/",
+        "label": "金属ケース 3U 84HP 3D"
+      },
+      "production_approved": false,
+      "superseded": [
+        "METAL-3U84-R04"
+      ]
+    },
+    {
+      "project": "metal-case",
+      "model": "7u84",
+      "purpose": "design-candidate",
+      "revision": "EXPOSED-RAIL-01",
+      "label": "金属ケース 7U 84HP",
+      "registry": {
+        "file": "project/exposed-rail.json",
+        "key": "models.7u84-metal"
+      },
+      "current_doc": "zudo-block-metal-7u-84hp/index.mdx",
+      "preview": {
+        "path": "/docs/zudo-block-metal-7u-84hp/preview/",
+        "label": "金属ケース 7U 84HP 3D"
+      },
+      "production_approved": false,
+      "superseded": [
+        "METAL-R03"
+      ]
+    },
+    {
+      "project": "printed-5mm",
+      "model": "7u40hp",
+      "purpose": "home-print",
+      "revision": "EXPOSED-RAIL-01",
+      "label": "zudo-block-v2-7U40HP",
+      "registry": {
+        "file": "project/printed-5mm/current.json",
+        "key": "current_revision"
+      },
+      "current_doc": "printed-5mm/index.mdx",
+      "preview": {
+        "path": "/previews/viewer/zudo-block-v2-7u40hp/",
+        "label": "zudo-block-v2-7U40HP 3D（深蓋）"
+      },
+      "publication": "latest-only",
+      "production_approved": false
+    },
+    {
+      "project": "tenbox-v2",
+      "model": "2x3u60hp",
+      "purpose": "home-print",
+      "revision": "EXPOSED-RAIL-01",
+      "label": "10BOX-v2",
+      "registry": {
+        "file": "project/tenbox-v2/current.json",
+        "key": "current_revision"
+      },
+      "current_doc": "tenbox-v2/index.mdx",
+      "preview": {
+        "path": "/previews/viewer/tenbox-v2/",
+        "label": "10BOX-v2 3D（深蓋）"
+      },
+      "publication": "latest-only",
+      "production_approved": false
+    },
+    {
+      "project": "two-way",
+      "model": "A/B/C",
+      "purpose": "experimental-workbench",
+      "revision": "TW-01",
+      "label": "2WAY",
+      "registry": {
+        "file": "project/two-way/study-spec.json",
+        "key": "revision"
+      },
+      "current_doc": "two-way/index.mdx",
+      "preview": {
+        "path": "/previews/two-way/tw-01.html",
+        "label": "2WAY TW-01 ワークベンチ（A/B/C）"
+      },
+      "immutable_reference": "F5 (engineering/two-way/f5-reference/), an input of TW-01, not a competing current version",
+      "production_approved": false
+    },
+    {
+      "project": "shared",
+      "model": "home-print spacer",
+      "purpose": "shared-part",
+      "revision": "HOME-PRINT-SPACER-01",
+      "label": "共通部品 8mmスペーサー",
+      "registry": {
+        "file": "engineering/home-print-spacer-01/manifest.json",
+        "key": "."
+      },
+      "current_doc": "shared/home-print-spacer.mdx",
+      "limitations": "10 mm OD / 5.5 mm hole are provisional R6-derived values.",
+      "production_approved": false
+    },
+    {
+      "project": "shared",
+      "model": "rail/PCB sources",
+      "purpose": "source-reference",
+      "revision": "pinned source commits",
+      "label": "共通部品 元レール・PCB",
+      "registry": {
+        "file": "project/current-spec.json",
+        "key": "source_commits"
+      },
+      "current_doc": "shared/rail-pcb-sources.mdx",
+      "production_approved": false
+    }
+  ],
+  "retained_metal_selections": [
+    {
+      "project": "metal-case",
+      "model": "7u40",
+      "purpose": "design-candidate",
       "revision": "R15-NO-CORNER-BRACKETS-01",
       "label": "金属ケース 7U40",
-      "registry": { "file": "project/release-state.json", "key": "current_metal_7u40_candidate" },
-      "current_doc": "metal-case/design/r15-no-corner-brackets-01.mdx",
-      "preview": { "path": "/previews/r15-no-corner-brackets-01.html", "label": "R15-NO-CORNER-BRACKETS-01 一式（現行の設計候補）" },
+      "registry": {
+        "file": "project/release-state.json",
+        "key": "current_metal_7u40_candidate"
+      },
+      "current_doc": "archive/metal-case/design/r15-no-corner-brackets-01.mdx",
+      "preview": {
+        "path": "/previews/r15-no-corner-brackets-01.html",
+        "label": "R15-NO-CORNER-BRACKETS-01 一式（現行の設計候補）"
+      },
       "archive_doc": "archive/metal-case/index.mdx",
       "legacy_ledger_note": "release-state/current-spec current_fullset_candidate, and release-state warning, current_design (7U40 part), candidate_revision, candidate_files, lid_revision_candidates, current_body_geometry and current_lid_manufacturing keep their historical R10/R9 contracts and are not the current 7U40 selection.",
-      "superseded": ["R14-BRACKET-01", "R13-BUILD-FEEDBACK-01", "R12-BUILD-FEEDBACK-01", "R11-BUILD-FEEDBACK-04", "R10-FULLSET-01", "R9-LID-M5-01", "R9-FITFIX-01", "R9-PROTOTYPE-01", "R8/R7/R6 7U40 material"],
+      "superseded": [
+        "R14-BRACKET-01",
+        "R13-BUILD-FEEDBACK-01",
+        "R12-BUILD-FEEDBACK-01",
+        "R11-BUILD-FEEDBACK-04",
+        "R10-FULLSET-01",
+        "R9-LID-M5-01",
+        "R9-FITFIX-01",
+        "R9-PROTOTYPE-01",
+        "R8/R7/R6 7U40 material"
+      ],
       "production_approved": false
     },
     {
@@ -31,9 +271,15 @@
       "purpose": "reference-baseline",
       "revision": "R6-SOURCE-FAMILY-01 + R8-SIMPLE-LID-PREVIEW",
       "label": "金属ケース 3U60",
-      "registry": { "file": "project/current-spec.json", "key": "models.3u60" },
-      "current_doc": "metal-case/models/3u60.mdx",
-      "preview": { "path": "/previews/r8-simple-lid.html", "label": "R6本体＋R8載せ蓋（3U60の基準）" },
+      "registry": {
+        "file": "project/current-spec.json",
+        "key": "models.3u60"
+      },
+      "current_doc": "archive/metal-case/models/3u60.mdx",
+      "preview": {
+        "path": "/previews/r8-simple-lid.html",
+        "label": "R6本体＋R8載せ蓋（3U60の基準）"
+      },
       "limitations": "R6 has nominal round holes and no final guard fit; R8 is a lid concept preview without manufacturing exports.",
       "production_approved": false
     },
@@ -47,7 +293,7 @@
         "file": "project/metal-r03.json",
         "key": "models.10box-metal"
       },
-      "current_doc": "metal-case/design/metal-r03.mdx",
+      "current_doc": "archive/metal-case/design/metal-r03.mdx",
       "preview": {
         "path": "/previews/metal-r03.html",
         "label": "R03（10BOX-metal・7U60・7U84）"
@@ -64,7 +310,7 @@
         "file": "project/metal-r03.json",
         "key": "models.7u60-metal"
       },
-      "current_doc": "metal-case/design/metal-r03.mdx",
+      "current_doc": "archive/metal-case/design/metal-r03.mdx",
       "preview": {
         "path": "/previews/metal-r03.html",
         "label": "R03（10BOX-metal・7U60・7U84）"
@@ -81,7 +327,7 @@
         "file": "project/metal-3u84-r04.json",
         "key": "models.3u84-metal"
       },
-      "current_doc": "zudo-block-metal-3u-84hp/index.mdx",
+      "current_doc": "archive/metal-case/design/metal-r03.mdx",
       "preview": {
         "path": "/previews/metal-3u84-r04.html",
         "label": "3U84 R04 左右側面図"
@@ -98,68 +344,11 @@
         "file": "project/metal-r03.json",
         "key": "models.7u84-metal"
       },
-      "current_doc": "metal-case/design/metal-r03.mdx",
+      "current_doc": "archive/metal-case/design/metal-r03.mdx",
       "preview": {
         "path": "/previews/metal-r03.html",
         "label": "R03（10BOX-metal・7U60・7U84）"
       },
-      "production_approved": false
-    },
-    {
-      "project": "printed-5mm",
-      "model": "7u40hp",
-      "purpose": "home-print",
-      "revision": "P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01",
-      "label": "zudo-block-v2-7U40HP",
-      "registry": { "file": "project/printed-5mm/current.json", "key": "current_revision" },
-      "current_doc": "printed-5mm/index.mdx",
-      "preview": { "path": "/previews/viewer/zudo-block-v2-7u40hp/", "label": "zudo-block-v2-7U40HP 3Dプレビュー" },
-      "publication": "latest-only",
-      "production_approved": false
-    },
-    {
-      "project": "tenbox-v2",
-      "model": "2x3u60hp",
-      "purpose": "home-print",
-      "revision": "10BOX-V2-FEEDBACK-R03",
-      "label": "10BOX-v2",
-      "registry": { "file": "project/tenbox-v2/current.json", "key": "current_revision" },
-      "current_doc": "tenbox-v2/index.mdx",
-      "preview": { "path": "/previews/viewer/tenbox-v2/", "label": "10BOX-v2 3Dプレビュー" },
-      "publication": "latest-only",
-      "production_approved": false
-    },
-    {
-      "project": "two-way",
-      "model": "A/B/C",
-      "purpose": "experimental-workbench",
-      "revision": "TW-01",
-      "label": "2WAY",
-      "registry": { "file": "project/two-way/study-spec.json", "key": "revision" },
-      "current_doc": "two-way/index.mdx",
-      "preview": { "path": "/previews/two-way/tw-01.html", "label": "2WAY TW-01 ワークベンチ（A/B/C）" },
-      "immutable_reference": "F5 (engineering/two-way/f5-reference/), an input of TW-01, not a competing current version",
-      "production_approved": false
-    },
-    {
-      "project": "shared",
-      "model": "home-print spacer",
-      "purpose": "shared-part",
-      "revision": "HOME-PRINT-SPACER-01",
-      "label": "共通部品 8mmスペーサー",
-      "registry": { "file": "engineering/home-print-spacer-01/manifest.json", "key": "." },
-      "current_doc": "shared/home-print-spacer.mdx",
-      "limitations": "10 mm OD / 5.5 mm hole are provisional R6-derived values.",
-      "production_approved": false
-    },
-    {
-      "project": "shared",
-      "model": "rail/PCB sources",
-      "purpose": "source-reference",
-      "revision": "pinned source commits",
-      "label": "共通部品 元レール・PCB",
-      "registry": { "file": "project/current-spec.json", "key": "source_commits" },
-      "current_doc": "shared/rail-pcb-sources.mdx",
       "production_approved": false
     }
   ]

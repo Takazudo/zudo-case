@@ -1,6 +1,12 @@
 # zudo-block-v2-7U40HP (printed-5mm) family
 
-This is the independent 7U40HP home-print family. Its visible name is exactly **zudo-block-v2-7U40HP**; the internal ID, directories and URLs stay `printed-5mm`. The current revision is **P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01**, selected by explicit user instruction on 2026-12-24 (#167). The vertical-corner L brackets, their fasteners and their 16 screw holes were removed because the built case did not need them; that is a user report, not a measured result. Do not add replacement tabs, ribs or screws without a new decision. `project/current-selection.json` points at the registry `project/printed-5mm/current.json` (key `current_revision`); `project/release-state.json` mirrors it under `current_printed_5mm_candidate`. Keep metal-family geometry, packages and order records (including the current 7U40 R11 candidate and archived R10 records), 10BOX-v2 and 2WAY independent. New prints are case parts, not rail, PCB or metal hardware replacements. `production_approved` stays `false`; software checks are not slicing, printing, fit, strength or transport validation.
+## 現行設計候補 EXPOSED-RAIL-01
+
+金属6機種と自宅造形2機種の選択は `project/current-selection.json`、形状・配布物は `project/exposed-rail.json` と各系列の台帳を参照。再生成手順は `engineering/exposed-rail/README.md`。各機種の3Dページで自宅造形の浅蓋30 mm・深蓋50 mmを選択できます。寸法はモジュールパネル表面から天板内面までです。10BOX両機種は同じ高さの蓋を共用します。現物・スライス未検証、製造・発注・リリース未承認です。
+
+以下の従来版に固有の仕様と手順は保存済み入力の検証用です。金属の正式記録は維持し、自宅造形2系列の公開データは最新版だけを扱います。
+
+This is the independent 7U40HP home-print family. Its visible name is exactly **zudo-block-v2-7U40HP**; the internal ID, directories and URLs stay `printed-5mm`. The preserved source is **P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01**, selected by explicit user instruction on 2026-12-24 (#167). The vertical-corner L brackets, their fasteners and their 16 screw holes were removed because the built case did not need them; that is a user report, not a measured result. Do not add replacement tabs, ribs or screws without a new decision. `project/current-selection.json` points at the registry `project/printed-5mm/current.json` (key `current_revision`); `project/release-state.json` mirrors it under `current_printed_5mm_candidate`. Keep metal-family geometry, packages and order records (including the current 7U40 R11 candidate and archived R10 records), 10BOX-v2 and 2WAY independent. New prints are case parts, not rail, PCB or metal hardware replacements. `production_approved` stays `false`; software checks are not slicing, printing, fit, strength or transport validation.
 
 ## Latest-only publication
 
@@ -12,9 +18,9 @@ This family publishes the latest revision only (2026-11-29 user decision). Do no
 - `current/p8-assembly-delta.json`: the P8 replacement and removal list with provenance, applied after the P7 mapping in `inputs/`.
 - `current/inputs/`: the verbatim current-input bundle (raw 346-record assembly, dependency map, provenance and the retained STL/STEP of the parts P7 did not change). Its P7 mapping and `wall-left` / `wall-right` files are superseded by the P8 package; keep them unedited.
 - `current/tools/tessellate_body_panels.py` → `current/derived/body-panel-meshes.json`: display meshes of the six P8 STEP panels, using the package's locked Python 3.13 / CadQuery 2.8 environment. `--check` must reproduce the committed file byte for byte.
-- `python3 scripts/build-current-cases.py` (stdlib only) applies the documented assembly changes (6 panel replacements, 2 roof substitutions, 40 + 72 removed brackets/fasteners/pads → 234 parts; 8 body + 8 lid L brackets), and writes the registry, the complete print set `public/downloads/current/zudo-block-v2-7u40hp-p8-r01-full-set.zip`, the exact package copy and the viewer model `public/previews/viewer/models/zudo-block-v2-7u40hp.json`. `--check` regenerates in memory and compares.
+- Run `python3 scripts/build-current-cases.py --check` to verify the selected native ZIP, ModelStage asset hashes, deep-lid compatibility model and current family registry. The input packages are engineering references only.
 
-The P8 package is the optional body-panel download; the full set is the primary download and covers every printed part. No 3MF is current; do not label an older 3MF as current or reuse old H2D projects.
+The public package contains both lid heights and the complete body. Keep P8 as an engineering input only.
 
 ## Reader documentation
 

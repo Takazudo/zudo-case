@@ -71,6 +71,20 @@ export async function checkBuiltDocRoutes(root, dist = path.join(root, 'dist')) 
     else { archived++; if (searched.has(route)) errors.push(`search index lists archive detail page ${route}`); }
   }
 
+  // Inspect the text actually indexed, including ordinary guidance pages whose
+  // URLs survive a revision. Hiding only the archive URLs would miss stale tables.
+  for (const item of search.filter(x => x.url.startsWith('/docs/metal-case/'))) {
+    const copy = [item.title, item.description, item.body].join(' ');
+    if (!copy.includes('EXPOSED-RAIL-01')) errors.push(item.url + ': missing selected revision');
+    if (/黒アルマイトのアルミ１枚|現行の7U40はR15|R15-NO-CORNER-BRACKETS-01が現行|R03の3機種と3U84-R04/.test(copy))
+      errors.push(item.url + ': indexed superseded metal instructions');
+    if (/\/(manufacturing\/bom|models\/(comparison|3u60))\/?$/.test(item.url)) {
+      const rows = item.body.split('\n').filter(line => line.includes('| 3U60 |'));
+      if (rows.length !== 1 || !rows[0].includes('| 6 / 8 / 8 |') || copy.includes('R6本体'))
+        errors.push(item.url + ': expected one current 3U60 bracket row');
+    }
+  }
+
   // Previous/next links stay inside one lifecycle: current pages never walk into the archive
   // and archive pages never present themselves as part of a current sequence.
   const lifecycleByRoute = new Map(map.entries.map(e => [routeFor(e.canonical), lifecycleOf(e.canonical)]));

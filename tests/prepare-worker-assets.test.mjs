@@ -173,19 +173,19 @@ test("preview host landing page lists only each project's current preview from t
   const { loadSelection, renderPreviewIndex } = await import("../scripts/prepare-worker-assets.mjs");
   const selection = await loadSelection();
   const html = renderPreviewIndex(selection);
-  for (const current of ["/previews/r15-no-corner-brackets-01.html", "/previews/r8-simple-lid.html", "/previews/viewer/zudo-block-v2-7u40hp/", "/previews/viewer/tenbox-v2/", "/previews/two-way/tw-01.html"])
+  for (const current of [...selection.selections.filter(s=>s.project==="metal-case").map(s=>"https://zudo-case.zudolab.dev"+s.preview.path), "/previews/viewer/zudo-block-v2-7u40hp/", "/previews/viewer/tenbox-v2/", "/previews/two-way/tw-01.html"])
     assert.ok(html.includes(`href="${current}"`), current);
-  for (const old of ["r14-bracket-01", "r13-build-feedback-01", "r12-build-feedback-01", "r11-build-feedback-04", "r10-fullset-01", "r9-prototype-01", "r9-fitfix-01", "r9-lid-m5-01", "printed-5mm-p", "r6-body", "tenbox-v2-r", "LEDGE"])
+  for (const old of ["r15-no-corner-brackets-01", "r8-simple-lid", "r14-bracket-01", "r13-build-feedback-01", "r12-build-feedback-01", "r11-build-feedback-04", "r10-fullset-01", "r9-prototype-01", "r9-fitfix-01", "r9-lid-m5-01", "printed-5mm-p", "r6-body", "tenbox-v2-r", "LEDGE"])
     assert.ok(!html.includes(old), old);
   assert.ok(html.includes("https://zudo-case.zudolab.dev/docs/archive/"));
   assert.ok(html.includes("zudo-block-v2-7U40HP・10BOX-v2は最新版だけを公開します"));
   const metal7u40 = selection.selections.find((s) => s.project === "metal-case" && s.model === "7u40");
-  assert.equal(metal7u40.revision, "R15-NO-CORNER-BRACKETS-01");
+  assert.equal(metal7u40.revision, "EXPOSED-RAIL-01");
   const tenbox = selection.selections.find((s) => s.project === "tenbox-v2");
-  assert.equal(tenbox.revision, "10BOX-V2-FEEDBACK-R03");
+  assert.equal(tenbox.revision, "EXPOSED-RAIL-01");
   assert.deepEqual(tenbox.registry, {file: "project/tenbox-v2/current.json", key: "current_revision"});
   const printed = selection.selections.find((s) => s.project === "printed-5mm");
-  assert.equal(printed.revision, "P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01");
+  assert.equal(printed.revision, "EXPOSED-RAIL-01");
   assert.equal(printed.label, "zudo-block-v2-7U40HP");
   assert.deepEqual(printed.registry, {file: "project/printed-5mm/current.json", key: "current_revision"});
   assert.throws(() => renderPreviewIndex({ ...selection, selections: [{ project: "x", label: "x", preview: { path: "/previews/../x/", label: "x" } }] }), /Invalid preview path/);

@@ -27,7 +27,7 @@ sidebar_position: 20
 |---|---|---|
 | `overview/` | ケースを選ぶ人の入口、系列をまたぐ短い状態要約、共通の用語 | 版別の印刷手順・数量・詳しい設計根拠は各系列へ。全体案内からリンクする |
 | 金属の機種別６区分 | [10box-metal](../10box-metal/index.mdx) ／ [zudo-block-metal-7U-40HP](../zudo-block-metal-7u-40hp/index.mdx) ／ [zudo-block-metal-3U-60HP](../zudo-block-metal-3u-60hp/index.mdx) ／ [zudo-block-metal-7U-60HP](../zudo-block-metal-7u-60hp/index.mdx) ／ [zudo-block-metal-3U-84HP](../zudo-block-metal-3u-84hp/index.mdx) ／ [zudo-block-metal-7U-84HP](../zudo-block-metal-7u-84hp/index.mdx) の概要・現行仕様、専用3D、該当する部品・ファイル | 機種をまたぐ資料は金属ケース共通へ。製造承認と現行候補を区別する |
-| `metal-case/` | ６機種の比較・共通の組立と検証、既存URLの詳細資料（7U40はR15-NO-CORNER-BRACKETS-01、10BOX-metal・7U60・7U84はR03、3U84はR04、3U60はR6本体＋R8載せ蓋の基準）、見積、発注前確認、金属台帳保守 | R14・R13・R12・R11-04・R10・R9以前の7U40候補と旧手順は`archive/metal-case/`。zudo-block-v2-7U40HPや10BOX-v2の仕様は含めない。「10BOX式の載せ蓋」という方式名だけで10BOX-v2へ分類しない |
+| `metal-case/` | 6機種の設計候補EXPOSED-RAIL-01の比較と共通検証。旧表と旧手順はアーカイブに分離 | 機種固有の現行ファイルは各機種のページに置きます |
 | `printed-5mm/` | zudo-block-v2-7U40HP（7U40HP・5mm板の家庭印刷ケース）の最新版だけの設計・3Dプレビュー・印刷ファイル・組立・通気孔。内部IDとURLは`printed-5mm`のまま | 旧版のページ・プレビュー・ファイルは公開しない（最新版のみ）。独立した二段3U60HPの10BOX-v2、金属の数量・発注記録は含めない |
 | `tenbox-v2/` | 二段3U60HPの独立10BOX-v2。最新版だけの3Dプレビュー、印刷、組立、ファイル、設計根拠と検証限界 | 10BOX-v2全体が試作・改良中。旧版のページ・プレビュー・ファイルは公開しない（最新版のみ）。zudo-block-v2-7U40HPの改訂ではない |
 | `two-way/` | 2トレーの検討を読む人のTW-01作業版（A/B/Cはどれも現行の比較対象）と、その入力であるF5原資料の参照 | 製造用CADや単トレーの蓋仕様を置き換えない。F5は競合する現行版ではない |
@@ -83,19 +83,19 @@ sidebar_position: 20
 
 機種を選んだあとに再び一覧で切り替える手間を省くため、金属の６機種は独立した最上位区分とします。`src/navigation/metal-models.js` の表示名・URL・参照台帳・格納順がヘッダーとサイドバーの入力です。`loadRouteMap` は原本のルート台帳に各機種の index・preview・files を追加し、所有表、検索、前後リンクの検査に同じ一覧を渡します。旧プレビューとダウンロードは従来のURLで保全します。
 
-`pnpm sync:tables` は比較表の後で `scripts/sync-metal-models.mjs` を実行します。選択した機種の組立メッシュだけを抽出して、部品ID・mm・Z上向きを保持したGLBとSHA-256付きstage定義を生成します。軸変換は表示時に一度だけ行います。機種を更新するときは対応する参照台帳と格納順を確認し、部品数・ID・境界と対象外の機種に差分がないことを確認します。`pnpm check:tables` は生成物をバイト比較します。3Dはレビュー表示用で、色や分解距離は実測値ではありません。
+`pnpm sync:tables` は比較表の後で `scripts/sync-metal-models.mjs` を実行します。現行の組立GLBとstage定義は `engineering/exposed-rail/stage.mjs` で先に生成し、機種別ページに反映します。旧版の表は `archive/metal-case/` に生成します。軸変換は表示時に一度だけ行います。機種を更新するときは対応する参照台帳と格納順を確認し、部品数・ID・境界と対象外の機種に差分がないことを確認します。`pnpm check:tables` は生成物をバイト比較します。3Dはレビュー表示用で、色や分解距離は実測値ではありません。
 
 既存のGraphiteに circuit-doc の mdx-extras、islands、styles.css を追加します。回路のカタログ生成や初期化は行いません。
 
 | 対象 | 編集元・再生成コマンド |
 |---|---|
 | 旧URL互換ページ・文書所有表 | `project/doc-routes.json` → `node scripts/sync-doc-routes.mjs` |
-| 金属６機種・比較・BOMの現行ページと旧7U40表のアーカイブ | `project/current-spec.json`・`project/metal-r03.json`（7U40は`project/release-state.json`の`current_metal_7u40_candidate`が指すR15の出力マニフェスト） → `node scripts/sync-reference-tables.mjs` |
-| 金属7U40 R15-01の配布ZIPの公開コピー・現行指定`current_metal_7u40_candidate`・`project/artifact-manifest.json`のR15分 | `engineering/r15-no-corner-brackets-01/` → `node scripts/sync-r15.mjs` |
+| 露出レール8機種・比較・BOMとModelStage | `engineering/exposed-rail/README.md` の手順で原型・組立・配布ZIP・3D表示を再生成。台帳は `pnpm build:current-cases`、文書は `pnpm sync:tables` と `pnpm sync:doc-routes` で同期 |
+| 金属7U40 R15-01の配布ZIPの公開コピー・保存版の指定`current_metal_7u40_candidate`・`project/artifact-manifest.json`のR15分 | `engineering/r15-no-corner-brackets-01/` → `node scripts/sync-r15.mjs` |
 | 金属7U40 R11-04の取込みと公開コピー（アーカイブ） | `engineering/r11-build-feedback-04/` → `node scripts/sync-r11.mjs`。保存した内容の照合用で、台帳には書き込まない |
 | 金属R9の版・ファイル表（アーカイブ） | 対応する台帳 → `node scripts/sync-r9-doc-table.mjs` |
-| 金属R10のZIP・座金表（アーカイブ）と旧来の`current_fullset_candidate`（R10の記録） | 対応する一式台帳 → `node scripts/sync-fullset.mjs`。現行指定`current_metal_7u40_candidate`には書き込まない |
-| zudo-block-v2-7U40HP・10BOX-v2の台帳・完全な印刷セット・3Dプレビューの組立データ | `engineering/printed-5mm/current/`・`engineering/tenbox-v2/current/` → `python3 scripts/build-current-cases.py` |
+| 金属R10のZIP・座金表（アーカイブ）と旧来の`current_fullset_candidate`（R10の記録） | 対応する一式台帳 → `node scripts/sync-fullset.mjs`。保存版の指定`current_metal_7u40_candidate`には書き込まない |
+| 自宅造形2系列の互換URL | 深蓋の組立を現行GLBから生成します。旧配布ZIPは公開しません。機種別ページで浅蓋・深蓋を選べます |
 | 3Dプレビューの表示アプリ | `public/previews/viewer/`（zzmodの単体HTML・ESモジュール構成を流用、Three.js r180同梱）。出典は`engineering/viewer/zzmod-reference/` |
 | プレビュー配信元の入口 | `project/current-selection.json` → `node scripts/prepare-worker-assets.mjs` |
 | 系列ごとのCAD・パッケージ・プレビュー | 各`engineering/*/AGENTS.md`・README・版付きソースと検証手順 |

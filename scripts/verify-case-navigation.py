@@ -144,6 +144,10 @@ FAMILIES = {
     "tenbox-v2": TENBOX_CURRENT,
 }
 RETIRED_URLS = [
+    "/downloads/current/7u40-5mm-no-corner-brackets-r01.zip",
+    "/downloads/current/zudo-block-v2-7u40hp-p8-r01-full-set.zip",
+    "/downloads/current/10box-v2-feedback-r03.zip",
+    "/downloads/current/10box-v2-feedback-r03-full-set.zip",
     "/previews/printed-5mm-p6-lid-slots.html", "/previews/printed-5mm-p5-tab-joints.html", "/previews/printed-5mm-p3.html",
     "/previews/tenbox-v2-r8-lid-ledge-01.html", "/previews/tenbox-v2-r5.html",
     "/downloads/candidate/printed-5mm-p6-lid-slots.zip", "/downloads/candidate/printed-5mm-p6-lid-slots-h2d-3mf.zip",
@@ -154,28 +158,30 @@ RETIRED_URLS = [
 
 
 def exercise_origin(page, width):
-    # Click-to-start embeds: no iframe until the reader starts the viewer.
+    # Native ModelStage loads on the documentation origin. The standalone
+    # compatibility link and downloads must still honor the preview origin.
     expected = os.environ.get("EXPECTED_PREVIEW_ORIGIN", BASE).rstrip("/")
     for project, registry in FAMILIES.items():
         visit(page, f"/docs/{project}/preview/")
-        host = page.locator("[data-case-viewer]")
-        expect(host).to_have_count(1)
-        check(f"{width} {project} viewer idle until started", page.locator("[data-case-viewer] iframe").count() == 0)
-        src = urljoin(BASE + "/", host.get_attribute("data-src"))
-        check(f"{width} {project} viewer entry is the registry preview", urlparse(src).path in (registry["preview"]["path"], registry["preview"]["path"] + "index.html"))
-        check(f"{width} {project} viewer expected preview origin", src.split("/previews/")[0] == expected)
-        launch = host.locator("[data-cv-launch]")
-        expect(launch).to_be_enabled()
-        launch.click()
-        expect(host).to_have_attribute("data-state", "ready", timeout=30000)
-        iframe = host.locator("iframe")
-        expect(iframe).to_have_count(1)
-        check(f"{width} {project} started iframe src", urljoin(BASE + "/", iframe.get_attribute("src")).split("?")[0] == src.split("?")[0])
+        stage = page.locator('.zcd-stage[data-stage-phase="ready"]')
+        expect(stage).to_have_count(1, timeout=90000)
+        check(f"{width} {project} stage has a canvas", stage.locator("canvas").count() >= 1)
+        link = page.locator('main a[href*="/previews/viewer/"]')
+        expect(link).to_have_count(1)
+        src = urljoin(BASE + "/", link.get_attribute("href"))
+        check(f"{width} {project} compatibility preview URL", urlparse(src).path in (registry["preview"]["path"], registry["preview"]["path"] + "index.html"))
+        check(f"{width} {project} preview origin", src.split("/previews/")[0] == expected)
+        for label in ["浅蓋 30 mm", "深蓋 50 mm"]:
+            button = stage.get_by_role("button", name=label, exact=True)
+            button.focus()
+            page.keyboard.press("Enter")
+            expect(button).to_have_attribute("aria-pressed", "true")
+        stage.get_by_role("application").press("f")
         check(f"{width} {project} no horizontal overflow with viewer", page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
-        page.screenshot(path=str(OUT / f"{project}-viewer-{width}.png"), full_page=False)
-        host.locator("[data-cv-close]").click()
-        expect(host).to_have_attribute("data-state", "idle")
-        check(f"{width} {project} close disposes the iframe", host.locator("iframe").count() == 0)
+        page.screenshot(path=str(OUT / f"{project}-viewer-{width}.png"))
+        visit(page, f"/docs/{project}/print-files/")
+        href = page.locator('main a[href*="/downloads/current/"]').get_attribute("href")
+        check(f"{width} {project} selected download origin", urljoin(BASE + "/", href) == expected + registry["downloads"]["full_set"]["path"])
 
 
 def exercise_downloads(page):
@@ -218,6 +224,26 @@ def exercise_metal_7u40(page, width):
     page.screenshot(path=str(OUT / f"r15-foot-{width}.png"))
 
 
+def exercise_current_metal(page, width):
+    for slug in ["design/lid-bands", "manufacturing", "manufacturing/bom",
+                 "manufacturing/print-order", "verification/before-order"]:
+        visit(page, f"/docs/metal-case/{slug}/")
+        body = page.locator("main").inner_text()
+        check(f"{width} {slug} selected revision", "EXPOSED-RAIL-01" in body)
+        check(f"{width} {slug} excludes superseded guidance",
+              all(old not in body for old in ("R15-NO-CORNER", "R6本体", "黒アルマイトのアルミ１枚")))
+        if slug == "manufacturing/bom":
+            row = page.locator("main tr").filter(has_text="3U60")
+            expect(row).to_have_count(1)
+            expect(row.locator("td").nth(5)).to_have_text("6 / 8 / 8")
+            checks.append(f"{width} current 3U60 brackets by assembly")
+        links = nav_hrefs(sidebar(page, width))
+        check(f"{width} {slug} active sidebar excludes archive and former design pages",
+              "/docs/metal-case/" + slug in links and not any(
+                  "/archive/" in link or link.endswith(("/metal-r03", "/r15-no-corner-brackets-01"))
+                  for link in links))
+
+
 def exercise_archive(page, width):
     visit(page, "/docs/archive/")
     expect(page.locator('main a[href^="/docs/archive/metal-case"]').first).to_be_visible()
@@ -228,8 +254,8 @@ def exercise_archive(page, width):
     checks.append(f"{width} archive landing links only the metal-case archive")
     visit(page, "/docs/archive/metal-case/design/r10-fullset-01/")
     check(f"{width} archived R10 page shows the archive banner", page.locator("text=アーカイブ（履歴）").count() > 0)
-    check(f"{width} archived R10 page points to current R15", page.locator('main a[href*="/docs/metal-case/design/r15-no-corner-brackets-01"]').count() > 0)
-    for current in ["/docs/metal-case/design/r15-no-corner-brackets-01/", "/docs/printed-5mm/ventilation/"]:
+    check(f"{width} archived R10 page points to current 7U40", page.locator('main a[href*="/docs/metal-case/models/7u40"]').count() > 0)
+    for current in ["/docs/metal-case/models/7u40/", "/docs/printed-5mm/ventilation/"]:
         visit(page, current)
         pager = page.locator("[data-doc-pager] a[href]").evaluate_all("links => links.map(a => new URL(a.href).pathname)")
         check(f"{width} {current} prev/next stays out of the archive", not any(href.startswith("/docs/archive") for href in pager))
@@ -281,6 +307,7 @@ def main():
                 exercise_printed(page, width)
                 exercise_sections(page, width)
                 exercise_origin(page, width)
+                exercise_current_metal(page, width)
                 exercise_archive(page, width)
                 if width == 1440:
                     exercise_search(page)

@@ -88,7 +88,7 @@ test('the preview and the installation guide agree on which nuts face out', () =
   }
   assert.doesNotMatch(html, /縦角とレール枠は外側/);
   assert.match(html, /レール枠は外側、ほかは内側/);
-  const guide = read('src/content/docs/metal-case/design/fasteners-feet.mdx').toString('utf8');
+  const guide = read('src/content/docs/archive/metal-case/design/fasteners-feet.mdx').toString('utf8');
   assert.match(guide, /レール枠のナットだけを外側に置きます/);
 });
 
@@ -100,14 +100,14 @@ test('the published preview is the build recorded in the preview manifest', () =
   assert.equal(R15_PREVIEW, 'public/previews/r15-no-corner-brackets-01.html');
 });
 
-test('active 7U40 selection is R15 while the legacy R10 pointers and current-spec stay untouched', () => {
+test('retained 7U40 selection is R15 while the legacy R10 pointers and current-spec stay untouched', () => {
   const release = json('project/release-state.json');
   assert.equal(release[POINTER_KEY].revision, 'R15-NO-CORNER-BRACKETS-01');
   assert.equal(release.current_fullset_candidate.revision, 'R10-FULLSET-01');
   const spec = json('project/current-spec.json');
   assert.equal(spec.current_fullset_candidate.revision, 'R10-FULLSET-01');
   assert.equal(spec[POINTER_KEY], undefined);
-  const selection = json('project/current-selection.json').selections.find(s => s.project === 'metal-case' && s.model === '7u40');
+  const selection = json('project/current-selection.json').retained_metal_selections.find(s => s.project === 'metal-case' && s.model === '7u40');
   assert.equal(selection.revision, release[POINTER_KEY].revision);
   assert.equal(selection.current_doc, release[POINTER_KEY].current_doc);
   assert.equal(selection.preview.path, release[POINTER_KEY].preview);

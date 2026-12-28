@@ -1,52 +1,17 @@
 ---
-title: "調達先と運搬バンドの候補"
-description: "会話で挙げた候補を残す。品番・価格の再確認は注文前に行う。"
+title: "運搬バンドの確認事項"
+description: "EXPOSED-RAIL-01の運搬バンドの確認事項。"
 sidebar_position: 50
 ---
 
-設計資料は[10BOX-metal・7U60・7U84のR03と3U84のR04](../design/metal-r03.mdx)にまとめています。7U60のR6・R8は旧版です。
+**EXPOSED-RAIL-01**（設計候補・製造未承認）
 
-## アルミ・樹脂・金具
+載せ蓋に追加のロックはありません。バンドの幅・通し方・締付力とガードへの荷重は、実物での持ち上げと横ずれの確認が必要です。輸送時の保持は未検証です。調達先と品番は確定していません。
 
-| 対象 | 会話で挙げた調達先 | 扱い |
-|---|---|---|
-| アルミ板の切断・穴・黒アルマイト | [JLCCNC](https://jlccnc.com/sheet-metal-fabrication) | A5052での一括依頼候補。実見積未取得 |
-| 国内の黒アルマイト板 | [タカチB2F](https://www.takachi-el.co.jp/products/B2F) | A1100Pの比較候補。カスタム穴は別 |
-| 切板の比較 | [横山テクノ](https://www.yokoyama-techno.net/detail/44.html) | 素材と切断の参考。完成板原価ではない |
-| PA12黒部品 | [JLC3DP PA12-HP](https://jlc3dp.com/help/article/pa12-hp-nylon) | 現行ファイルの投入で比較。実見積未取得 |
-| 丸座金（7U40） | 家庭印刷・黒ASA | 外注品ではない |
-| L字金具 | [Alibabaのユーザー購入品](https://www.alibaba.com/x/18paSt?ck=pdp) | 在庫20×20×16mmを使用 |
-| M5低頭 | [AliExpressのユーザー購入品](https://ja.aliexpress.com/item/1005005590438825.html) | 頭高さは商品図で1.3〜1.4mm、設計には1.4mmを使用 |
-| M5ナイロンロックナット | [AliExpressの購入品](https://ja.aliexpress.com/item/4001221339124.html) | 7U40の金具、前後上端、レール枠、蓋用 |
-| M5通常ナット | [AliExpressの購入品](https://ja.aliexpress.com/item/4000602853448.html) | 7U40の左右上端4本と下中央2本用 |
+[機種別の寸法と3D表示](../models/comparison.mdx) ／ [部品表とCAD](../manufacturing/bom.mdx)
 
-[共通部品の寸法表](../../shared/fasteners.mdx)で頭径・ナットの高さ・二面幅を確認できます。
+<span id="アルミ・樹脂・金具"></span>
+<span id="バンド候補の記録"></span>
+<span id="長さを確認する"></span>
 
-## バンド候補の記録
-
-これらは**過去の調査で挙げた候補**です。在庫・価格・製品仕様は再取得しておらず、最終品番を選んだわけではありません。
-
-| 候補 | 過去に記録した条件 | 位置づけ |
-|---|---|---|
-| [FIXPLUS 86cm](https://fukaya-nagoya.co.jp/product/fixplus-strap-86cm/) | 黒、幅23mm、税込2,090円/本と報告 | ゴム系の外観を比較する候補 |
-| [Voilé 32インチ Nylon Buckle](https://www.voile.com/voile-straps-32-inch-nylon-buckle.html) | 使用周長14〜75.3cm、11USD/本と報告 | ポリウレタン＋ナイロンバックルの候補 |
-| [JACK ボア結束ベルト](https://store.shopping.yahoo.co.jp/handcraft/jack-bur-belt-l1-20-1500.html) | 幅20mm×1.5m、10本2,762円と報告 | 面ファスナーの低価格同梱候補 |
-| [ALMの純正ストラップ](https://busycircuits.com/products/alm-csstp) | 700×50mmの面ファスナーベルトと報告 | 蓋＋ストラップ方式の製品例 |
-
-過去価格を現時点の購入可能価格として表示しません。ALMは方式の参考であり、今回のケースへ長さが適合するという指定ではありません。
-
-## 長さを確認する
-
-R8モデルの閉じた高さ128.8mmと短辺から得た幾何学的な一周長さは次のとおりです。3U60の基準値です。
-
-| モデル | 一周の概算 | R8での巻き方向 |
-|---|---:|---|
-| 3U60 | 570.4mm | 奥行Dを一周 |
-
-7U40の現行（R15-NO-CORNER-BRACKETS-01）は脚の高さや蓋の枠がR8の表示と異なるため、R8から出した7U40の一周長は使いません。R15の外形（本体のガードが金属外形より3mm外へ出る）での一周長はまだ計算していないので、一式で実測して決めます。
-
-**全長ではなく使用可能な周長で選びます。** バックルの折返し、面ファスナーの重なり、頭/ナットの突出、角部、締付の変形は上の値に入っていません。R03はガードやねじを含めて実物の周長を測ります。
-
-両手を離してもバンドが横へ落ちないか、天板がノブへ沈まないか、バックルがケースへ擦れないかを実物で見ます。２本を平行に巻く方針ですが、位置決め溝は未採用・未設計です。バンドを持ち手には使いません。
-
-根拠：[R8パラメータ](/evidence/r8-preview-parameters.json)、[載せ蓋の設計](../design/lid-bands.mdx)。
+[旧版の記録（アーカイブ）](../../archive/metal-case/manufacturing/bands-suppliers.mdx)

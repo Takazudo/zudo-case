@@ -1,23 +1,8 @@
 #!/usr/bin/env python3
 """Build the current-only publication of zudo-block-v2-7U40HP and 10BOX-v2.
 
-Inputs are the exact saved CAD packages and retained inputs under
-engineering/printed-5mm/current/ and engineering/tenbox-v2/current/. Outputs:
-
-* public/previews/viewer/models/<family>.json  complete current assembly (viewer)
-* public/downloads/current/<full-set>.zip       complete current print/CAD set
-* public/downloads/current/<package>.zip        exact saved replacement package
-* project/<family>/current.json                 complete current inventory/registry
-
-Standard library only. `--check` rebuilds into memory and fails on any drift of
-the model/registry bytes or the full-set ZIP members (ZIP container bytes depend
-on the local zlib, so the committed ZIP is checked member by member and its
-recorded hash is checked against the committed file).
-
-The script never alters geometry: placed assembly meshes are copied as given,
-the six 7U40 body panels come from the package STEP tessellation recorded in
-engineering/printed-5mm/current/derived/, and no inherited source transform is
-applied a second time.
+Current assets derive from the hash-checked native bundles and ModelStage GLBs.
+The retained input builders below are used only for isolated baseline tests.
 """
 from __future__ import annotations
 
@@ -812,62 +797,30 @@ def finalize_registry(result, fullset_bytes_on_disk: bytes, model_bytes: bytes):
     return dump_json(registry)
 
 
-def check_zip_members(path: Path, expected: dict[str, bytes]) -> list[str]:
-    errors = []
-    try:
-        archive = zipfile.ZipFile(path)
-    except (FileNotFoundError, zipfile.BadZipFile) as error:
-        return [f"{rel(path)}: {error}"]
-    names = sorted(n for n in archive.namelist() if not n.endswith("/"))
-    if names != sorted(expected):
-        errors.append(f"{rel(path)}: member list differs")
-    for name in expected:
-        if name in names and archive.read(name) != expected[name]:
-            errors.append(f"{rel(path)}: {name} differs")
-    return errors
-
-
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--check", action="store_true")
-    parser.add_argument("--family", choices=["printed-5mm", "tenbox-v2"], action="append")
-    args = parser.parse_args()
-    families = args.family or ["printed-5mm", "tenbox-v2"]
-    errors = []
-    for family in families:
-        result = build_7u40() if family == "printed-5mm" else build_tenbox()
-        model_bytes, fullset = outputs(result)
-        if args.check:
-            current_model = result["model_path"].read_bytes() if result["model_path"].exists() else b""
-            if current_model != model_bytes:
-                errors.append(f"{rel(result['model_path'])} differs; run scripts/build-current-cases.py")
-            errors += check_zip_members(result["fullset_path"], result["fullset_members"])
-            disk = result["fullset_path"].read_bytes() if result["fullset_path"].exists() else b""
-            registry = finalize_registry(result, disk, model_bytes)
-            if not result["registry_path"].exists() or result["registry_path"].read_bytes() != registry:
-                errors.append(f"{rel(result['registry_path'])} differs")
-            for path, data in result["copies"].items():
-                if not path.exists() or path.read_bytes() != data:
-                    errors.append(f"{rel(path)} is not the exact saved package")
-        else:
-            result["model_path"].parent.mkdir(parents=True, exist_ok=True)
-            result["model_path"].write_bytes(model_bytes)
-            result["fullset_path"].parent.mkdir(parents=True, exist_ok=True)
-            existing = result["fullset_path"].read_bytes() if result["fullset_path"].exists() else None
-            if existing is None or check_zip_members(result["fullset_path"], result["fullset_members"]):
-                result["fullset_path"].write_bytes(fullset)
-            for path, data in result["copies"].items():
-                path.write_bytes(data)
-            result["registry_path"].parent.mkdir(parents=True, exist_ok=True)
-            result["registry_path"].write_bytes(finalize_registry(result, result["fullset_path"].read_bytes(), model_bytes))
-        print(f"{family}: {result['model']['part_count']} parts / {result['model']['mesh_count']} meshes; "
-              f"{len(result['fullset_members'])} full-set members; bounds {result['model']['bounds']}")
-    if errors:
-        print("\n".join(errors), file=sys.stderr)
-        return 1
-    print("OK" if args.check else "written")
-    return 0
+def baseline(destination):
+    """Reconstruct retained input evidence only in an isolated test directory."""
+    destination = destination.resolve()
+    require(not destination.is_relative_to(ROOT), "baseline must stay outside the repo")
+    for builder in (build_7u40, build_tenbox):
+        result = builder()
+        model, archive = outputs(result)
+        for path,data in [(result["model_path"], model),(result["fullset_path"],archive),
+                          (result["registry_path"],finalize_registry(result,archive,model))]:
+            target=destination/path.relative_to(ROOT)
+            target.parent.mkdir(parents=True,exist_ok=True)
+            with target.open("xb") as stream:
+                stream.write(data)
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    from exposed_cases import run
+
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--check",action="store_true")
+    parser.add_argument("--family", choices=["printed-5mm","tenbox-v2"],action="append")
+    parser.add_argument("--baseline-evidence",type=Path)
+    args=parser.parse_args()
+    if args.baseline_evidence:
+        baseline(args.baseline_evidence)
+    else:
+        run(args.check,args.family)

@@ -1,59 +1,32 @@
 ---
 title: "ケース側BOM"
-description: "機種ごとの現行版で、レールユニットの費用を除き、本体・蓋・バンドを分けて管理する。"
+description: "EXPOSED-RAIL-01の取付寸法、配置数と部品表。"
 sidebar_position: 10
 ---
 
-{/* GENERATED: node scripts/sync-reference-tables.mjs / project/current-spec.json + project/release-state.json (current_metal_7u40_candidate) + project/metal-r03.json + project/metal-3u84-r04.json */}
+{/* GENERATED: node scripts/sync-reference-tables.mjs / project/exposed-rail.json */}
 
+## 設計候補 EXPOSED-RAIL-01
 
-## ケース１台分の部品
+EXPOSED-RAIL-01では本体の上縁を下げてレールを露出させ、浅蓋と深蓋を自宅造形します。単位はmmです。パネル表面から天板内面まで30または50で、浅蓋と深蓋は択一です。配置数は表示部品の数で、発注数量は未確定です。
 
-機種ごとの現行版で生成した表。3U60はR6のhardwareCountsとR8の構成、7U40は[R15-NO-CORNER-BRACKETS-01](../design/r15-no-corner-brackets-01.mdx)の部品manifestと検証記録の数量。予備率、破損、予備金具は含めていない。**発注承認済みBOMではなく、数量確認の起点**。
+| 機種 | 上縁Z | パネル面Z | 天板内面Z 浅 / 深 | 外径12の樹脂外座金数 | L金具 本体 / 浅 / 深 | 配置数 本体 / 浅 / 深 | 資料 |
+|---|---:|---:|---:|---:|---:|---:|---|
+| [7U40](../../zudo-block-metal-7u-40hp/index.mdx) | 65 | 76.5 | 106.5 / 126.5 | 8 | 8 / 8 / 8 | 223 / 78 / 78 | [部品表・CAD](../../zudo-block-metal-7u-40hp/files.mdx) |
+| [7U60](../../zudo-block-metal-7u-60hp/index.mdx) | 65 | 76.5 | 106.5 / 126.5 | 8 | 8 / 8 / 8 | 223 / 80 / 80 | [部品表・CAD](../../zudo-block-metal-7u-60hp/files.mdx) |
+| [10BOX-metal](../../10box-metal/index.mdx) | 80 | 90.131 | 120.131 / 140.131 | 2 | 12 / 8 / 8 | 235 / 77 / 77 | [部品表・CAD](../../10box-metal/files.mdx) |
+| [3U60](../../zudo-block-metal-3u-60hp/index.mdx) | 80 | 91.4 | 121.4 / 141.4 | 4 | 6 / 8 / 8 | 137 / 78 / 78 | [部品表・CAD](../../zudo-block-metal-3u-60hp/files.mdx) |
+| [3U84](../../zudo-block-metal-3u-84hp/index.mdx) | 80 | 86.97 | 116.97 / 136.97 | 4 | 6 / 8 / 8 | 139 / 94 / 94 | [部品表・CAD](../../zudo-block-metal-3u-84hp/files.mdx) |
+| [7U84](../../zudo-block-metal-7u-84hp/index.mdx) | 80 | 87.005 | 117.005 / 137.005 | 8 | 8 / 8 / 8 | 229 / 96 / 96 | [部品表・CAD](../../zudo-block-metal-7u-84hp/files.mdx) |
 
-| 部品 | 3U60（R6/R8） | 7U40（R15-NO-CORNER-BRACKETS-01） | 仕様／状態 |
-|---|---:|---:|---|
-| 本体アルミ板 | 5 | 5 | A5052 t1.5、黒アルマイト候補 |
-| 蓋アルミ板 | R8表示のみ | 1 | 7U40はR15-01の蓋板（M5 8穴） |
-| L字ブラケット | 16 | 8 | 在庫20×20×16mm、厚2mm（実測） |
-| 本体の板接合M5ネジ | 32 | 26 | R6は丸穴。R15-01は長穴8.5 × 5.5が16、上端の丸穴Ø5.5が8。下中央の丸穴は2。公称CADはM5×8を6本、M5×13を4本、M5×14を16本 |
-| 本体の板接合ナット | 32 | 26（通常6＋ナイロンロック20） | R15-01はすべて内側。M5×8の6本だけ通常ナット |
-| 本体の座金 | 32 | 46（外側26＋上部内側4＋金具の下16） | R15-01は家庭印刷ASA丸座金Ø15/Ø5/t1 |
-| 蓋の組立ねじ（M5×12モデル） | 未定 | 16（天板8＋壁8） | 蓋の部品どうしの締結。本体へのロックではない |
-| 蓋のナイロンロックナット | 未定 | 16 | 蓋板と壁に使用 |
-| 蓋の壁の座金 | — | 16 | R15-01は家庭印刷ASA丸座金 |
-| ユニット→ケースM5 | 4 | 10 | R15-01の仮寸法は左右中央のみM5×22、ほか8本はM5×20 |
-| 同ナット | 4 | 10 | ケース外側。7U40はナイロンロック |
-| 内側8mmスペーサー | 4 | 10 | 内外径は模式値を含む |
-| 外側1mmナイロン座金 | 4 | 10 | ユニット固定用 |
-| ゴム脚 | 4 | 4 | 仮寸法。R15-01はØ10×高さ3mmを表示。高さ3mmの脚座に貼付 |
-| PA12部品 | ガード12 | 24（本体16＋蓋8） | 黒染めPA12-HP候補。R6は1.2mmガード、R15-01は溝付きガード・蓋枠 |
+ZIPのBOM.csvは配置ごと、quantities.csvは原型と用途ごとの数量です。lid_mmの0に30または50の一方を加えます。home_printが1の原型をprint-parts.csvに収録しています。製造未承認です。
 
-7U40のファイル一式は<PreviewLink path="/downloads/candidate/R15-NO-CORNER-BRACKETS-01-pa12.zip">PA12</PreviewLink>、<PreviewLink path="/downloads/candidate/R15-NO-CORNER-BRACKETS-01-aluminum.zip">アルミ</PreviewLink>、<PreviewLink path="/downloads/candidate/R15-NO-CORNER-BRACKETS-01-home-print.zip">家庭印刷の丸座金</PreviewLink>のZIP。各ZIPの`START-HERE.md`が数量と版の入口。STEP・STL・DXFは同じ部品の別形式で、数量を二重に数えない。
-
+<span id="保存版の資料"></span>
+<span id="ケース１台分の部品"></span>
 <span id="r03の4機種"></span>
+<span id="r03の3機種と3u84-r04"></span>
+<span id="レール費用の除外"></span>
+<span id="まだ数量を確定しないもの"></span>
+<span id="在庫と費用"></span>
 
-## R03の3機種と3U84 R04
-
-[設計候補の比較図](../design/metal-r03.mdx)と各ZIPの parts.csv、hardware.csv で内訳を照合します。10BOXの自宅造形の脚2本と連結板2枚は造形点数の外数です。
-
-| 機種別ZIP | レール | 板（蓋込み） | PA12本体＋蓋 | 底のL金具 | 加工穴 | 造形点数 |
-|---|---|---:|---:|---:|---:|---:|
-| <PreviewLink path="/downloads/candidate/metal-r03/10box-metal.zip">10BOX-metal</PreviewLink> | 305 mm × 3 | 7 | 16＋8 | 12 | 48 | 108 |
-| <PreviewLink path="/downloads/candidate/metal-r03/7u60-metal.zip">7U 60HP</PreviewLink> | 305 mm × 6 | 6 | 16＋8 | 8 | 44 | 96 |
-| <PreviewLink path="/downloads/candidate/metal-3u84-r04/3u84-metal-r04.zip">3U 84HP</PreviewLink> | 432 mm × 2 | 6 | 12＋8 | 6 | 30 | 74 |
-| <PreviewLink path="/downloads/candidate/metal-r03/7u84-metal.zip">7U 84HP</PreviewLink> | 432 mm × 6 | 6 | 16＋8 | 8 | 44 | 96 |
-
-## レール費用の除外
-
-レール、fixer、padder、レール端固定ネジ、モジュール用ナット等のレールユニットの製作費は計算に入れない。数量の参考として、3Uはレール２本/fixer２枚/padder２枚、7Uはレール６本/fixer２枚/padder６枚をモデルに含む。
-
-## まだ数量を確定しないもの
-
-ガード保持の接着材や爪、当たり材、バンド位置決め、梱包などは最終設計／品番が未確定。[M5ねじ・ナットの寸法図と購入先](../../shared/fasteners.mdx)を参照。通常ナットの高さ、ねじ長の一部、ナイロン部への掛かりは現物確認が必要。蓋と本体をつなぐロック（旧R7のM3など）は採用していない。
-
-## 在庫と費用
-
-手持ちL字金具は追加支払0円でも、製品原価には使用数×実仕入単価を入れる。その他の小物も画面上の形状から品番を推測して買わない。ケース側のM5で使う8mmスペーサーと外側座金はレール費用除外とは別に計上する。
-
-出典：[R6サマリー](/evidence/r6-family-summary.json)、各機種のmodel-summary.json、<a href="/evidence/r8-original-readme.md">R8 README</a>。
+[旧版の表（アーカイブ）](../../archive/metal-case/manufacturing/bom.mdx)

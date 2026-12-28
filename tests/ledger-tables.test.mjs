@@ -25,7 +25,7 @@ async function makeFixture(t) {
   // The current 7U40 tables come from the active 7U40 selection and its outputs.
   const current = await loadCurrent7u40Inputs(repoRoot);
   const out = path.posix.dirname(current.pointer.manifest_path);
-  for (const rel of ["project/release-state.json", current.pointer.manifest_path, `${out}/validation.json`, `${path.posix.dirname(out)}/parameters.json`]) {
+  for (const rel of ["project/doc-routes.json", "project/exposed-rail.json", "project/release-state.json", current.pointer.manifest_path, `${out}/validation.json`, `${path.posix.dirname(out)}/parameters.json`]) {
     await mkdir(path.dirname(path.join(root, rel)), { recursive: true });
     await copyFile(path.join(repoRoot, rel), path.join(root, rel));
   }
@@ -51,7 +51,7 @@ function runCli(root, ...args) {
 
 test("synced generated pages pass --check", async t => {
   const { root, pages } = await makeFixture(t);
-  assert.equal(pages.length, 6);
+  assert.equal(pages.length, 11);
   assert.ok(pages.some(p => p.rel === ARCHIVE_7U40));
 
   const result = runCli(root, "--check");
@@ -91,11 +91,11 @@ test("a ledger-only change fails --check and names affected pages", async t => {
   spec.models["3u60"].metal_mm[0] += 10;
   await writeFile(fixtureSpecPath, `${JSON.stringify(spec, null, 2)}\n`);
   const current = runCli(root, "--check");
-  assert.match(current.stderr, /src\/content\/docs\/metal-case\/models\/3u60\.mdx/);
-  assert.match(current.stderr, /src\/content\/docs\/metal-case\/models\/comparison\.mdx/);
+  assert.match(current.stderr, /src\/content\/docs\/archive\/metal-case\/models\/3u60\.mdx/);
+  assert.match(current.stderr, /src\/content\/docs\/archive\/metal-case\/models\/comparison\.mdx/);
 });
 
-test("a current 7U40 manifest change fails --check on the current 7U40 table", async t => {
+test("a retained 7U40 manifest change fails --check on the retained 7U40 table", async t => {
   const { root } = await makeFixture(t);
   const pointer = JSON.parse(await readFile(path.join(root, "project/release-state.json"), "utf8")).current_metal_7u40_candidate;
   const manifestPath = path.join(root, pointer.manifest_path);
@@ -105,10 +105,10 @@ test("a current 7U40 manifest change fails --check on the current 7U40 table", a
   await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
   const result = runCli(root, "--check");
   assert.equal(result.status, 1);
-  assert.match(result.stderr, /src\/content\/docs\/metal-case\/models\/7u40\.mdx/);
+  assert.match(result.stderr, /src\/content\/docs\/archive\/metal-case\/models\/7u40\.mdx/);
 });
 
-test("current 7U40 envelope and washer data reach the 7U40 table, comparison and BOM", async t => {
+test("retained 7U40 envelope and washer data reach the 7U40 table, comparison and BOM", async t => {
   const { root } = await makeFixture(t);
   const pointer = JSON.parse(await readFile(path.join(root, "project/release-state.json"), "utf8")).current_metal_7u40_candidate;
   const out = path.posix.dirname(pointer.manifest_path);
@@ -118,7 +118,7 @@ test("current 7U40 envelope and washer data reach the 7U40 table, comparison and
   await writeFile(paramsPath, `${JSON.stringify(params, null, 2)}\n`);
   const envelope = runCli(root, "--check");
   assert.equal(envelope.status, 1);
-  for (const rel of ["models/7u40.mdx", "models/comparison.mdx"]) assert.ok(envelope.stderr.includes(`src/content/docs/metal-case/${rel}`), envelope.stderr);
+  for (const rel of ["models/7u40.mdx", "models/comparison.mdx"]) assert.ok(envelope.stderr.includes(`src/content/docs/archive/metal-case/${rel}`), envelope.stderr);
 
   const { root: other } = await makeFixture(t);
   const manifestPath = path.join(other, pointer.manifest_path);
@@ -128,7 +128,21 @@ test("current 7U40 envelope and washer data reach the 7U40 table, comparison and
   await writeFile(manifestPath, JSON.stringify(manifest));
   const washer = runCli(other, "--check");
   assert.equal(washer.status, 1);
-  for (const rel of ["models/7u40.mdx", "manufacturing/bom.mdx"]) assert.ok(washer.stderr.includes(`src/content/docs/metal-case/${rel}`), washer.stderr);
+  for (const rel of ["models/7u40.mdx", "manufacturing/bom.mdx"]) assert.ok(washer.stderr.includes(`src/content/docs/archive/metal-case/${rel}`), washer.stderr);
+});
+
+test("the active 3U60 bracket count feeds only current tables", async t => {
+  const { root } = await makeFixture(t);
+  const file = path.join(root, "project/exposed-rail.json");
+  const spec = JSON.parse(await readFile(file, "utf8"));
+  assert.equal(spec.models["3u60-metal"].brackets[0], 6);
+  spec.models["3u60-metal"].brackets[0] = 16;
+  await writeFile(file, JSON.stringify(spec));
+  const result = runCli(root, "--check");
+  assert.equal(result.status, 1);
+  for (const rel of ["models/3u60.mdx", "models/comparison.mdx", "manufacturing/bom.mdx"])
+    assert.ok(result.stderr.includes("docs/metal-case/" + rel));
+  assert.doesNotMatch(result.stderr, /docs\/archive/);
 });
 
 test("a 7U40 revision or approval drift is refused instead of rendered", async t => {
@@ -201,24 +215,29 @@ test("regeneration restores a passing --check", async t => {
 
   const regeneration = runCli(root);
   assert.equal(regeneration.status, 0, regeneration.stderr);
-  assert.match(regeneration.stdout, /Generated 6 reference pages/);
+  assert.match(regeneration.stdout, /Generated 11 reference pages/);
 
   const afterRegeneration = runCli(root, "--check");
   assert.equal(afterRegeneration.status, 0, afterRegeneration.stderr);
 });
 
-test("Metal R03 and 3U84 R04 contribute four distinct candidates to the six-model comparison", async () => {
+test("Metal R03 and 3U84 R04 contribute four distinct candidates to the archived six-model comparison", async () => {
   const spec = JSON.parse(await readFile(specPath, "utf8"));
   const inputs = await loadCurrent7u40Inputs(repoRoot);
   const selection = JSON.parse(await readFile(path.join(repoRoot, "project/current-selection.json"), "utf8"));
-  const metal = selection.selections.filter(s => s.project === "metal-case");
+  const metal = selection.retained_metal_selections.filter(s => s.project === "metal-case");
   assert.deepEqual(metal.map(s => s.model).sort(), ["10box-metal", "3u60", "3u84", "7u40", "7u60", "7u84"]);
   const candidates = metal.filter(s => s.revision === "METAL-R03");
   assert.equal(candidates.length, 3);
   const pages = renderReferencePages(spec, inputs);
-  const comparison = pages.find(p => p.rel.endsWith("/comparison.mdx")).text;
-  const bom = pages.find(p => p.rel.endsWith("/bom.mdx")).text;
+  const archived = pages.filter(p => p.rel.includes("/archive/"));
+  const comparison = archived.find(p => p.rel.endsWith("/comparison.mdx")).text;
+  const bom = archived.find(p => p.rel.endsWith("/bom.mdx")).text;
   assert.equal(comparison.split("\n").filter(line => line.startsWith("| [")).length, 6);
+  for (const page of pages.filter(p => !p.rel.includes("/archive/"))) {
+    assert.match(page.text, /EXPOSED-RAIL-01/);
+    assert.doesNotMatch(page.text, /R15-NO-CORNER|R6本体|R03の3機種|metal-r03\//);
+  }
   const next = metal.find(s => s.model === "3u84");
   assert.equal(next.revision, inputs.r04.revision);
   assert.ok(bom.includes(inputs.r04.models["3u84-metal"].download.path));

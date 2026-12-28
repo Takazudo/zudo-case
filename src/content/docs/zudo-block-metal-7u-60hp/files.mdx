@@ -1,36 +1,23 @@
 ---
 title: "部品とファイル"
-description: "zudo-block-metal-7U-60HPのMETAL-R03の資料と表示部品。"
+description: "zudo-block-metal-7U-60HPの部品と設計ファイル。EXPOSED-RAIL-01"
 sidebar_position: 20
 ---
 
 {/* GENERATED: node scripts/sync-metal-models.mjs */}
 
-**zudo-block-metal-7U-60HP**　METAL-R03。製造未承認です。
+**EXPOSED-RAIL-01**
 
-<PreviewLink path="/downloads/candidate/metal-r03/7u60-metal.zip">設計資料一式（ZIP）</PreviewLink>
+<PreviewLink path="/downloads/candidate/exposed-rail/7u60-metal-exposed-rail-01.zip">組立STEP・部品STEP／STL・数量表（ZIP）</PreviewLink>
 
-組立STEPと parts.csv、hardware.csv を照合してください。
+SHA-256 `babfb0111a0b354a76f5a93b9e8ac11020d9f4eecd2d6233e07825290e5f84e6`
 
-同じ部品の別形式や部分セットを重複して数えないでください。
+body.stepにlid-30.stepかlid-50.stepを重ねます。単位はmm、上は+Zです。BOM.csvは配置ごと、quantities.csvは原型ごとの数量です。lid_mmの0が本体で、30と50は択一です。ねじ頭と軸を分けて表示している場合は一組で1本です。
 
-## 表示部品
+外座金は自宅造形の樹脂製で、穴径5.5 mm、厚さ1 mm、通常は外径15 mmです。本体の8か所だけ外径12 mmです。6機種計34か所で周囲の別の造形部品まで外周から1 mm以上を確保します。照合メッシュで最短1.311 mm、真円を囲む96角柱で1.307 mmです。局所的な逃げ加工はありません。
 
-[3Dプレビュー](./preview.mdx)のレイヤー別の内訳です。表示メッシュの数は発注数量と異なる場合があります。
+板のDXFとholes.csvは板の正面図の左下原点です。前後板はX/Z、側板はY/Z、底板はX/Yです。
 
-| 区分 | 表示数 |
-|---|---:|
-| 本体アルミ板 | 5 |
-| 辺ガード | 12 |
-| 角ガード | 4 |
-| L金具 | 8 |
-| 座金 | 46 |
-| 本体締結 | 78 |
-| ゴム脚（仮） | 4 |
-| 蓋枠 | 8 |
-| 蓋板 | 1 |
-| 蓋の締結 | 48 |
-| 取付部品 | 40 |
-| 基板 | 8 |
-| レール | 6 |
-| 端部 | 12 |
+H2Dで造形実績のある317 × 290 × 5 mmの天板を基準に、蓋部品の投影を指定姿勢で照合しました。10BOX天板の余白は0 mmです。lid-placement.jsonの回転と移動を適用し、使用シートの端と隅、ブリムの余地をスライサーで確認してください。3MFは含みません。
+
+設計候補です。スライス・実造形・現物の嵌合・強度・輸送試験は未実施です。未見積・製造未承認です。

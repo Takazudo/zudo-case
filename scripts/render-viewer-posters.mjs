@@ -24,7 +24,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const outDir = join(root, 'public/previews/viewer/posters');
 await mkdir(outDir, { recursive: true });
 const server = await startStaticServer({ root: join(root, 'public') });
-const browser = await chromium.launch({ args: launchArgs });
+const browser = await chromium.launch({ args: launchArgs, executablePath: process.env.CHROMIUM });
 let failed = false;
 try {
   for (const slug of SLUGS) {

@@ -588,7 +588,7 @@
    "canonical": "printed-5mm/design.mdx",
    "treatment": "retained",
    "anchors": [],
-   "note": "zudo-block-v2-7U40HP（P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01）の現行ページ。旧版のページは削除し、旧URLはこのページへ案内する",
+   "note": "zudo-block-v2-7U40HP（EXPOSED-RAIL-01）の現行ページ。旧版のページは削除し、旧URLはこのページへ案内する",
    "aliases": [
     {
      "path": "printed-5mm/p4-design.mdx",
@@ -628,7 +628,7 @@
    "canonical": "printed-5mm/preview.mdx",
    "treatment": "retained",
    "anchors": [],
-   "note": "zudo-block-v2-7U40HP（P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01）の現行ページ。旧版のページは削除し、旧URLはこのページへ案内する",
+   "note": "zudo-block-v2-7U40HP（EXPOSED-RAIL-01）の現行ページ。旧版のページは削除し、旧URLはこのページへ案内する",
    "aliases": [
     {
      "path": "printed-5mm/p4-preview.mdx",
@@ -653,7 +653,7 @@
    "canonical": "printed-5mm/print-files.mdx",
    "treatment": "retained",
    "anchors": [],
-   "note": "zudo-block-v2-7U40HP（P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01）の現行ページ。旧版のページは削除し、旧URLはこのページへ案内する",
+   "note": "zudo-block-v2-7U40HP（EXPOSED-RAIL-01）の現行ページ。旧版のページは削除し、旧URLはこのページへ案内する",
    "aliases": [
     {
      "path": "printed-5mm/p4-print-files.mdx",
@@ -1012,19 +1012,52 @@
   },
   {
    "source": null,
-   "canonical": "metal-case/design/metal-r03.mdx",
-   "owner": "metal-case",
-   "treatment": "new",
+   "canonical": "archive/metal-case/design/metal-r03.mdx",
+   "owner": "archive",
+   "treatment": "archived",
    "anchors": [],
-   "note": "60HP・84HPの4機種の設計候補"
+   "note": "60HP・84HPの4機種の設計候補",
+   "aliases": [
+    {
+     "path": "metal-case/design/metal-r03.mdx",
+     "anchors": [
+      "機種を選ぶ",
+      "10boxの脚は現行品を使う",
+      "10boxの段差を覆う",
+      "レールの全長と本体幅",
+      "細長いガードの分割",
+      "部品表と組立時の注意"
+     ]
+    }
+   ]
   },
   {
    "source": null,
-   "canonical": "metal-case/design/r15-no-corner-brackets-01.mdx",
-   "owner": "metal-case",
-   "treatment": "new",
+   "canonical": "archive/metal-case/design/r15-no-corner-brackets-01.mdx",
+   "owner": "archive",
+   "treatment": "archived",
    "anchors": [],
-   "note": "7U40の現行設計候補R15-NO-CORNER-BRACKETS-01"
+   "note": "7U40の旧設計候補R15-NO-CORNER-BRACKETS-01",
+   "aliases": [
+    {
+     "path": "metal-case/design/r15-no-corner-brackets-01.mdx",
+     "anchors": [
+      "何が箱を保持するか",
+      "何が箱を保持するか-手持ちの部品で先に試す",
+      "左右のガード",
+      "締結と座金",
+      "本体の構造",
+      "長穴と穴",
+      "四隅の脚座",
+      "組立の順番",
+      "蓋と四辺のガイド",
+      "プレビュー",
+      "ダウンロード",
+      "pa12部品と体積",
+      "検証と限界"
+     ]
+    }
+   ]
   },
   {
    "source": null,
@@ -1210,6 +1243,230 @@
    "treatment": "new",
    "anchors": [],
    "note": "現行版の組立と金具の数量"
+  },
+  {
+   "source": null,
+   "route": null,
+   "owner": "archive",
+   "canonical": "archive/metal-case/models/3u60.mdx",
+   "treatment": "new",
+   "anchors": [
+    "保存版の資料",
+    "この機種",
+    "寸法と数量",
+    "アルミ本体５枚",
+    "ガード1-2mmの内訳",
+    "蓋はr8の表示寸法",
+    "根拠"
+   ]
+  },
+  {
+   "source": null,
+   "route": null,
+   "owner": "archive",
+   "canonical": "archive/metal-case/models/7u40.mdx",
+   "treatment": "new",
+   "anchors": [
+    "保存版の資料",
+    "この機種",
+    "寸法と数量",
+    "アルミ板６枚",
+    "pa12部品24個",
+    "蓋（r15-01）",
+    "根拠"
+   ]
+  },
+  {
+   "source": null,
+   "route": null,
+   "owner": "archive",
+   "canonical": "archive/metal-case/models/7u60.mdx",
+   "treatment": "new",
+   "anchors": [
+    "保存版の資料",
+    "この機種",
+    "寸法と数量",
+    "アルミ本体５枚",
+    "ガード1-2mmの内訳",
+    "蓋はr8の表示寸法",
+    "根拠"
+   ]
+  },
+  {
+   "source": null,
+   "route": null,
+   "owner": "archive",
+   "canonical": "archive/metal-case/models/comparison.mdx",
+   "treatment": "new",
+   "anchors": [
+    "保存版の資料",
+    "本体比較（機種ごとの当時の採用版版）",
+    "共通部と差分",
+    "蓋と運搬"
+   ]
+  },
+  {
+   "source": null,
+   "route": null,
+   "owner": "archive",
+   "canonical": "archive/metal-case/manufacturing/bom.mdx",
+   "treatment": "new",
+   "anchors": [
+    "保存版の資料",
+    "ケース１台分の部品",
+    "r03の4機種",
+    "r03の3機種と3u84-r04",
+    "レール費用の除外",
+    "まだ数量を確定しないもの",
+    "在庫と費用"
+   ]
+  },
+  {
+   "source": null,
+   "route": null,
+   "owner": "archive",
+   "canonical": "archive/metal-case/design/brackets-slots.mdx",
+   "treatment": "new"
+  },
+  {
+   "source": null,
+   "route": null,
+   "owner": "archive",
+   "canonical": "archive/metal-case/design/construction.mdx",
+   "treatment": "new"
+  },
+  {
+   "source": null,
+   "route": null,
+   "owner": "archive",
+   "canonical": "archive/metal-case/design/fasteners-feet.mdx",
+   "treatment": "new"
+  },
+  {
+   "source": null,
+   "route": null,
+   "owner": "archive",
+   "canonical": "archive/metal-case/design/guards.mdx",
+   "treatment": "new"
+  },
+  {
+   "source": null,
+   "route": null,
+   "owner": "archive",
+   "canonical": "archive/metal-case/design/lid-bands.mdx",
+   "treatment": "new"
+  },
+  {
+   "source": null,
+   "route": null,
+   "owner": "archive",
+   "canonical": "archive/metal-case/design/rail-stack.mdx",
+   "treatment": "new"
+  },
+  {
+   "source": null,
+   "route": null,
+   "owner": "archive",
+   "canonical": "archive/metal-case/manufacturing/aluminum-order.mdx",
+   "treatment": "new"
+  },
+  {
+   "source": null,
+   "route": null,
+   "owner": "archive",
+   "canonical": "archive/metal-case/manufacturing/bands-suppliers.mdx",
+   "treatment": "new"
+  },
+  {
+   "source": null,
+   "route": null,
+   "owner": "archive",
+   "canonical": "archive/metal-case/manufacturing/costs.mdx",
+   "treatment": "new"
+  },
+  {
+   "source": null,
+   "route": null,
+   "owner": "archive",
+   "canonical": "archive/metal-case/manufacturing/print-order.mdx",
+   "treatment": "new"
+  },
+  {
+   "source": null,
+   "route": null,
+   "owner": "archive",
+   "canonical": "archive/metal-case/verification/assemble-test.mdx",
+   "treatment": "new"
+  },
+  {
+   "source": null,
+   "route": null,
+   "owner": "archive",
+   "canonical": "archive/metal-case/verification/before-order.mdx",
+   "treatment": "new"
+  },
+  {
+   "source": null,
+   "route": null,
+   "owner": "archive",
+   "canonical": "archive/metal-case/verification/measurements.mdx",
+   "treatment": "new"
+  },
+  {
+   "source": null,
+   "route": null,
+   "owner": "archive",
+   "canonical": "archive/metal-case/verification/release.mdx",
+   "treatment": "new"
+  },
+  {
+   "source": null,
+   "route": null,
+   "owner": "archive",
+   "canonical": "archive/metal-case/resources/body-preview.mdx",
+   "treatment": "new"
+  },
+  {
+   "source": null,
+   "route": null,
+   "owner": "archive",
+   "canonical": "archive/metal-case/resources/current-preview.mdx",
+   "treatment": "new"
+  },
+  {
+   "source": null,
+   "route": null,
+   "owner": "archive",
+   "canonical": "archive/metal-case/resources/engineering.mdx",
+   "treatment": "new"
+  },
+  {
+   "source": null,
+   "route": null,
+   "owner": "archive",
+   "canonical": "archive/metal-case/resources/previous-files.mdx",
+   "treatment": "new"
+  },
+  {
+   "source": null,
+   "route": null,
+   "owner": "archive",
+   "canonical": "archive/metal-case/resources/sources.mdx",
+   "treatment": "new"
+  },
+  {
+   "source": null,
+   "route": null,
+   "owner": "archive",
+   "canonical": "archive/metal-case/design/status.mdx",
+   "treatment": "new"
+  },
+  {
+   "source": null,
+   "route": null,
+   "owner": "archive",
+   "canonical": "archive/metal-case/design/next-steps.mdx",
+   "treatment": "new"
   }
  ]
 }
