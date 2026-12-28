@@ -235,7 +235,10 @@ def exercise_current_metal(page, width):
         if slug == "manufacturing/bom":
             row = page.locator("main tr").filter(has_text="3U60")
             expect(row).to_have_count(1)
-            expect(row.locator("td").nth(5)).to_have_text("6 / 8 / 8")
+            headings = row.locator("xpath=ancestor::table[1]").locator("thead th").all_inner_texts()
+            for label, value in [("版", "EXPOSED-RAIL-02"), ("外径12の樹脂外座金数", "4"),
+                                 ("L金具 本体 / 浅 / 深", "6 / 8 / 8")]:
+                expect(row.locator("td").nth(headings.index(label))).to_have_text(value)
             checks.append(f"{width} current 3U60 brackets by assembly")
         links = nav_hrefs(sidebar(page, width))
         check(f"{width} {slug} active sidebar excludes archive and former design pages",
