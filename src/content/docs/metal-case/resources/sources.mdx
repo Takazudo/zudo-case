@@ -4,17 +4,18 @@ description: "ユーザー指定、提供ファイル、外部ページを区別
 sidebar_position: 50
 ---
 
-設計資料は[10BOX-metal・7U60・7U84のR03と3U84のR04](../design/metal-r03.mdx)にまとめています。7U60のR6・R8は旧版です。
+保存版の資料は[10BOX-metal・7U60・7U84のR03と3U84のR04](../design/metal-r03.mdx)にまとめています。7U60のR6・R8は旧版です。
 
 ## この文書の一次入力
 
 | ID | 内容 | 位置 |
 |---|---|---|
+| EXPOSED-RAIL-01 | 8機種の設計候補と照合範囲、原型と配置の根拠 | `engineering/exposed-rail/README.md`・`references.json`・`placements.csv` |
 | U01–U11 | 会話中のユーザー指定・実測の関連抜粋 | `project/source-notes/user-decisions.md` |
 | U-R15 | 縦角のL金具とねじ穴をなくす指定、実組立での理由、設計側の解釈 | `project/source-notes/user-decisions-r15.md` |
 | U-R14 | 手持ちのL金具の写真2枚と長穴中心の指定、定規の読み方 | `project/source-notes/user-decisions-r14.md` |
 | U-R13 | 実組立・造形の報告と変更指定、[ねじとナットの寸法図からの転記](../../shared/fasteners.mdx) | `project/source-notes/user-decisions-r13.md` |
-| R15 | 7U40の現行候補。このリポジトリで編集して生成するCADソースと出力 | `engineering/r15-no-corner-brackets-01/` |
+| R15 | 7U40の保存版。このリポジトリで編集して生成するCADソースと出力 | `engineering/r15-no-corner-brackets-01/` |
 | R14 | 直前の設計候補。板・ガード・蓋枠の差分検査に使用 | `engineering/r14-bracket-01/out/` |
 | R11 | R15が基準入力として読むレール系の保存データ | `engineering/r11-build-feedback-04/source/reference/` |
 | R6 | 本体３機種の提供ソースZIP（3U60の基準） | `engineering/r6-body/` |

@@ -10,14 +10,18 @@ sidebar_position: 85
 
 文書が現行として示す版は`project/current-selection.json`の`selections`で、系列・機種・用途ごとに指定します。最大の版番号や新しい日付で自動的に選びません。指定は製造承認ではありません。
 
-| 機種 | 指定 | 台帳 |
+EXPOSED-RAIL-01は `project/exposed-rail.json` と `project/release-state.json` の `current_exposed_rail_candidate` で管理します。8機種の組立STEP・STL・3D表示の再生成手順は `engineering/exposed-rail/README.md` にあります。
+
+### 保存版の入力台帳
+
+| 機種 | 保存版 | 台帳 |
 |---|---|---|
 | 7U40 | R15-NO-CORNER-BRACKETS-01 | `project/release-state.json`の`current_metal_7u40_candidate` |
 | 3U84 | R04 | `project/metal-3u84-r04.json`・`current_metal_3u84_candidate` |
 | 10BOX-metal・7U60・7U84 | R03 | `project/metal-r03.json`・`current_metal_r03_candidate`。旧`models.7u60`は履歴 |
 | 3U60 | R6本体＋R8載せ蓋の基準 | `project/current-spec.json`の`models.3u60` |
 
-7U40のパッケージ・公開コピー・現行指定は`engineering/r15-no-corner-brackets-01/`から生成します。
+保存版7U40のパッケージ・公開コピー・版指定は`engineering/r15-no-corner-brackets-01/`から生成します。
 
 ```sh
 python3 engineering/r15-no-corner-brackets-01/package.py   # out/ から役割別ZIPと packages-manifest.json を作る
@@ -40,7 +44,7 @@ pnpm test:r15
 | `release-state.json`の`candidate_revision`・`current_body_geometry` | 旧7U40候補（R9-FITFIX-01）。`current_body_geometry`の文字列の7U40部分も当時の記録 |
 | `release-state.json`の`current_lid_manufacturing` | 旧来の蓋候補指定（R9-FITFIX-01の蓋板・枠） |
 | `release-state.json`の`warning`・`candidate_files`・`lid_revision_candidates` | R9期の注意書きと候補ファイル一覧（R9-FITFIX-01・R9-LID-M5-01）。注意書きの「unapproved 7u40 candidate」も当時の記録 |
-| `release-state.json`の`current_design` | R6本体＋R8載せ蓋の基準。3U60では現行の基準だが、7U40の現行はR15-01 |
+| `release-state.json`の`current_design` | R6本体＋R8載せ蓋の基準。3U60の保存版の基準だが、7U40の現行はR15-01 |
 
 R10・R9の表を作る生成スクリプト（`scripts/sync-fullset.mjs`、`scripts/sync-r9-doc-table.mjs`）は[アーカイブ](../archive/metal-case/index.mdx)のページへ書き込みます。`current_metal_7u40_candidate`には書き込みません。
 

@@ -1,14 +1,18 @@
 ---
 title: "版別ファイルとダウンロード"
-description: "60HP・84HPのR03と3U84のR04、7U40 R15、3U60のR6/R8参照データの現行ファイル一覧。"
+description: "8機種の設計ファイルと金属ケースの保存資料。"
 sidebar_position: 30
 ---
 
-設計資料は[10BOX-metal・7U60・7U84のR03と3U84のR04](../design/metal-r03.mdx)にまとめています。7U60のR6・R8は旧版です。
+金属6機種の現行設計はEXPOSED-RAIL-01です。
 
 金属ケースの現行ファイル一覧です。zudo-block-v2-7U40HPは[印刷ファイル](../../printed-5mm/print-files.mdx)、10BOX-v2は[印刷ファイル](../../tenbox-v2/print-files.mdx)、2WAYは[TW-01 ダウンロード](../../two-way/resources.mdx)を参照してください。各系列のデータは独立しています。どのファイルも製造承認前です。
 
 ## 現在使う起点
+
+[6機種の配置数と部品表](../manufacturing/bom.mdx)から各機種のZIPを開きます。本体に浅蓋か深蓋の一方を合わせます。台帳は `project/exposed-rail.json`、再生成手順は `engineering/exposed-rail/README.md` です。
+
+## 保存版の参照資料
 
 | 機種 | データ | 保存場所／リンク | 用途 |
 |---|---|---|---|
@@ -23,7 +27,7 @@ sidebar_position: 30
 | 全機種 | 現行の選択と仕様台帳 | `project/current-selection.json`、`project/current-spec.json`、`project/release-state.json` | 現行版、共通値、機種寸法、データ状態 |
 | 全機種 | 承認ファイル | `engineering/release/` | **承認ファイルなし（注意書きのREADMEのみ）** |
 
-R6・R8は3U60の参照用です。7U40はR15、7U60はR03のファイルを使います。
+R6・R8は3U60の参照資料です。7U40はR15、7U60はR03を元にしています。
 
 ### 7U40 R15のZIP
 

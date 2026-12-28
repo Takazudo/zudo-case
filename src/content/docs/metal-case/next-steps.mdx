@@ -6,6 +6,8 @@ sidebar_position: 20
 
 設計資料は[10BOX-metal・7U60・7U84のR03と3U84のR04](./design/metal-r03.mdx)にまとめています。レール断面、ねじの掛かり、冷却、造形後の反り、脚の安定性、組立時の嵌合は現物で確認します。未見積もり・製造未承認です。
 
+現行設計候補は[EXPOSED-RAIL-01](./models/comparison.mdx)です。実機ではねじの掛かりと調整範囲、造形後の反り、蓋の位置決めと保持を確認します。以下の版名付きの確認項目は元の設計の記録です。
+
 ## 7U40・R15-NO-CORNER-BRACKETS-01
 
 7U40は、実際に組んだ結果から縦角のL金具8個とそのねじ穴をなくしました。R15の一式は未見積・未発注・未組立です。
@@ -42,11 +44,10 @@ R6本体の名目CADとR8載せ蓋の表示寸法のままで、長穴・ガー�
 
 ```text
 AGENTS.md、project/current-selection.json、project/release-state.json、project/open-issues.jsonを最初に読んでください。
-7U40の現行はR15-NO-CORNER-BRACKETS-01（release-stateのcurrent_metal_7u40_candidate）。製造承認ではありません。
-R15は実組立の結果から縦角のL金具とねじ穴をなくした版です。代わりのツメ・リブ・ねじは追加しないでください。R15自体は未見積・未発注・未組立です。
-3U60はR6本体＋R8載せ蓋の基準のままです。R15の寸法・数量を3U60へ当てはめないでください。
-蓋は真上へ外す載せ蓋＋外周バンド2本です。ロック、回転/スライド機構、奥フックは復活させないでください。
-7U40のCADソースはengineering/r15-no-corner-brackets-01/です。出力を変えたらpackage.pyとpnpm sync:r15を続けて実行してください。
+8機種の現行候補はEXPOSED-RAIL-01。製造未承認です。
+原型と配置はengineering/exposed-rail/、台帳はproject/exposed-rail.jsonです。
+浅蓋30 mmと深蓋50 mmはモジュールパネル面から天板内面までの寸法です。
+保存した金属ケースの設計記録は維持してください。
 engineering/r11-build-feedback-04/source/は受領物で、R15のビルドもその中のreference/を読みます。変更しないでください。
 ユーザー確認済み寸法を守り、表示上の仮値は現物確認済みと扱わないでください。
 業者へのアップロード・見積依頼・発注・支払いは、ユーザーの明示的な許可なしに行わないでください。

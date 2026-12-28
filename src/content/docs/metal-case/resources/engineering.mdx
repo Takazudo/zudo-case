@@ -1,14 +1,22 @@
 ---
 title: "CADの再生成とソースデータ"
-description: "7U40 R15の編集できるCADソースと再構築、3U60のR6本体とR8プレビュー。生成環境と文書台帳を分ける。"
+description: "8機種の設計候補と保存した金属ケース各版の再生成手順。"
 sidebar_position: 40
 ---
 
-設計資料は[10BOX-metal・7U60・7U84のR03と3U84のR04](../design/metal-r03.mdx)にまとめています。ソースは `engineering/metal-r03/`、再生成手順は同フォルダの README.md にあります。
+## EXPOSED-RAIL-01
+
+`engineering/exposed-rail/README.md` の手順で原型341点を作り、`placements.csv` から本体・浅蓋・深蓋の組立STEPを別々に生成します。部品の単位はmm、上は+Zです。原型のSTEP・STLのSHA-256、組立のソリッド数と体積を検査します。
+
+金属6機種のZIPを `public/downloads/candidate/exposed-rail/`、自宅造形2機種のZIPを `public/downloads/current/`、表示データを `public/models/exposed-rail/` に配置します。`pnpm build:current-cases` で台帳と互換表示を更新し、`pnpm sync:tables` と `pnpm sync:doc-routes` で文書を同期します。
+
+## 保存版の入力
+
+保存版の設計資料は[10BOX-metal・7U60・7U84のR03と3U84のR04](../design/metal-r03.mdx)にまとめています。ソースは `engineering/metal-r03/`、再生成手順は同フォルダの README.md にあります。
 
 ## R15-NO-CORNER-BRACKETS-01（7U40）
 
-`engineering/r15-no-corner-brackets-01/`に7U40の現行候補を置いています。受け取ったアーカイブの展開ではなく、このリポジトリで編集して生成するCADソースです。
+`engineering/r15-no-corner-brackets-01/`に7U40の保存版を置いています。受け取ったアーカイブの展開ではなく、このリポジトリで編集して生成するCADソースです。
 
 | パス | 内容 |
 |---|---|
