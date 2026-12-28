@@ -1,11 +1,11 @@
 """10BOX shared lid and printed enclosure in assembly coordinates (mm, +Z up)."""
+
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 import cadquery as cq
-
 
 ROOT = Path(__file__).resolve().parents[1]
 PARENT = ROOT / "tenbox-v2/current/package/10box-v2-feedback-r03.zip"
@@ -36,7 +36,9 @@ def extend_body(wall):
     top = max(wall.Faces(), key=lambda f: f.Center().z)
     if abs(top.normalAt().z - 1) > 1e-7 or top.innerWires():
         raise ValueError("Expected a flat uninterrupted seat")
-    extension = cq.Solid.extrudeLinear(top.outerWire(), [], (0, 0, SEAT - top.Center().z))
+    extension = cq.Solid.extrudeLinear(
+        top.outerWire(), [], (0, 0, SEAT - top.Center().z)
+    )
     return wall.fuse(extension).clean()
 
 
@@ -76,9 +78,13 @@ def build():
         result[name] = original[name]
     for depth in (30, 50):
         offset = PANEL + depth - 138.0
-        result[f"{depth}-lid-top-single"] = original["lid-top-single"].translate((0, 0, offset))
+        result[f"{depth}-lid-top-single"] = original["lid-top-single"].translate(
+            (0, 0, offset)
+        )
         for side in SIDES:
-            result[f"{depth}-lid-{side}"] = lid_wall(original[f"lid-{side}"], side, offset)
+            result[f"{depth}-lid-{side}"] = lid_wall(
+                original[f"lid-{side}"], side, offset
+            )
     for name, shape in result.items():
         if not shape.isValid() or len(shape.Solids()) != 1:
             raise ValueError(name)
@@ -89,14 +95,29 @@ def stand():
     half = 132
     center = 88.25418
     width = 30
-    profile = [(-half, 23.436369), (-half, 36), (-.15, 36), (-.15, 0),
-               (half, 0), (half, -39.914474)]
-    leg = cq.Workplane("YZ", origin=(center-width/2, 0, 0)).polyline(profile).close().extrude(width).val()
+    profile = [
+        (-half, 23.436369),
+        (-half, 36),
+        (-0.15, 36),
+        (-0.15, 0),
+        (half, 0),
+        (half, -39.914474),
+    ]
+    leg = (
+        cq.Workplane("YZ", origin=(center - width / 2, 0, 0))
+        .polyline(profile)
+        .close()
+        .extrude(width)
+        .val()
+    )
     for y, z in [(-30.132, 20.912), (100.213, -15.106)]:
-        leg = leg.cut(block(center-16, y, z, 32, 33, 5.2))
+        leg = leg.cut(block(center - 16, y, z, 32, 33, 5.2))
     link = block(-133.24518, 0, 0, 266.49036, 60, 5)
     for sign in (-1, 1):
-        link = link.cut(block(sign*center-15.15, -1, -1, 30.3, 31.01764, 7))
-    return {"stand-right": leg, "stand-left": leg.mirror("YZ"),
-            "stand-connector-front": link.translate((0, -60, 21.012)),
-            "stand-connector-back": link.translate((0, 70.345, -15.006))}
+        link = link.cut(block(sign * center - 15.15, -1, -1, 30.3, 31.01764, 7))
+    return {
+        "stand-right": leg,
+        "stand-left": leg.mirror("YZ"),
+        "stand-connector-front": link.translate((0, -60, 21.012)),
+        "stand-connector-back": link.translate((0, 70.345, -15.006)),
+    }
