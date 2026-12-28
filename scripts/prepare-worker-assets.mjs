@@ -112,6 +112,11 @@ export function renderPreviewIndex(selection) {
   const items = [];
   for (const entry of selection.selections) {
     if (!entry.preview || seen.has(entry.preview.path)) continue;
+    if (/^\/docs\/(?:zudo-block-metal-[37]u-(?:40|60|84)hp|10box-metal)\/preview\/$/.test(entry.preview.path)) {
+      seen.add(entry.preview.path);
+      items.push(`<li><a href="${docsOrigin}${entry.preview.path}">${escapeHtml(entry.preview.label)}</a></li>`);
+      continue;
+    }
     if (!/^\/previews\/[\w./-]+(?:\.html|\/)$/.test(entry.preview.path) || entry.preview.path.includes("..")) throw new Error(`Invalid preview path ${entry.preview.path}`);
     seen.add(entry.preview.path);
     const models = selection.selections.filter((other) => other.preview?.path === entry.preview.path).map((other) => other.label);

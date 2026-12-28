@@ -26,7 +26,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 
 const VIEWERS = {
-  'zudo-block-v2-7u40hp': { name: 'zudo-block-v2-7U40HP', parts: 234, upAxis: 'z', lidStates: ['closed', 'open'], lift: 60 },
+  'zudo-block-v2-7u40hp': { name: 'zudo-block-v2-7U40HP', parts: 230, upAxis: 'z', lidStates: ['closed', 'open'], lift: 60 },
   'tenbox-v2': { name: '10BOX-v2', parts: 202, upAxis: 'y', lidStates: ['closed', 'open', 'exploded'], lift: 90 },
 };
 const BACKDROPS = ['cool-slate', 'dark-studio', 'warm-neutral', 'paper-white', 'warm-horizon', 'dot-grid', 'brand-orange'];
@@ -230,8 +230,8 @@ async function standalone(id, spec, viewport, shotName) {
   await page.click('[data-action="dimensions"]');
 
   if (id === 'tenbox-v2') {
-    check(await page.locator('#spec-revision').textContent() === '10BOX-V2-FEEDBACK-R03'
-      && near(model.dimensions.closed[5], 143), 'tenbox-v2: R03 revision and closed roof height');
+    check(await page.locator('#spec-revision').textContent() === 'EXPOSED-RAIL-01'
+      && near(model.dimensions.closed[5], 145.131), 'tenbox-v2: current revision and closed roof height');
     for (const suffix of ['', '-full-set']) {
       const url = '/downloads/current/10box-v2-feedback-r02' + suffix + '.zip';
       const response = await page.request.get(preview.origin + url, { maxRedirects: 0 });

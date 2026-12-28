@@ -1,53 +1,47 @@
 ---
 title: "zudo-block-v2-7U40HP・印刷ファイル"
-description: "現行P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01の完全な印刷セット（全印刷部品のSTL/STEP・数量表）と、本体パネル6枚だけの保存パッケージ。"
+description: "zudo-block-v2-7U40HPの部品と設計ファイル。EXPOSED-RAIL-01"
 sidebar_position: 12
 ---
 
-現行版P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01の印刷ファイルです。**完全な印刷セット**だけで、現行のケースの印刷部品をすべて用意できます。
+{/* GENERATED: node scripts/sync-metal-models.mjs */}
 
-<PreviewLink path="/downloads/current/zudo-block-v2-7u40hp-p8-r01-full-set.zip">完全な印刷セットをダウンロード（zudo-block-v2-7u40hp-p8-r01-full-set.zip）</PreviewLink>
+**EXPOSED-RAIL-01**
 
-## 印刷する部品と数量
+<PreviewLink path="/downloads/current/printed-5mm-exposed-rail-01.zip">組立STEP・部品STEP／STL・数量表（ZIP）</PreviewLink>
 
-| STL（ZIP内） | 部品 | 印刷数 | 版 |
-|---|---|---:|---|
-| `stl/front-back-wall.stl` | 前後の壁（下側タブ付き、角のねじ穴なし） | 2 | P8で変更 |
-| `stl/floor-half.stl` | 底板（受け穴付き） | 2 | P7と同じファイル |
-| `stl/wall-left.stl` | 左の側板（角のねじ穴なし） | 1 | P8で変更 |
-| `stl/wall-right.stl` | 右の側板（角のねじ穴なし） | 1 | P8で変更 |
-| `stl/lid-edge-front-back.stl` | フタの前後の縁 | 2 | 継続使用 |
-| `stl/lid-edge-left-right.stl` | フタの左右の縁 | 2 | 継続使用 |
-| `stl/lid-top.stl` | フタ天板（長穴付き） | 2 | 継続使用（長穴付き、形状は変更なし） |
-| `stl/pad-horizontal.stl` | 保護パッド 20 × 12 × 1mm | 16 | 継続使用 |
-| `stl/pad-vertical.stl` | 保護パッド 12 × 20 × 1mm | 32 | 継続使用 |
-| `stl/washer-round.stl` | 丸座金 Ø10 × 1mm | 24 | 継続使用 |
+SHA-256 `90e9211a67d180d735a71a7afb6909f4ff674c7e4158e3f4508489deaccf842a`
 
-構造部品は7ファイル・12枚、保護パッドと丸座金は3ファイル・72個です。前後の壁・底板・フタの縁・フタ天板は、それぞれ同じSTLを2枚印刷し、組立時に片方を水平面内で180°回します。鏡像化は不要です。横長の保護パッドは、縦角の金具をなくした分の32枚を除いた数です。
+body.stepにlid-30.stepかlid-50.stepを重ねます。単位はmm、上は+Zです。BOM.csvは配置ごと、quantities.csvは原型ごとの数量です。lid_mmの0が本体で、30と50は択一です。ねじ頭と軸を分けて表示している場合は一組で1本です。
 
-P7を印刷済みの場合、形が変わったのは前後の壁2枚と左右の側板だけです。作り直さずに縦角の金具を付けないだけでも試せます（ねじ穴は開いたまま残ります）。
+外座金は自宅造形の樹脂製で、穴径5.5 mm、厚さ1 mm、通常は外径15 mmです。本体も蓋も外径15 mmを使います。
 
-STLは広い面を下にしてZ0に配置済みです。100%・mmで読み込みます。左右の側板は約310.2mm四方の45°平置きで、追加の回転は不要です。STLに材料・ノズル・積層の設定は含みません（ASA想定）。
+## 自宅造形する原型
 
-## ZIPの内容
+| 組立 | STL | 数量 |
+|---|---|---:|
+| 本体 | `resin/washer-15.stl` | 26 |
+| 本体 | `stock/printed-5mm/floor-1.stl` | 1 |
+| 本体 | `stock/printed-5mm/floor-2.stl` | 1 |
+| 本体 | `stock/printed-5mm/wall-back.stl` | 1 |
+| 本体 | `stock/printed-5mm/wall-front.stl` | 1 |
+| 本体 | `stock/printed-5mm/wall-left.stl` | 1 |
+| 本体 | `stock/printed-5mm/wall-right.stl` | 1 |
+| 30 mm | `resin/washer-15.stl` | 16 |
+| 30 mm | `printed-5mm/30-lid-edge-back.stl` | 1 |
+| 30 mm | `printed-5mm/30-lid-edge-front.stl` | 1 |
+| 30 mm | `printed-5mm/30-lid-edge-left.stl` | 1 |
+| 30 mm | `printed-5mm/30-lid-edge-right.stl` | 1 |
+| 30 mm | `printed-5mm/30-lid-top-1.stl` | 1 |
+| 30 mm | `printed-5mm/30-lid-top-2.stl` | 1 |
+| 50 mm | `resin/washer-15.stl` | 16 |
+| 50 mm | `printed-5mm/50-lid-edge-back.stl` | 1 |
+| 50 mm | `printed-5mm/50-lid-edge-front.stl` | 1 |
+| 50 mm | `printed-5mm/50-lid-edge-left.stl` | 1 |
+| 50 mm | `printed-5mm/50-lid-edge-right.stl` | 1 |
+| 50 mm | `printed-5mm/50-lid-top-1.stl` | 1 |
+| 50 mm | `printed-5mm/50-lid-top-2.stl` | 1 |
 
-- `stl/`：上の10ファイル。
-- `step/`：組立座標（X幅・Y前後・Z上）の15ファイル。STLとは座標系が異なります。
-- `print-parts.csv`：印刷数・SHA-256・版。
-- `hardware-and-retained-parts.csv`：L金具・ねじ・ナット・レールユニットなど、印刷しない部品の数量。
-- `evidence/p8-verification.json`：本体パネル6枚の保存パッケージが記録した134項目の検査結果。
-- `README.md`：印刷と組立の要点。
+H2Dで造形実績のある317 × 290 × 5 mmの天板を基準に、蓋部品の投影を指定姿勢で照合しました。10BOX天板の余白は0 mmです。lid-placement.jsonの回転と移動を適用し、使用シートの端と隅、ブリムの余地をスライサーで確認してください。3MFは含みません。
 
-3MF（設定済みプロジェクト）は収録していません。以前の3MFは変更前の形状を含むため、現行のファイルとしては使いません。スライサーでSTLを読み込み、設定してください。
-
-## 本体パネル6枚だけの保存パッケージ
-
-以前の版を印刷済みで、本体のパネルだけを作り直す場合の補助ファイルです。完全なセットではありません。
-
-<PreviewLink path="/downloads/current/7u40-5mm-no-corner-brackets-r01.zip">本体パネル6枚の保存パッケージをダウンロード（7u40-5mm-no-corner-brackets-r01.zip）</PreviewLink>
-
-保存したときのバイト列のままです（SHA-256 `e43aa545cd194a2c110491f0112923c5e7760820e8ec677b9acdb2523bb5989d`、1,780,537 bytes）。4種類のSTL、組立座標のSTEP6枚、検査記録、生成コード（`source/`、Python 3.13 / CadQuery 2.8.0のlock付き）を含みます。
-
-## 確認範囲
-
-ファイルのハッシュ・寸法・数量はサイトの台帳`project/printed-5mm/current.json`と照合しています。実スライス、実際の印刷、現物の嵌合、縦角の金具がない状態での剛性・荷重・運搬は未確認で、`production_approved`は`false`です。
+設計候補です。スライス・実造形・現物の嵌合・強度・輸送試験は未実施です。未見積・製造未承認です。

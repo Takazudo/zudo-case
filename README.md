@@ -1,14 +1,20 @@
 # ZUDO CASE — モジュール用ケースの設計・製作資料
 
+## 現行設計候補 EXPOSED-RAIL-01
+
+金属6機種と自宅造形2機種の選択は `project/current-selection.json`、形状・配布物は `project/exposed-rail.json` と各系列の台帳を参照。再生成手順は `engineering/exposed-rail/README.md`。各機種の3Dページで自宅造形の浅蓋30 mm・深蓋50 mmを選択できます。寸法はモジュールパネル表面から天板内面までです。10BOX両機種は同じ高さの蓋を共用します。現物・スライス未検証、製造・発注・リリース未承認です。
+
+以下の従来版に固有の仕様と手順は保存済み入力の検証用です。金属の正式記録は維持し、自宅造形2系列の公開データは最新版だけを扱います。
+
 独立したケース系列の現行設計、プレビュー、ファイル、検証根拠をまとめた日本語ドキュメントサイトです。[ケースを選ぶ](src/content/docs/overview/start.mdx)から読み、[全体の状態](src/content/docs/overview/status.mdx)で系列をまたぐ状態を確認できます。**製造承認済みのファイルはありません。** ソフトウェア検査と現物確認を区別し、`production_approved: false`を保持します。
 
 ## ケースと資料の入口
 
 | 系列 | 現行の位置づけ | 入口 |
 |---|---|---|
-| 金属ケース | 10BOX-metal・7U60・7U84はMETAL-R03、3U84はMETAL-3U84-R04。7U40はR15-NO-CORNER-BRACKETS-01（CADレビュー候補、現物未検証・価格未見積・未発注。実組立の結果から縦角のL金具とねじ穴をなくした版）、3U60はR6本体＋R8載せ蓋の基準 | [metal-case](src/content/docs/metal-case/index.mdx) |
-| zudo-block-v2-7U40HP | 7U40HP・5mm板の家庭印刷ケース。現行P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01（縦角のL金具なし、前後板・底板の下側タブ）。最新版だけを公開 | [printed-5mm](src/content/docs/printed-5mm/index.mdx)・[3Dプレビュー](src/content/docs/printed-5mm/preview.mdx) |
-| 10BOX-v2 | 二段3U60HPの独立系列。**現行版は10BOX-V2-FEEDBACK-R03**（蓋の主壁71mm、パネル上の配線余裕を記録）。10BOX-v2全体として試作・改良を継続中。最新版だけを公開 | [tenbox-v2](src/content/docs/tenbox-v2/index.mdx)・[印刷ファイル](src/content/docs/tenbox-v2/print-files.mdx) |
+| 金属ケース | 6機種の露出レール本体と自宅造形の蓋。機種別ページで設計ファイルを配布 | [metal-case](src/content/docs/metal-case/index.mdx) |
+| zudo-block-v2-7U40HP | 自宅造形の5 mm板。下側長穴10.5 mmと26 mm角の脚座 | [printed-5mm](src/content/docs/printed-5mm/index.mdx)・[3Dプレビュー](src/content/docs/printed-5mm/preview.mdx) |
+| 10BOX-v2 | 二段3U60HP。10BOX-metalと各高さの蓋とスタンドを共用 | [tenbox-v2](src/content/docs/tenbox-v2/index.mdx)・[印刷ファイル](src/content/docs/tenbox-v2/print-files.mdx) |
 | 2WAY | TW-01が作業版（A/B/Cはどれも現行の比較対象）、F5はその入力の不変の原資料。製造用CADではない | [two-way](src/content/docs/two-way/index.mdx) |
 | 共通部品・元データ | 家庭印刷8mmスペーサーHOME-PRINT-SPACER-01（外径・穴径は仮寸法）、元レール・PCBと出典 | [shared](src/content/docs/shared/index.mdx) |
 | アーカイブ | 置き換わった金属ケースの旧版の記録（7U40のR10以前など）。現行の作業には使わない | [archive](src/content/docs/archive/index.mdx) |

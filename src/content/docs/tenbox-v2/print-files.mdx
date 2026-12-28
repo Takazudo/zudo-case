@@ -1,53 +1,49 @@
 ---
 title: "10BOX-v2・印刷ファイルと数量"
-description: "現行10BOX-V2-FEEDBACK-R03の完全な印刷セット（全印刷部品のSTL・組立座標STEP・数量表）と、本体6枚・蓋の縁4枚の保存パッケージ。"
+description: "10BOX-v2の部品と設計ファイル。EXPOSED-RAIL-01"
 sidebar_position: 20
 ---
 
-現行版10BOX-V2-FEEDBACK-R03の印刷ファイルです。**完全な印刷セット**だけで、現行の印刷部品をすべて用意できます。
+{/* GENERATED: node scripts/sync-metal-models.mjs */}
 
-<PreviewLink path="/downloads/current/10box-v2-feedback-r03-full-set.zip">完全な印刷セットをダウンロード（10box-v2-feedback-r03-full-set.zip）</PreviewLink>
+**EXPOSED-RAIL-01**
 
-## 印刷する部品と数量
+<PreviewLink path="/downloads/current/tenbox-v2-exposed-rail-01.zip">組立STEP・部品STEP／STL・数量表（ZIP）</PreviewLink>
 
-| STL（ZIP内） | 部品 | 印刷数 | 版 |
-|---|---|---:|---|
-| `stl/10box-v2-body-front-r03.stl` | 本体・前パネル | 1 | R03 |
-| `stl/10box-v2-body-back-r03.stl` | 本体・後パネル | 1 | R03 |
-| `stl/10box-v2-body-left-r03.stl` | 本体・左側板 | 1 | R03 |
-| `stl/10box-v2-body-right-r03.stl` | 本体・右側板 | 1 | R03 |
-| `stl/10box-v2-floor-common-r03.stl` | 共通底板（前後共通） | 2 | R03 |
-| `stl/10box-v2-lid-frontback-r03.stl` | 蓋の前後縁（共通） | 2 | R03 |
-| `stl/10box-v2-lid-sides-r03.stl` | 蓋の左右縁（共通） | 2 | R03 |
-| `stl/10box-v2-lid-top-single.stl` | 蓋の天板 317 × 290 × 5mm | 1 | 継続使用（形状は変更なし） |
-| `stl/10box-leg-base.stl` | スタンドの脚（左右共通） | 2 | 継続使用（元のSTL） |
-| `stl/10box-leg-connector.stl` | スタンドの連結パネル（前後共通） | 2 | 継続使用（元のSTL） |
-| `stl/spacer-8mm.stl` | 8mmスペーサー 外径10／穴径5.5 | 8 | 継続使用 |
+SHA-256 `855b1f4f90a5d2d6f9863ed471ff6e429f3080d71e5e7a7eec0de98b789c8b00`
 
-11ファイル・23個です。本体の左右側板は別形状で、それぞれ1枚です。共通底板・蓋の前後縁・蓋の左右縁は同じ形状を2枚ずつ使い、組立時に180°回します。鏡像印刷は不要です。
+body.stepにlid-30.stepかlid-50.stepを重ねます。単位はmm、上は+Zです。BOM.csvは配置ごと、quantities.csvは原型ごとの数量です。lid_mmの0が本体で、30と50は択一です。ねじ頭と軸を分けて表示している場合は一組で1本です。
 
-蓋の天板は形状を変えていません。組立位置だけ10mm上がり、下面Z138mm、上面Z143mmになります。ZIPの天板STLは、組立座標で保存されていた天板を平行移動だけで印刷姿勢（Z0、広い面が下）へ置いたものです。
+外座金は自宅造形の樹脂製で、穴径5.5 mm、厚さ1 mm、通常は外径15 mmです。本体も蓋も外径15 mmを使います。
 
-## ZIPの内容
+## 自宅造形する原型
 
-- `stl/`：上の11ファイル。
-- `step/`：組立座標（X幅・Y前後・Z上）の12ファイル。新しい高さの天板と8mmスペーサーの参照形状を含みます。
-- `print-parts.csv`：印刷数・SHA-256・版。
-- `hardware-and-retained-parts.csv`：L字金具・ねじ・ナット・座金・レール・フレームなど、印刷しない部品の数量。
-- `evidence/r03-verification.json`：保存パッケージが記録した312項目の検査結果。
-- `evidence/fastener-schedule-r8-reference.json`：R03の入力として固定した以前の締結表。現行の締結（底板側のねじM5×12など）は[組立](./assembly.mdx)の表と検査結果が優先します。
-- `README.md`：印刷と組立の要点。
+| 組立 | STL | 数量 |
+|---|---|---:|
+| 本体 | `resin/washer-15.stl` | 24 |
+| 本体 | `10box-common/stand-connector-back.stl` | 1 |
+| 本体 | `10box-common/stand-connector-front.stl` | 1 |
+| 本体 | `10box-common/stand-left.stl` | 1 |
+| 本体 | `10box-common/stand-right.stl` | 1 |
+| 本体 | `tenbox-v2/body-back.stl` | 1 |
+| 本体 | `tenbox-v2/body-bottom-back.stl` | 1 |
+| 本体 | `tenbox-v2/body-bottom-front.stl` | 1 |
+| 本体 | `tenbox-v2/body-front.stl` | 1 |
+| 本体 | `tenbox-v2/body-left.stl` | 1 |
+| 本体 | `tenbox-v2/body-right.stl` | 1 |
+| 30 mm | `resin/washer-15.stl` | 16 |
+| 30 mm | `10box-common/30-lid-back.stl` | 1 |
+| 30 mm | `10box-common/30-lid-front.stl` | 1 |
+| 30 mm | `10box-common/30-lid-left.stl` | 1 |
+| 30 mm | `10box-common/30-lid-right.stl` | 1 |
+| 30 mm | `10box-common/30-lid-top-single.stl` | 1 |
+| 50 mm | `resin/washer-15.stl` | 16 |
+| 50 mm | `10box-common/50-lid-back.stl` | 1 |
+| 50 mm | `10box-common/50-lid-front.stl` | 1 |
+| 50 mm | `10box-common/50-lid-left.stl` | 1 |
+| 50 mm | `10box-common/50-lid-right.stl` | 1 |
+| 50 mm | `10box-common/50-lid-top-single.stl` | 1 |
 
-3MF（設定済みプロジェクト）は収録していません。以前の3MFは変更前の形状を含むため、現行のファイルとしては使いません。印刷姿勢と保存設定は[印刷配置と設定](./printing.mdx)を参照してください。
+H2Dで造形実績のある317 × 290 × 5 mmの天板を基準に、蓋部品の投影を指定姿勢で照合しました。10BOX天板の余白は0 mmです。lid-placement.jsonの回転と移動を適用し、使用シートの端と隅、ブリムの余地をスライサーで確認してください。3MFは含みません。
 
-## 本体6枚・蓋の縁4枚の保存パッケージ
-
-直前の版から印刷形状を変更したのは、蓋の前後縁と左右縁の2形状・各2枚です。補助ZIPには本体6枚も含みます。天板・スタンド・スペーサーのSTLは完全な印刷セットに入っています。
-
-<PreviewLink path="/downloads/current/10box-v2-feedback-r03.zip">パネルと生成コードをダウンロード（10box-v2-feedback-r03.zip）</PreviewLink>
-
-保存したときのバイト列のままです（SHA-256 `d9354d1df46e04a51df95cf0a33eb3de224213196bf7cf2a30a1dd90595c3499`、9,617,441 bytes）。7形状のSTL、組立座標のSTEP11枚、202部品の配置済み組立データ、検査記録、生成コード（`source/`、Python 3.12.14 / CadQuery 2.7.0 / NumPy 2.3.5 / SciPy 1.17.0のlock付き）を含みます。
-
-## 確認範囲
-
-ファイルのハッシュ・寸法・数量はサイトの台帳`project/tenbox-v2/current.json`と照合しています。実スライス、実際の印刷、現物の嵌合・締結・荷重・運搬は未実施で、`production_approved`は`false`です。
+設計候補です。スライス・実造形・現物の嵌合・強度・輸送試験は未実施です。未見積・製造未承認です。

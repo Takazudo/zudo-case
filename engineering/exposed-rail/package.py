@@ -36,6 +36,15 @@ def package(root, assembly, stage, out, model):
     writer.writerow(["lid_mm", "role", "step", "quantity"])
     writer.writerows((*k, v) for k, v in sorted(quantities.items()))
     files["quantities.csv"] = table.getvalue().encode()
+    table = io.StringIO()
+    writer = csv.writer(table, lineterminator="\n")
+    writer.writerow(["lid_mm", "role", "stl", "quantity"])
+    for (depth, role, step), qty in sorted(quantities.items()):
+        if role in ("自宅造形", "樹脂外座金"):
+            writer.writerow(
+                [depth, role, Path(step).with_suffix(".stl").as_posix(), qty]
+            )
+    files["print-parts.csv"] = table.getvalue().encode()
     poses = {
         f"{p['model']}/{p['part']}.step": p["placement"]
         for p in json.loads((root / "manifest.json").read_text())["parts"]

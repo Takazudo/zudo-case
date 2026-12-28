@@ -238,7 +238,8 @@ test('generated documents are written to canonical metal-case pages', async () =
   assert.deepEqual(pages.map(p => p.rel).sort(), [...['bom', 'models/3u60', 'models/7u40', 'models/7u60', 'models/comparison'].map(x => `src/content/docs/metal-case/${x === 'bom' ? 'manufacturing/bom' : x}.mdx`), ARCHIVE_7U40].sort());
   // The current 7U40 table comes from the active selection; R6/R9 values live only in the archive page.
   const current7u40 = pages.find(p => p.rel.endsWith('metal-case/models/7u40.mdx')).text;
-  assert.match(current7u40, /現行は\*\*R15-NO-CORNER-BRACKETS-01\*\*/);
+  assert.match(current7u40, /設計候補 EXPOSED-RAIL-01/);
+  assert.match(current7u40, /当時の採用版は\*\*R15-NO-CORNER-BRACKETS-01\*\*/);
   assert.doesNotMatch(current7u40, /R9-FITFIX-01の製作候補|R6基準のアルミ本体/);
   assert.match(pages.find(p => p.rel === ARCHIVE_7U40).text, /search_exclude: true/);
   for (const p of pages) {

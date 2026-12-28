@@ -14,8 +14,8 @@ const read = rel => readFileSync(path.join(root, rel));
 const json = rel => JSON.parse(read(rel).toString('utf8'));
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const FAMILIES = {
-  'printed-5mm': { registry: 'project/printed-5mm/current.json', revision: 'P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01', name: 'zudo-block-v2-7U40HP', parts: 234, viewer: '/previews/viewer/zudo-block-v2-7u40hp/' },
-  'tenbox-v2': { registry: 'project/tenbox-v2/current.json', revision: '10BOX-V2-FEEDBACK-R03', name: '10BOX-v2', parts: 202, viewer: '/previews/viewer/tenbox-v2/' },
+  'printed-5mm': { registry: 'project/printed-5mm/current.json', revision: 'EXPOSED-RAIL-01', name: 'zudo-block-v2-7U40HP', parts: 230, viewer: '/previews/viewer/zudo-block-v2-7u40hp/' },
+  'tenbox-v2': { registry: 'project/tenbox-v2/current.json', revision: 'EXPOSED-RAIL-01', name: '10BOX-v2', parts: 202, viewer: '/previews/viewer/tenbox-v2/' },
 };
 
 // Minimal ZIP reader (central directory; stored or deflated members).
@@ -122,7 +122,8 @@ test('reader pages name the current revision and list every printed STL with its
     const files = read(`${docs}/${project}/print-files.mdx`).toString('utf8');
     assert.ok(files.includes(registry.downloads.full_set.path), `${project} print-files links the full set`);
     for (const part of registry.print_catalogue) {
-      const row = files.split('\n').find(line => line.includes(`\`${part.stl.member}\``));
+      const depth = part.lid_mm ? part.lid_mm + ' mm' : '本体';
+      const row = files.split('\n').find(line => line.startsWith('| ' + depth + ' |') && line.includes(`\`${part.stl.member}\``));
       assert.ok(row, `${project}/print-files.mdx lists ${part.stl.member}`);
       assert.match(row, new RegExp(`\\|\\s*${part.print_quantity}\\s*\\|`), `${project} ${part.stl.member} quantity ${part.print_quantity}`);
     }
@@ -131,9 +132,19 @@ test('reader pages name the current revision and list every printed STL with its
   }
 });
 
-test('zudo-block-v2-7U40HP has no vertical-corner bracket, fastener, pad or hole', () => {
-  const registry = json('project/printed-5mm/current.json');
-  const model = json(`public${registry.preview.model}`);
+// Rebuild the preserved inputs outside public/ to continue guarding their reference geometry.
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { execFileSync } from 'node:child_process';
+const retained = mkdtempSync(path.join(tmpdir(), 'case-inputs-'));
+test.after(()=>rmSync(retained,{recursive:true,force:true}));
+execFileSync('python3', ['scripts/build-current-cases.py','--baseline-evidence',retained]);
+const baseRead = rel => readFileSync(path.join(rel.startsWith('engineering/')?root:retained,rel));
+const baseJson = rel => JSON.parse(baseRead(rel));
+
+test('retained input · zudo-block-v2-7U40HP has no vertical-corner bracket, fastener, pad or hole', () => {
+  const registry = baseJson('project/printed-5mm/current.json');
+  const model = baseJson(`public${registry.preview.model}`);
   const ids = model.parts.map(p => p.id);
   assert.deepEqual(ids.filter(id => /corner/.test(id) || /^(?:inner|outer|bolt|nut)-(?:front|back)-/.test(id) || /^(?:inner|outer|bolt|nut)-(?:left|right)-[4-7]$/.test(id)), []);
   assert.deepEqual(registry.assembly.brackets, { body: 8, lid: 8 });
@@ -142,19 +153,19 @@ test('zudo-block-v2-7U40HP has no vertical-corner bracket, fastener, pad or hole
   assert.equal(quantity('M5 lock nut AF8 x h5'), 8);
   const printed = Object.fromEntries(registry.print_catalogue.map(part => [part.id, part.print_quantity]));
   assert.deepEqual([printed['pad-horizontal'], printed['pad-vertical'], printed['washer-round']], [16, 32, 24]);
-  const evidence = JSON.parse(zipMembers(read(`public${registry.downloads.full_set.path}`)).get('evidence/p8-verification.json')().toString('utf8'));
+  const evidence = JSON.parse(zipMembers(baseRead(`public${registry.downloads.full_set.path}`)).get('evidence/p8-verification.json')().toString('utf8'));
   assert.equal(evidence.passed, true);
   assert.deepEqual(Object.fromEntries(evidence.parts.map(part => [part.id, part.openings])),
     { 'wall-front': 16, 'wall-back': 16, 'floor-1': 6, 'floor-2': 6, 'wall-left': 42, 'wall-right': 42 });
   assert.equal(evidence.checks.filter(c => /^corner slot filled /.test(c.check) && c.passed).length, 16);
 });
 
-test('10BOX-v2 extends four straight walls and keeps every slot, window and fastening aligned', () => {
-  const registry = json(FAMILIES['tenbox-v2'].registry);
-  const input = read(registry.parent_package.path);
+test('retained input · 10BOX-v2 extends four straight walls and keeps every slot, window and fastening aligned', () => {
+  const registry = baseJson(FAMILIES['tenbox-v2'].registry);
+  const input = baseRead(registry.parent_package.path);
   assert.equal(sha256(input), '51ae0cc7614e609bd3f829bb94da8ba5e1484ce8bdd673798b2c43db39aabbae');
   const old = JSON.parse(zipMembers(input).get('evidence/assembly-model.json')());
-  const viewer = json(`public${registry.preview.model}`);
+  const viewer = baseJson(`public${registry.preview.model}`);
   assert.deepEqual(viewer.dimensions.closed, [-168.7, -154, -3.5, 168.7, 154, 143]);
   assert.deepEqual(registry.assembly.brackets, { body: 8, lid: 8 });
   assert.equal(registry.assembly.wall_main_height_mm, 71);
@@ -193,9 +204,9 @@ test('10BOX-v2 extends four straight walls and keeps every slot, window and fast
   }
 });
 
-test('10BOX-v2 full set accounts for 23 printed and 179 other assembly parts', () => {
-  const registry = json(FAMILIES['tenbox-v2'].registry);
-  const files = zipMembers(read(`public${registry.downloads.full_set.path}`));
+test('retained input · 10BOX-v2 full set accounts for 23 printed and 179 other assembly parts', () => {
+  const registry = baseJson(FAMILIES['tenbox-v2'].registry);
+  const files = zipMembers(baseRead(`public${registry.downloads.full_set.path}`));
   const names = [...files.keys()];
   assert.equal(names.filter(n => n.endsWith('.stl')).length, 11);
   assert.equal(names.filter(n => n.endsWith('.step')).length, 12);
@@ -224,18 +235,19 @@ test('10BOX-v2 reader pages give current heights and unverified clearance estima
     assert.doesNotMatch(body, /r02|Z\s*(?:128|133)|(?:39|12)\.868897|\b61mm|\b20mm|279\.943|255\.265/i, page);
   }
   const design = read(`${dir}/design-and-validation.mdx`).toString();
-  for (const term of ['71mm', 'Z138', 'Z143', '49.868897', '47.868897', '22.87', '4.87〜17.87', '未実施'])
+  for (const term of ['Z80','120.131 / 140.131','3.583 mm','8 mm','5.09213','未実施'])
     assert.ok(design.includes(term), term);
 });
 
 // Retired publication for the two latest-only families.
 const RETIRED_PUBLIC = [
+  /^downloads\/current\/(?:10box-v2-feedback-r03|7u40-5mm-no-corner|zudo-block-v2-7u40hp-p8-)/,
   /^downloads\/current\/10box-v2-feedback-r02/i,
   /^previews\/printed-5mm-p\d/, /^previews\/tenbox-v2-r\d/,
   /^downloads\/candidate\/printed-5mm-/, /^downloads\/candidate\/tenbox-v2-/, /^downloads\/candidate\/10box-v2-/,
   /^downloads\/current\/7u40-5mm-bottom-tabs-/, /^downloads\/current\/zudo-block-v2-7u40hp-p7-/,
 ];
-const RETIRED_TEXT = /(?:10BOX-V2-FEEDBACK-R02|10box-v2-feedback-r02|printed-5mm-p[3-6][-.]|tenbox-v2-r[5-8][-.]|10box-v2-lid-frontback-connected|archive\/printed-5mm|archive\/tenbox-v2|R8-LID-LEDGE-01|P7-PRINTED-5MM|7u40-5mm-bottom-tabs|7u40hp-p7-|P6-PRINTED-5MM|P5-PRINTED-5MM|P4-PRINTED-5MM|P3-PRINTED-5MM)/;
+const RETIRED_TEXT = /(?:P8-PRINTED-5MM|10BOX-V2-FEEDBACK-R03|10box-v2-feedback-r03|7u40-5mm-no-corner-brackets-r01|7u40hp-p8-|10BOX-V2-FEEDBACK-R02|10box-v2-feedback-r02|printed-5mm-p[3-6][-.]|tenbox-v2-r[5-8][-.]|10box-v2-lid-frontback-connected|archive\/printed-5mm|archive\/tenbox-v2|R8-LID-LEDGE-01|P7-PRINTED-5MM|7u40-5mm-bottom-tabs|7u40hp-p7-|P6-PRINTED-5MM|P5-PRINTED-5MM|P4-PRINTED-5MM|P3-PRINTED-5MM)/;
 
 function retiredPublicFiles(base) {
   return walk(base).map(file => path.relative(base, file).split(path.sep).join('/')).filter(rel => RETIRED_PUBLIC.some(re => re.test(rel)));

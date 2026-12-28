@@ -25,7 +25,7 @@ async function makeFixture(t) {
   // The current 7U40 tables come from the active 7U40 selection and its outputs.
   const current = await loadCurrent7u40Inputs(repoRoot);
   const out = path.posix.dirname(current.pointer.manifest_path);
-  for (const rel of ["project/release-state.json", current.pointer.manifest_path, `${out}/validation.json`, `${path.posix.dirname(out)}/parameters.json`]) {
+  for (const rel of ["project/exposed-rail.json", "project/release-state.json", current.pointer.manifest_path, `${out}/validation.json`, `${path.posix.dirname(out)}/parameters.json`]) {
     await mkdir(path.dirname(path.join(root, rel)), { recursive: true });
     await copyFile(path.join(repoRoot, rel), path.join(root, rel));
   }
@@ -211,14 +211,14 @@ test("Metal R03 and 3U84 R04 contribute four distinct candidates to the six-mode
   const spec = JSON.parse(await readFile(specPath, "utf8"));
   const inputs = await loadCurrent7u40Inputs(repoRoot);
   const selection = JSON.parse(await readFile(path.join(repoRoot, "project/current-selection.json"), "utf8"));
-  const metal = selection.selections.filter(s => s.project === "metal-case");
+  const metal = selection.retained_metal_selections.filter(s => s.project === "metal-case");
   assert.deepEqual(metal.map(s => s.model).sort(), ["10box-metal", "3u60", "3u84", "7u40", "7u60", "7u84"]);
   const candidates = metal.filter(s => s.revision === "METAL-R03");
   assert.equal(candidates.length, 3);
   const pages = renderReferencePages(spec, inputs);
   const comparison = pages.find(p => p.rel.endsWith("/comparison.mdx")).text;
   const bom = pages.find(p => p.rel.endsWith("/bom.mdx")).text;
-  assert.equal(comparison.split("\n").filter(line => line.startsWith("| [")).length, 6);
+  for (const section of comparison.split("## 保存版の資料")) assert.equal(section.split("\n").filter(line => line.startsWith("| [")).length, 6);
   const next = metal.find(s => s.model === "3u84");
   assert.equal(next.revision, inputs.r04.revision);
   assert.ok(bom.includes(inputs.r04.models["3u84-metal"].download.path));

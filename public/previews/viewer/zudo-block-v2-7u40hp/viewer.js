@@ -1,5 +1,5 @@
 // zudo-block-v2-7U40HP viewer entry: explicit model adapter for the current
-// P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01 assembly. The model JSON is loaded relative to this
+// EXPOSED-RAIL-01 assembly. The model JSON is loaded relative to this
 // module on the preview origin, never from the zzmod deployment.
 import { createScene } from './scene.js';
 import { startCaseViewer } from '../shared/viewer-app.js';
@@ -14,7 +14,7 @@ startCaseViewer({
   id: 'zudo-block-v2-7u40hp',
   modelUrl: new URL('../models/zudo-block-v2-7u40hp.json', import.meta.url).href,
   createScene,
-  kindFor: part => KINDS[part.cat] || 'printed',
+  kindFor: part => (part.cat.endsWith('polymer') ? 'washer' : KINDS[part.cat.replace(/^lid-/, '')]) || 'printed',
   // The 7U40 lid has only a display-only lift (model lid.open_lift_mm); no stand.
   lidStates: ['closed', 'open'],
 });

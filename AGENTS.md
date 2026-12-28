@@ -1,12 +1,18 @@
 # ZUDO CASE: local agent handoff
 
+## 現行設計候補 EXPOSED-RAIL-01
+
+金属6機種と自宅造形2機種の選択は `project/current-selection.json`、形状・配布物は `project/exposed-rail.json` と各系列の台帳を参照。再生成手順は `engineering/exposed-rail/README.md`。各機種の3Dページで自宅造形の浅蓋30 mm・深蓋50 mmを選択できます。寸法はモジュールパネル表面から天板内面までです。10BOX両機種は同じ高さの蓋を共用します。現物・スライス未検証、製造・発注・リリース未承認です。
+
+以下の従来版に固有の仕様と手順は保存済み入力の検証用です。金属の正式記録は維持し、自宅造形2系列の公開データは最新版だけを扱います。
+
 ## Start here
 
 This is a Japanese zudo-doc MDX documentation workspace for several independent case families. Read `README.md`, `project/current-selection.json` (the per-project current revision; never pick by highest number or newest date), `project/release-state.json` and `src/content/docs/overview/status.mdx` before making changes, then the rules for the family you touch (for the metal family also `project/current-spec.json` and `src/content/docs/metal-case/status.mdx`). The user develops locally and will prepare physical confirmation and supplier orders. Do not send orders or approve manufacture without explicit authorization.
 
 ## Global rules (all families)
 
-- Families are independent: metal case (`metal-case`, R6–R15; 7U40 current R15-NO-CORNER-BRACKETS-01, 10BOX-metal/7U60/7U84 METAL-R03 and 3U84 METAL-3U84-R04 review candidates, 3U60 current R6 body + R8 lid concept), zudo-block-v2-7U40HP home-printed 5mm case (`printed-5mm`, current P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01, latest-only), independent two-frame 10BOX-v2 (`tenbox-v2`, current 10BOX-V2-FEEDBACK-R03, latest-only), 2WAY study (`two-way`, F5/TW-01) and shared parts/source data (`shared`). A candidate in one family never changes another family's geometry, quantities, packages or order records.
+- EXPOSED-RAIL-01 is the selected design candidate for the six metal models and the two independent latest-only home-print families. Retain their native input packages. Keep 2WAY and shared references separate.
 - Nothing is production-approved. `engineering/release` has no approved files and `production_approved` stays `false`. Software checks, watertight meshes or browser previews are not physical validation or approval.
 - Preserve design semantics, approval state, CAD, binaries, provenance, quantities and history. Keep old source folders/ZIPs and preserved manifests immutable; work in a new revision and record input/output hashes.
 - Follow the source precedence order and the price discipline in the metal section; they apply to every family. Do not promote estimates, schematic previews or assistant commentary into measured or tested facts.
@@ -21,13 +27,13 @@ These rules apply to the metal family only. The interlocking-tab prohibition doe
 
 - Six metal-case models. For 3U84 use `project/metal-3u84-r04.json` and `engineering/metal-3u84-r04/README.md`. For 10BOX-metal, 7U60 and 7U84 use `project/metal-r03.json` and `engineering/metal-r03/README.md`. The R6/R8 7U60 data is historical. The stepped 10BOX-metal has six body plates. Priority is `7u40` for backpack transport. 7U means 3U + 3U + 1U in ONE plane.
 - Five independent aluminum body plates plus the lid sheet (six sheets in the 7U40 R15 set), nominal 1.5mm, candidate A5052 black anodized. No old thick-panel interlocking tabs in the metal family.
-- Existing 20×20×16mm metal L brackets (8 around the floor in the current 7U40 R15 set; none at the vertical corners). Thickness measured 2mm; 2.2mm is a modeling allowance, NOT a measured value.
+- Existing 20×20×16mm metal L brackets (8 around the floor in the retained 7U40 R15 set; none at the vertical corners). Thickness measured 2mm; 2.2mm is a modeling allowance, NOT a measured value.
 - User wants positional tolerance absorbed by slotted holes + clamping. Do not demand exact matching round holes as the only solution. Slot directions and travel still need a manufacturing decision.
 - Existing rail STLs: 40HP is 204mm long, 60HP is 305mm. Do not rescale one to make the other.
 - Fixer and padder PCB thickness 1.6mm each; M5 flat head 1.4mm; spacer between fixer and case 8mm; outer washer 1mm. Head below padder is confirmed by user. Nut/screw details not otherwise measured are provisional.
 - The detachable rail frame stays independent. Front/rear clearance is about 8mm to metal walls. Never fill it with a top bezel.
 - Black PA12-HP dyed guards, 5mm cover. R6–R10 history (keep in that context only): main 1.2mm version with a 1.0mm comparison, and "guards are not structural joints".
-- Current 7U40 R15-NO-CORNER-BRACKETS-01 (`engineering/r15-no-corner-brackets-01/`, README and parameters.json) has a 3 mm skin, 1.5+1.5 mm laps, 0.8 mm panel locators and 1 mm panel gaps. Split the left/right spans at the existing top rail axis and a new lower round hole per side. Only the four side upper and two lower center guard joints use M5×8 and ordinary nuts. Their partial engagement needs physical testing. Nylon lock nuts elsewhere. Under each L-bracket leg use one round washer. Nominal 8.5×5.5 mm slots centered on the respective bracket bores (12.2 mm from the outside bend, estimated from the ruler photo on both legs), 3 mm shorter guard tabs and 3 mm raised foot lands. By user request the front/back sheets have no bracket, screw or screw hole to the side sheets. Do not add replacement tabs, ribs, screws or thicker walls. Nothing holds the front/back sheet ends from inside, and squareness needs a physical check.
+- Retained 7U40 R15-NO-CORNER-BRACKETS-01 (`engineering/r15-no-corner-brackets-01/`, README and parameters.json) has a 3 mm skin, 1.5+1.5 mm laps, 0.8 mm panel locators and 1 mm panel gaps. Split the left/right spans at the existing top rail axis and a new lower round hole per side. Only the four side upper and two lower center guard joints use M5×8 and ordinary nuts. Their partial engagement needs physical testing. Nylon lock nuts elsewhere. Under each L-bracket leg use one round washer. Nominal 8.5×5.5 mm slots centered on the respective bracket bores (12.2 mm from the outside bend, estimated from the ruler photo on both legs), 3 mm shorter guard tabs and 3 mm raised foot lands. By user request the front/back sheets have no bracket, screw or screw hole to the side sheets. Do not add replacement tabs, ribs, screws or thicker walls. Nothing holds the front/back sheet ends from inside, and squareness needs a physical check.
 - Adopted lid is a straight lift-off 10BOX-style locating lid, aluminum sheet + PA12 frame. NO lid/body M3 locks, rear hooks, sliders, rotary locks or magnets. Two removable external straps hold it during transport. Plate/frame assembly screws are separate and may remain.
 - Lid rise30mm, module panel2mm+knob25mm, cables removed are provisional assumptions, not validation for every module.
 
@@ -69,7 +75,7 @@ The initial environment could not resolve npm. `scripts/setup.mjs` generates an 
 
 Use G01–G11 in `project/open-issues.json`; those holds remain open: update R8 manufacturing geometry; implement slot tolerances; finalize guard retention and lid fit; confirm actual knob envelope and hardware; price black-anodized aluminum; choose/test straps; test assembly/transport.
 
-For 7U40 the current candidate is R15-NO-CORNER-BRACKETS-01 (six aluminum sheets, 24 PA12 pieces, 62 home-printed ASA washers, 8 retained metal L brackets), which removed the vertical-corner brackets on 2026-12-24. Its checks are nominal-CAD and data/hash checks only: physical build, fit, tightening, load and transport of R15 remain open, and all prices are unquoted (null). Do not upload, request quotes or order from any supplier without the user's explicit authorization. The 2026-10-26 user decision still applies: no coupon-first workflow, no additional paid supplier samples or home washer tests gate preparation; black ASA washers are editable home-print parts. Keep other models and families unchanged and preserve undecided items explicitly.
+For 7U40 the retained input is R15-NO-CORNER-BRACKETS-01 (six aluminum sheets, 24 PA12 pieces, 62 home-printed ASA washers, 8 retained metal L brackets), which removed the vertical-corner brackets on 2026-12-24. Its checks are nominal-CAD and data/hash checks only: physical build, fit, tightening, load and transport of R15 remain open, and all prices are unquoted (null). Do not upload, request quotes or order from any supplier without the user's explicit authorization. The 2026-10-26 user decision still applies: no coupon-first workflow, no additional paid supplier samples or home washer tests gate preparation; black ASA washers are editable home-print parts. Keep other models and families unchanged and preserve undecided items explicitly.
 
 R15-NO-CORNER-BRACKETS-01 (`/previews/r15-no-corner-brackets-01.html`) changes the four wall sheets and the four corner guards. Keep the floor and lid sheets, the twelve span guards and the eight frame shapes. Run `build.py --verify`, move out/preview.html to the public preview, then run `package.py` and `pnpm sync:r15`. Verify with `pnpm check:r15`. The R15 script owns `current_metal_7u40_candidate` in project/release-state.json. Preserve R14, R13, R12 and the R11-04 reference inputs and their historical checks.
 
@@ -77,8 +83,8 @@ R10 history (context only): the earlier plan was to prepare ONE R10-FULLSET-01 p
 
 ## Other families
 
-- zudo-block-v2-7U40HP (`printed-5mm`, current P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01): `engineering/printed-5mm/AGENTS.md` and `project/printed-5mm/current.json`. Latest-only: no archive pages or superseded downloads/previews.
-- 10BOX-v2 (current 10BOX-V2-FEEDBACK-R03): `engineering/tenbox-v2/AGENTS.md` and `project/tenbox-v2/current.json`. Independent two-frame 3U60HP case, not a zudo-block-v2-7U40HP revision. The whole project is ongoing prototyping. Latest-only: no archive pages or superseded downloads/previews. Physical/native validation remains unperformed.
+- zudo-block-v2-7U40HP (`printed-5mm`, input P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01): `engineering/printed-5mm/AGENTS.md` and `project/printed-5mm/current.json`. Latest-only: no archive pages or superseded downloads/previews.
+- 10BOX-v2 (input 10BOX-V2-FEEDBACK-R03): `engineering/tenbox-v2/AGENTS.md` and `project/tenbox-v2/current.json`. Independent two-frame 3U60HP case, not a zudo-block-v2-7U40HP revision. The whole project is ongoing prototyping. Latest-only: no archive pages or superseded downloads/previews. Physical/native validation remains unperformed.
 - 3D viewers for both latest-only families: `public/previews/viewer/` (zzmod standalone HTML/ES-module architecture, vendored Three.js r180; provenance in `engineering/viewer/zzmod-reference/`). Models are generated by `scripts/build-current-cases.py`.
 - 2WAY (F5/TW-01): `engineering/two-way/AGENTS.md` and `project/two-way/`. F5 is immutable reference; TW-01 is the maintained workbench. It is separate from the metal family (including the current 7U40 R15 candidate), not a manufacturing release. A/B/C are all current comparisons; F5 is TW-01's input, not a competing current version. Its 72/58 mm patch-gap assumptions do not replace the single-tray lid specification.
 - Shared parts: the home-print 8mm spacer in `engineering/home-print-spacer-01/` (10mm OD / 5.5mm hole are provisional R6-derived values).

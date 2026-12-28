@@ -2,19 +2,19 @@
   {
     "path": "10box-metal/files.mdx",
     "title": "部品とファイル",
-    "description": "10box-metalのMETAL-R03の資料と表示部品。",
+    "description": "10box-metalの部品と設計ファイル。EXPOSED-RAIL-01",
     "sidebar_position": 20
   },
   {
     "path": "10box-metal/index.mdx",
     "title": "10box-metal",
-    "description": "10box-metalの現行仕様と確認事項。METAL-R03",
+    "description": "10box-metalの設計と組立寸法。EXPOSED-RAIL-01",
     "sidebar_position": 21
   },
   {
     "path": "10box-metal/preview.mdx",
     "title": "3Dプレビュー",
-    "description": "10box-metalの本体、蓋、レールと分解表示。",
+    "description": "10box-metalの本体と2種類の蓋。EXPOSED-RAIL-01",
     "sidebar_position": 10
   },
   {
@@ -537,7 +537,7 @@
   {
     "path": "metal-case/index.mdx",
     "title": "金属ケースの比較・共通作業",
-    "description": "アルミ平板とPA12部品の単トレーケース６機種。7U40はR15-NO-CORNER-BRACKETS-01、R03は3機種、3U84はR04、3U60はR6本体＋R8載せ蓋の基準。",
+    "description": "アルミ平板とPA12部品の単トレーケース６機種。露出レールと自宅造形の蓋。",
     "sidebar_position": 20
   },
   {
@@ -561,7 +561,7 @@
   {
     "path": "metal-case/manufacturing/bom.mdx",
     "title": "ケース側BOM",
-    "description": "機種ごとの現行版で、レールユニットの費用を除き、本体・蓋・バンドを分けて管理する。",
+    "description": "EXPOSED-RAIL-01の取付寸法、配置数と保存版の資料。",
     "sidebar_position": 10
   },
   {
@@ -606,25 +606,25 @@
   {
     "path": "metal-case/models/3u60.mdx",
     "title": "3U・60HP",
-    "description": "本体はR6の名目CAD、載せ蓋はR8プレビュー。3u60の寸法と数量。",
+    "description": "EXPOSED-RAIL-01の取付寸法、配置数と保存版の資料。",
     "sidebar_position": 10
   },
   {
     "path": "metal-case/models/7u40.mdx",
     "title": "7U40・40HP",
-    "description": "7U40の現行設計候補R15-NO-CORNER-BRACKETS-01の寸法と数量。製造承認ではない。",
+    "description": "EXPOSED-RAIL-01の取付寸法、配置数と保存版の資料。",
     "sidebar_position": 20
   },
   {
     "path": "metal-case/models/7u60.mdx",
     "title": "3U＋3U＋1U・60HP",
-    "description": "7U60の現行設計候補R03の寸法と数量。",
+    "description": "EXPOSED-RAIL-01の取付寸法、配置数と保存版の資料。",
     "sidebar_position": 30
   },
   {
     "path": "metal-case/models/comparison.mdx",
     "title": "６機種の比較",
-    "description": "機種ごとの現行版と、その版での板・金具・樹脂部品の数量。",
+    "description": "EXPOSED-RAIL-01の取付寸法、配置数と保存版の資料。",
     "sidebar_position": 40
   },
   {
@@ -807,13 +807,13 @@
   {
     "path": "printed-5mm/assembly.mdx",
     "title": "zudo-block-v2-7U40HP・組立",
-    "description": "現行P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01を組み立てる順番と、L金具・ねじ・ナット・保護パッド・レールユニットの数量。",
+    "description": "zudo-block-v2-7U40HPの組立順。EXPOSED-RAIL-01",
     "sidebar_position": 13
   },
   {
     "path": "printed-5mm/design.mdx",
     "title": "zudo-block-v2-7U40HP・設計",
-    "description": "現行P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01の寸法、縦角のL金具をなくした壁、前後板と底板の差し込み接合、フタ天板の長穴、残るL金具と確認範囲。",
+    "description": "zudo-block-v2-7U40HPの寸法と確認範囲。EXPOSED-RAIL-01",
     "sidebar_position": 10
   },
   {
@@ -826,7 +826,7 @@
   {
     "path": "printed-5mm/index.mdx",
     "title": "zudo-block-v2-7U40HP",
-    "description": "zudo-block-v2-7U40HPの現行版P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01。5mm板で家庭印刷する7U40HPケースの設計・3Dプレビュー・印刷ファイル・組立の入口。",
+    "description": "zudo-block-v2-7U40HPの設計と組立寸法。EXPOSED-RAIL-01",
     "sidebar_position": 30
   },
   {
@@ -895,19 +895,19 @@
   {
     "path": "printed-5mm/preview.mdx",
     "title": "zudo-block-v2-7U40HP・3Dプレビュー",
-    "description": "現行P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01の完全な組立（本体・フタ・レールユニット・金具の234部品）を回転・分解・寸法表示で確認する。",
+    "description": "zudo-block-v2-7U40HPの本体と2種類の蓋。EXPOSED-RAIL-01",
     "sidebar_position": 11
   },
   {
     "path": "printed-5mm/print-files.mdx",
     "title": "zudo-block-v2-7U40HP・印刷ファイル",
-    "description": "現行P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01の完全な印刷セット（全印刷部品のSTL/STEP・数量表）と、本体パネル6枚だけの保存パッケージ。",
+    "description": "zudo-block-v2-7U40HPの部品と設計ファイル。EXPOSED-RAIL-01",
     "sidebar_position": 12
   },
   {
     "path": "printed-5mm/ventilation.mdx",
     "title": "通気孔と独立した締結穴",
-    "description": "zudo-block-v2-7U40HPの四壁82開口の幾何仕様、ねじ穴・受け穴との分離と未検証事項。",
+    "description": "zudo-block-v2-7U40HPの側板の開口。EXPOSED-RAIL-01",
     "sidebar_position": 14
   },
   {
@@ -979,37 +979,37 @@
   {
     "path": "tenbox-v2/assembly.mdx",
     "title": "10BOX-v2・組立と向き",
-    "description": "現行10BOX-V2-FEEDBACK-R03を組み立てる順番と、L字金具・ねじ・ナット・保護座金・レールフレーム・スペーサーの数量。",
+    "description": "10BOX-v2の組立順。EXPOSED-RAIL-01",
     "sidebar_position": 40
   },
   {
     "path": "tenbox-v2/design-and-validation.mdx",
     "title": "10BOX-v2・設計と検証",
-    "description": "現行10BOX-V2-FEEDBACK-R03の寸法、蓋を10mm延長した根拠、ノブ・配線の余裕と実機確認手順、検証の範囲と出典。",
+    "description": "10BOX-v2の寸法と確認範囲。EXPOSED-RAIL-01",
     "sidebar_position": 50
   },
   {
     "path": "tenbox-v2/index.mdx",
     "title": "10BOX-v2",
-    "description": "2組の3U60HPフレームを収める家庭印刷ケース10BOX-v2の現行版10BOX-V2-FEEDBACK-R03。印刷ファイル・組立・3Dプレビュー・設計の入口。",
+    "description": "10BOX-v2の設計と組立寸法。EXPOSED-RAIL-01",
     "sidebar_position": 35
   },
   {
     "path": "tenbox-v2/preview.mdx",
     "title": "10BOX-v2・3Dプレビュー",
-    "description": "現行10BOX-V2-FEEDBACK-R03の完全な組立（本体・蓋・レール・スペーサー・スタンド・金具の202部品）を、蓋の開閉・分解・寸法表示で確認する。",
+    "description": "10BOX-v2の本体と2種類の蓋。EXPOSED-RAIL-01",
     "sidebar_position": 10
   },
   {
     "path": "tenbox-v2/print-files.mdx",
     "title": "10BOX-v2・印刷ファイルと数量",
-    "description": "現行10BOX-V2-FEEDBACK-R03の完全な印刷セット（全印刷部品のSTL・組立座標STEP・数量表）と、本体6枚・蓋の縁4枚の保存パッケージ。",
+    "description": "10BOX-v2の部品と設計ファイル。EXPOSED-RAIL-01",
     "sidebar_position": 20
   },
   {
     "path": "tenbox-v2/printing.mdx",
     "title": "10BOX-v2・印刷配置と設定",
-    "description": "現行10BOX-V2-FEEDBACK-R03のSTLの印刷姿勢、H2D左ノズル範囲、ブリムの前提と、未実施のスライス確認。",
+    "description": "10BOX-v2の造形姿勢。EXPOSED-RAIL-01",
     "sidebar_position": 30
   },
   {
@@ -1100,91 +1100,91 @@
   {
     "path": "zudo-block-metal-3u-60hp/files.mdx",
     "title": "部品とファイル",
-    "description": "zudo-block-metal-3U-60HPのR6-SOURCE-FAMILY-01 + R8-SIMPLE-LID-PREVIEWの資料と表示部品。",
+    "description": "zudo-block-metal-3U-60HPの部品と設計ファイル。EXPOSED-RAIL-01",
     "sidebar_position": 20
   },
   {
     "path": "zudo-block-metal-3u-60hp/index.mdx",
     "title": "zudo-block-metal-3U-60HP",
-    "description": "zudo-block-metal-3U-60HPの現行仕様と確認事項。R6-SOURCE-FAMILY-01 + R8-SIMPLE-LID-PREVIEW",
+    "description": "zudo-block-metal-3U-60HPの設計と組立寸法。EXPOSED-RAIL-01",
     "sidebar_position": 23
   },
   {
     "path": "zudo-block-metal-3u-60hp/preview.mdx",
     "title": "3Dプレビュー",
-    "description": "zudo-block-metal-3U-60HPの本体、蓋、レールと分解表示。",
+    "description": "zudo-block-metal-3U-60HPの本体と2種類の蓋。EXPOSED-RAIL-01",
     "sidebar_position": 10
   },
   {
     "path": "zudo-block-metal-3u-84hp/files.mdx",
     "title": "部品とファイル",
-    "description": "zudo-block-metal-3U-84HPのMETAL-3U84-R04の資料と表示部品。",
+    "description": "zudo-block-metal-3U-84HPの部品と設計ファイル。EXPOSED-RAIL-01",
     "sidebar_position": 20
   },
   {
     "path": "zudo-block-metal-3u-84hp/index.mdx",
     "title": "zudo-block-metal-3U-84HP",
-    "description": "zudo-block-metal-3U-84HPの現行仕様と確認事項。METAL-3U84-R04",
+    "description": "zudo-block-metal-3U-84HPの設計と組立寸法。EXPOSED-RAIL-01",
     "sidebar_position": 25
   },
   {
     "path": "zudo-block-metal-3u-84hp/preview.mdx",
     "title": "3Dプレビュー",
-    "description": "zudo-block-metal-3U-84HPの本体、蓋、レールと分解表示。",
+    "description": "zudo-block-metal-3U-84HPの本体と2種類の蓋。EXPOSED-RAIL-01",
     "sidebar_position": 10
   },
   {
     "path": "zudo-block-metal-7u-40hp/files.mdx",
     "title": "部品とファイル",
-    "description": "zudo-block-metal-7U-40HPのR15-NO-CORNER-BRACKETS-01の資料と表示部品。",
+    "description": "zudo-block-metal-7U-40HPの部品と設計ファイル。EXPOSED-RAIL-01",
     "sidebar_position": 20
   },
   {
     "path": "zudo-block-metal-7u-40hp/index.mdx",
     "title": "zudo-block-metal-7U-40HP",
-    "description": "zudo-block-metal-7U-40HPの現行仕様と確認事項。R15-NO-CORNER-BRACKETS-01",
+    "description": "zudo-block-metal-7U-40HPの設計と組立寸法。EXPOSED-RAIL-01",
     "sidebar_position": 22
   },
   {
     "path": "zudo-block-metal-7u-40hp/preview.mdx",
     "title": "3Dプレビュー",
-    "description": "zudo-block-metal-7U-40HPの本体、蓋、レールと分解表示。",
+    "description": "zudo-block-metal-7U-40HPの本体と2種類の蓋。EXPOSED-RAIL-01",
     "sidebar_position": 10
   },
   {
     "path": "zudo-block-metal-7u-60hp/files.mdx",
     "title": "部品とファイル",
-    "description": "zudo-block-metal-7U-60HPのMETAL-R03の資料と表示部品。",
+    "description": "zudo-block-metal-7U-60HPの部品と設計ファイル。EXPOSED-RAIL-01",
     "sidebar_position": 20
   },
   {
     "path": "zudo-block-metal-7u-60hp/index.mdx",
     "title": "zudo-block-metal-7U-60HP",
-    "description": "zudo-block-metal-7U-60HPの現行仕様と確認事項。METAL-R03",
+    "description": "zudo-block-metal-7U-60HPの設計と組立寸法。EXPOSED-RAIL-01",
     "sidebar_position": 24
   },
   {
     "path": "zudo-block-metal-7u-60hp/preview.mdx",
     "title": "3Dプレビュー",
-    "description": "zudo-block-metal-7U-60HPの本体、蓋、レールと分解表示。",
+    "description": "zudo-block-metal-7U-60HPの本体と2種類の蓋。EXPOSED-RAIL-01",
     "sidebar_position": 10
   },
   {
     "path": "zudo-block-metal-7u-84hp/files.mdx",
     "title": "部品とファイル",
-    "description": "zudo-block-metal-7U-84HPのMETAL-R03の資料と表示部品。",
+    "description": "zudo-block-metal-7U-84HPの部品と設計ファイル。EXPOSED-RAIL-01",
     "sidebar_position": 20
   },
   {
     "path": "zudo-block-metal-7u-84hp/index.mdx",
     "title": "zudo-block-metal-7U-84HP",
-    "description": "zudo-block-metal-7U-84HPの現行仕様と確認事項。METAL-R03",
+    "description": "zudo-block-metal-7U-84HPの設計と組立寸法。EXPOSED-RAIL-01",
     "sidebar_position": 26
   },
   {
     "path": "zudo-block-metal-7u-84hp/preview.mdx",
     "title": "3Dプレビュー",
-    "description": "zudo-block-metal-7U-84HPの本体、蓋、レールと分解表示。",
+    "description": "zudo-block-metal-7U-84HPの本体と2種類の蓋。EXPOSED-RAIL-01",
     "sidebar_position": 10
   }
 ]

@@ -1,0 +1,7475 @@
+{
+  "version": 1,
+  "title": "10box-metal",
+  "sources": [
+    {
+      "id": "case",
+      "url": "assembly.glb",
+      "unit": "mm",
+      "up": "z",
+      "sha256": "8803ca4dbe30b928c3202225989f65394fccb66d766066663408782c2880d456"
+    }
+  ],
+  "filters": [
+    {
+      "id": "aluminium",
+      "label": "アルミ板",
+      "match": [
+        "panel-front",
+        "panel-back",
+        "panel-right",
+        "panel-left",
+        "panel-floor-front",
+        "panel-floor-back"
+      ]
+    },
+    {
+      "id": "pa12",
+      "label": "PA12",
+      "match": [
+        "body-bottom-front",
+        "body-bottom-back",
+        "body-corner--1--1",
+        "body-corner--1-1",
+        "body-corner-1--1",
+        "body-corner-1-1",
+        "body-bottom-right-front",
+        "body-bottom-right-back",
+        "body-bottom-left-back",
+        "body-bottom-left-front",
+        "endcap--1-0",
+        "endcap--1-1",
+        "endcap--1-2",
+        "sidecap--1-0",
+        "sidecap--1-1",
+        "endcap-1-0",
+        "endcap-1-1",
+        "endcap-1-2",
+        "sidecap-1-0",
+        "sidecap-1-1"
+      ]
+    },
+    {
+      "id": "print",
+      "label": "自宅造形",
+      "match": [
+        "stand-left",
+        "stand-right",
+        "stand-connector-front",
+        "stand-connector-back",
+        "30-lid-left",
+        "30-lid-right",
+        "30-lid-front",
+        "30-lid-back",
+        "30-lid-top-single",
+        "50-lid-left",
+        "50-lid-right",
+        "50-lid-front",
+        "50-lid-back",
+        "50-lid-top-single"
+      ]
+    },
+    {
+      "id": "washers",
+      "label": "樹脂外座金",
+      "match": [
+        "washer-out-front-0",
+        "washer-out-front-1",
+        "washer-out-front-2-new0",
+        "washer-out-front-2-new1",
+        "washer-out-front-2-new2",
+        "washer-out-back-0",
+        "washer-out-back-1",
+        "washer-out-back-2-new0",
+        "washer-out-back-2-new1",
+        "washer-out-back-2-new2",
+        "washer-out-right-0",
+        "washer-out-right-1",
+        "washer-out-right-8",
+        "washer-out-right-9",
+        "washer-out-left-0",
+        "washer-out-left-1",
+        "washer-out-left-8",
+        "washer-out-left-9",
+        "washer-out-floor-front-0",
+        "washer-out-floor-front-1",
+        "washer-out-floor-front-2",
+        "washer-out-floor-front-3",
+        "washer-out-floor-front-4",
+        "washer-out-floor-front-5",
+        "washer-out-floor-back-0",
+        "washer-out-floor-back-1",
+        "washer-out-floor-back-2",
+        "washer-out-floor-back-3",
+        "washer-out-floor-back-4",
+        "washer-out-floor-back-5",
+        "mount-washer--1-1",
+        "mount-washer--1-2",
+        "mount-washer--1-3",
+        "mount-washer--1-4",
+        "mount-washer-1-1",
+        "mount-washer-1-2",
+        "mount-washer-1-3",
+        "mount-washer-1-4",
+        "30-roof-outside-washer-bracket-lid-1",
+        "30-wall-outside-washer-bracket-lid-1",
+        "30-roof-outside-washer-bracket-lid-2",
+        "30-wall-outside-washer-bracket-lid-2",
+        "30-roof-outside-washer-bracket-lid-3",
+        "30-wall-outside-washer-bracket-lid-3",
+        "30-roof-outside-washer-bracket-lid-4",
+        "30-wall-outside-washer-bracket-lid-4",
+        "30-roof-outside-washer-bracket-lid-5",
+        "30-wall-outside-washer-bracket-lid-5",
+        "30-roof-outside-washer-bracket-lid-6",
+        "30-wall-outside-washer-bracket-lid-6",
+        "30-roof-outside-washer-bracket-lid-7",
+        "30-wall-outside-washer-bracket-lid-7",
+        "30-roof-outside-washer-bracket-lid-8",
+        "30-wall-outside-washer-bracket-lid-8",
+        "50-roof-outside-washer-bracket-lid-1",
+        "50-wall-outside-washer-bracket-lid-1",
+        "50-roof-outside-washer-bracket-lid-2",
+        "50-wall-outside-washer-bracket-lid-2",
+        "50-roof-outside-washer-bracket-lid-3",
+        "50-wall-outside-washer-bracket-lid-3",
+        "50-roof-outside-washer-bracket-lid-4",
+        "50-wall-outside-washer-bracket-lid-4",
+        "50-roof-outside-washer-bracket-lid-5",
+        "50-wall-outside-washer-bracket-lid-5",
+        "50-roof-outside-washer-bracket-lid-6",
+        "50-wall-outside-washer-bracket-lid-6",
+        "50-roof-outside-washer-bracket-lid-7",
+        "50-wall-outside-washer-bracket-lid-7",
+        "50-roof-outside-washer-bracket-lid-8",
+        "50-wall-outside-washer-bracket-lid-8"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "id": "sheets",
+      "label": "本体アルミ板",
+      "match": [
+        "panel-front",
+        "panel-back",
+        "panel-right",
+        "panel-left",
+        "panel-floor-front",
+        "panel-floor-back"
+      ],
+      "explode": [
+        0,
+        -10,
+        0
+      ]
+    },
+    {
+      "id": "guards",
+      "label": "ガード",
+      "match": [
+        "body-bottom-front",
+        "body-bottom-back",
+        "body-corner--1--1",
+        "body-corner--1-1",
+        "body-corner-1--1",
+        "body-corner-1-1",
+        "body-bottom-right-front",
+        "body-bottom-right-back",
+        "body-bottom-left-back",
+        "body-bottom-left-front",
+        "endcap--1-0",
+        "endcap--1-1",
+        "endcap--1-2",
+        "sidecap--1-0",
+        "sidecap--1-1",
+        "endcap-1-0",
+        "endcap-1-1",
+        "endcap-1-2",
+        "sidecap-1-0",
+        "sidecap-1-1"
+      ],
+      "explode": [
+        0,
+        -10,
+        0
+      ]
+    },
+    {
+      "id": "parts",
+      "label": "本体金具・スペーサー",
+      "match": [
+        "bracket-front-0",
+        "bracket-front-1",
+        "bracket-back-0",
+        "bracket-back-1",
+        "bracket-right-0",
+        "bracket-right-1",
+        "bracket-right-2",
+        "bracket-right-3",
+        "bracket-left-0",
+        "bracket-left-1",
+        "bracket-left-2",
+        "bracket-left-3",
+        "head-front-0",
+        "shaft-front-0",
+        "nut-front-0",
+        "washer-bracket-front-0",
+        "head-front-1",
+        "shaft-front-1",
+        "nut-front-1",
+        "washer-bracket-front-1",
+        "head-front-2-new0",
+        "head-front-2-new1",
+        "head-front-2-new2",
+        "shaft-front-2-new0",
+        "shaft-front-2-new1",
+        "shaft-front-2-new2",
+        "nut-front-2-new0",
+        "nut-front-2-new1",
+        "nut-front-2-new2",
+        "washer-in-front-2-new0",
+        "washer-in-front-2-new1",
+        "washer-in-front-2-new2",
+        "head-back-0",
+        "shaft-back-0",
+        "nut-back-0",
+        "washer-bracket-back-0",
+        "head-back-1",
+        "shaft-back-1",
+        "nut-back-1",
+        "washer-bracket-back-1",
+        "head-back-2-new0",
+        "head-back-2-new1",
+        "head-back-2-new2",
+        "shaft-back-2-new0",
+        "shaft-back-2-new1",
+        "shaft-back-2-new2",
+        "nut-back-2-new0",
+        "nut-back-2-new1",
+        "nut-back-2-new2",
+        "washer-in-back-2-new0",
+        "washer-in-back-2-new1",
+        "washer-in-back-2-new2",
+        "head-right-0",
+        "shaft-right-0",
+        "nut-right-0",
+        "washer-bracket-right-0",
+        "head-right-1",
+        "shaft-right-1",
+        "nut-right-1",
+        "washer-bracket-right-1",
+        "head-right-8",
+        "shaft-right-8",
+        "nut-right-8",
+        "washer-bracket-right-8",
+        "head-right-9",
+        "shaft-right-9",
+        "nut-right-9",
+        "washer-bracket-right-9",
+        "head-left-0",
+        "shaft-left-0",
+        "nut-left-0",
+        "washer-bracket-left-0",
+        "head-left-1",
+        "shaft-left-1",
+        "nut-left-1",
+        "washer-bracket-left-1",
+        "head-left-8",
+        "shaft-left-8",
+        "nut-left-8",
+        "washer-bracket-left-8",
+        "head-left-9",
+        "shaft-left-9",
+        "nut-left-9",
+        "washer-bracket-left-9",
+        "head-floor-front-0",
+        "shaft-floor-front-0",
+        "nut-floor-front-0",
+        "washer-bracket-floor-front-0",
+        "head-floor-front-1",
+        "shaft-floor-front-1",
+        "nut-floor-front-1",
+        "washer-bracket-floor-front-1",
+        "head-floor-front-2",
+        "shaft-floor-front-2",
+        "nut-floor-front-2",
+        "washer-bracket-floor-front-2",
+        "head-floor-front-3",
+        "shaft-floor-front-3",
+        "nut-floor-front-3",
+        "washer-bracket-floor-front-3",
+        "head-floor-front-4",
+        "shaft-floor-front-4",
+        "nut-floor-front-4",
+        "washer-bracket-floor-front-4",
+        "head-floor-front-5",
+        "shaft-floor-front-5",
+        "nut-floor-front-5",
+        "washer-bracket-floor-front-5",
+        "head-floor-back-0",
+        "shaft-floor-back-0",
+        "nut-floor-back-0",
+        "washer-bracket-floor-back-0",
+        "head-floor-back-1",
+        "shaft-floor-back-1",
+        "nut-floor-back-1",
+        "washer-bracket-floor-back-1",
+        "head-floor-back-2",
+        "shaft-floor-back-2",
+        "nut-floor-back-2",
+        "washer-bracket-floor-back-2",
+        "head-floor-back-3",
+        "shaft-floor-back-3",
+        "nut-floor-back-3",
+        "washer-bracket-floor-back-3",
+        "head-floor-back-4",
+        "shaft-floor-back-4",
+        "nut-floor-back-4",
+        "washer-bracket-floor-back-4",
+        "head-floor-back-5",
+        "shaft-floor-back-5",
+        "nut-floor-back-5",
+        "washer-bracket-floor-back-5",
+        "spacer--1-1",
+        "mount-bolt--1-1",
+        "mount-nut--1-1",
+        "spacer--1-2",
+        "mount-bolt--1-2",
+        "mount-nut--1-2",
+        "spacer--1-3",
+        "mount-bolt--1-3",
+        "mount-nut--1-3",
+        "spacer--1-4",
+        "mount-bolt--1-4",
+        "mount-nut--1-4",
+        "spacer-1-1",
+        "mount-bolt-1-1",
+        "mount-nut-1-1",
+        "spacer-1-2",
+        "mount-bolt-1-2",
+        "mount-nut-1-2",
+        "spacer-1-3",
+        "mount-bolt-1-3",
+        "mount-nut-1-3",
+        "spacer-1-4",
+        "mount-bolt-1-4",
+        "mount-nut-1-4"
+      ],
+      "explode": [
+        0,
+        -30,
+        0
+      ]
+    },
+    {
+      "id": "polymer",
+      "label": "樹脂外座金 Ø15",
+      "match": [
+        "washer-out-front-0",
+        "washer-out-front-1",
+        "washer-out-front-2-new0",
+        "washer-out-front-2-new1",
+        "washer-out-front-2-new2",
+        "washer-out-back-0",
+        "washer-out-back-1",
+        "washer-out-back-2-new0",
+        "washer-out-back-2-new1",
+        "washer-out-back-2-new2",
+        "washer-out-right-0",
+        "washer-out-right-1",
+        "washer-out-right-8",
+        "washer-out-right-9",
+        "washer-out-left-0",
+        "washer-out-left-1",
+        "washer-out-left-8",
+        "washer-out-left-9",
+        "washer-out-floor-front-0",
+        "washer-out-floor-front-1",
+        "washer-out-floor-front-2",
+        "washer-out-floor-front-3",
+        "washer-out-floor-front-4",
+        "washer-out-floor-front-5",
+        "washer-out-floor-back-0",
+        "washer-out-floor-back-1",
+        "washer-out-floor-back-2",
+        "washer-out-floor-back-3",
+        "washer-out-floor-back-4",
+        "washer-out-floor-back-5",
+        "mount-washer--1-1",
+        "mount-washer--1-3",
+        "mount-washer--1-4",
+        "mount-washer-1-1",
+        "mount-washer-1-3",
+        "mount-washer-1-4"
+      ],
+      "explode": [
+        0,
+        -10,
+        0
+      ]
+    },
+    {
+      "id": "small",
+      "label": "樹脂外座金 Ø12",
+      "match": [
+        "mount-washer--1-2",
+        "mount-washer-1-2"
+      ],
+      "explode": [
+        0,
+        -10,
+        0
+      ]
+    },
+    {
+      "id": "base",
+      "label": "脚・スタンド",
+      "match": [
+        "stand-left",
+        "stand-right",
+        "stand-connector-front",
+        "stand-connector-back"
+      ],
+      "explode": [
+        0,
+        -60,
+        0
+      ]
+    },
+    {
+      "id": "rail",
+      "label": "レール",
+      "match": [
+        "r8-rail-front-single-1",
+        "r8-rail-rear-single-0",
+        "r8-rail-center-double"
+      ],
+      "explode": [
+        0,
+        45,
+        0
+      ]
+    },
+    {
+      "id": "pcb",
+      "label": "基板",
+      "match": [
+        "r8-rail-front-frame3u--1-0",
+        "r8-rail-front-pad3u--1-1",
+        "r8-rail-front-frame3u-1-0",
+        "r8-rail-front-pad3u-1-1",
+        "r8-rail-rear-frame3u--1-0",
+        "r8-rail-rear-pad3u--1-1",
+        "r8-rail-rear-frame3u-1-0",
+        "r8-rail-rear-pad3u-1-1"
+      ],
+      "explode": [
+        0,
+        35,
+        0
+      ]
+    },
+    {
+      "id": "edge30",
+      "label": "30 mm・蓋壁・連結板",
+      "match": [
+        "30-lid-left",
+        "30-lid-right",
+        "30-lid-front",
+        "30-lid-back"
+      ],
+      "explode": [
+        0,
+        65,
+        0
+      ]
+    },
+    {
+      "id": "roof30",
+      "label": "30 mm・天板",
+      "match": [
+        "30-lid-top-single"
+      ],
+      "explode": [
+        0,
+        120,
+        0
+      ]
+    },
+    {
+      "id": "bolts30",
+      "label": "30 mm・蓋金具・内座金",
+      "match": [
+        "30-bracket-lid-1",
+        "30-pad-wall-bracket-lid-1",
+        "30-pad-roof-bracket-lid-1",
+        "30-roof-bolt-bracket-lid-1",
+        "30-roof-inside-nut-bracket-lid-1",
+        "30-wall-bolt-bracket-lid-1",
+        "30-wall-inside-nut-bracket-lid-1",
+        "30-bracket-lid-2",
+        "30-pad-wall-bracket-lid-2",
+        "30-pad-roof-bracket-lid-2",
+        "30-roof-bolt-bracket-lid-2",
+        "30-roof-inside-nut-bracket-lid-2",
+        "30-wall-bolt-bracket-lid-2",
+        "30-wall-inside-nut-bracket-lid-2",
+        "30-bracket-lid-3",
+        "30-pad-wall-bracket-lid-3",
+        "30-pad-roof-bracket-lid-3",
+        "30-roof-bolt-bracket-lid-3",
+        "30-roof-inside-nut-bracket-lid-3",
+        "30-wall-bolt-bracket-lid-3",
+        "30-wall-inside-nut-bracket-lid-3",
+        "30-bracket-lid-4",
+        "30-pad-wall-bracket-lid-4",
+        "30-pad-roof-bracket-lid-4",
+        "30-roof-bolt-bracket-lid-4",
+        "30-roof-inside-nut-bracket-lid-4",
+        "30-wall-bolt-bracket-lid-4",
+        "30-wall-inside-nut-bracket-lid-4",
+        "30-bracket-lid-5",
+        "30-pad-wall-bracket-lid-5",
+        "30-pad-roof-bracket-lid-5",
+        "30-roof-bolt-bracket-lid-5",
+        "30-roof-inside-nut-bracket-lid-5",
+        "30-wall-bolt-bracket-lid-5",
+        "30-wall-inside-nut-bracket-lid-5",
+        "30-bracket-lid-6",
+        "30-pad-wall-bracket-lid-6",
+        "30-pad-roof-bracket-lid-6",
+        "30-roof-bolt-bracket-lid-6",
+        "30-roof-inside-nut-bracket-lid-6",
+        "30-wall-bolt-bracket-lid-6",
+        "30-wall-inside-nut-bracket-lid-6",
+        "30-bracket-lid-7",
+        "30-pad-wall-bracket-lid-7",
+        "30-pad-roof-bracket-lid-7",
+        "30-roof-bolt-bracket-lid-7",
+        "30-roof-inside-nut-bracket-lid-7",
+        "30-wall-bolt-bracket-lid-7",
+        "30-wall-inside-nut-bracket-lid-7",
+        "30-bracket-lid-8",
+        "30-pad-wall-bracket-lid-8",
+        "30-pad-roof-bracket-lid-8",
+        "30-roof-bolt-bracket-lid-8",
+        "30-roof-inside-nut-bracket-lid-8",
+        "30-wall-bolt-bracket-lid-8",
+        "30-wall-inside-nut-bracket-lid-8"
+      ],
+      "explode": [
+        0,
+        80,
+        0
+      ]
+    },
+    {
+      "id": "cap30",
+      "label": "30 mm・蓋樹脂外座金 Ø15",
+      "match": [
+        "30-roof-outside-washer-bracket-lid-1",
+        "30-wall-outside-washer-bracket-lid-1",
+        "30-roof-outside-washer-bracket-lid-2",
+        "30-wall-outside-washer-bracket-lid-2",
+        "30-roof-outside-washer-bracket-lid-3",
+        "30-wall-outside-washer-bracket-lid-3",
+        "30-roof-outside-washer-bracket-lid-4",
+        "30-wall-outside-washer-bracket-lid-4",
+        "30-roof-outside-washer-bracket-lid-5",
+        "30-wall-outside-washer-bracket-lid-5",
+        "30-roof-outside-washer-bracket-lid-6",
+        "30-wall-outside-washer-bracket-lid-6",
+        "30-roof-outside-washer-bracket-lid-7",
+        "30-wall-outside-washer-bracket-lid-7",
+        "30-roof-outside-washer-bracket-lid-8",
+        "30-wall-outside-washer-bracket-lid-8"
+      ],
+      "explode": [
+        0,
+        75,
+        0
+      ]
+    },
+    {
+      "id": "edge50",
+      "label": "50 mm・蓋壁・連結板",
+      "match": [
+        "50-lid-left",
+        "50-lid-right",
+        "50-lid-front",
+        "50-lid-back"
+      ],
+      "explode": [
+        0,
+        65,
+        0
+      ]
+    },
+    {
+      "id": "roof50",
+      "label": "50 mm・天板",
+      "match": [
+        "50-lid-top-single"
+      ],
+      "explode": [
+        0,
+        120,
+        0
+      ]
+    },
+    {
+      "id": "bolts50",
+      "label": "50 mm・蓋金具・内座金",
+      "match": [
+        "50-bracket-lid-1",
+        "50-pad-wall-bracket-lid-1",
+        "50-pad-roof-bracket-lid-1",
+        "50-roof-bolt-bracket-lid-1",
+        "50-roof-inside-nut-bracket-lid-1",
+        "50-wall-bolt-bracket-lid-1",
+        "50-wall-inside-nut-bracket-lid-1",
+        "50-bracket-lid-2",
+        "50-pad-wall-bracket-lid-2",
+        "50-pad-roof-bracket-lid-2",
+        "50-roof-bolt-bracket-lid-2",
+        "50-roof-inside-nut-bracket-lid-2",
+        "50-wall-bolt-bracket-lid-2",
+        "50-wall-inside-nut-bracket-lid-2",
+        "50-bracket-lid-3",
+        "50-pad-wall-bracket-lid-3",
+        "50-pad-roof-bracket-lid-3",
+        "50-roof-bolt-bracket-lid-3",
+        "50-roof-inside-nut-bracket-lid-3",
+        "50-wall-bolt-bracket-lid-3",
+        "50-wall-inside-nut-bracket-lid-3",
+        "50-bracket-lid-4",
+        "50-pad-wall-bracket-lid-4",
+        "50-pad-roof-bracket-lid-4",
+        "50-roof-bolt-bracket-lid-4",
+        "50-roof-inside-nut-bracket-lid-4",
+        "50-wall-bolt-bracket-lid-4",
+        "50-wall-inside-nut-bracket-lid-4",
+        "50-bracket-lid-5",
+        "50-pad-wall-bracket-lid-5",
+        "50-pad-roof-bracket-lid-5",
+        "50-roof-bolt-bracket-lid-5",
+        "50-roof-inside-nut-bracket-lid-5",
+        "50-wall-bolt-bracket-lid-5",
+        "50-wall-inside-nut-bracket-lid-5",
+        "50-bracket-lid-6",
+        "50-pad-wall-bracket-lid-6",
+        "50-pad-roof-bracket-lid-6",
+        "50-roof-bolt-bracket-lid-6",
+        "50-roof-inside-nut-bracket-lid-6",
+        "50-wall-bolt-bracket-lid-6",
+        "50-wall-inside-nut-bracket-lid-6",
+        "50-bracket-lid-7",
+        "50-pad-wall-bracket-lid-7",
+        "50-pad-roof-bracket-lid-7",
+        "50-roof-bolt-bracket-lid-7",
+        "50-roof-inside-nut-bracket-lid-7",
+        "50-wall-bolt-bracket-lid-7",
+        "50-wall-inside-nut-bracket-lid-7",
+        "50-bracket-lid-8",
+        "50-pad-wall-bracket-lid-8",
+        "50-pad-roof-bracket-lid-8",
+        "50-roof-bolt-bracket-lid-8",
+        "50-roof-inside-nut-bracket-lid-8",
+        "50-wall-bolt-bracket-lid-8",
+        "50-wall-inside-nut-bracket-lid-8"
+      ],
+      "explode": [
+        0,
+        80,
+        0
+      ]
+    },
+    {
+      "id": "cap50",
+      "label": "50 mm・蓋樹脂外座金 Ø15",
+      "match": [
+        "50-roof-outside-washer-bracket-lid-1",
+        "50-wall-outside-washer-bracket-lid-1",
+        "50-roof-outside-washer-bracket-lid-2",
+        "50-wall-outside-washer-bracket-lid-2",
+        "50-roof-outside-washer-bracket-lid-3",
+        "50-wall-outside-washer-bracket-lid-3",
+        "50-roof-outside-washer-bracket-lid-4",
+        "50-wall-outside-washer-bracket-lid-4",
+        "50-roof-outside-washer-bracket-lid-5",
+        "50-wall-outside-washer-bracket-lid-5",
+        "50-roof-outside-washer-bracket-lid-6",
+        "50-wall-outside-washer-bracket-lid-6",
+        "50-roof-outside-washer-bracket-lid-7",
+        "50-wall-outside-washer-bracket-lid-7",
+        "50-roof-outside-washer-bracket-lid-8",
+        "50-wall-outside-washer-bracket-lid-8"
+      ],
+      "explode": [
+        0,
+        75,
+        0
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "body",
+      "label": "本体",
+      "layers": {
+        "edge30": "hide",
+        "roof30": "hide",
+        "bolts30": "hide",
+        "cap30": "hide",
+        "edge50": "hide",
+        "roof50": "hide",
+        "bolts50": "hide",
+        "cap50": "hide"
+      }
+    },
+    {
+      "id": "assembled30",
+      "label": "浅蓋 30 mm",
+      "layers": {
+        "edge50": "hide",
+        "roof50": "hide",
+        "bolts50": "hide",
+        "cap50": "hide"
+      }
+    },
+    {
+      "id": "lid30",
+      "label": "浅蓋のみ",
+      "layers": {
+        "sheets": "hide",
+        "guards": "hide",
+        "parts": "hide",
+        "polymer": "hide",
+        "small": "hide",
+        "base": "hide",
+        "rail": "hide",
+        "pcb": "hide",
+        "edge50": "hide",
+        "roof50": "hide",
+        "bolts50": "hide",
+        "cap50": "hide"
+      }
+    },
+    {
+      "id": "explode30",
+      "label": "浅蓋・分解",
+      "layers": {
+        "edge50": "hide",
+        "roof50": "hide",
+        "bolts50": "hide",
+        "cap50": "hide"
+      },
+      "explode": 1
+    },
+    {
+      "id": "assembled50",
+      "label": "深蓋 50 mm",
+      "layers": {
+        "edge30": "hide",
+        "roof30": "hide",
+        "bolts30": "hide",
+        "cap30": "hide"
+      }
+    },
+    {
+      "id": "lid50",
+      "label": "深蓋のみ",
+      "layers": {
+        "sheets": "hide",
+        "guards": "hide",
+        "parts": "hide",
+        "polymer": "hide",
+        "small": "hide",
+        "base": "hide",
+        "rail": "hide",
+        "pcb": "hide",
+        "edge30": "hide",
+        "roof30": "hide",
+        "bolts30": "hide",
+        "cap30": "hide"
+      }
+    },
+    {
+      "id": "explode50",
+      "label": "深蓋・分解",
+      "layers": {
+        "edge30": "hide",
+        "roof30": "hide",
+        "bolts30": "hide",
+        "cap30": "hide"
+      },
+      "explode": 1
+    },
+    {
+      "id": "rail",
+      "label": "レールと基板",
+      "layers": {
+        "sheets": "hide",
+        "guards": "hide",
+        "parts": "hide",
+        "polymer": "hide",
+        "small": "hide",
+        "base": "hide",
+        "edge30": "hide",
+        "roof30": "hide",
+        "bolts30": "hide",
+        "cap30": "hide",
+        "edge50": "hide",
+        "roof50": "hide",
+        "bolts50": "hide",
+        "cap50": "hide"
+      }
+    },
+    {
+      "id": "bottom",
+      "label": "底面",
+      "layers": {
+        "edge30": "hide",
+        "roof30": "hide",
+        "bolts30": "hide",
+        "cap30": "hide",
+        "edge50": "hide",
+        "roof50": "hide",
+        "bolts50": "hide",
+        "cap50": "hide"
+      },
+      "view": "bottom"
+    },
+    {
+      "id": "side",
+      "label": "側面",
+      "layers": {
+        "edge30": "hide",
+        "roof30": "hide",
+        "bolts30": "hide",
+        "cap30": "hide",
+        "edge50": "hide",
+        "roof50": "hide",
+        "bolts50": "hide",
+        "cap50": "hide"
+      },
+      "view": "right"
+    }
+  ],
+  "parts": {
+    "panel-front": {
+      "label": "本体アルミ板 · panel-front",
+      "facts": [
+        [
+          "部品ID",
+          "panel-front"
+        ],
+        [
+          "区分",
+          "アルミ板"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "panel-back": {
+      "label": "本体アルミ板 · panel-back",
+      "facts": [
+        [
+          "部品ID",
+          "panel-back"
+        ],
+        [
+          "区分",
+          "アルミ板"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "panel-right": {
+      "label": "本体アルミ板 · panel-right",
+      "facts": [
+        [
+          "部品ID",
+          "panel-right"
+        ],
+        [
+          "区分",
+          "アルミ板"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "panel-left": {
+      "label": "本体アルミ板 · panel-left",
+      "facts": [
+        [
+          "部品ID",
+          "panel-left"
+        ],
+        [
+          "区分",
+          "アルミ板"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "panel-floor-front": {
+      "label": "本体アルミ板 · panel-floor-front",
+      "facts": [
+        [
+          "部品ID",
+          "panel-floor-front"
+        ],
+        [
+          "区分",
+          "アルミ板"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "panel-floor-back": {
+      "label": "本体アルミ板 · panel-floor-back",
+      "facts": [
+        [
+          "部品ID",
+          "panel-floor-back"
+        ],
+        [
+          "区分",
+          "アルミ板"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "body-bottom-front": {
+      "label": "ガード · body-bottom-front",
+      "facts": [
+        [
+          "部品ID",
+          "body-bottom-front"
+        ],
+        [
+          "区分",
+          "ガード"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "body-bottom-back": {
+      "label": "ガード · body-bottom-back",
+      "facts": [
+        [
+          "部品ID",
+          "body-bottom-back"
+        ],
+        [
+          "区分",
+          "ガード"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "body-corner--1--1": {
+      "label": "ガード · body-corner--1--1",
+      "facts": [
+        [
+          "部品ID",
+          "body-corner--1--1"
+        ],
+        [
+          "区分",
+          "ガード"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "body-corner--1-1": {
+      "label": "ガード · body-corner--1-1",
+      "facts": [
+        [
+          "部品ID",
+          "body-corner--1-1"
+        ],
+        [
+          "区分",
+          "ガード"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "body-corner-1--1": {
+      "label": "ガード · body-corner-1--1",
+      "facts": [
+        [
+          "部品ID",
+          "body-corner-1--1"
+        ],
+        [
+          "区分",
+          "ガード"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "body-corner-1-1": {
+      "label": "ガード · body-corner-1-1",
+      "facts": [
+        [
+          "部品ID",
+          "body-corner-1-1"
+        ],
+        [
+          "区分",
+          "ガード"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "body-bottom-right-front": {
+      "label": "ガード · body-bottom-right-front",
+      "facts": [
+        [
+          "部品ID",
+          "body-bottom-right-front"
+        ],
+        [
+          "区分",
+          "ガード"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "body-bottom-right-back": {
+      "label": "ガード · body-bottom-right-back",
+      "facts": [
+        [
+          "部品ID",
+          "body-bottom-right-back"
+        ],
+        [
+          "区分",
+          "ガード"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "body-bottom-left-back": {
+      "label": "ガード · body-bottom-left-back",
+      "facts": [
+        [
+          "部品ID",
+          "body-bottom-left-back"
+        ],
+        [
+          "区分",
+          "ガード"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "body-bottom-left-front": {
+      "label": "ガード · body-bottom-left-front",
+      "facts": [
+        [
+          "部品ID",
+          "body-bottom-left-front"
+        ],
+        [
+          "区分",
+          "ガード"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "bracket-front-0": {
+      "label": "本体金具・スペーサー · bracket-front-0",
+      "facts": [
+        [
+          "部品ID",
+          "bracket-front-0"
+        ],
+        [
+          "区分",
+          "L金具"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "bracket-front-1": {
+      "label": "本体金具・スペーサー · bracket-front-1",
+      "facts": [
+        [
+          "部品ID",
+          "bracket-front-1"
+        ],
+        [
+          "区分",
+          "L金具"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "bracket-back-0": {
+      "label": "本体金具・スペーサー · bracket-back-0",
+      "facts": [
+        [
+          "部品ID",
+          "bracket-back-0"
+        ],
+        [
+          "区分",
+          "L金具"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "bracket-back-1": {
+      "label": "本体金具・スペーサー · bracket-back-1",
+      "facts": [
+        [
+          "部品ID",
+          "bracket-back-1"
+        ],
+        [
+          "区分",
+          "L金具"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "bracket-right-0": {
+      "label": "本体金具・スペーサー · bracket-right-0",
+      "facts": [
+        [
+          "部品ID",
+          "bracket-right-0"
+        ],
+        [
+          "区分",
+          "L金具"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "bracket-right-1": {
+      "label": "本体金具・スペーサー · bracket-right-1",
+      "facts": [
+        [
+          "部品ID",
+          "bracket-right-1"
+        ],
+        [
+          "区分",
+          "L金具"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "bracket-right-2": {
+      "label": "本体金具・スペーサー · bracket-right-2",
+      "facts": [
+        [
+          "部品ID",
+          "bracket-right-2"
+        ],
+        [
+          "区分",
+          "L金具"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "bracket-right-3": {
+      "label": "本体金具・スペーサー · bracket-right-3",
+      "facts": [
+        [
+          "部品ID",
+          "bracket-right-3"
+        ],
+        [
+          "区分",
+          "L金具"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "bracket-left-0": {
+      "label": "本体金具・スペーサー · bracket-left-0",
+      "facts": [
+        [
+          "部品ID",
+          "bracket-left-0"
+        ],
+        [
+          "区分",
+          "L金具"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "bracket-left-1": {
+      "label": "本体金具・スペーサー · bracket-left-1",
+      "facts": [
+        [
+          "部品ID",
+          "bracket-left-1"
+        ],
+        [
+          "区分",
+          "L金具"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "bracket-left-2": {
+      "label": "本体金具・スペーサー · bracket-left-2",
+      "facts": [
+        [
+          "部品ID",
+          "bracket-left-2"
+        ],
+        [
+          "区分",
+          "L金具"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "bracket-left-3": {
+      "label": "本体金具・スペーサー · bracket-left-3",
+      "facts": [
+        [
+          "部品ID",
+          "bracket-left-3"
+        ],
+        [
+          "区分",
+          "L金具"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-out-front-0": {
+      "label": "樹脂外座金 Ø15 · washer-out-front-0",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-front-0"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "head-front-0": {
+      "label": "本体金具・スペーサー · head-front-0",
+      "facts": [
+        [
+          "部品ID",
+          "head-front-0"
+        ],
+        [
+          "区分",
+          "ねじ頭（軸と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "shaft-front-0": {
+      "label": "本体金具・スペーサー · shaft-front-0",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-front-0"
+        ],
+        [
+          "区分",
+          "ねじ軸（頭と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "nut-front-0": {
+      "label": "本体金具・スペーサー · nut-front-0",
+      "facts": [
+        [
+          "部品ID",
+          "nut-front-0"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-bracket-front-0": {
+      "label": "本体金具・スペーサー · washer-bracket-front-0",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-front-0"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-out-front-1": {
+      "label": "樹脂外座金 Ø15 · washer-out-front-1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-front-1"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "head-front-1": {
+      "label": "本体金具・スペーサー · head-front-1",
+      "facts": [
+        [
+          "部品ID",
+          "head-front-1"
+        ],
+        [
+          "区分",
+          "ねじ頭（軸と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "shaft-front-1": {
+      "label": "本体金具・スペーサー · shaft-front-1",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-front-1"
+        ],
+        [
+          "区分",
+          "ねじ軸（頭と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "nut-front-1": {
+      "label": "本体金具・スペーサー · nut-front-1",
+      "facts": [
+        [
+          "部品ID",
+          "nut-front-1"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-bracket-front-1": {
+      "label": "本体金具・スペーサー · washer-bracket-front-1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-front-1"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-out-front-2-new0": {
+      "label": "樹脂外座金 Ø15 · washer-out-front-2-new0",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-front-2-new0"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-out-front-2-new1": {
+      "label": "樹脂外座金 Ø15 · washer-out-front-2-new1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-front-2-new1"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-out-front-2-new2": {
+      "label": "樹脂外座金 Ø15 · washer-out-front-2-new2",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-front-2-new2"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "head-front-2-new0": {
+      "label": "本体金具・スペーサー · head-front-2-new0",
+      "facts": [
+        [
+          "部品ID",
+          "head-front-2-new0"
+        ],
+        [
+          "区分",
+          "ねじ頭（軸と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "head-front-2-new1": {
+      "label": "本体金具・スペーサー · head-front-2-new1",
+      "facts": [
+        [
+          "部品ID",
+          "head-front-2-new1"
+        ],
+        [
+          "区分",
+          "ねじ頭（軸と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "head-front-2-new2": {
+      "label": "本体金具・スペーサー · head-front-2-new2",
+      "facts": [
+        [
+          "部品ID",
+          "head-front-2-new2"
+        ],
+        [
+          "区分",
+          "ねじ頭（軸と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "shaft-front-2-new0": {
+      "label": "本体金具・スペーサー · shaft-front-2-new0",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-front-2-new0"
+        ],
+        [
+          "区分",
+          "ねじ軸（頭と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "shaft-front-2-new1": {
+      "label": "本体金具・スペーサー · shaft-front-2-new1",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-front-2-new1"
+        ],
+        [
+          "区分",
+          "ねじ軸（頭と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "shaft-front-2-new2": {
+      "label": "本体金具・スペーサー · shaft-front-2-new2",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-front-2-new2"
+        ],
+        [
+          "区分",
+          "ねじ軸（頭と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "nut-front-2-new0": {
+      "label": "本体金具・スペーサー · nut-front-2-new0",
+      "facts": [
+        [
+          "部品ID",
+          "nut-front-2-new0"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "nut-front-2-new1": {
+      "label": "本体金具・スペーサー · nut-front-2-new1",
+      "facts": [
+        [
+          "部品ID",
+          "nut-front-2-new1"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "nut-front-2-new2": {
+      "label": "本体金具・スペーサー · nut-front-2-new2",
+      "facts": [
+        [
+          "部品ID",
+          "nut-front-2-new2"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-in-front-2-new0": {
+      "label": "本体金具・スペーサー · washer-in-front-2-new0",
+      "facts": [
+        [
+          "部品ID",
+          "washer-in-front-2-new0"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-in-front-2-new1": {
+      "label": "本体金具・スペーサー · washer-in-front-2-new1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-in-front-2-new1"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-in-front-2-new2": {
+      "label": "本体金具・スペーサー · washer-in-front-2-new2",
+      "facts": [
+        [
+          "部品ID",
+          "washer-in-front-2-new2"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-out-back-0": {
+      "label": "樹脂外座金 Ø15 · washer-out-back-0",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-back-0"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "head-back-0": {
+      "label": "本体金具・スペーサー · head-back-0",
+      "facts": [
+        [
+          "部品ID",
+          "head-back-0"
+        ],
+        [
+          "区分",
+          "ねじ頭（軸と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "shaft-back-0": {
+      "label": "本体金具・スペーサー · shaft-back-0",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-back-0"
+        ],
+        [
+          "区分",
+          "ねじ軸（頭と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "nut-back-0": {
+      "label": "本体金具・スペーサー · nut-back-0",
+      "facts": [
+        [
+          "部品ID",
+          "nut-back-0"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-bracket-back-0": {
+      "label": "本体金具・スペーサー · washer-bracket-back-0",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-back-0"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-out-back-1": {
+      "label": "樹脂外座金 Ø15 · washer-out-back-1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-back-1"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "head-back-1": {
+      "label": "本体金具・スペーサー · head-back-1",
+      "facts": [
+        [
+          "部品ID",
+          "head-back-1"
+        ],
+        [
+          "区分",
+          "ねじ頭（軸と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "shaft-back-1": {
+      "label": "本体金具・スペーサー · shaft-back-1",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-back-1"
+        ],
+        [
+          "区分",
+          "ねじ軸（頭と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "nut-back-1": {
+      "label": "本体金具・スペーサー · nut-back-1",
+      "facts": [
+        [
+          "部品ID",
+          "nut-back-1"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-bracket-back-1": {
+      "label": "本体金具・スペーサー · washer-bracket-back-1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-back-1"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-out-back-2-new0": {
+      "label": "樹脂外座金 Ø15 · washer-out-back-2-new0",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-back-2-new0"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-out-back-2-new1": {
+      "label": "樹脂外座金 Ø15 · washer-out-back-2-new1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-back-2-new1"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-out-back-2-new2": {
+      "label": "樹脂外座金 Ø15 · washer-out-back-2-new2",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-back-2-new2"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "head-back-2-new0": {
+      "label": "本体金具・スペーサー · head-back-2-new0",
+      "facts": [
+        [
+          "部品ID",
+          "head-back-2-new0"
+        ],
+        [
+          "区分",
+          "ねじ頭（軸と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "head-back-2-new1": {
+      "label": "本体金具・スペーサー · head-back-2-new1",
+      "facts": [
+        [
+          "部品ID",
+          "head-back-2-new1"
+        ],
+        [
+          "区分",
+          "ねじ頭（軸と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "head-back-2-new2": {
+      "label": "本体金具・スペーサー · head-back-2-new2",
+      "facts": [
+        [
+          "部品ID",
+          "head-back-2-new2"
+        ],
+        [
+          "区分",
+          "ねじ頭（軸と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "shaft-back-2-new0": {
+      "label": "本体金具・スペーサー · shaft-back-2-new0",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-back-2-new0"
+        ],
+        [
+          "区分",
+          "ねじ軸（頭と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "shaft-back-2-new1": {
+      "label": "本体金具・スペーサー · shaft-back-2-new1",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-back-2-new1"
+        ],
+        [
+          "区分",
+          "ねじ軸（頭と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "shaft-back-2-new2": {
+      "label": "本体金具・スペーサー · shaft-back-2-new2",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-back-2-new2"
+        ],
+        [
+          "区分",
+          "ねじ軸（頭と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "nut-back-2-new0": {
+      "label": "本体金具・スペーサー · nut-back-2-new0",
+      "facts": [
+        [
+          "部品ID",
+          "nut-back-2-new0"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "nut-back-2-new1": {
+      "label": "本体金具・スペーサー · nut-back-2-new1",
+      "facts": [
+        [
+          "部品ID",
+          "nut-back-2-new1"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "nut-back-2-new2": {
+      "label": "本体金具・スペーサー · nut-back-2-new2",
+      "facts": [
+        [
+          "部品ID",
+          "nut-back-2-new2"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-in-back-2-new0": {
+      "label": "本体金具・スペーサー · washer-in-back-2-new0",
+      "facts": [
+        [
+          "部品ID",
+          "washer-in-back-2-new0"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-in-back-2-new1": {
+      "label": "本体金具・スペーサー · washer-in-back-2-new1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-in-back-2-new1"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-in-back-2-new2": {
+      "label": "本体金具・スペーサー · washer-in-back-2-new2",
+      "facts": [
+        [
+          "部品ID",
+          "washer-in-back-2-new2"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-out-right-0": {
+      "label": "樹脂外座金 Ø15 · washer-out-right-0",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-right-0"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "head-right-0": {
+      "label": "本体金具・スペーサー · head-right-0",
+      "facts": [
+        [
+          "部品ID",
+          "head-right-0"
+        ],
+        [
+          "区分",
+          "ねじ頭（軸と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "shaft-right-0": {
+      "label": "本体金具・スペーサー · shaft-right-0",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-right-0"
+        ],
+        [
+          "区分",
+          "ねじ軸（頭と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "nut-right-0": {
+      "label": "本体金具・スペーサー · nut-right-0",
+      "facts": [
+        [
+          "部品ID",
+          "nut-right-0"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-bracket-right-0": {
+      "label": "本体金具・スペーサー · washer-bracket-right-0",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-right-0"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-out-right-1": {
+      "label": "樹脂外座金 Ø15 · washer-out-right-1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-right-1"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "head-right-1": {
+      "label": "本体金具・スペーサー · head-right-1",
+      "facts": [
+        [
+          "部品ID",
+          "head-right-1"
+        ],
+        [
+          "区分",
+          "ねじ頭（軸と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "shaft-right-1": {
+      "label": "本体金具・スペーサー · shaft-right-1",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-right-1"
+        ],
+        [
+          "区分",
+          "ねじ軸（頭と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "nut-right-1": {
+      "label": "本体金具・スペーサー · nut-right-1",
+      "facts": [
+        [
+          "部品ID",
+          "nut-right-1"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-bracket-right-1": {
+      "label": "本体金具・スペーサー · washer-bracket-right-1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-right-1"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-out-right-8": {
+      "label": "樹脂外座金 Ø15 · washer-out-right-8",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-right-8"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "head-right-8": {
+      "label": "本体金具・スペーサー · head-right-8",
+      "facts": [
+        [
+          "部品ID",
+          "head-right-8"
+        ],
+        [
+          "区分",
+          "ねじ頭（軸と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "shaft-right-8": {
+      "label": "本体金具・スペーサー · shaft-right-8",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-right-8"
+        ],
+        [
+          "区分",
+          "ねじ軸（頭と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "nut-right-8": {
+      "label": "本体金具・スペーサー · nut-right-8",
+      "facts": [
+        [
+          "部品ID",
+          "nut-right-8"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-bracket-right-8": {
+      "label": "本体金具・スペーサー · washer-bracket-right-8",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-right-8"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-out-right-9": {
+      "label": "樹脂外座金 Ø15 · washer-out-right-9",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-right-9"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "head-right-9": {
+      "label": "本体金具・スペーサー · head-right-9",
+      "facts": [
+        [
+          "部品ID",
+          "head-right-9"
+        ],
+        [
+          "区分",
+          "ねじ頭（軸と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "shaft-right-9": {
+      "label": "本体金具・スペーサー · shaft-right-9",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-right-9"
+        ],
+        [
+          "区分",
+          "ねじ軸（頭と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "nut-right-9": {
+      "label": "本体金具・スペーサー · nut-right-9",
+      "facts": [
+        [
+          "部品ID",
+          "nut-right-9"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-bracket-right-9": {
+      "label": "本体金具・スペーサー · washer-bracket-right-9",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-right-9"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-out-left-0": {
+      "label": "樹脂外座金 Ø15 · washer-out-left-0",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-left-0"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "head-left-0": {
+      "label": "本体金具・スペーサー · head-left-0",
+      "facts": [
+        [
+          "部品ID",
+          "head-left-0"
+        ],
+        [
+          "区分",
+          "ねじ頭（軸と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "shaft-left-0": {
+      "label": "本体金具・スペーサー · shaft-left-0",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-left-0"
+        ],
+        [
+          "区分",
+          "ねじ軸（頭と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "nut-left-0": {
+      "label": "本体金具・スペーサー · nut-left-0",
+      "facts": [
+        [
+          "部品ID",
+          "nut-left-0"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-bracket-left-0": {
+      "label": "本体金具・スペーサー · washer-bracket-left-0",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-left-0"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-out-left-1": {
+      "label": "樹脂外座金 Ø15 · washer-out-left-1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-left-1"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "head-left-1": {
+      "label": "本体金具・スペーサー · head-left-1",
+      "facts": [
+        [
+          "部品ID",
+          "head-left-1"
+        ],
+        [
+          "区分",
+          "ねじ頭（軸と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "shaft-left-1": {
+      "label": "本体金具・スペーサー · shaft-left-1",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-left-1"
+        ],
+        [
+          "区分",
+          "ねじ軸（頭と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "nut-left-1": {
+      "label": "本体金具・スペーサー · nut-left-1",
+      "facts": [
+        [
+          "部品ID",
+          "nut-left-1"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-bracket-left-1": {
+      "label": "本体金具・スペーサー · washer-bracket-left-1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-left-1"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-out-left-8": {
+      "label": "樹脂外座金 Ø15 · washer-out-left-8",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-left-8"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "head-left-8": {
+      "label": "本体金具・スペーサー · head-left-8",
+      "facts": [
+        [
+          "部品ID",
+          "head-left-8"
+        ],
+        [
+          "区分",
+          "ねじ頭（軸と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "shaft-left-8": {
+      "label": "本体金具・スペーサー · shaft-left-8",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-left-8"
+        ],
+        [
+          "区分",
+          "ねじ軸（頭と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "nut-left-8": {
+      "label": "本体金具・スペーサー · nut-left-8",
+      "facts": [
+        [
+          "部品ID",
+          "nut-left-8"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-bracket-left-8": {
+      "label": "本体金具・スペーサー · washer-bracket-left-8",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-left-8"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-out-left-9": {
+      "label": "樹脂外座金 Ø15 · washer-out-left-9",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-left-9"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "head-left-9": {
+      "label": "本体金具・スペーサー · head-left-9",
+      "facts": [
+        [
+          "部品ID",
+          "head-left-9"
+        ],
+        [
+          "区分",
+          "ねじ頭（軸と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "shaft-left-9": {
+      "label": "本体金具・スペーサー · shaft-left-9",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-left-9"
+        ],
+        [
+          "区分",
+          "ねじ軸（頭と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "nut-left-9": {
+      "label": "本体金具・スペーサー · nut-left-9",
+      "facts": [
+        [
+          "部品ID",
+          "nut-left-9"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-bracket-left-9": {
+      "label": "本体金具・スペーサー · washer-bracket-left-9",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-left-9"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-out-floor-front-0": {
+      "label": "樹脂外座金 Ø15 · washer-out-floor-front-0",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-floor-front-0"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "head-floor-front-0": {
+      "label": "本体金具・スペーサー · head-floor-front-0",
+      "facts": [
+        [
+          "部品ID",
+          "head-floor-front-0"
+        ],
+        [
+          "区分",
+          "ねじ頭（軸と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "shaft-floor-front-0": {
+      "label": "本体金具・スペーサー · shaft-floor-front-0",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-floor-front-0"
+        ],
+        [
+          "区分",
+          "ねじ軸（頭と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "nut-floor-front-0": {
+      "label": "本体金具・スペーサー · nut-floor-front-0",
+      "facts": [
+        [
+          "部品ID",
+          "nut-floor-front-0"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-bracket-floor-front-0": {
+      "label": "本体金具・スペーサー · washer-bracket-floor-front-0",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-floor-front-0"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-out-floor-front-1": {
+      "label": "樹脂外座金 Ø15 · washer-out-floor-front-1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-floor-front-1"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "head-floor-front-1": {
+      "label": "本体金具・スペーサー · head-floor-front-1",
+      "facts": [
+        [
+          "部品ID",
+          "head-floor-front-1"
+        ],
+        [
+          "区分",
+          "ねじ頭（軸と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "shaft-floor-front-1": {
+      "label": "本体金具・スペーサー · shaft-floor-front-1",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-floor-front-1"
+        ],
+        [
+          "区分",
+          "ねじ軸（頭と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "nut-floor-front-1": {
+      "label": "本体金具・スペーサー · nut-floor-front-1",
+      "facts": [
+        [
+          "部品ID",
+          "nut-floor-front-1"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-bracket-floor-front-1": {
+      "label": "本体金具・スペーサー · washer-bracket-floor-front-1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-floor-front-1"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-out-floor-front-2": {
+      "label": "樹脂外座金 Ø15 · washer-out-floor-front-2",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-floor-front-2"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "head-floor-front-2": {
+      "label": "本体金具・スペーサー · head-floor-front-2",
+      "facts": [
+        [
+          "部品ID",
+          "head-floor-front-2"
+        ],
+        [
+          "区分",
+          "ねじ頭（軸と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "shaft-floor-front-2": {
+      "label": "本体金具・スペーサー · shaft-floor-front-2",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-floor-front-2"
+        ],
+        [
+          "区分",
+          "ねじ軸（頭と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "nut-floor-front-2": {
+      "label": "本体金具・スペーサー · nut-floor-front-2",
+      "facts": [
+        [
+          "部品ID",
+          "nut-floor-front-2"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-bracket-floor-front-2": {
+      "label": "本体金具・スペーサー · washer-bracket-floor-front-2",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-floor-front-2"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-out-floor-front-3": {
+      "label": "樹脂外座金 Ø15 · washer-out-floor-front-3",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-floor-front-3"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "head-floor-front-3": {
+      "label": "本体金具・スペーサー · head-floor-front-3",
+      "facts": [
+        [
+          "部品ID",
+          "head-floor-front-3"
+        ],
+        [
+          "区分",
+          "ねじ頭（軸と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "shaft-floor-front-3": {
+      "label": "本体金具・スペーサー · shaft-floor-front-3",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-floor-front-3"
+        ],
+        [
+          "区分",
+          "ねじ軸（頭と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "nut-floor-front-3": {
+      "label": "本体金具・スペーサー · nut-floor-front-3",
+      "facts": [
+        [
+          "部品ID",
+          "nut-floor-front-3"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-bracket-floor-front-3": {
+      "label": "本体金具・スペーサー · washer-bracket-floor-front-3",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-floor-front-3"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-out-floor-front-4": {
+      "label": "樹脂外座金 Ø15 · washer-out-floor-front-4",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-floor-front-4"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "head-floor-front-4": {
+      "label": "本体金具・スペーサー · head-floor-front-4",
+      "facts": [
+        [
+          "部品ID",
+          "head-floor-front-4"
+        ],
+        [
+          "区分",
+          "ねじ頭（軸と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "shaft-floor-front-4": {
+      "label": "本体金具・スペーサー · shaft-floor-front-4",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-floor-front-4"
+        ],
+        [
+          "区分",
+          "ねじ軸（頭と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "nut-floor-front-4": {
+      "label": "本体金具・スペーサー · nut-floor-front-4",
+      "facts": [
+        [
+          "部品ID",
+          "nut-floor-front-4"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-bracket-floor-front-4": {
+      "label": "本体金具・スペーサー · washer-bracket-floor-front-4",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-floor-front-4"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-out-floor-front-5": {
+      "label": "樹脂外座金 Ø15 · washer-out-floor-front-5",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-floor-front-5"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "head-floor-front-5": {
+      "label": "本体金具・スペーサー · head-floor-front-5",
+      "facts": [
+        [
+          "部品ID",
+          "head-floor-front-5"
+        ],
+        [
+          "区分",
+          "ねじ頭（軸と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "shaft-floor-front-5": {
+      "label": "本体金具・スペーサー · shaft-floor-front-5",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-floor-front-5"
+        ],
+        [
+          "区分",
+          "ねじ軸（頭と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "nut-floor-front-5": {
+      "label": "本体金具・スペーサー · nut-floor-front-5",
+      "facts": [
+        [
+          "部品ID",
+          "nut-floor-front-5"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-bracket-floor-front-5": {
+      "label": "本体金具・スペーサー · washer-bracket-floor-front-5",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-floor-front-5"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-out-floor-back-0": {
+      "label": "樹脂外座金 Ø15 · washer-out-floor-back-0",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-floor-back-0"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "head-floor-back-0": {
+      "label": "本体金具・スペーサー · head-floor-back-0",
+      "facts": [
+        [
+          "部品ID",
+          "head-floor-back-0"
+        ],
+        [
+          "区分",
+          "ねじ頭（軸と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "shaft-floor-back-0": {
+      "label": "本体金具・スペーサー · shaft-floor-back-0",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-floor-back-0"
+        ],
+        [
+          "区分",
+          "ねじ軸（頭と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "nut-floor-back-0": {
+      "label": "本体金具・スペーサー · nut-floor-back-0",
+      "facts": [
+        [
+          "部品ID",
+          "nut-floor-back-0"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-bracket-floor-back-0": {
+      "label": "本体金具・スペーサー · washer-bracket-floor-back-0",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-floor-back-0"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-out-floor-back-1": {
+      "label": "樹脂外座金 Ø15 · washer-out-floor-back-1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-floor-back-1"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "head-floor-back-1": {
+      "label": "本体金具・スペーサー · head-floor-back-1",
+      "facts": [
+        [
+          "部品ID",
+          "head-floor-back-1"
+        ],
+        [
+          "区分",
+          "ねじ頭（軸と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "shaft-floor-back-1": {
+      "label": "本体金具・スペーサー · shaft-floor-back-1",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-floor-back-1"
+        ],
+        [
+          "区分",
+          "ねじ軸（頭と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "nut-floor-back-1": {
+      "label": "本体金具・スペーサー · nut-floor-back-1",
+      "facts": [
+        [
+          "部品ID",
+          "nut-floor-back-1"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-bracket-floor-back-1": {
+      "label": "本体金具・スペーサー · washer-bracket-floor-back-1",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-floor-back-1"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-out-floor-back-2": {
+      "label": "樹脂外座金 Ø15 · washer-out-floor-back-2",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-floor-back-2"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "head-floor-back-2": {
+      "label": "本体金具・スペーサー · head-floor-back-2",
+      "facts": [
+        [
+          "部品ID",
+          "head-floor-back-2"
+        ],
+        [
+          "区分",
+          "ねじ頭（軸と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "shaft-floor-back-2": {
+      "label": "本体金具・スペーサー · shaft-floor-back-2",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-floor-back-2"
+        ],
+        [
+          "区分",
+          "ねじ軸（頭と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "nut-floor-back-2": {
+      "label": "本体金具・スペーサー · nut-floor-back-2",
+      "facts": [
+        [
+          "部品ID",
+          "nut-floor-back-2"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-bracket-floor-back-2": {
+      "label": "本体金具・スペーサー · washer-bracket-floor-back-2",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-floor-back-2"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-out-floor-back-3": {
+      "label": "樹脂外座金 Ø15 · washer-out-floor-back-3",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-floor-back-3"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "head-floor-back-3": {
+      "label": "本体金具・スペーサー · head-floor-back-3",
+      "facts": [
+        [
+          "部品ID",
+          "head-floor-back-3"
+        ],
+        [
+          "区分",
+          "ねじ頭（軸と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "shaft-floor-back-3": {
+      "label": "本体金具・スペーサー · shaft-floor-back-3",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-floor-back-3"
+        ],
+        [
+          "区分",
+          "ねじ軸（頭と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "nut-floor-back-3": {
+      "label": "本体金具・スペーサー · nut-floor-back-3",
+      "facts": [
+        [
+          "部品ID",
+          "nut-floor-back-3"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-bracket-floor-back-3": {
+      "label": "本体金具・スペーサー · washer-bracket-floor-back-3",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-floor-back-3"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-out-floor-back-4": {
+      "label": "樹脂外座金 Ø15 · washer-out-floor-back-4",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-floor-back-4"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "head-floor-back-4": {
+      "label": "本体金具・スペーサー · head-floor-back-4",
+      "facts": [
+        [
+          "部品ID",
+          "head-floor-back-4"
+        ],
+        [
+          "区分",
+          "ねじ頭（軸と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "shaft-floor-back-4": {
+      "label": "本体金具・スペーサー · shaft-floor-back-4",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-floor-back-4"
+        ],
+        [
+          "区分",
+          "ねじ軸（頭と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "nut-floor-back-4": {
+      "label": "本体金具・スペーサー · nut-floor-back-4",
+      "facts": [
+        [
+          "部品ID",
+          "nut-floor-back-4"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-bracket-floor-back-4": {
+      "label": "本体金具・スペーサー · washer-bracket-floor-back-4",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-floor-back-4"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-out-floor-back-5": {
+      "label": "樹脂外座金 Ø15 · washer-out-floor-back-5",
+      "facts": [
+        [
+          "部品ID",
+          "washer-out-floor-back-5"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "head-floor-back-5": {
+      "label": "本体金具・スペーサー · head-floor-back-5",
+      "facts": [
+        [
+          "部品ID",
+          "head-floor-back-5"
+        ],
+        [
+          "区分",
+          "ねじ頭（軸と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "shaft-floor-back-5": {
+      "label": "本体金具・スペーサー · shaft-floor-back-5",
+      "facts": [
+        [
+          "部品ID",
+          "shaft-floor-back-5"
+        ],
+        [
+          "区分",
+          "ねじ軸（頭と一組）"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "nut-floor-back-5": {
+      "label": "本体金具・スペーサー · nut-floor-back-5",
+      "facts": [
+        [
+          "部品ID",
+          "nut-floor-back-5"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "washer-bracket-floor-back-5": {
+      "label": "本体金具・スペーサー · washer-bracket-floor-back-5",
+      "facts": [
+        [
+          "部品ID",
+          "washer-bracket-floor-back-5"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "spacer--1-1": {
+      "label": "本体金具・スペーサー · spacer--1-1",
+      "facts": [
+        [
+          "部品ID",
+          "spacer--1-1"
+        ],
+        [
+          "区分",
+          "スペーサー"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "mount-bolt--1-1": {
+      "label": "本体金具・スペーサー · mount-bolt--1-1",
+      "facts": [
+        [
+          "部品ID",
+          "mount-bolt--1-1"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "mount-washer--1-1": {
+      "label": "樹脂外座金 Ø15 · mount-washer--1-1",
+      "facts": [
+        [
+          "部品ID",
+          "mount-washer--1-1"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "mount-nut--1-1": {
+      "label": "本体金具・スペーサー · mount-nut--1-1",
+      "facts": [
+        [
+          "部品ID",
+          "mount-nut--1-1"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "spacer--1-2": {
+      "label": "本体金具・スペーサー · spacer--1-2",
+      "facts": [
+        [
+          "部品ID",
+          "spacer--1-2"
+        ],
+        [
+          "区分",
+          "スペーサー"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "mount-bolt--1-2": {
+      "label": "本体金具・スペーサー · mount-bolt--1-2",
+      "facts": [
+        [
+          "部品ID",
+          "mount-bolt--1-2"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "mount-washer--1-2": {
+      "label": "樹脂外座金 Ø12 · mount-washer--1-2",
+      "facts": [
+        [
+          "部品ID",
+          "mount-washer--1-2"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "mount-nut--1-2": {
+      "label": "本体金具・スペーサー · mount-nut--1-2",
+      "facts": [
+        [
+          "部品ID",
+          "mount-nut--1-2"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "spacer--1-3": {
+      "label": "本体金具・スペーサー · spacer--1-3",
+      "facts": [
+        [
+          "部品ID",
+          "spacer--1-3"
+        ],
+        [
+          "区分",
+          "スペーサー"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "mount-bolt--1-3": {
+      "label": "本体金具・スペーサー · mount-bolt--1-3",
+      "facts": [
+        [
+          "部品ID",
+          "mount-bolt--1-3"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "mount-washer--1-3": {
+      "label": "樹脂外座金 Ø15 · mount-washer--1-3",
+      "facts": [
+        [
+          "部品ID",
+          "mount-washer--1-3"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "mount-nut--1-3": {
+      "label": "本体金具・スペーサー · mount-nut--1-3",
+      "facts": [
+        [
+          "部品ID",
+          "mount-nut--1-3"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "spacer--1-4": {
+      "label": "本体金具・スペーサー · spacer--1-4",
+      "facts": [
+        [
+          "部品ID",
+          "spacer--1-4"
+        ],
+        [
+          "区分",
+          "スペーサー"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "mount-bolt--1-4": {
+      "label": "本体金具・スペーサー · mount-bolt--1-4",
+      "facts": [
+        [
+          "部品ID",
+          "mount-bolt--1-4"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "mount-washer--1-4": {
+      "label": "樹脂外座金 Ø15 · mount-washer--1-4",
+      "facts": [
+        [
+          "部品ID",
+          "mount-washer--1-4"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "mount-nut--1-4": {
+      "label": "本体金具・スペーサー · mount-nut--1-4",
+      "facts": [
+        [
+          "部品ID",
+          "mount-nut--1-4"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "spacer-1-1": {
+      "label": "本体金具・スペーサー · spacer-1-1",
+      "facts": [
+        [
+          "部品ID",
+          "spacer-1-1"
+        ],
+        [
+          "区分",
+          "スペーサー"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "mount-bolt-1-1": {
+      "label": "本体金具・スペーサー · mount-bolt-1-1",
+      "facts": [
+        [
+          "部品ID",
+          "mount-bolt-1-1"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "mount-washer-1-1": {
+      "label": "樹脂外座金 Ø15 · mount-washer-1-1",
+      "facts": [
+        [
+          "部品ID",
+          "mount-washer-1-1"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "mount-nut-1-1": {
+      "label": "本体金具・スペーサー · mount-nut-1-1",
+      "facts": [
+        [
+          "部品ID",
+          "mount-nut-1-1"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "spacer-1-2": {
+      "label": "本体金具・スペーサー · spacer-1-2",
+      "facts": [
+        [
+          "部品ID",
+          "spacer-1-2"
+        ],
+        [
+          "区分",
+          "スペーサー"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "mount-bolt-1-2": {
+      "label": "本体金具・スペーサー · mount-bolt-1-2",
+      "facts": [
+        [
+          "部品ID",
+          "mount-bolt-1-2"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "mount-washer-1-2": {
+      "label": "樹脂外座金 Ø12 · mount-washer-1-2",
+      "facts": [
+        [
+          "部品ID",
+          "mount-washer-1-2"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "mount-nut-1-2": {
+      "label": "本体金具・スペーサー · mount-nut-1-2",
+      "facts": [
+        [
+          "部品ID",
+          "mount-nut-1-2"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "spacer-1-3": {
+      "label": "本体金具・スペーサー · spacer-1-3",
+      "facts": [
+        [
+          "部品ID",
+          "spacer-1-3"
+        ],
+        [
+          "区分",
+          "スペーサー"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "mount-bolt-1-3": {
+      "label": "本体金具・スペーサー · mount-bolt-1-3",
+      "facts": [
+        [
+          "部品ID",
+          "mount-bolt-1-3"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "mount-washer-1-3": {
+      "label": "樹脂外座金 Ø15 · mount-washer-1-3",
+      "facts": [
+        [
+          "部品ID",
+          "mount-washer-1-3"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "mount-nut-1-3": {
+      "label": "本体金具・スペーサー · mount-nut-1-3",
+      "facts": [
+        [
+          "部品ID",
+          "mount-nut-1-3"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "spacer-1-4": {
+      "label": "本体金具・スペーサー · spacer-1-4",
+      "facts": [
+        [
+          "部品ID",
+          "spacer-1-4"
+        ],
+        [
+          "区分",
+          "スペーサー"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "mount-bolt-1-4": {
+      "label": "本体金具・スペーサー · mount-bolt-1-4",
+      "facts": [
+        [
+          "部品ID",
+          "mount-bolt-1-4"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "mount-washer-1-4": {
+      "label": "樹脂外座金 Ø15 · mount-washer-1-4",
+      "facts": [
+        [
+          "部品ID",
+          "mount-washer-1-4"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "mount-nut-1-4": {
+      "label": "本体金具・スペーサー · mount-nut-1-4",
+      "facts": [
+        [
+          "部品ID",
+          "mount-nut-1-4"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "stand-left": {
+      "label": "脚・スタンド · stand-left",
+      "facts": [
+        [
+          "部品ID",
+          "stand-left"
+        ],
+        [
+          "区分",
+          "自宅造形"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "stand-right": {
+      "label": "脚・スタンド · stand-right",
+      "facts": [
+        [
+          "部品ID",
+          "stand-right"
+        ],
+        [
+          "区分",
+          "自宅造形"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "stand-connector-front": {
+      "label": "脚・スタンド · stand-connector-front",
+      "facts": [
+        [
+          "部品ID",
+          "stand-connector-front"
+        ],
+        [
+          "区分",
+          "自宅造形"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "stand-connector-back": {
+      "label": "脚・スタンド · stand-connector-back",
+      "facts": [
+        [
+          "部品ID",
+          "stand-connector-back"
+        ],
+        [
+          "区分",
+          "自宅造形"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "r8-rail-front-single-1": {
+      "label": "レール · r8-rail-front-single-1",
+      "facts": [
+        [
+          "部品ID",
+          "r8-rail-front-single-1"
+        ],
+        [
+          "区分",
+          "レール・ストリップ"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "r8-rail-front-frame3u--1-0": {
+      "label": "基板 · r8-rail-front-frame3u--1-0",
+      "facts": [
+        [
+          "部品ID",
+          "r8-rail-front-frame3u--1-0"
+        ],
+        [
+          "区分",
+          "基板"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "r8-rail-front-pad3u--1-1": {
+      "label": "基板 · r8-rail-front-pad3u--1-1",
+      "facts": [
+        [
+          "部品ID",
+          "r8-rail-front-pad3u--1-1"
+        ],
+        [
+          "区分",
+          "基板"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "r8-rail-front-frame3u-1-0": {
+      "label": "基板 · r8-rail-front-frame3u-1-0",
+      "facts": [
+        [
+          "部品ID",
+          "r8-rail-front-frame3u-1-0"
+        ],
+        [
+          "区分",
+          "基板"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "r8-rail-front-pad3u-1-1": {
+      "label": "基板 · r8-rail-front-pad3u-1-1",
+      "facts": [
+        [
+          "部品ID",
+          "r8-rail-front-pad3u-1-1"
+        ],
+        [
+          "区分",
+          "基板"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "r8-rail-rear-single-0": {
+      "label": "レール · r8-rail-rear-single-0",
+      "facts": [
+        [
+          "部品ID",
+          "r8-rail-rear-single-0"
+        ],
+        [
+          "区分",
+          "レール・ストリップ"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "r8-rail-rear-frame3u--1-0": {
+      "label": "基板 · r8-rail-rear-frame3u--1-0",
+      "facts": [
+        [
+          "部品ID",
+          "r8-rail-rear-frame3u--1-0"
+        ],
+        [
+          "区分",
+          "基板"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "r8-rail-rear-pad3u--1-1": {
+      "label": "基板 · r8-rail-rear-pad3u--1-1",
+      "facts": [
+        [
+          "部品ID",
+          "r8-rail-rear-pad3u--1-1"
+        ],
+        [
+          "区分",
+          "基板"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "r8-rail-rear-frame3u-1-0": {
+      "label": "基板 · r8-rail-rear-frame3u-1-0",
+      "facts": [
+        [
+          "部品ID",
+          "r8-rail-rear-frame3u-1-0"
+        ],
+        [
+          "区分",
+          "基板"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "r8-rail-rear-pad3u-1-1": {
+      "label": "基板 · r8-rail-rear-pad3u-1-1",
+      "facts": [
+        [
+          "部品ID",
+          "r8-rail-rear-pad3u-1-1"
+        ],
+        [
+          "区分",
+          "基板"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "r8-rail-center-double": {
+      "label": "レール · r8-rail-center-double",
+      "facts": [
+        [
+          "部品ID",
+          "r8-rail-center-double"
+        ],
+        [
+          "区分",
+          "レール・ストリップ"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "endcap--1-0": {
+      "label": "ガード · endcap--1-0",
+      "facts": [
+        [
+          "部品ID",
+          "endcap--1-0"
+        ],
+        [
+          "区分",
+          "ガード"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "endcap--1-1": {
+      "label": "ガード · endcap--1-1",
+      "facts": [
+        [
+          "部品ID",
+          "endcap--1-1"
+        ],
+        [
+          "区分",
+          "ガード"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "endcap--1-2": {
+      "label": "ガード · endcap--1-2",
+      "facts": [
+        [
+          "部品ID",
+          "endcap--1-2"
+        ],
+        [
+          "区分",
+          "ガード"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "sidecap--1-0": {
+      "label": "ガード · sidecap--1-0",
+      "facts": [
+        [
+          "部品ID",
+          "sidecap--1-0"
+        ],
+        [
+          "区分",
+          "ガード"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "sidecap--1-1": {
+      "label": "ガード · sidecap--1-1",
+      "facts": [
+        [
+          "部品ID",
+          "sidecap--1-1"
+        ],
+        [
+          "区分",
+          "ガード"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "endcap-1-0": {
+      "label": "ガード · endcap-1-0",
+      "facts": [
+        [
+          "部品ID",
+          "endcap-1-0"
+        ],
+        [
+          "区分",
+          "ガード"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "endcap-1-1": {
+      "label": "ガード · endcap-1-1",
+      "facts": [
+        [
+          "部品ID",
+          "endcap-1-1"
+        ],
+        [
+          "区分",
+          "ガード"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "endcap-1-2": {
+      "label": "ガード · endcap-1-2",
+      "facts": [
+        [
+          "部品ID",
+          "endcap-1-2"
+        ],
+        [
+          "区分",
+          "ガード"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "sidecap-1-0": {
+      "label": "ガード · sidecap-1-0",
+      "facts": [
+        [
+          "部品ID",
+          "sidecap-1-0"
+        ],
+        [
+          "区分",
+          "ガード"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "sidecap-1-1": {
+      "label": "ガード · sidecap-1-1",
+      "facts": [
+        [
+          "部品ID",
+          "sidecap-1-1"
+        ],
+        [
+          "区分",
+          "ガード"
+        ],
+        [
+          "組立",
+          "本体"
+        ]
+      ]
+    },
+    "30-lid-left": {
+      "label": "蓋壁・連結板 · 30-lid-left",
+      "facts": [
+        [
+          "部品ID",
+          "30-lid-left"
+        ],
+        [
+          "区分",
+          "自宅造形"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-lid-right": {
+      "label": "蓋壁・連結板 · 30-lid-right",
+      "facts": [
+        [
+          "部品ID",
+          "30-lid-right"
+        ],
+        [
+          "区分",
+          "自宅造形"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-lid-front": {
+      "label": "蓋壁・連結板 · 30-lid-front",
+      "facts": [
+        [
+          "部品ID",
+          "30-lid-front"
+        ],
+        [
+          "区分",
+          "自宅造形"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-lid-back": {
+      "label": "蓋壁・連結板 · 30-lid-back",
+      "facts": [
+        [
+          "部品ID",
+          "30-lid-back"
+        ],
+        [
+          "区分",
+          "自宅造形"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-lid-top-single": {
+      "label": "天板 · 30-lid-top-single",
+      "facts": [
+        [
+          "部品ID",
+          "30-lid-top-single"
+        ],
+        [
+          "区分",
+          "自宅造形"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-bracket-lid-1": {
+      "label": "蓋金具・内座金 · 30-bracket-lid-1",
+      "facts": [
+        [
+          "部品ID",
+          "30-bracket-lid-1"
+        ],
+        [
+          "区分",
+          "L金具"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-pad-wall-bracket-lid-1": {
+      "label": "蓋金具・内座金 · 30-pad-wall-bracket-lid-1",
+      "facts": [
+        [
+          "部品ID",
+          "30-pad-wall-bracket-lid-1"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-pad-roof-bracket-lid-1": {
+      "label": "蓋金具・内座金 · 30-pad-roof-bracket-lid-1",
+      "facts": [
+        [
+          "部品ID",
+          "30-pad-roof-bracket-lid-1"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-roof-bolt-bracket-lid-1": {
+      "label": "蓋金具・内座金 · 30-roof-bolt-bracket-lid-1",
+      "facts": [
+        [
+          "部品ID",
+          "30-roof-bolt-bracket-lid-1"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-roof-outside-washer-bracket-lid-1": {
+      "label": "蓋樹脂外座金 Ø15 · 30-roof-outside-washer-bracket-lid-1",
+      "facts": [
+        [
+          "部品ID",
+          "30-roof-outside-washer-bracket-lid-1"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-roof-inside-nut-bracket-lid-1": {
+      "label": "蓋金具・内座金 · 30-roof-inside-nut-bracket-lid-1",
+      "facts": [
+        [
+          "部品ID",
+          "30-roof-inside-nut-bracket-lid-1"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-wall-bolt-bracket-lid-1": {
+      "label": "蓋金具・内座金 · 30-wall-bolt-bracket-lid-1",
+      "facts": [
+        [
+          "部品ID",
+          "30-wall-bolt-bracket-lid-1"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-wall-outside-washer-bracket-lid-1": {
+      "label": "蓋樹脂外座金 Ø15 · 30-wall-outside-washer-bracket-lid-1",
+      "facts": [
+        [
+          "部品ID",
+          "30-wall-outside-washer-bracket-lid-1"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-wall-inside-nut-bracket-lid-1": {
+      "label": "蓋金具・内座金 · 30-wall-inside-nut-bracket-lid-1",
+      "facts": [
+        [
+          "部品ID",
+          "30-wall-inside-nut-bracket-lid-1"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-bracket-lid-2": {
+      "label": "蓋金具・内座金 · 30-bracket-lid-2",
+      "facts": [
+        [
+          "部品ID",
+          "30-bracket-lid-2"
+        ],
+        [
+          "区分",
+          "L金具"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-pad-wall-bracket-lid-2": {
+      "label": "蓋金具・内座金 · 30-pad-wall-bracket-lid-2",
+      "facts": [
+        [
+          "部品ID",
+          "30-pad-wall-bracket-lid-2"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-pad-roof-bracket-lid-2": {
+      "label": "蓋金具・内座金 · 30-pad-roof-bracket-lid-2",
+      "facts": [
+        [
+          "部品ID",
+          "30-pad-roof-bracket-lid-2"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-roof-bolt-bracket-lid-2": {
+      "label": "蓋金具・内座金 · 30-roof-bolt-bracket-lid-2",
+      "facts": [
+        [
+          "部品ID",
+          "30-roof-bolt-bracket-lid-2"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-roof-outside-washer-bracket-lid-2": {
+      "label": "蓋樹脂外座金 Ø15 · 30-roof-outside-washer-bracket-lid-2",
+      "facts": [
+        [
+          "部品ID",
+          "30-roof-outside-washer-bracket-lid-2"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-roof-inside-nut-bracket-lid-2": {
+      "label": "蓋金具・内座金 · 30-roof-inside-nut-bracket-lid-2",
+      "facts": [
+        [
+          "部品ID",
+          "30-roof-inside-nut-bracket-lid-2"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-wall-bolt-bracket-lid-2": {
+      "label": "蓋金具・内座金 · 30-wall-bolt-bracket-lid-2",
+      "facts": [
+        [
+          "部品ID",
+          "30-wall-bolt-bracket-lid-2"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-wall-outside-washer-bracket-lid-2": {
+      "label": "蓋樹脂外座金 Ø15 · 30-wall-outside-washer-bracket-lid-2",
+      "facts": [
+        [
+          "部品ID",
+          "30-wall-outside-washer-bracket-lid-2"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-wall-inside-nut-bracket-lid-2": {
+      "label": "蓋金具・内座金 · 30-wall-inside-nut-bracket-lid-2",
+      "facts": [
+        [
+          "部品ID",
+          "30-wall-inside-nut-bracket-lid-2"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-bracket-lid-3": {
+      "label": "蓋金具・内座金 · 30-bracket-lid-3",
+      "facts": [
+        [
+          "部品ID",
+          "30-bracket-lid-3"
+        ],
+        [
+          "区分",
+          "L金具"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-pad-wall-bracket-lid-3": {
+      "label": "蓋金具・内座金 · 30-pad-wall-bracket-lid-3",
+      "facts": [
+        [
+          "部品ID",
+          "30-pad-wall-bracket-lid-3"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-pad-roof-bracket-lid-3": {
+      "label": "蓋金具・内座金 · 30-pad-roof-bracket-lid-3",
+      "facts": [
+        [
+          "部品ID",
+          "30-pad-roof-bracket-lid-3"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-roof-bolt-bracket-lid-3": {
+      "label": "蓋金具・内座金 · 30-roof-bolt-bracket-lid-3",
+      "facts": [
+        [
+          "部品ID",
+          "30-roof-bolt-bracket-lid-3"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-roof-outside-washer-bracket-lid-3": {
+      "label": "蓋樹脂外座金 Ø15 · 30-roof-outside-washer-bracket-lid-3",
+      "facts": [
+        [
+          "部品ID",
+          "30-roof-outside-washer-bracket-lid-3"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-roof-inside-nut-bracket-lid-3": {
+      "label": "蓋金具・内座金 · 30-roof-inside-nut-bracket-lid-3",
+      "facts": [
+        [
+          "部品ID",
+          "30-roof-inside-nut-bracket-lid-3"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-wall-bolt-bracket-lid-3": {
+      "label": "蓋金具・内座金 · 30-wall-bolt-bracket-lid-3",
+      "facts": [
+        [
+          "部品ID",
+          "30-wall-bolt-bracket-lid-3"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-wall-outside-washer-bracket-lid-3": {
+      "label": "蓋樹脂外座金 Ø15 · 30-wall-outside-washer-bracket-lid-3",
+      "facts": [
+        [
+          "部品ID",
+          "30-wall-outside-washer-bracket-lid-3"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-wall-inside-nut-bracket-lid-3": {
+      "label": "蓋金具・内座金 · 30-wall-inside-nut-bracket-lid-3",
+      "facts": [
+        [
+          "部品ID",
+          "30-wall-inside-nut-bracket-lid-3"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-bracket-lid-4": {
+      "label": "蓋金具・内座金 · 30-bracket-lid-4",
+      "facts": [
+        [
+          "部品ID",
+          "30-bracket-lid-4"
+        ],
+        [
+          "区分",
+          "L金具"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-pad-wall-bracket-lid-4": {
+      "label": "蓋金具・内座金 · 30-pad-wall-bracket-lid-4",
+      "facts": [
+        [
+          "部品ID",
+          "30-pad-wall-bracket-lid-4"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-pad-roof-bracket-lid-4": {
+      "label": "蓋金具・内座金 · 30-pad-roof-bracket-lid-4",
+      "facts": [
+        [
+          "部品ID",
+          "30-pad-roof-bracket-lid-4"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-roof-bolt-bracket-lid-4": {
+      "label": "蓋金具・内座金 · 30-roof-bolt-bracket-lid-4",
+      "facts": [
+        [
+          "部品ID",
+          "30-roof-bolt-bracket-lid-4"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-roof-outside-washer-bracket-lid-4": {
+      "label": "蓋樹脂外座金 Ø15 · 30-roof-outside-washer-bracket-lid-4",
+      "facts": [
+        [
+          "部品ID",
+          "30-roof-outside-washer-bracket-lid-4"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-roof-inside-nut-bracket-lid-4": {
+      "label": "蓋金具・内座金 · 30-roof-inside-nut-bracket-lid-4",
+      "facts": [
+        [
+          "部品ID",
+          "30-roof-inside-nut-bracket-lid-4"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-wall-bolt-bracket-lid-4": {
+      "label": "蓋金具・内座金 · 30-wall-bolt-bracket-lid-4",
+      "facts": [
+        [
+          "部品ID",
+          "30-wall-bolt-bracket-lid-4"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-wall-outside-washer-bracket-lid-4": {
+      "label": "蓋樹脂外座金 Ø15 · 30-wall-outside-washer-bracket-lid-4",
+      "facts": [
+        [
+          "部品ID",
+          "30-wall-outside-washer-bracket-lid-4"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-wall-inside-nut-bracket-lid-4": {
+      "label": "蓋金具・内座金 · 30-wall-inside-nut-bracket-lid-4",
+      "facts": [
+        [
+          "部品ID",
+          "30-wall-inside-nut-bracket-lid-4"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-bracket-lid-5": {
+      "label": "蓋金具・内座金 · 30-bracket-lid-5",
+      "facts": [
+        [
+          "部品ID",
+          "30-bracket-lid-5"
+        ],
+        [
+          "区分",
+          "L金具"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-pad-wall-bracket-lid-5": {
+      "label": "蓋金具・内座金 · 30-pad-wall-bracket-lid-5",
+      "facts": [
+        [
+          "部品ID",
+          "30-pad-wall-bracket-lid-5"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-pad-roof-bracket-lid-5": {
+      "label": "蓋金具・内座金 · 30-pad-roof-bracket-lid-5",
+      "facts": [
+        [
+          "部品ID",
+          "30-pad-roof-bracket-lid-5"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-roof-bolt-bracket-lid-5": {
+      "label": "蓋金具・内座金 · 30-roof-bolt-bracket-lid-5",
+      "facts": [
+        [
+          "部品ID",
+          "30-roof-bolt-bracket-lid-5"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-roof-outside-washer-bracket-lid-5": {
+      "label": "蓋樹脂外座金 Ø15 · 30-roof-outside-washer-bracket-lid-5",
+      "facts": [
+        [
+          "部品ID",
+          "30-roof-outside-washer-bracket-lid-5"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-roof-inside-nut-bracket-lid-5": {
+      "label": "蓋金具・内座金 · 30-roof-inside-nut-bracket-lid-5",
+      "facts": [
+        [
+          "部品ID",
+          "30-roof-inside-nut-bracket-lid-5"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-wall-bolt-bracket-lid-5": {
+      "label": "蓋金具・内座金 · 30-wall-bolt-bracket-lid-5",
+      "facts": [
+        [
+          "部品ID",
+          "30-wall-bolt-bracket-lid-5"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-wall-outside-washer-bracket-lid-5": {
+      "label": "蓋樹脂外座金 Ø15 · 30-wall-outside-washer-bracket-lid-5",
+      "facts": [
+        [
+          "部品ID",
+          "30-wall-outside-washer-bracket-lid-5"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-wall-inside-nut-bracket-lid-5": {
+      "label": "蓋金具・内座金 · 30-wall-inside-nut-bracket-lid-5",
+      "facts": [
+        [
+          "部品ID",
+          "30-wall-inside-nut-bracket-lid-5"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-bracket-lid-6": {
+      "label": "蓋金具・内座金 · 30-bracket-lid-6",
+      "facts": [
+        [
+          "部品ID",
+          "30-bracket-lid-6"
+        ],
+        [
+          "区分",
+          "L金具"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-pad-wall-bracket-lid-6": {
+      "label": "蓋金具・内座金 · 30-pad-wall-bracket-lid-6",
+      "facts": [
+        [
+          "部品ID",
+          "30-pad-wall-bracket-lid-6"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-pad-roof-bracket-lid-6": {
+      "label": "蓋金具・内座金 · 30-pad-roof-bracket-lid-6",
+      "facts": [
+        [
+          "部品ID",
+          "30-pad-roof-bracket-lid-6"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-roof-bolt-bracket-lid-6": {
+      "label": "蓋金具・内座金 · 30-roof-bolt-bracket-lid-6",
+      "facts": [
+        [
+          "部品ID",
+          "30-roof-bolt-bracket-lid-6"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-roof-outside-washer-bracket-lid-6": {
+      "label": "蓋樹脂外座金 Ø15 · 30-roof-outside-washer-bracket-lid-6",
+      "facts": [
+        [
+          "部品ID",
+          "30-roof-outside-washer-bracket-lid-6"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-roof-inside-nut-bracket-lid-6": {
+      "label": "蓋金具・内座金 · 30-roof-inside-nut-bracket-lid-6",
+      "facts": [
+        [
+          "部品ID",
+          "30-roof-inside-nut-bracket-lid-6"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-wall-bolt-bracket-lid-6": {
+      "label": "蓋金具・内座金 · 30-wall-bolt-bracket-lid-6",
+      "facts": [
+        [
+          "部品ID",
+          "30-wall-bolt-bracket-lid-6"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-wall-outside-washer-bracket-lid-6": {
+      "label": "蓋樹脂外座金 Ø15 · 30-wall-outside-washer-bracket-lid-6",
+      "facts": [
+        [
+          "部品ID",
+          "30-wall-outside-washer-bracket-lid-6"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-wall-inside-nut-bracket-lid-6": {
+      "label": "蓋金具・内座金 · 30-wall-inside-nut-bracket-lid-6",
+      "facts": [
+        [
+          "部品ID",
+          "30-wall-inside-nut-bracket-lid-6"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-bracket-lid-7": {
+      "label": "蓋金具・内座金 · 30-bracket-lid-7",
+      "facts": [
+        [
+          "部品ID",
+          "30-bracket-lid-7"
+        ],
+        [
+          "区分",
+          "L金具"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-pad-wall-bracket-lid-7": {
+      "label": "蓋金具・内座金 · 30-pad-wall-bracket-lid-7",
+      "facts": [
+        [
+          "部品ID",
+          "30-pad-wall-bracket-lid-7"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-pad-roof-bracket-lid-7": {
+      "label": "蓋金具・内座金 · 30-pad-roof-bracket-lid-7",
+      "facts": [
+        [
+          "部品ID",
+          "30-pad-roof-bracket-lid-7"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-roof-bolt-bracket-lid-7": {
+      "label": "蓋金具・内座金 · 30-roof-bolt-bracket-lid-7",
+      "facts": [
+        [
+          "部品ID",
+          "30-roof-bolt-bracket-lid-7"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-roof-outside-washer-bracket-lid-7": {
+      "label": "蓋樹脂外座金 Ø15 · 30-roof-outside-washer-bracket-lid-7",
+      "facts": [
+        [
+          "部品ID",
+          "30-roof-outside-washer-bracket-lid-7"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-roof-inside-nut-bracket-lid-7": {
+      "label": "蓋金具・内座金 · 30-roof-inside-nut-bracket-lid-7",
+      "facts": [
+        [
+          "部品ID",
+          "30-roof-inside-nut-bracket-lid-7"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-wall-bolt-bracket-lid-7": {
+      "label": "蓋金具・内座金 · 30-wall-bolt-bracket-lid-7",
+      "facts": [
+        [
+          "部品ID",
+          "30-wall-bolt-bracket-lid-7"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-wall-outside-washer-bracket-lid-7": {
+      "label": "蓋樹脂外座金 Ø15 · 30-wall-outside-washer-bracket-lid-7",
+      "facts": [
+        [
+          "部品ID",
+          "30-wall-outside-washer-bracket-lid-7"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-wall-inside-nut-bracket-lid-7": {
+      "label": "蓋金具・内座金 · 30-wall-inside-nut-bracket-lid-7",
+      "facts": [
+        [
+          "部品ID",
+          "30-wall-inside-nut-bracket-lid-7"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-bracket-lid-8": {
+      "label": "蓋金具・内座金 · 30-bracket-lid-8",
+      "facts": [
+        [
+          "部品ID",
+          "30-bracket-lid-8"
+        ],
+        [
+          "区分",
+          "L金具"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-pad-wall-bracket-lid-8": {
+      "label": "蓋金具・内座金 · 30-pad-wall-bracket-lid-8",
+      "facts": [
+        [
+          "部品ID",
+          "30-pad-wall-bracket-lid-8"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-pad-roof-bracket-lid-8": {
+      "label": "蓋金具・内座金 · 30-pad-roof-bracket-lid-8",
+      "facts": [
+        [
+          "部品ID",
+          "30-pad-roof-bracket-lid-8"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-roof-bolt-bracket-lid-8": {
+      "label": "蓋金具・内座金 · 30-roof-bolt-bracket-lid-8",
+      "facts": [
+        [
+          "部品ID",
+          "30-roof-bolt-bracket-lid-8"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-roof-outside-washer-bracket-lid-8": {
+      "label": "蓋樹脂外座金 Ø15 · 30-roof-outside-washer-bracket-lid-8",
+      "facts": [
+        [
+          "部品ID",
+          "30-roof-outside-washer-bracket-lid-8"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-roof-inside-nut-bracket-lid-8": {
+      "label": "蓋金具・内座金 · 30-roof-inside-nut-bracket-lid-8",
+      "facts": [
+        [
+          "部品ID",
+          "30-roof-inside-nut-bracket-lid-8"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-wall-bolt-bracket-lid-8": {
+      "label": "蓋金具・内座金 · 30-wall-bolt-bracket-lid-8",
+      "facts": [
+        [
+          "部品ID",
+          "30-wall-bolt-bracket-lid-8"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-wall-outside-washer-bracket-lid-8": {
+      "label": "蓋樹脂外座金 Ø15 · 30-wall-outside-washer-bracket-lid-8",
+      "facts": [
+        [
+          "部品ID",
+          "30-wall-outside-washer-bracket-lid-8"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "30-wall-inside-nut-bracket-lid-8": {
+      "label": "蓋金具・内座金 · 30-wall-inside-nut-bracket-lid-8",
+      "facts": [
+        [
+          "部品ID",
+          "30-wall-inside-nut-bracket-lid-8"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "30 mm 蓋"
+        ]
+      ]
+    },
+    "50-lid-left": {
+      "label": "蓋壁・連結板 · 50-lid-left",
+      "facts": [
+        [
+          "部品ID",
+          "50-lid-left"
+        ],
+        [
+          "区分",
+          "自宅造形"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-lid-right": {
+      "label": "蓋壁・連結板 · 50-lid-right",
+      "facts": [
+        [
+          "部品ID",
+          "50-lid-right"
+        ],
+        [
+          "区分",
+          "自宅造形"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-lid-front": {
+      "label": "蓋壁・連結板 · 50-lid-front",
+      "facts": [
+        [
+          "部品ID",
+          "50-lid-front"
+        ],
+        [
+          "区分",
+          "自宅造形"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-lid-back": {
+      "label": "蓋壁・連結板 · 50-lid-back",
+      "facts": [
+        [
+          "部品ID",
+          "50-lid-back"
+        ],
+        [
+          "区分",
+          "自宅造形"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-lid-top-single": {
+      "label": "天板 · 50-lid-top-single",
+      "facts": [
+        [
+          "部品ID",
+          "50-lid-top-single"
+        ],
+        [
+          "区分",
+          "自宅造形"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-bracket-lid-1": {
+      "label": "蓋金具・内座金 · 50-bracket-lid-1",
+      "facts": [
+        [
+          "部品ID",
+          "50-bracket-lid-1"
+        ],
+        [
+          "区分",
+          "L金具"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-pad-wall-bracket-lid-1": {
+      "label": "蓋金具・内座金 · 50-pad-wall-bracket-lid-1",
+      "facts": [
+        [
+          "部品ID",
+          "50-pad-wall-bracket-lid-1"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-pad-roof-bracket-lid-1": {
+      "label": "蓋金具・内座金 · 50-pad-roof-bracket-lid-1",
+      "facts": [
+        [
+          "部品ID",
+          "50-pad-roof-bracket-lid-1"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-roof-bolt-bracket-lid-1": {
+      "label": "蓋金具・内座金 · 50-roof-bolt-bracket-lid-1",
+      "facts": [
+        [
+          "部品ID",
+          "50-roof-bolt-bracket-lid-1"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-roof-outside-washer-bracket-lid-1": {
+      "label": "蓋樹脂外座金 Ø15 · 50-roof-outside-washer-bracket-lid-1",
+      "facts": [
+        [
+          "部品ID",
+          "50-roof-outside-washer-bracket-lid-1"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-roof-inside-nut-bracket-lid-1": {
+      "label": "蓋金具・内座金 · 50-roof-inside-nut-bracket-lid-1",
+      "facts": [
+        [
+          "部品ID",
+          "50-roof-inside-nut-bracket-lid-1"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-wall-bolt-bracket-lid-1": {
+      "label": "蓋金具・内座金 · 50-wall-bolt-bracket-lid-1",
+      "facts": [
+        [
+          "部品ID",
+          "50-wall-bolt-bracket-lid-1"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-wall-outside-washer-bracket-lid-1": {
+      "label": "蓋樹脂外座金 Ø15 · 50-wall-outside-washer-bracket-lid-1",
+      "facts": [
+        [
+          "部品ID",
+          "50-wall-outside-washer-bracket-lid-1"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-wall-inside-nut-bracket-lid-1": {
+      "label": "蓋金具・内座金 · 50-wall-inside-nut-bracket-lid-1",
+      "facts": [
+        [
+          "部品ID",
+          "50-wall-inside-nut-bracket-lid-1"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-bracket-lid-2": {
+      "label": "蓋金具・内座金 · 50-bracket-lid-2",
+      "facts": [
+        [
+          "部品ID",
+          "50-bracket-lid-2"
+        ],
+        [
+          "区分",
+          "L金具"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-pad-wall-bracket-lid-2": {
+      "label": "蓋金具・内座金 · 50-pad-wall-bracket-lid-2",
+      "facts": [
+        [
+          "部品ID",
+          "50-pad-wall-bracket-lid-2"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-pad-roof-bracket-lid-2": {
+      "label": "蓋金具・内座金 · 50-pad-roof-bracket-lid-2",
+      "facts": [
+        [
+          "部品ID",
+          "50-pad-roof-bracket-lid-2"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-roof-bolt-bracket-lid-2": {
+      "label": "蓋金具・内座金 · 50-roof-bolt-bracket-lid-2",
+      "facts": [
+        [
+          "部品ID",
+          "50-roof-bolt-bracket-lid-2"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-roof-outside-washer-bracket-lid-2": {
+      "label": "蓋樹脂外座金 Ø15 · 50-roof-outside-washer-bracket-lid-2",
+      "facts": [
+        [
+          "部品ID",
+          "50-roof-outside-washer-bracket-lid-2"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-roof-inside-nut-bracket-lid-2": {
+      "label": "蓋金具・内座金 · 50-roof-inside-nut-bracket-lid-2",
+      "facts": [
+        [
+          "部品ID",
+          "50-roof-inside-nut-bracket-lid-2"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-wall-bolt-bracket-lid-2": {
+      "label": "蓋金具・内座金 · 50-wall-bolt-bracket-lid-2",
+      "facts": [
+        [
+          "部品ID",
+          "50-wall-bolt-bracket-lid-2"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-wall-outside-washer-bracket-lid-2": {
+      "label": "蓋樹脂外座金 Ø15 · 50-wall-outside-washer-bracket-lid-2",
+      "facts": [
+        [
+          "部品ID",
+          "50-wall-outside-washer-bracket-lid-2"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-wall-inside-nut-bracket-lid-2": {
+      "label": "蓋金具・内座金 · 50-wall-inside-nut-bracket-lid-2",
+      "facts": [
+        [
+          "部品ID",
+          "50-wall-inside-nut-bracket-lid-2"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-bracket-lid-3": {
+      "label": "蓋金具・内座金 · 50-bracket-lid-3",
+      "facts": [
+        [
+          "部品ID",
+          "50-bracket-lid-3"
+        ],
+        [
+          "区分",
+          "L金具"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-pad-wall-bracket-lid-3": {
+      "label": "蓋金具・内座金 · 50-pad-wall-bracket-lid-3",
+      "facts": [
+        [
+          "部品ID",
+          "50-pad-wall-bracket-lid-3"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-pad-roof-bracket-lid-3": {
+      "label": "蓋金具・内座金 · 50-pad-roof-bracket-lid-3",
+      "facts": [
+        [
+          "部品ID",
+          "50-pad-roof-bracket-lid-3"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-roof-bolt-bracket-lid-3": {
+      "label": "蓋金具・内座金 · 50-roof-bolt-bracket-lid-3",
+      "facts": [
+        [
+          "部品ID",
+          "50-roof-bolt-bracket-lid-3"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-roof-outside-washer-bracket-lid-3": {
+      "label": "蓋樹脂外座金 Ø15 · 50-roof-outside-washer-bracket-lid-3",
+      "facts": [
+        [
+          "部品ID",
+          "50-roof-outside-washer-bracket-lid-3"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-roof-inside-nut-bracket-lid-3": {
+      "label": "蓋金具・内座金 · 50-roof-inside-nut-bracket-lid-3",
+      "facts": [
+        [
+          "部品ID",
+          "50-roof-inside-nut-bracket-lid-3"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-wall-bolt-bracket-lid-3": {
+      "label": "蓋金具・内座金 · 50-wall-bolt-bracket-lid-3",
+      "facts": [
+        [
+          "部品ID",
+          "50-wall-bolt-bracket-lid-3"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-wall-outside-washer-bracket-lid-3": {
+      "label": "蓋樹脂外座金 Ø15 · 50-wall-outside-washer-bracket-lid-3",
+      "facts": [
+        [
+          "部品ID",
+          "50-wall-outside-washer-bracket-lid-3"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-wall-inside-nut-bracket-lid-3": {
+      "label": "蓋金具・内座金 · 50-wall-inside-nut-bracket-lid-3",
+      "facts": [
+        [
+          "部品ID",
+          "50-wall-inside-nut-bracket-lid-3"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-bracket-lid-4": {
+      "label": "蓋金具・内座金 · 50-bracket-lid-4",
+      "facts": [
+        [
+          "部品ID",
+          "50-bracket-lid-4"
+        ],
+        [
+          "区分",
+          "L金具"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-pad-wall-bracket-lid-4": {
+      "label": "蓋金具・内座金 · 50-pad-wall-bracket-lid-4",
+      "facts": [
+        [
+          "部品ID",
+          "50-pad-wall-bracket-lid-4"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-pad-roof-bracket-lid-4": {
+      "label": "蓋金具・内座金 · 50-pad-roof-bracket-lid-4",
+      "facts": [
+        [
+          "部品ID",
+          "50-pad-roof-bracket-lid-4"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-roof-bolt-bracket-lid-4": {
+      "label": "蓋金具・内座金 · 50-roof-bolt-bracket-lid-4",
+      "facts": [
+        [
+          "部品ID",
+          "50-roof-bolt-bracket-lid-4"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-roof-outside-washer-bracket-lid-4": {
+      "label": "蓋樹脂外座金 Ø15 · 50-roof-outside-washer-bracket-lid-4",
+      "facts": [
+        [
+          "部品ID",
+          "50-roof-outside-washer-bracket-lid-4"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-roof-inside-nut-bracket-lid-4": {
+      "label": "蓋金具・内座金 · 50-roof-inside-nut-bracket-lid-4",
+      "facts": [
+        [
+          "部品ID",
+          "50-roof-inside-nut-bracket-lid-4"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-wall-bolt-bracket-lid-4": {
+      "label": "蓋金具・内座金 · 50-wall-bolt-bracket-lid-4",
+      "facts": [
+        [
+          "部品ID",
+          "50-wall-bolt-bracket-lid-4"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-wall-outside-washer-bracket-lid-4": {
+      "label": "蓋樹脂外座金 Ø15 · 50-wall-outside-washer-bracket-lid-4",
+      "facts": [
+        [
+          "部品ID",
+          "50-wall-outside-washer-bracket-lid-4"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-wall-inside-nut-bracket-lid-4": {
+      "label": "蓋金具・内座金 · 50-wall-inside-nut-bracket-lid-4",
+      "facts": [
+        [
+          "部品ID",
+          "50-wall-inside-nut-bracket-lid-4"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-bracket-lid-5": {
+      "label": "蓋金具・内座金 · 50-bracket-lid-5",
+      "facts": [
+        [
+          "部品ID",
+          "50-bracket-lid-5"
+        ],
+        [
+          "区分",
+          "L金具"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-pad-wall-bracket-lid-5": {
+      "label": "蓋金具・内座金 · 50-pad-wall-bracket-lid-5",
+      "facts": [
+        [
+          "部品ID",
+          "50-pad-wall-bracket-lid-5"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-pad-roof-bracket-lid-5": {
+      "label": "蓋金具・内座金 · 50-pad-roof-bracket-lid-5",
+      "facts": [
+        [
+          "部品ID",
+          "50-pad-roof-bracket-lid-5"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-roof-bolt-bracket-lid-5": {
+      "label": "蓋金具・内座金 · 50-roof-bolt-bracket-lid-5",
+      "facts": [
+        [
+          "部品ID",
+          "50-roof-bolt-bracket-lid-5"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-roof-outside-washer-bracket-lid-5": {
+      "label": "蓋樹脂外座金 Ø15 · 50-roof-outside-washer-bracket-lid-5",
+      "facts": [
+        [
+          "部品ID",
+          "50-roof-outside-washer-bracket-lid-5"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-roof-inside-nut-bracket-lid-5": {
+      "label": "蓋金具・内座金 · 50-roof-inside-nut-bracket-lid-5",
+      "facts": [
+        [
+          "部品ID",
+          "50-roof-inside-nut-bracket-lid-5"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-wall-bolt-bracket-lid-5": {
+      "label": "蓋金具・内座金 · 50-wall-bolt-bracket-lid-5",
+      "facts": [
+        [
+          "部品ID",
+          "50-wall-bolt-bracket-lid-5"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-wall-outside-washer-bracket-lid-5": {
+      "label": "蓋樹脂外座金 Ø15 · 50-wall-outside-washer-bracket-lid-5",
+      "facts": [
+        [
+          "部品ID",
+          "50-wall-outside-washer-bracket-lid-5"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-wall-inside-nut-bracket-lid-5": {
+      "label": "蓋金具・内座金 · 50-wall-inside-nut-bracket-lid-5",
+      "facts": [
+        [
+          "部品ID",
+          "50-wall-inside-nut-bracket-lid-5"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-bracket-lid-6": {
+      "label": "蓋金具・内座金 · 50-bracket-lid-6",
+      "facts": [
+        [
+          "部品ID",
+          "50-bracket-lid-6"
+        ],
+        [
+          "区分",
+          "L金具"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-pad-wall-bracket-lid-6": {
+      "label": "蓋金具・内座金 · 50-pad-wall-bracket-lid-6",
+      "facts": [
+        [
+          "部品ID",
+          "50-pad-wall-bracket-lid-6"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-pad-roof-bracket-lid-6": {
+      "label": "蓋金具・内座金 · 50-pad-roof-bracket-lid-6",
+      "facts": [
+        [
+          "部品ID",
+          "50-pad-roof-bracket-lid-6"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-roof-bolt-bracket-lid-6": {
+      "label": "蓋金具・内座金 · 50-roof-bolt-bracket-lid-6",
+      "facts": [
+        [
+          "部品ID",
+          "50-roof-bolt-bracket-lid-6"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-roof-outside-washer-bracket-lid-6": {
+      "label": "蓋樹脂外座金 Ø15 · 50-roof-outside-washer-bracket-lid-6",
+      "facts": [
+        [
+          "部品ID",
+          "50-roof-outside-washer-bracket-lid-6"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-roof-inside-nut-bracket-lid-6": {
+      "label": "蓋金具・内座金 · 50-roof-inside-nut-bracket-lid-6",
+      "facts": [
+        [
+          "部品ID",
+          "50-roof-inside-nut-bracket-lid-6"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-wall-bolt-bracket-lid-6": {
+      "label": "蓋金具・内座金 · 50-wall-bolt-bracket-lid-6",
+      "facts": [
+        [
+          "部品ID",
+          "50-wall-bolt-bracket-lid-6"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-wall-outside-washer-bracket-lid-6": {
+      "label": "蓋樹脂外座金 Ø15 · 50-wall-outside-washer-bracket-lid-6",
+      "facts": [
+        [
+          "部品ID",
+          "50-wall-outside-washer-bracket-lid-6"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-wall-inside-nut-bracket-lid-6": {
+      "label": "蓋金具・内座金 · 50-wall-inside-nut-bracket-lid-6",
+      "facts": [
+        [
+          "部品ID",
+          "50-wall-inside-nut-bracket-lid-6"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-bracket-lid-7": {
+      "label": "蓋金具・内座金 · 50-bracket-lid-7",
+      "facts": [
+        [
+          "部品ID",
+          "50-bracket-lid-7"
+        ],
+        [
+          "区分",
+          "L金具"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-pad-wall-bracket-lid-7": {
+      "label": "蓋金具・内座金 · 50-pad-wall-bracket-lid-7",
+      "facts": [
+        [
+          "部品ID",
+          "50-pad-wall-bracket-lid-7"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-pad-roof-bracket-lid-7": {
+      "label": "蓋金具・内座金 · 50-pad-roof-bracket-lid-7",
+      "facts": [
+        [
+          "部品ID",
+          "50-pad-roof-bracket-lid-7"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-roof-bolt-bracket-lid-7": {
+      "label": "蓋金具・内座金 · 50-roof-bolt-bracket-lid-7",
+      "facts": [
+        [
+          "部品ID",
+          "50-roof-bolt-bracket-lid-7"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-roof-outside-washer-bracket-lid-7": {
+      "label": "蓋樹脂外座金 Ø15 · 50-roof-outside-washer-bracket-lid-7",
+      "facts": [
+        [
+          "部品ID",
+          "50-roof-outside-washer-bracket-lid-7"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-roof-inside-nut-bracket-lid-7": {
+      "label": "蓋金具・内座金 · 50-roof-inside-nut-bracket-lid-7",
+      "facts": [
+        [
+          "部品ID",
+          "50-roof-inside-nut-bracket-lid-7"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-wall-bolt-bracket-lid-7": {
+      "label": "蓋金具・内座金 · 50-wall-bolt-bracket-lid-7",
+      "facts": [
+        [
+          "部品ID",
+          "50-wall-bolt-bracket-lid-7"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-wall-outside-washer-bracket-lid-7": {
+      "label": "蓋樹脂外座金 Ø15 · 50-wall-outside-washer-bracket-lid-7",
+      "facts": [
+        [
+          "部品ID",
+          "50-wall-outside-washer-bracket-lid-7"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-wall-inside-nut-bracket-lid-7": {
+      "label": "蓋金具・内座金 · 50-wall-inside-nut-bracket-lid-7",
+      "facts": [
+        [
+          "部品ID",
+          "50-wall-inside-nut-bracket-lid-7"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-bracket-lid-8": {
+      "label": "蓋金具・内座金 · 50-bracket-lid-8",
+      "facts": [
+        [
+          "部品ID",
+          "50-bracket-lid-8"
+        ],
+        [
+          "区分",
+          "L金具"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-pad-wall-bracket-lid-8": {
+      "label": "蓋金具・内座金 · 50-pad-wall-bracket-lid-8",
+      "facts": [
+        [
+          "部品ID",
+          "50-pad-wall-bracket-lid-8"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-pad-roof-bracket-lid-8": {
+      "label": "蓋金具・内座金 · 50-pad-roof-bracket-lid-8",
+      "facts": [
+        [
+          "部品ID",
+          "50-pad-roof-bracket-lid-8"
+        ],
+        [
+          "区分",
+          "内座金・シム"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-roof-bolt-bracket-lid-8": {
+      "label": "蓋金具・内座金 · 50-roof-bolt-bracket-lid-8",
+      "facts": [
+        [
+          "部品ID",
+          "50-roof-bolt-bracket-lid-8"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-roof-outside-washer-bracket-lid-8": {
+      "label": "蓋樹脂外座金 Ø15 · 50-roof-outside-washer-bracket-lid-8",
+      "facts": [
+        [
+          "部品ID",
+          "50-roof-outside-washer-bracket-lid-8"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-roof-inside-nut-bracket-lid-8": {
+      "label": "蓋金具・内座金 · 50-roof-inside-nut-bracket-lid-8",
+      "facts": [
+        [
+          "部品ID",
+          "50-roof-inside-nut-bracket-lid-8"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-wall-bolt-bracket-lid-8": {
+      "label": "蓋金具・内座金 · 50-wall-bolt-bracket-lid-8",
+      "facts": [
+        [
+          "部品ID",
+          "50-wall-bolt-bracket-lid-8"
+        ],
+        [
+          "区分",
+          "ねじ"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-wall-outside-washer-bracket-lid-8": {
+      "label": "蓋樹脂外座金 Ø15 · 50-wall-outside-washer-bracket-lid-8",
+      "facts": [
+        [
+          "部品ID",
+          "50-wall-outside-washer-bracket-lid-8"
+        ],
+        [
+          "区分",
+          "樹脂外座金"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    },
+    "50-wall-inside-nut-bracket-lid-8": {
+      "label": "蓋金具・内座金 · 50-wall-inside-nut-bracket-lid-8",
+      "facts": [
+        [
+          "部品ID",
+          "50-wall-inside-nut-bracket-lid-8"
+        ],
+        [
+          "区分",
+          "ナット"
+        ],
+        [
+          "組立",
+          "50 mm 蓋"
+        ]
+      ]
+    }
+  }
+}

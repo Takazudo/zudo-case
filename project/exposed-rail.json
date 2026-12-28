@@ -1,0 +1,219 @@
+{
+  "revision": "EXPOSED-RAIL-01",
+  "production_approved": false,
+  "physical_validation": false,
+  "slicer_validation": false,
+  "release_approved": false,
+  "supplier_order": false,
+  "price_jpy": null,
+  "models": {
+    "7u40-metal": {
+      "revision": "EXPOSED-RAIL-01",
+      "production_approved": false,
+      "physical_validation": false,
+      "price_jpy": null,
+      "wall_top_mm": 65,
+      "panel_z_mm": 76.5,
+      "roof_inside_mm": [
+        106.5,
+        126.5
+      ],
+      "small_washers": 8,
+      "placements": {
+        "0": 223,
+        "30": 78,
+        "50": 78
+      },
+      "stage": "/models/exposed-rail/7u40-metal/assembly.stage.json",
+      "glb_sha256": "a34529c09cfba3a1ea14a715cb91d330ec45992c4e8a5b184d2d7a4b9f6f4881",
+      "download": {
+        "path": "/downloads/candidate/exposed-rail/7u40-metal-exposed-rail-01.zip",
+        "bytes": 13745649,
+        "sha256": "d1121e3e493ececea821f6bc943b1fff8c61909a4567fb09082e3a8ed1edfc53",
+        "members": 146
+      }
+    },
+    "7u60-metal": {
+      "revision": "EXPOSED-RAIL-01",
+      "production_approved": false,
+      "physical_validation": false,
+      "price_jpy": null,
+      "wall_top_mm": 65,
+      "panel_z_mm": 76.5,
+      "roof_inside_mm": [
+        106.5,
+        126.5
+      ],
+      "small_washers": 8,
+      "placements": {
+        "0": 223,
+        "30": 80,
+        "50": 80
+      },
+      "stage": "/models/exposed-rail/7u60-metal/assembly.stage.json",
+      "glb_sha256": "9f9aa41df84a0849957d7394f058be232512866bc18d602e200fef62a4d1e14b",
+      "download": {
+        "path": "/downloads/candidate/exposed-rail/7u60-metal-exposed-rail-01.zip",
+        "bytes": 14453344,
+        "sha256": "7d8a2907de8a4ff422fba4a0b9cf5bbb63ac756d17d39430b1e3432df40b57e8",
+        "members": 154
+      }
+    },
+    "printed-5mm": {
+      "revision": "EXPOSED-RAIL-01",
+      "production_approved": false,
+      "physical_validation": false,
+      "price_jpy": null,
+      "wall_top_mm": 67.5,
+      "panel_z_mm": 80,
+      "roof_inside_mm": [
+        110,
+        130
+      ],
+      "small_washers": 0,
+      "placements": {
+        "0": 152,
+        "30": 78,
+        "50": 78
+      },
+      "stage": "/models/exposed-rail/printed-5mm/assembly.stage.json",
+      "glb_sha256": "70e2abd057a0867123555b359582328e3fe7d4b437b46aee0d759b0112b74c78",
+      "download": {
+        "path": "/downloads/current/printed-5mm-exposed-rail-01.zip",
+        "bytes": 11773507,
+        "sha256": "90e9211a67d180d735a71a7afb6909f4ff674c7e4158e3f4508489deaccf842a",
+        "members": 94
+      }
+    },
+    "10box-metal": {
+      "revision": "EXPOSED-RAIL-01",
+      "production_approved": false,
+      "physical_validation": false,
+      "price_jpy": null,
+      "wall_top_mm": 80,
+      "panel_z_mm": 90.131,
+      "roof_inside_mm": [
+        120.131,
+        140.131
+      ],
+      "small_washers": 2,
+      "placements": {
+        "0": 235,
+        "30": 77,
+        "50": 77
+      },
+      "stage": "/models/exposed-rail/10box-metal/assembly.stage.json",
+      "glb_sha256": "8803ca4dbe30b928c3202225989f65394fccb66d766066663408782c2880d456",
+      "download": {
+        "path": "/downloads/candidate/exposed-rail/10box-metal-exposed-rail-01.zip",
+        "bytes": 8300582,
+        "sha256": "f4ac3c3ed30df9b30c46b2bc931f0dced5df977d8aab278fab599aa27fd2b191",
+        "members": 151
+      }
+    },
+    "3u60-metal": {
+      "revision": "EXPOSED-RAIL-01",
+      "production_approved": false,
+      "physical_validation": false,
+      "price_jpy": null,
+      "wall_top_mm": 80,
+      "panel_z_mm": 91.4,
+      "roof_inside_mm": [
+        121.4,
+        141.4
+      ],
+      "small_washers": 4,
+      "placements": {
+        "0": 137,
+        "30": 78,
+        "50": 78
+      },
+      "stage": "/models/exposed-rail/3u60-metal/assembly.stage.json",
+      "glb_sha256": "5606a51a38fc035f4bc82346e82728b70d320cc2d26dbe181d39fd3beae755bb",
+      "download": {
+        "path": "/downloads/candidate/exposed-rail/3u60-metal-exposed-rail-01.zip",
+        "bytes": 5261867,
+        "sha256": "3ecfe0eb1e148794602c28400865805036622e3247205d54bbd3de273e490022",
+        "members": 112
+      }
+    },
+    "3u84-metal": {
+      "revision": "EXPOSED-RAIL-01",
+      "production_approved": false,
+      "physical_validation": false,
+      "price_jpy": null,
+      "wall_top_mm": 80,
+      "panel_z_mm": 86.97,
+      "roof_inside_mm": [
+        116.97,
+        136.97
+      ],
+      "small_washers": 4,
+      "placements": {
+        "0": 139,
+        "30": 94,
+        "50": 94
+      },
+      "stage": "/models/exposed-rail/3u84-metal/assembly.stage.json",
+      "glb_sha256": "43db3d7775afd11119c79ec400821ef5eb354d71a1c6343cc3b78760be81b458",
+      "download": {
+        "path": "/downloads/candidate/exposed-rail/3u84-metal-exposed-rail-01.zip",
+        "bytes": 7241390,
+        "sha256": "1254bea9d937ac5e733374dbc0f071b3d60805e28d4b25d0f6000188646dc4b6",
+        "members": 132
+      }
+    },
+    "7u84-metal": {
+      "revision": "EXPOSED-RAIL-01",
+      "production_approved": false,
+      "physical_validation": false,
+      "price_jpy": null,
+      "wall_top_mm": 80,
+      "panel_z_mm": 87.005,
+      "roof_inside_mm": [
+        117.005,
+        137.005
+      ],
+      "small_washers": 8,
+      "placements": {
+        "0": 229,
+        "30": 96,
+        "50": 96
+      },
+      "stage": "/models/exposed-rail/7u84-metal/assembly.stage.json",
+      "glb_sha256": "bc33e7bda61723c5c941365af1fd1d3d9c41daa7c12d19609d805cc0e77075e5",
+      "download": {
+        "path": "/downloads/candidate/exposed-rail/7u84-metal-exposed-rail-01.zip",
+        "bytes": 19628430,
+        "sha256": "367b85c5318f21340a27848a7f2230a90ec0592fc806c296e952ccefb5773e7d",
+        "members": 182
+      }
+    },
+    "tenbox-v2": {
+      "revision": "EXPOSED-RAIL-01",
+      "production_approved": false,
+      "physical_validation": false,
+      "price_jpy": null,
+      "wall_top_mm": 80,
+      "panel_z_mm": 90.131,
+      "roof_inside_mm": [
+        120.131,
+        140.131
+      ],
+      "small_washers": 0,
+      "placements": {
+        "0": 125,
+        "30": 77,
+        "50": 77
+      },
+      "stage": "/models/exposed-rail/tenbox-v2/assembly.stage.json",
+      "glb_sha256": "bff5f06c7efdd938b15685d8feb87bad320fccb002fa05c1b97b6ba6d18964e6",
+      "download": {
+        "path": "/downloads/current/tenbox-v2-exposed-rail-01.zip",
+        "bytes": 8006129,
+        "sha256": "855b1f4f90a5d2d6f9863ed471ff6e429f3080d71e5e7a7eec0de98b789c8b00",
+        "members": 92
+      }
+    }
+  }
+}

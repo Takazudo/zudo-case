@@ -2855,21 +2855,36 @@
     },
     "current_doc": "archive/metal-case/design/r12-build-feedback-01.mdx"
   },
+  "current_exposed_rail_candidate": {
+    "revision": "EXPOSED-RAIL-01",
+    "registry": "project/exposed-rail.json",
+    "selection": "project/current-selection.json",
+    "previous_metal_records": [
+      "current_metal_7u40_candidate",
+      "current_metal_r03_candidate",
+      "current_metal_3u84_candidate"
+    ],
+    "production_approved": false,
+    "physical_validation": false,
+    "release_approved": false,
+    "supplier_order": false,
+    "price_jpy": null
+  },
   "current_printed_5mm_candidate": {
     "model": "7u40hp",
     "display_name": "zudo-block-v2-7U40HP",
-    "revision": "P8-PRINTED-5MM-NO-CORNER-BRACKETS-R01",
+    "revision": "EXPOSED-RAIL-01",
     "status": "HOME_PRINT_CURRENT_NOT_PHYSICALLY_VERIFIED",
     "production_approved": false,
-    "source": "engineering/printed-5mm/current/",
+    "source": "engineering/exposed-rail/",
     "registry": "project/printed-5mm/current.json"
   },
   "current_tenbox_v2_candidate": {
     "family": "tenbox-v2",
-    "revision": "10BOX-V2-FEEDBACK-R03",
+    "revision": "EXPOSED-RAIL-01",
     "production_approved": false,
     "status": "CURRENT_WORKING_REVISION_NOT_PHYSICALLY_VERIFIED",
-    "source": "engineering/tenbox-v2/current/",
+    "source": "engineering/exposed-rail/",
     "registry": "project/tenbox-v2/current.json"
   }
 }

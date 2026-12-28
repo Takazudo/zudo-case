@@ -78,7 +78,7 @@ for(const [key,m]of Object.entries(s.models)){
 const q=await json('project/quote-records.json');
 const gates=await json('project/open-issues.json');
 errors.push(...await checkProjectState({root,spec:s,release,quotes:q,gates}));
-// The legacy R6/R8 spec invariants above stay for every spec model; the active 7U40 selection is R15-01.
+// The legacy R6/R8 spec invariants above stay for every spec model; R15-01 remains a retained 7U40 input.
 // R11-04 (superseded, the set that was built) stays verified as an imported record.
 errors.push(...checkR13Contract(root).map(e=>`R13契約: ${e}`));
 errors.push(...checkR15Contract(root).map(e=>`R15契約: ${e}`));
@@ -86,12 +86,12 @@ errors.push(...checkR14Contract(root).map(e=>`R14契約（保存記録）: ${e}`
 errors.push(...checkR12Contract(root).map(e=>`R12契約（保存記録）: ${e}`));
 errors.push(...checkR11Contract(root).map(e=>`R11契約（保存記録）: ${e}`));
 {
- const cur=release.current_metal_7u40_candidate, sel=(await json('project/current-selection.json')).selections.find(x=>x.project==='metal-case'&&x.model==='7u40');
+ const cur=release.current_metal_7u40_candidate, sel=(await json('project/current-selection.json')).retained_metal_selections.find(x=>x.project==='metal-case'&&x.model==='7u40');
  assert(cur?.revision===R15_REVISION,`release-state.current_metal_7u40_candidate は ${R15_REVISION} であること`);
  assert(cur?.production_approved===false,'R15-01は製造承認ではない（production_approved:false）');
  assert(cur?.prices?.current_total_jpy===null,'R15-01の価格は未見積（null）');
- assert(sel?.revision===cur?.revision,'current-selection.json の7U40がrelease-stateの現行選択と不一致');
- assert(sel?.current_doc===cur?.current_doc&&await exists(path.join(docs,cur?.current_doc??'missing')),'7U40の現行ページがrelease-stateと一致し、存在すること');
+ assert(sel?.revision===cur?.revision,'保存した7U40入力がR15の記録と不一致');
+ assert(sel?.current_doc===cur?.current_doc&&await exists(path.join(docs,cur?.current_doc??'missing')),'7U40のR15資料がrelease-stateと一致し、存在すること');
  assert(release.current_fullset_candidate?.revision==='R10-FULLSET-01','旧来のcurrent_fullset_candidateはR10記録のまま');
 }
 nav.sort((a,b)=>a.path.localeCompare(b.path));

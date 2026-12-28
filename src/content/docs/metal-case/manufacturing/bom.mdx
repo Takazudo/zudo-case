@@ -1,15 +1,32 @@
 ---
 title: "ケース側BOM"
-description: "機種ごとの現行版で、レールユニットの費用を除き、本体・蓋・バンドを分けて管理する。"
+description: "EXPOSED-RAIL-01の取付寸法、配置数と保存版の資料。"
 sidebar_position: 10
 ---
 
 {/* GENERATED: node scripts/sync-reference-tables.mjs / project/current-spec.json + project/release-state.json (current_metal_7u40_candidate) + project/metal-r03.json + project/metal-3u84-r04.json */}
 
+## 設計候補 EXPOSED-RAIL-01
+
+本体の上縁を下げてレールを露出させ、浅蓋と深蓋を自宅造形します。単位はmmです。パネル表面から天板内面まで30または50で、浅蓋と深蓋は択一です。配置数は表示部品の数で、発注数量は未確定です。
+
+| 機種 | 上縁Z | パネル面Z | 天板内面Z 浅 / 深 | 外径12の樹脂外座金数 | 配置数 本体 / 浅 / 深 | 資料 |
+|---|---:|---:|---:|---:|---:|---|
+| [7U40](../../zudo-block-metal-7u-40hp/index.mdx) | 65 | 76.5 | 106.5 / 126.5 | 8 | 223 / 78 / 78 | [部品表・CAD](../../zudo-block-metal-7u-40hp/files.mdx) |
+| [7U60](../../zudo-block-metal-7u-60hp/index.mdx) | 65 | 76.5 | 106.5 / 126.5 | 8 | 223 / 80 / 80 | [部品表・CAD](../../zudo-block-metal-7u-60hp/files.mdx) |
+| [10BOX-metal](../../10box-metal/index.mdx) | 80 | 90.131 | 120.131 / 140.131 | 2 | 235 / 77 / 77 | [部品表・CAD](../../10box-metal/files.mdx) |
+| [3U60](../../zudo-block-metal-3u-60hp/index.mdx) | 80 | 91.4 | 121.4 / 141.4 | 4 | 137 / 78 / 78 | [部品表・CAD](../../zudo-block-metal-3u-60hp/files.mdx) |
+| [3U84](../../zudo-block-metal-3u-84hp/index.mdx) | 80 | 86.97 | 116.97 / 136.97 | 4 | 139 / 94 / 94 | [部品表・CAD](../../zudo-block-metal-3u-84hp/files.mdx) |
+| [7U84](../../zudo-block-metal-7u-84hp/index.mdx) | 80 | 87.005 | 117.005 / 137.005 | 8 | 229 / 96 / 96 | [部品表・CAD](../../zudo-block-metal-7u-84hp/files.mdx) |
+
+## 保存版の資料
+
+以下の数量・形状・見積条件は保存版に限ります。
+
 
 ## ケース１台分の部品
 
-機種ごとの現行版で生成した表。3U60はR6のhardwareCountsとR8の構成、7U40は[R15-NO-CORNER-BRACKETS-01](../design/r15-no-corner-brackets-01.mdx)の部品manifestと検証記録の数量。予備率、破損、予備金具は含めていない。**発注承認済みBOMではなく、数量確認の起点**。
+機種ごとの当時の採用版版で生成した表。3U60はR6のhardwareCountsとR8の構成、7U40は[R15-NO-CORNER-BRACKETS-01](../design/r15-no-corner-brackets-01.mdx)の部品manifestと検証記録の数量。予備率、破損、予備金具は含めていない。**発注承認済みBOMではなく、数量確認の起点**。
 
 | 部品 | 3U60（R6/R8） | 7U40（R15-NO-CORNER-BRACKETS-01） | 仕様／状態 |
 |---|---:|---:|---|
