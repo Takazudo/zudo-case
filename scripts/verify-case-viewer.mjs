@@ -83,7 +83,7 @@ const parent = await startStaticServer({
 });
 console.log(`preview origin ${preview.origin}\nparent origin  ${parent.origin}\nthird origin   ${third.origin}\nscreenshots    ${outDir}\nclient         ${useBuilt ? 'built bundle' : 'source module'}`);
 
-const browser = await chromium.launch({ args: launchArgs });
+const browser = await chromium.launch({ args: launchArgs, executablePath: process.env.CHROMIUM });
 
 function watch(page, label, { allowFailures = [], allowAborted = false } = {}) {
   const issues = [];
