@@ -84,3 +84,21 @@ test("study registry and viewer resolve the same 32 conditions", () => {
   for (const [family, ids] of Object.entries(models))
     for (const id of ids) for (const lid of [30, 50]) assert.ok(all.has([family, id, lid].join("/")));
 });
+
+test("metal sightlines cover both lids of every delivered model, including negative controls", () => {
+  const group = spec.groups.metal;
+  const reports = JSON.parse(readFileSync(group.evidence.find(p => p.endsWith("/sightlines.json"))));
+  assert.equal(reports.length, group.cases.length);
+  for (const { key, lidMm } of group.cases) {
+    const matched = reports.filter(r => r.key === key && r.lidMm === lidMm);
+    assert.equal(matched.length, 1, key);
+    const { exposedMm2, rays } = matched[0];
+    assert.equal(Object.keys(exposedMm2).length, key.includes("10box") ? 16 : 12);
+    for (const area of Object.values(exposedMm2)) assert.equal(area, 0);
+    assert.equal(rays.length, key.includes("10box") ? 14 : key.includes("84") ? 10 : 8);
+    for (const ray of rays) {
+      assert.ok(ray.first && ray.first !== ray.panel);
+      assert.equal(ray.removedFirstHit, ray.panel);
+    }
+  }
+});

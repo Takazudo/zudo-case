@@ -21,11 +21,12 @@
     "metal": {
       "owner": "M #192",
       "manifest": "public/downloads/studies/fdm-guard-01/metal/manifest.json",
-      "sha256": "00a100676b09bd379b73bd4ef24d110b967198fc6eb0031edbe498c33e9655ce",
+      "sha256": "6fefacb9c50a88dbf0bcf3dc4f5d492850a745035a1a53bd896d7713d0b406ec",
       "evidence": [
         "project/fdm-guard-01/metal/inputs.json",
         "project/fdm-guard-01/metal/results.md",
-        "public/downloads/studies/fdm-guard-01/metal/SHA256SUMS"
+        "public/downloads/studies/fdm-guard-01/metal/SHA256SUMS",
+        "project/fdm-guard-01/metal/sightlines.json"
       ],
       "regenerate": "python3 engineering/fdm-guard-01/metal/build.py",
       "cases": [
@@ -125,12 +126,13 @@
           "bom": "#/cases/11/parts",
           "checks": "#/cases/11/checks"
         }
-      ]
+      ],
+      "verifySightlines": "python3 engineering/fdm-guard-01/metal/sightlines.py"
     },
     "acrylic": {
       "owner": "A #195",
       "manifest": "public/downloads/studies/fdm-guard-01/acrylic/manifest.json",
-      "sha256": "ac43d7cc33e7e9bf5ff08df89494901033ea3ea25c54dfc7b1c784dda3b20bf8",
+      "sha256": "67e61561319d5b7aa2fdc96b6c053895c71ff13af1aaa8330272d689353f034f",
       "evidence": [
         "project/fdm-guard-01/acrylic/evidence.json"
       ],
@@ -232,7 +234,8 @@
           "bom": "#/cases/11/parts",
           "checks": "#/cases/11/checks"
         }
-      ]
+      ],
+      "verifyEdges": "node --test tests/fdm-guard-acrylic-edges.test.mjs"
     },
     "reference": {
       "owner": "A #195",
