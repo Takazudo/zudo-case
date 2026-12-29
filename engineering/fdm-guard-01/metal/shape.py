@@ -115,7 +115,11 @@ class Face:
         if self.side:
             for s in (-1, 1):
                 a, b = sorted((s * (e - 1.2), s * e))
-                solids.append(box(a, b, 36 if self.ten and s < 0 else 0, h, 0.3, 3))
+                base = 36 if self.ten and s < 0 else 0
+                solids.append(box(a, b, base, h, 0.3, 3))
+                # Pocket behind the jamb for the end frame's inner leaf.
+                # 0.20 radial/vertical relief and 0.40 at the blind end.
+                cuts.append(box(a, b, base, h - 0.7, 0.3, 1.7))
                 # 0.40 external butt, two horizontal leaves with 0.16 vertical relief.
                 a, b = sorted((s * (e - 2), s * (e + 0.1)))
                 cuts.append(box(a, b, h - 1.01, h - 0.42, -3, 0.3))
@@ -129,6 +133,8 @@ class Face:
                     [
                         edge(-3.7, 3, self.z0, h, 0.3, 3),
                         edge(0.3, 3, self.z0, h, -3, 3),
+                        # Back the 0.40 seam, overlapping the jamb by 0.80.
+                        edge(0.3, 1.5, self.z0, h - 0.9, -4.2, -3),
                         edge(-2.1, 0.3, h - 1, h - 0.58, -5, -2),
                     ]
                 )
@@ -155,7 +161,7 @@ class Face:
                     if q == 0:
                         continue
                     m, n = sorted((q, q - (2 if q > 0 else -2)))
-                    cuts.append(box(m, n, z - 1.6, z + 0.01, -4, 4))
+                    cuts.append(box(m, n, z - 1.6, z, -4, 4))
             if self.ten and self.side and z == 0:
                 # Guard the vertical cut, leaving the centre opening clear.
                 solids.extend(

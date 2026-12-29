@@ -6,6 +6,7 @@ import {frames,tabInfo,round,skinMm} from './geometry.mjs';
 import {sha,exportPart,scene} from './formats.mjs';
 import {source,replace,metrics,ledger,interference,tabsAudit,coverage,paths} from './audit.mjs';
 import {printed} from './reference.mjs';
+import {readAssembly,measure} from './edges.mjs';
 import {section,overlay} from './views.mjs';
 
 const check=process.argv.includes('--check');
@@ -84,7 +85,11 @@ for(const [id,record] of Object.entries(spec.models)){
       console.log(key,lidMm,'reference x2');
       continue;
     }
-    const emit=emitter('acrylic');
+    const buffers=new Map();
+    const emit=(file,data)=>{
+      buffers.set(file,data);
+      return emitter('acrylic')(file,data);
+    };
     const f=frames(k,tabs),next=replace(k,original,f,tabs);
     const parts=f.map(p=>exportPart(p,emit));
     const after=metrics(next,parts.length,holes);
@@ -99,9 +104,17 @@ for(const [id,record] of Object.entries(spec.models)){
     const collisions=interference(next);
     assert.deepEqual(collisions.contacts,[]);
     const existing=interference(original,true);
-    Object.assign(row.checks,{changes,coverage:coverage(k,f),fit:tabsAudit(k,f,next),motion:paths(k,next,f),
+    const assembled=views(emit,key,k,original,next,f);
+    const meshes=readAssembly(buffers.get(assembled.after.scene),parts,file=>buffers.get(file));
+    const readback=Object.fromEntries(Object.entries(meshes).map(([type,items])=>[type,measure(items,k.c,k.roof)]));
+    const guides=Object.values(readback).flatMap(r=>r.guides);
+    const motion=paths(k,next,f);
+    motion.guideClearanceMm=Math.min(...guides.map(g=>g.clearanceMm));
+    motion.seatZMm=Math.min(...guides.map(g=>g.seatZMm));
+    motion.engagementMm=Math.min(...guides.map(g=>g.engagementMm));
+    Object.assign(row.checks,{changes,coverage:coverage(k,f),fit:tabsAudit(k,f,next),motion,readback,
       collisions,retainedGeometry:existing});
-    acrylic.cases.push({...row,status:'study',after,parts,views:views(emit,key,k,original,next,f),
+    acrylic.cases.push({...row,status:'study',after,parts,views:assembled,
       limitations:['84HP・中央レール・金具は近似。現行の脚座とスタンドは対象外。','取付軸を保ち、薄い座に合わせて外座金と外側締結端を1.56 mm内寄せ。ねじ長・締付け未確定。',
         '工具・着脱は仮寸法での離散検査。分割の段と位置決め片の裏面支持は要確認。','現物・スライス・反り・強度・価格は未検証。']});
     console.log(key,lidMm,before.bodyVisiblePct,after.bodyVisiblePct,parts.length,existing.contacts.length);
