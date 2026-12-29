@@ -61,6 +61,8 @@ async function checkQuoteDownloads(page) {
   await page.locator('main a[href="' + preview + root + 'quote.html"]').click();
   await page.waitForURL(preview + root + 'quote.html');
   await page.locator('#model:enabled').waitFor();
+  assert.match(await page.locator('h1').innerText(), /仮分割案A/);
+  assert.match(await page.locator('main').innerText(), /重なる体積を一度だけ/);
   const checked = new Set();
   // Chromium cancels native downloads on intercepted routes. Exercise real
   // download clicks on the same split build via its loopback HTTP server.
@@ -76,7 +78,14 @@ async function checkQuoteDownloads(page) {
       await page.selectOption('#depth', depth);
       assert.equal(
         await page.locator('#status').textContent(),
-        model + ' / ' + depth + ' mm　外注 ' + kit.totals.pa12 + '個・自宅 ' + kit.totals.home + '個',
+        model +
+          ' / ' +
+          depth +
+          ' mm　仮分割案A・外注 ' +
+          kit.totals.pa12 +
+          '個・自宅 ' +
+          kit.totals.home +
+          '個',
       );
       const cards = page.locator('article');
       assert.equal(await cards.count(), Object.keys(kit.quantities).length);

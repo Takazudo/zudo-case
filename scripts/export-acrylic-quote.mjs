@@ -1,4 +1,4 @@
-// One quote unit per reviewed display solid. No CAD inference or assembly booleans.
+import { guards, sameGuard } from './acrylic-guard-units.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -21,11 +21,18 @@ const manifest = {
   physical_validation: false,
   price_jpy: null,
   source: { commit: '097191f5377ca5c40e0bb9cc492cbed1bfe955d5', sha256: {} },
+  partition: 'conditional-span-A',
   assumptions: {
-    pa12: '外注候補・黒染めPA12。プレビューの独立した立体単位で比較。ガードの一体化・重なり・接合方法は未確定。',
+    guard_spans:
+      'panels.js の rim の各区間（左右はY、前後はX）。indices は元立体の所属。union_mm3 は区間内の和、deductions は先行する同じ層の unit id に既に含まれる体積、net_mm3 は差引後。区間内で離れた上下の帯は別々に計上。',
+    seams:
+      '既存の隙間は保持。ねじ受けが隣の帯をまたぐ箇所と角は接触面に追加の逃げなし。実際の組立性、継ぎ目の公差や固定方法は未確認。',
+    openings: 'ガードは tab_indices に対応するねじ受けの穴。3U側枠の大窓は除く。',
+    pa12: '外注候補・黒染めPA12。仮分割案A。各面の区間ごとに和を取り、角は左右優先。中央のねじ受けは負側、3分割では両端側を優先。共有体積を後続区間から除き、連結立体ごとに計上。接合・製作分割は未確定。',
     home: '自宅造形候補。座金は黒ASA、その他は樹脂の仮定。材質・色・仕上げは未確定。',
     indices: 'makeCase(model, depth).parts の0始まりの添字。同じIDは1台分の数量を合算。各深さは択一。',
-    orientation: '軸回転と平行移動のみ。最小座標を原点とする。穴寸法はポリゴンの外接幅。',
+    orientation:
+      'ガードの元座標は offset_mm + sign × STL座標。最小座標を原点とする。穴寸法はポリゴンの外接幅。',
   },
   parts: {},
   cases: {},
@@ -45,11 +52,6 @@ function classification(p) {
   if (p.name === 'ゴム脚（仮）') return;
   if (p.name === '別体脚座 26 mm角') return ['home', '脚座'];
   if (p.name === 'PA12 脚座') return ['pa12', '脚座'];
-  if (p.tag === 'pa') {
-    assert.equal(p.mat, 'pa');
-    if (p.name.endsWith('ガード')) return ['pa12', '外周ガード'];
-    return ['pa12', p.name.replace(/^.*PA12[ ·]*/, '')];
-  }
   if (p.mat === 'stand') return ['home', p.name.replace('10BOX · ', '')];
   if (p.mat === 'washer') return ['home', p.name.split(' · ').at(-1)];
 }
@@ -138,9 +140,16 @@ function encode({ coordinates }) {
 function register(p, group, label) {
   assert.equal(p.geo.index, null);
   const mesh = local(p);
+  return registerMesh(mesh, group, label);
+}
+function registerMesh(mesh, group, label) {
   for (const [id, m] of shapes) {
     const part = manifest.parts[id];
-    if (part.group === group && equivalent(m, mesh)) {
+    if (
+      part.group === group &&
+      part.label === label &&
+      (mesh.genus === undefined ? equivalent(m, mesh) : sameGuard(m, mesh))
+    ) {
       assert.equal(label, part.label);
       return id;
     }
@@ -160,6 +169,7 @@ function register(p, group, label) {
     volume_mm3: volume,
     triangles: mesh.coordinates.length / 3,
     openings_mm: mesh.openings,
+    genus: mesh.genus,
     sha256: hash,
   };
   return id;
@@ -168,7 +178,18 @@ function register(p, group, label) {
 function inventory(k) {
   const quantities = {},
     other = {};
+  const { result, audits } = guards(k.parts);
+  for (const { info, mesh, holes } of result) {
+    mesh.openings = holes.flatMap((p) => local(p).openings);
+    const id = registerMesh(mesh, 'pa12', '外周ガード');
+    const row = (quantities[id] ??= { qty: 0, units: [], layers: {} });
+    row.qty++;
+    row.units.push(info);
+    const layer = info.face.split('/')[0];
+    row.layers[layer] = (row.layers[layer] ?? 0) + 1;
+  }
   for (const [index, p] of k.parts.entries()) {
+    if (p.tag === 'pa') continue;
     const kind = classification(p);
     if (kind) {
       const id = register(p, ...kind);
@@ -202,7 +223,36 @@ function inventory(k) {
   }
   const totals = { pa12: 0, home: 0 };
   for (const [id, row] of Object.entries(quantities)) totals[manifest.parts[id].group] += row.qty;
-  return { totals, quantities, other };
+  return { totals, quantities, guard_spans: audits, other };
+}
+
+// Reproduce the pre-partition display meshes separately for diagnostics.
+// They intersect, so they must never enter the public quote inventory.
+if (process.argv.includes('--diagnostic')) {
+  const dir = '.cache/acrylic-display-solids';
+  const mapping = { purpose: 'overlapping display solids only', cases: {} };
+  for (const model of Object.keys(specs)) {
+    for (const depth of study.lid_mm) {
+      const indices = (mapping.cases[model + '/' + depth] = {});
+      for (const [index, p] of makeCase(model, depth).parts.entries()) {
+        if (p.tag !== 'pa') continue;
+        const label = p.name.endsWith('ガード') ? '外周ガード' : p.name.replace(/^.*PA12[ ·]*/, '');
+        indices[index] = register(p, 'pa12', label);
+      }
+    }
+  }
+  const hashes = Object.values(manifest.parts)
+    .map((p) => p.sha256)
+    .sort();
+  assert.equal(hashes.length, 67);
+  assert.equal(sha(hashes.join('\n')), 'aa324cd2703edc05c88e614968166132a754909144538023adceed7bd4cab237');
+  if (!check) {
+    mkdirSync(dir, { recursive: true });
+    for (const [name, data] of files) writeFileSync(dir + '/' + name, data);
+    writeFileSync(dir + '/indices.json', JSON.stringify(mapping, null, 2) + '\n');
+  }
+  console.log('Verified 67 diagnostic meshes only');
+  process.exit(0);
 }
 
 assert.deepEqual(Object.keys(specs).sort(), Object.keys(study.models).sort());

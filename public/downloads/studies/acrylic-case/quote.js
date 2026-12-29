@@ -6,6 +6,10 @@ const labels = {
   body: '本体',
   lid: '蓋',
   base: '脚部',
+  left: '左',
+  right: '右',
+  front: '前',
+  rear: '後',
   acrylic: 'アクリル板',
   hardware: '購入金具',
   rail_pcb: 'レール・基板関連',
@@ -23,7 +27,14 @@ function render({ cases, parts, assumptions }) {
   const { totals, quantities, other } = cases[model.value][depth.value];
   items.replaceChildren();
   status.textContent =
-    model.value + ' / ' + depth.value + ' mm　外注 ' + totals.pa12 + '個・自宅 ' + totals.home + '個';
+    model.value +
+    ' / ' +
+    depth.value +
+    ' mm　仮分割案A・外注 ' +
+    totals.pa12 +
+    '個・自宅 ' +
+    totals.home +
+    '個';
   for (const group of ['pa12', 'home']) {
     append(items, 'h2', (group === 'pa12' ? 'PA12外注候補' : '自宅造形候補') + '　' + totals[group] + '個');
     if (!totals[group]) continue;
@@ -38,6 +49,16 @@ function render({ cases, parts, assumptions }) {
         .join('・');
       append(info, 'strong', part.label + '　' + row.qty + '個（' + layers + '）');
       append(info, 'small', id + '　' + sizes(part.size_mm) + '　' + part.volume_mm3.toFixed(2) + ' mm³');
+      if (row.units) {
+        const locations = row.units.map(
+          (u) =>
+            labels[u.face.split('/')[1]] +
+            '（' +
+            u.span_mm.map((n) => Number(n.toFixed(2))).join('〜') +
+            ' mm）',
+        );
+        append(info, 'small', '元の帯の区間（左右はY、前後はX） ' + locations.join('・'));
+      }
       for (const hole of part.openings_mm) append(info, 'small', '穴の外接寸法 ' + sizes(hole));
       const link = append(card, 'a', 'STLを保存');
       link.href = part.file;
