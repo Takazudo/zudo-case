@@ -97,10 +97,10 @@ def exercise_printed(page, width):
         case_toggle.focus()
         page.keyboard.press("Enter")
         expect(menu.get_by_role("button", name="「ケース」を折りたたむ", exact=True)).to_have_attribute("aria-expanded", "true")
-        for slug in ["metal-case", "printed-5mm", "tenbox-v2", "two-way", "acrylic-case"]:
+        for slug in ["metal-case", "printed-5mm", "tenbox-v2", "two-way", "acrylic-case", "fdm-guard"]:
             expect(doc_link(menu, slug)).to_have_count(1)
             expect(doc_link(menu, slug)).to_be_visible()
-        checks.append("390 mobile keyboard menu exposes all five independent case families")
+        checks.append("390 mobile keyboard menu exposes all case families and studies")
         page.screenshot(path=str(OUT / "mobile-case-menu-390.png"), full_page=True)
         doc_link(menu, "tenbox-v2").click()
         page.wait_for_url("**/docs/tenbox-v2*")
@@ -109,7 +109,7 @@ def exercise_printed(page, width):
         case = page.locator('header a[data-nav-category="overview"][aria-haspopup="true"]')
         case.focus()
         expect(case).to_have_attribute("aria-expanded", "true")
-        for section in ["metal-case", "printed-5mm", "tenbox-v2", "two-way", "acrylic-case"]:
+        for section in ["metal-case", "printed-5mm", "tenbox-v2", "two-way", "acrylic-case", "fdm-guard"]:
             expect(page.locator(f'header [data-nav-item-dropdown] a[data-nav-category="{section}"]')).to_be_visible()
         checks.append("1440 keyboard focus opens case dropdown with all model and family links")
         page.keyboard.press("Escape")
@@ -122,6 +122,7 @@ def exercise_sections(page, width):
         "overview": "overview/start", "metal-case": "metal-case/status",
         "tenbox-v2": "tenbox-v2/printing", "two-way": "two-way",
         "acrylic-case": "acrylic-case/preview",
+        "fdm-guard": "fdm-guard/preview",
         "shared": "shared", "development": "development/maintenance",
         "archive": "archive/metal-case",
     }

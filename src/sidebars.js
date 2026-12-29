@@ -11,6 +11,7 @@ export const sidebars = {
   "tenbox-v2": section(),
   "two-way": section(),
   "acrylic-case": section(),
+  "fdm-guard": section(),
   shared: section(),
   development: section(),
   archive: section(),

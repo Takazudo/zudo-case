@@ -1,0 +1,19 @@
+---
+title: "部品と造形配置"
+description: "細枠の部品ごとにSTLの向きと分割理由を確認し、比較元の資料と区別する。"
+sidebar_position: 20
+---
+
+import { PreviewLink } from '../../../components/preview-links.jsx';
+
+## 試作部品を確認する
+
+**FDM-GUARD-01 は現物・スライス未確認、製造未承認です。** [機種と蓋の一覧](./index.mdx)または<PreviewLink path="/previews/fdm-guard-01/index.html">3D比較</PreviewLink>で条件を選び、部品欄で数量と分割理由を確認します。枠のない板組み4仕様には追加のSTLはありません。
+
+1. 造形姿勢の表と裏を切り替え、ベッドに接する面と突起の位置を確認します。STLはmm単位、組立表示用GLBはm単位でY軸が上です。
+2. 縮尺を変えずに、突起と周囲3 mmのブリムを含めて300 × 320 mmに収まるか確認します。分割位置では穴、タブ、段差を避け、各片が固定できるか、内側の段が連続するかを見ます。
+3. 上下の小口と座金、工具の入る隙間、浅蓋・深蓋の着座を照合します。造形の反り、締結強度、持ち運び時の保持は実物での確認が必要です。
+
+## 比較元の資料
+
+[金属6機種](../metal-case/models/index.mdx)・[アクリルケース試作](../acrylic-case/index.mdx)・[zudo-block-v2-7U40HP](../printed-5mm/index.mdx)・[10BOX-v2](../tenbox-v2/index.mdx)の設計と配布物は各系列で管理しています。
