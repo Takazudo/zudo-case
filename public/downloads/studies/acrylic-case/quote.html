@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>部品別の見積用STL | アクリルケース試作</title>
+  <style>
+    :root {
+      font:
+        100%/1.65 system-ui,
+        sans-serif;
+      background: #edf6f6;
+      color: #14333b;
+    }
+    body {
+      margin: 2rem auto;
+      max-width: 60rem;
+      padding: 0 1rem;
+    }
+    h1 {
+      font-size: clamp(1.35rem, 4vw, 2rem);
+    }
+    h2 {
+      font-size: 1.2rem;
+      margin-top: 2rem;
+    }
+    a {
+      color: #005f69;
+      text-underline-offset: 0.2em;
+    }
+    form,
+    article {
+      background: white;
+      border-radius: 0.6rem;
+      padding: 1rem;
+      margin: 0.5rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    select {
+      font: inherit;
+      min-height: 44px;
+      background: white;
+      border: 1px solid #678;
+      border-radius: 0.3rem;
+      color: inherit;
+    }
+    article a {
+      padding: 0.7rem;
+      border-radius: 0.4rem;
+      color: white;
+      background: #00636a;
+    }
+    summary {
+      cursor: pointer;
+    }
+    small {
+      display: block;
+      overflow-wrap: anywhere;
+    }
+    article div {
+      min-width: 0;
+      flex: 1 1 24rem;
+    }
+    :focus-visible {
+      outline: 3px solid #c64b00;
+      outline-offset: 3px;
+    }
+  </style>
+  <main>
+    <strong>ACRYLIC-01　/　アクリルケース試作</strong>
+    <h1>1台分の見積用STL</h1>
+    <p>
+      1ファイルは1個分です。mm単位で読み込み、同じIDの合計数量を指定してください。寸法は外接箱、体積はメッシュの計算値で、表示は小数第2位までです。
+    </p>
+    <p>
+      外周ガードの重なる立体も個別に数えています。分割・接合・取付穴・強度・加工可否・費用は未確認です。製作や発注には使えません。
+    </p>
+    <a href="manifest.json" download>全構成の明細とSHA-256を保存（JSON）</a>
+    <form>
+      <label
+        >機種
+        <select id="model" disabled></select
+      ></label>
+      <label
+        >蓋
+        <select id="depth" disabled>
+          <option value="30">浅蓋 30 mm</option>
+          <option value="50">深蓋 50 mm</option>
+        </select></label
+      >
+    </form>
+    <p id="status" role="status">明細を読み込んでいます…</p>
+    <div id="items"></div>
+  </main>
+  <script type="module" src="quote.js"></script>
+</html>

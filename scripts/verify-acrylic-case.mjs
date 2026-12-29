@@ -1,4 +1,5 @@
 // Run after prepare:worker-assets. Map both production origins to local files only.
+import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
@@ -51,6 +52,71 @@ async function checkExport(page, id) {
     ['lid'],
   );
   assert.equal(scene.nodes.filter((n) => n.name === 'ヘリ固定 M5 · 軸').length, id.endsWith('metal') ? 0 : 4);
+}
+
+async function checkQuoteDownloads(page) {
+  const root = '/downloads/studies/acrylic-case/';
+  const manifest = JSON.parse(readFileSync('dist-preview' + root + 'manifest.json'));
+  await page.goto(docs + '/docs/acrylic-case/');
+  await page.locator('main a[href="' + preview + root + 'quote.html"]').click();
+  await page.waitForURL(preview + root + 'quote.html');
+  await page.locator('#model:enabled').waitFor();
+  const checked = new Set();
+  // Chromium cancels native downloads on intercepted routes. Exercise real
+  // download clicks on the same split build via its loopback HTTP server.
+  const local = await browser.newPage({ locale: 'ja-JP' });
+  await local.goto(hosts.get(preview).origin + root + 'quote.html');
+  const downloaded = new Set();
+  for (const [model, variants] of Object.entries(manifest.cases)) {
+    await page.selectOption('#model', model);
+    for (const [depth, kit] of Object.entries(variants)) {
+      await page.setViewportSize(
+        depth === '30' ? { width: 390, height: 844 } : { width: 1440, height: 1040 },
+      );
+      await page.selectOption('#depth', depth);
+      assert.equal(
+        await page.locator('#status').textContent(),
+        model + ' / ' + depth + ' mm　外注 ' + kit.totals.pa12 + '個・自宅 ' + kit.totals.home + '個',
+      );
+      const cards = page.locator('article');
+      assert.equal(await cards.count(), Object.keys(kit.quantities).length);
+      for (const [id, row] of Object.entries(kit.quantities)) {
+        const part = manifest.parts[id];
+        const link = cards.locator('a[download="' + part.file + '"]');
+        assert.equal(await link.evaluate((a) => a.href), preview + root + part.file);
+        assert.ok(
+          (await link.evaluate((a) => a.closest('article').innerText)).includes('　' + row.qty + '個'),
+        );
+        if (!checked.has(id)) {
+          const digest = await link.evaluate(async (a) => {
+            const bytes = await (await fetch(a.href)).arrayBuffer();
+            const hash = await crypto.subtle.digest('SHA-256', bytes);
+            return Array.from(new Uint8Array(hash), (n) => n.toString(16).padStart(2, '0')).join('');
+          });
+          assert.equal(digest, part.sha256);
+          checked.add(id);
+        }
+        if (!downloaded.has(part.group)) {
+          const waiting = local.waitForEvent('download');
+          await local.locator('a[download="' + part.file + '"]').click();
+          const file = await waiting;
+          assert.equal(file.suggestedFilename(), part.file);
+          assert.equal(
+            createHash('sha256')
+              .update(readFileSync(await file.path()))
+              .digest('hex'),
+            part.sha256,
+          );
+          downloaded.add(part.group);
+        }
+      }
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+  }
+  await local.close();
+  assert.equal(checked.size, Object.keys(manifest.parts).length);
+  assert.equal(downloaded.size, 2);
+  console.log('16 quote lists and both STL download groups verified');
 }
 
 async function checkStatusTables(page) {
@@ -133,6 +199,7 @@ try {
       if (m.type() === 'error') failures.push(m.text());
     });
     if (soft) {
+      await checkQuoteDownloads(page);
       await checkStatusTables(page);
       await page.setViewportSize({ width: 390, height: 844 });
       await page.addInitScript(() => {

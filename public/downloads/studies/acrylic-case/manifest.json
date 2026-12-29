@@ -1,0 +1,4071 @@
+{
+  "revision": "ACRYLIC-01",
+  "purpose": "quote-only",
+  "units": "mm",
+  "production_approved": false,
+  "physical_validation": false,
+  "price_jpy": null,
+  "source": {
+    "commit": "097191f5377ca5c40e0bb9cc492cbed1bfe955d5",
+    "sha256": {
+      "panels.js": "f0c171225d1abc4d628036237097fe8a6946cde07cab761c47c90d5c90cd3c2a",
+      "solids.js": "bc26c58e49957dac0ecc632ebe7cbf153b6556f9010c3c27aebff77d1d4130bb",
+      "rail.js": "a802098637d9476bf53acbf5c64e4b79fd00ffb5d204078e79d0f4ffb0403d31",
+      "data.js": "94255d72de42af3753a0acfa52a29c774b54fc77eebf04a89e9ddcc10fddf2ec",
+      "../viewer/shared/vendor/three.module.js": "7e3f279cfbe02600a507abfa0930564292412d05bcaf854a6f6783b9bb84c71f",
+      "../viewer/shared/vendor/three.core.js": "7be0e00456c1736162fd6afa07315c13e9ceecbe6247128bfd453efb27585fe7"
+    }
+  },
+  "assumptions": {
+    "pa12": "外注候補・黒染めPA12。プレビューの独立した立体単位で比較。ガードの一体化・重なり・接合方法は未確定。",
+    "home": "自宅造形候補。座金は黒ASA、その他は樹脂の仮定。材質・色・仕上げは未確定。",
+    "indices": "makeCase(model, depth).parts の0始まりの添字。同じIDは1台分の数量を合算。各深さは択一。",
+    "orientation": "軸回転と平行移動のみ。最小座標を原点とする。穴寸法はポリゴンの外接幅。"
+  },
+  "parts": {
+    "pa12-2b6eb3d42220": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-2b6eb3d42220.stl",
+      "size_mm": [173.260009765625,3,14],
+      "volume_mm3": 7266.5817398239515,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "2b6eb3d42220eb8257510353f30ba4ce2024056f68059ba42437384ff9213e91"
+    },
+    "pa12-dd1f60bacb03": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-dd1f60bacb03.stl",
+      "size_mm": [173.260009765625,5,3],
+      "volume_mm3": 2597.4101300007374,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "dd1f60bacb0382c4a414f5a8e1208b37b510de40ac469f6832ca697fa44c88ac"
+    },
+    "pa12-5bdc2249c977": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-5bdc2249c977.stl",
+      "size_mm": [173.260009765625,3,6],
+      "volume_mm3": 3110.439461096706,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "5bdc2249c9770b3a41793ef8c9e2613beb8e2c36b45475c7a300522d759817a0"
+    },
+    "pa12-8008cb5a1c5c": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-8008cb5a1c5c.stl",
+      "size_mm": [173.260009765625,5,1],
+      "volume_mm3": 864.545730572542,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "8008cb5a1c5c5d0d47079014ac0c2cd3dfa5b1cc719d3c46ac403ea830f86344"
+    },
+    "pa12-13ee0915ba23": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-13ee0915ba23.stl",
+      "size_mm": [8,3,53],
+      "volume_mm3": 1257.7080072434715,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "13ee0915ba234275aa5012b5cd37c22891fb47500dbccf3fae6159cef3c57971"
+    },
+    "home-2e60841da590": {
+      "group": "home",
+      "label": "内座金",
+      "file": "home-2e60841da590.stl",
+      "size_mm": [13.399993896484375,13.399999618530273,1],
+      "volume_mm3": 115.64955153391931,
+      "triangles": 256,
+      "openings_mm": [
+        [5.6,5.6]
+      ],
+      "sha256": "2e60841da590d02bede3ea804965cb28a682d26effb85d93f9b832b812b8955a"
+    },
+    "pa12-67f0cff993e2": {
+      "group": "pa12",
+      "label": "ねじ受け",
+      "file": "pa12-67f0cff993e2.stl",
+      "size_mm": [20,26.850000381469727,3],
+      "volume_mm3": 1478.8696372173326,
+      "triangles": 184,
+      "openings_mm": [
+        [5.55,8.5]
+      ],
+      "sha256": "67f0cff993e2f5a83eb07b08e67ccb62cba471ec88ae1791e2f18de69e047083"
+    },
+    "home-daff117aaf23": {
+      "group": "home",
+      "label": "外座金",
+      "file": "home-daff117aaf23.stl",
+      "size_mm": [15,15.000000953674316,1],
+      "volume_mm3": 152.8599234056018,
+      "triangles": 224,
+      "openings_mm": [
+        [5.36,5.36]
+      ],
+      "sha256": "daff117aaf23d3561323cf38b44fc884437a6446eed4067aac22789d37bb0409"
+    },
+    "home-bf14140f50ee": {
+      "group": "home",
+      "label": "外座金",
+      "file": "home-bf14140f50ee.stl",
+      "size_mm": [12,12,1],
+      "volume_mm3": 89.77531610059674,
+      "triangles": 224,
+      "openings_mm": [
+        [5.36,5.36]
+      ],
+      "sha256": "bf14140f50eed2ab9a080289ec5468cb25244ee18e9e766f70bc85836b62f8e3"
+    },
+    "home-a164f60d9b2c": {
+      "group": "home",
+      "label": "レールスペーサー 8 mm",
+      "file": "home-a164f60d9b2c.stl",
+      "size_mm": [10,10,8],
+      "volume_mm3": 435.44142920500576,
+      "triangles": 256,
+      "openings_mm": [
+        [5.5,5.5]
+      ],
+      "sha256": "a164f60d9b2c1aefce1f44dcccc0535f726c47a2f27858ecf8b6db804a22c981"
+    },
+    "pa12-ea53db42b178": {
+      "group": "pa12",
+      "label": "ねじ受け",
+      "file": "pa12-ea53db42b178.stl",
+      "size_mm": [19.400001525878906,21.410568237304688,3],
+      "volume_mm3": 1161.4163783955237,
+      "triangles": 208,
+      "openings_mm": [
+        [5.6,5.6]
+      ],
+      "sha256": "ea53db42b1781393c4531fc6634245586d9d8c52927bb7745e154bc33dabfb89"
+    },
+    "pa12-f06901ab3e20": {
+      "group": "pa12",
+      "label": "ねじ受け",
+      "file": "pa12-f06901ab3e20.stl",
+      "size_mm": [20,26.850000381469727,3],
+      "volume_mm3": 1526.3212318422536,
+      "triangles": 208,
+      "openings_mm": [
+        [5.6,5.6]
+      ],
+      "sha256": "f06901ab3e20851238fe8ea844034ad8b98acf83d9ceb8b5e36e9235bcae57e0"
+    },
+    "pa12-a557941045f7": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-a557941045f7.stl",
+      "size_mm": [117.95999908447266,3,14],
+      "volume_mm3": 4946.080862859792,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "a557941045f7e0e055915078b197860a2534909bec126196a42e13a39bc3841b"
+    },
+    "pa12-2c0c7a63c140": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-2c0c7a63c140.stl",
+      "size_mm": [117.95999908447266,5,3],
+      "volume_mm3": 1768.3245736211893,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "2c0c7a63c140625a565cd338139b2cde582c735e552da299e21d5065d844050d"
+    },
+    "pa12-443ed47bf1c4": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-443ed47bf1c4.stl",
+      "size_mm": [117.95999908447266,3,6],
+      "volume_mm3": 2117.138736314657,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "443ed47bf1c4c9f2dcaab7479d53837c2be152cdc598f35ba1758abace401f1a"
+    },
+    "pa12-67ea23ae806b": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-67ea23ae806b.stl",
+      "size_mm": [117.95999908447266,5,1],
+      "volume_mm3": 588.5704241353317,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "67ea23ae806b12fcab6adeb0131ac8e6daa3fb7005b5beb00dab334a2e6a7f5d"
+    },
+    "pa12-325384755188": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-325384755188.stl",
+      "size_mm": [173.260009765625,5,1],
+      "volume_mm3": 864.913669564312,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "32538475518897a4619accb6328d0f613b1d6e677254c0b375df2c6a3cbe6c8a"
+    },
+    "pa12-67aff171723a": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-67aff171723a.stl",
+      "size_mm": [173.260009765625,3,7.400001525878906],
+      "volume_mm3": 3837.7651668697667,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "67aff171723a7a7a17150abf2fb2605d4b377f3b13f8f995985bd2c58117c34f"
+    },
+    "pa12-1c524c89a034": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-1c524c89a034.stl",
+      "size_mm": [173.260009765625,5,2.4000015258789062],
+      "volume_mm3": 2077.2753051599157,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "1c524c89a034000d2ea2e9819b16430c71f417452b6d931c6be4b015a295bdff"
+    },
+    "pa12-cd6b91265ef7": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-cd6b91265ef7.stl",
+      "size_mm": [8,3,34],
+      "volume_mm3": 806.6902456092752,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "cd6b91265ef70c39d8d3fd0231ca464b6f3edd92249109759153dc7a9cb9d2ae"
+    },
+    "home-24310fe387b7": {
+      "group": "home",
+      "label": "内座金",
+      "file": "home-24310fe387b7.stl",
+      "size_mm": [13.399993896484375,13.400001525878906,0.649993896484375],
+      "volume_mm3": 75.17151684509253,
+      "triangles": 256,
+      "openings_mm": [
+        [5.6,5.6]
+      ],
+      "sha256": "24310fe387b70c8708f4ad29b6981692e1e9539a4e94b6accfd0536fcedc1595"
+    },
+    "pa12-60554430c76d": {
+      "group": "pa12",
+      "label": "ねじ受け",
+      "file": "pa12-60554430c76d.stl",
+      "size_mm": [19.399993896484375,20.75,3],
+      "volume_mm3": 1075.5193084302591,
+      "triangles": 184,
+      "openings_mm": [
+        [5.55,8.5]
+      ],
+      "sha256": "60554430c76d996c33f9c16d48999f22fe55d4d38e2cde639d2f8d84a7856d47"
+    },
+    "pa12-7a6453226064": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-7a6453226064.stl",
+      "size_mm": [117.95999908447266,5,1],
+      "volume_mm3": 588.8281891088599,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "7a6453226064f70573863cbc6acc33162791d5c52fbf6e3d26bd96c115c600f8"
+    },
+    "pa12-748be71b042d": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-748be71b042d.stl",
+      "size_mm": [117.95999908447266,3,7.400001525878906],
+      "volume_mm3": 2612.2041601508986,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "748be71b042d32c8cc949dfd48e6913c8595322eb0e91d4e7941f757382597b2"
+    },
+    "pa12-b7e1f9e2e183": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-b7e1f9e2e183.stl",
+      "size_mm": [117.95999908447266,5,2.4000015258789062],
+      "volume_mm3": 1414.1995131687775,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "b7e1f9e2e18395ce83f8dfd584d302887731bbb6de8d8dba1486d8d01e29517d"
+    },
+    "pa12-fa2908169b18": {
+      "group": "pa12",
+      "label": "位置決め片",
+      "file": "pa12-fa2908169b18.stl",
+      "size_mm": [45.999996185302734,3.20001220703125,8.5],
+      "volume_mm3": 1243.3648643074803,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "fa2908169b18cfd206caff8a6b7ce2cbb5ecf48ddc8c8393ec056c897516eb92"
+    },
+    "pa12-bf3c3643779a": {
+      "group": "pa12",
+      "label": "位置決め片の根元",
+      "file": "pa12-bf3c3643779a.stl",
+      "size_mm": [45.999996185302734,1.649993896484375,1],
+      "volume_mm3": 75.38492571097655,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "bf3c3643779a609e61a4b29d131dbabb910c97aef3d7197623cf4d93da2e4198"
+    },
+    "pa12-39c21ba5e68b": {
+      "group": "pa12",
+      "label": "脚座",
+      "file": "pa12-39c21ba5e68b.stl",
+      "size_mm": [20,20,6],
+      "volume_mm3": 2390.3599449157095,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "39c21ba5e68b9770276ee03214e281d32e2312013561101ac97a124b782c5456"
+    },
+    "pa12-3a207d442d39": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-3a207d442d39.stl",
+      "size_mm": [8,3,54],
+      "volume_mm3": 1281.445784171586,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "3a207d442d3955bf132ce3f0d16422136ecfb9440ac9c7083008263644cb8216"
+    },
+    "pa12-04a1017d1c46": {
+      "group": "pa12",
+      "label": "ねじ受け",
+      "file": "pa12-04a1017d1c46.stl",
+      "size_mm": [19.399999618530273,21.410640716552734,3],
+      "volume_mm3": 1161.4204681245265,
+      "triangles": 208,
+      "openings_mm": [
+        [5.6,5.6]
+      ],
+      "sha256": "04a1017d1c46871e94dd1cf30063fd39313b05aed7d9dceeacda8574044e3dad"
+    },
+    "pa12-2c0584498870": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-2c0584498870.stl",
+      "size_mm": [168.4600067138672,3,14],
+      "volume_mm3": 7065.164244522679,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "2c058449887006a200b5b831c8978e54edaca877b47d9e986e986df7ec8650b4"
+    },
+    "pa12-bc7d6101ce73": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-bc7d6101ce73.stl",
+      "size_mm": [168.4600067138672,5,3],
+      "volume_mm3": 2525.445968799544,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "bc7d6101ce739136b66d638472648ed4a7c7f3850a3e0a0f3025d3e727119608"
+    },
+    "pa12-a4f4f2c718ce": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-a4f4f2c718ce.stl",
+      "size_mm": [168.4600067138672,3,6],
+      "volume_mm3": 3024.2220088919134,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "a4f4f2c718ce48a9ac9ef21adb2f91b235fcd70bc87b5093d361fc9a226ce803"
+    },
+    "pa12-f7c535e4c8b9": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-f7c535e4c8b9.stl",
+      "size_mm": [168.4600067138672,5,1],
+      "volume_mm3": 840.5911890257804,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "f7c535e4c8b91dfcee3202df402328a976caa6d9334686ce7577c5b16a3eaad5"
+    },
+    "pa12-21662f5f952e": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-21662f5f952e.stl",
+      "size_mm": [168.4600067138672,5,1],
+      "volume_mm3": 840.9495208302193,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "21662f5f952e9e239e324c104d1ff3153abf0e1033a7635cc9606b9534736d5e"
+    },
+    "pa12-812cab25f93c": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-812cab25f93c.stl",
+      "size_mm": [168.4600067138672,3,7.400001525878906],
+      "volume_mm3": 3731.3876880761572,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "812cab25f93c47f97c168d7537bcdd5822aa40506181fd3d5ce59d46d0103098"
+    },
+    "pa12-3a856ba7c2e9": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-3a856ba7c2e9.stl",
+      "size_mm": [168.4600067138672,5,2.4000015258789062],
+      "volume_mm3": 2019.7207083461137,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "3a856ba7c2e9b810e1ce08581112d15493e4637990a6c8061706b6a55d1a6929"
+    },
+    "pa12-72f4514cbdab": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-72f4514cbdab.stl",
+      "size_mm": [8,3,68],
+      "volume_mm3": 1613.7743485927945,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "72f4514cbdab32813d40575fef10a3878463e155c7f6641e6975d9493227afed"
+    },
+    "pa12-2bd32bc9a92d": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-2bd32bc9a92d.stl",
+      "size_mm": [154.55999755859375,3,14],
+      "volume_mm3": 6481.891551807838,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "2bd32bc9a92d82bed6db988b6bd133bfb6d194b60d1833d3c9356073936d6988"
+    },
+    "pa12-1396cde04b88": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-1396cde04b88.stl",
+      "size_mm": [154.55999755859375,5,3],
+      "volume_mm3": 2317.0500877324966,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "1396cde04b8879f6ea64180e9ba84dddb18d6ca0e8a9a4decfaa54bc3f32185a"
+    },
+    "pa12-e372a0f6c383": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-e372a0f6c383.stl",
+      "size_mm": [154.55999755859375,3,6],
+      "volume_mm3": 2774.5494831501,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "e372a0f6c383d17ec38069c9c1b1624a170bdf1f7c1319cace00de2dad2843dd"
+    },
+    "pa12-174a929159a6": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-174a929159a6.stl",
+      "size_mm": [154.55999755859375,5,1],
+      "volume_mm3": 771.2230656783158,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "174a929159a6e524c558ef52bd05f282add861b96dfbebf98e9ad4fd9fdcf9ec"
+    },
+    "pa12-6053b91b8d05": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-6053b91b8d05.stl",
+      "size_mm": [8,3,29.50499725341797],
+      "volume_mm3": 699.9887434962365,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "6053b91b8d05900158bbc18105a23a907f6aa1ed885bf6cb804ab1d6bf418cc8"
+    },
+    "pa12-ffc3a81eda74": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-ffc3a81eda74.stl",
+      "size_mm": [154.55999755859375,5,1],
+      "volume_mm3": 771.5537177904537,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "ffc3a81eda749278f4b1d4823964527de62c6b05540e0d2f67779b46511349d2"
+    },
+    "pa12-72f9f441c2e7": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-72f9f441c2e7.stl",
+      "size_mm": [154.55999755859375,3,7.400001525878906],
+      "volume_mm3": 3423.334852693963,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "72f9f441c2e76cad1a02e4d5ac1bcf9e99888b930ba115b320fb2c63f704bb38"
+    },
+    "pa12-47e4c418bfdc": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-47e4c418bfdc.stl",
+      "size_mm": [154.55999755859375,5,2.4000015258789062],
+      "volume_mm3": 1853.0524224639885,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "47e4c418bfdcb8ad02913bbd25117e623f89e6a93e03214665e726dcc04e5447"
+    },
+    "pa12-69ea8e07ddbf": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-69ea8e07ddbf.stl",
+      "size_mm": [8,3,49.5050048828125],
+      "volume_mm3": 1174.7443356384595,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "69ea8e07ddbf2f04c8ed72160eec210d497421987a108a400cf1d08a4009769d"
+    },
+    "pa12-784e44255ff1": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-784e44255ff1.stl",
+      "size_mm": [166.75999450683594,3,14],
+      "volume_mm3": 6993.828259988127,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "784e44255ff1f8846f34cff367b8c4865bff39db73781ac738ee95e77b06b10f"
+    },
+    "pa12-ac8b04ab64ee": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-ac8b04ab64ee.stl",
+      "size_mm": [166.75999450683594,5,3],
+      "volume_mm3": 2499.9587565522183,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "ac8b04ab64ee44652cc0f6194f87db76c81df4b2c607650364ad615eda364121"
+    },
+    "pa12-43d9844e9751": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-43d9844e9751.stl",
+      "size_mm": [166.75999450683594,3,6],
+      "volume_mm3": 2993.686232177156,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "43d9844e97512202f107b569f05234e8427025548711bf651f5647ac9ee123a9"
+    },
+    "pa12-281d6ff2ab30": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-281d6ff2ab30.stl",
+      "size_mm": [166.75999450683594,5,1],
+      "volume_mm3": 832.1075019378351,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "281d6ff2ab302d5dd2c5cc86796524c05ce71252558dcc0aaab2cc6a43de5bef"
+    },
+    "pa12-6d9c1d396dd5": {
+      "group": "pa12",
+      "label": "ねじ受け",
+      "file": "pa12-6d9c1d396dd5.stl",
+      "size_mm": [19.399999618530273,24.099998474121094,3],
+      "volume_mm3": 1317.9411103511284,
+      "triangles": 208,
+      "openings_mm": [
+        [5.6,5.6]
+      ],
+      "sha256": "6d9c1d396dd5a863b7013123171bdf803d216de4370fd82b003469e4f04e9e41"
+    },
+    "pa12-7ce4dc8dd411": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-7ce4dc8dd411.stl",
+      "size_mm": [166.75999450683594,5,1],
+      "volume_mm3": 832.4624238068313,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "7ce4dc8dd41115225f966a06b49c469525a807396edb54f7944247c060296db8"
+    },
+    "pa12-90a8ef071dde": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-90a8ef071dde.stl",
+      "size_mm": [166.75999450683594,3,7.400001525878906],
+      "volume_mm3": 3693.7117956860316,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "90a8ef071ddec82823468dbeea7785d9a7f93193b09e85a929f87bf01bb4d3ae"
+    },
+    "pa12-e333ac5fc067": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-e333ac5fc067.stl",
+      "size_mm": [166.75999450683594,5,2.4000015258789062],
+      "volume_mm3": 1999.3368405976712,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "e333ac5fc0673747f0afa0797e8b897d5c94f59d046802974f37192d48e79496"
+    },
+    "pa12-bb9cc605e13b": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-bb9cc605e13b.stl",
+      "size_mm": [8,3,33.900001525878906],
+      "volume_mm3": 804.316168883285,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "bb9cc605e13b151da6f0734df78d89f2fdc53b2efa8f0e978037d4c2e44d5811"
+    },
+    "pa12-fe4b202cc76a": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-fe4b202cc76a.stl",
+      "size_mm": [8,3,53.899993896484375],
+      "volume_mm3": 1279.0713493079536,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "fe4b202cc76a47f510a04a86e49e3afd4fb889e224bf0f770096469558f5a90b"
+    },
+    "pa12-90910233c7ad": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-90910233c7ad.stl",
+      "size_mm": [8,3,29.470001220703125],
+      "volume_mm3": 699.157867253338,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "90910233c7ad3d8ddde0680afb16268f36c95c5b3d2171c94a732016753c01ef"
+    },
+    "pa12-34b346591011": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-34b346591011.stl",
+      "size_mm": [8,3,49.470001220703125],
+      "volume_mm3": 1173.9132062231718,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "34b3465910110e28406c1043e6f3bcc0fee26c1212f8952509344339b21b35e0"
+    },
+    "pa12-e49b8df1ad2c": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-e49b8df1ad2c.stl",
+      "size_mm": [153.16000366210938,3,14],
+      "volume_mm3": 6423.144714182499,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "e49b8df1ad2c4a4b4ef12002f1a5c3a3afd97bdc02a0c9f8bc52f814a1a89987"
+    },
+    "pa12-e47c48deb333": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-e47c48deb333.stl",
+      "size_mm": [153.16000366210938,5,3],
+      "volume_mm3": 2296.0608434450114,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "e47c48deb333df6d963afceb038dced86099f9f0db1bd47b44ff8b0cfc3a1256"
+    },
+    "pa12-7b64576df27e": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-7b64576df27e.stl",
+      "size_mm": [153.16000366210938,3,6],
+      "volume_mm3": 2749.402547007477,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "7b64576df27e455341d6fba20acd967deea8d02c34540da19321e9d0e09cd356"
+    },
+    "pa12-e58b264f4d57": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-e58b264f4d57.stl",
+      "size_mm": [153.16000366210938,5,1],
+      "volume_mm3": 764.236593283263,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "e58b264f4d57b3cb35c7b83db11990b90db212f105a98edb745f128cbc920cfa"
+    },
+    "pa12-f48703ff1e7d": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-f48703ff1e7d.stl",
+      "size_mm": [8,3,30.5],
+      "volume_mm3": 723.6078920086737,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "f48703ff1e7d530aeb95bdbc86d1198175ac043569f1fc55537ceed717c09566"
+    },
+    "pa12-3d8e8d6823b4": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-3d8e8d6823b4.stl",
+      "size_mm": [8,3,66.5],
+      "volume_mm3": 1578.1676903294297,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "3d8e8d6823b491816a5d2a30f81a29b3f5ac46ae0dcc6eb7f2ee32b32c91c50b"
+    },
+    "pa12-f1916f856314": {
+      "group": "pa12",
+      "label": "段差の縁",
+      "file": "pa12-f1916f856314.stl",
+      "size_mm": [8,3,36],
+      "volume_mm3": 845.0467213720501,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "f1916f856314c7e2a7f7c309caf721dd3bb7ff2da683e6e08dbdc999764d9cf5"
+    },
+    "pa12-aaac23e90c32": {
+      "group": "pa12",
+      "label": "ねじ受け",
+      "file": "pa12-aaac23e90c32.stl",
+      "size_mm": [19.399993896484375,21.279468536376953,3],
+      "volume_mm3": 1153.7859634284396,
+      "triangles": 208,
+      "openings_mm": [
+        [5.6,5.6]
+      ],
+      "sha256": "aaac23e90c3235512a732817c7ad1fbb32b5323147d3a7a306c8e8dbaeb13724"
+    },
+    "pa12-3c46f0549acd": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-3c46f0549acd.stl",
+      "size_mm": [153.260009765625,3,6],
+      "volume_mm3": 2751.1988266940393,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "3c46f0549acdac8cf2b778f2a7d1f9294e42f0d0a1bcd166757b0b4a70a09d09"
+    },
+    "pa12-b1228d0cc3c2": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-b1228d0cc3c2.stl",
+      "size_mm": [153.260009765625,5,1],
+      "volume_mm3": 765.0636991266571,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "b1228d0cc3c2a3fa2b2c29414b2f456d6fe2cd853e177a5829c7f0f7e22513a7"
+    },
+    "pa12-24cf89ac1147": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-24cf89ac1147.stl",
+      "size_mm": [153.260009765625,3,7.400001525878906],
+      "volume_mm3": 3394.52422064672,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "24cf89ac11476669c09018f41f6ee585d6436a961ef1976d94e459298f56e653"
+    },
+    "pa12-04a62b502b0f": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-04a62b502b0f.stl",
+      "size_mm": [153.260009765625,5,2.4000015258789062],
+      "volume_mm3": 1837.4649855765074,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "04a62b502b0f77fb220c9df911a751733f993cc738fea5cc28058b4ae842fd83"
+    },
+    "pa12-960d1a76d6fa": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-960d1a76d6fa.stl",
+      "size_mm": [8,3,34.13099670410156],
+      "volume_mm3": 809.7996645409052,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "960d1a76d6fa27ef6eb06da338778c44a40136b743ccd61821f7374c36b96bdb"
+    },
+    "home-f15ef757d4ca": {
+      "group": "home",
+      "label": "着脱スタンド",
+      "file": "home-f15ef757d4ca.stl",
+      "size_mm": [264,75.91447448730469,30],
+      "volume_mm3": 198015.33307207574,
+      "triangles": 52,
+      "openings_mm": [],
+      "sha256": "f15ef757d4ca6ba7057e548b16fc87a3e6534fea328e68d06bb87a51d3f3cf23"
+    },
+    "home-a4d8683b6707": {
+      "group": "home",
+      "label": "スタンド連結板",
+      "file": "home-a4d8683b6707.stl",
+      "size_mm": [266.4903564453125,60,5],
+      "volume_mm3": 70851.76364216488,
+      "triangles": 44,
+      "openings_mm": [],
+      "sha256": "a4d8683b6707926f076890ea0b785897a9a3371c462998bc02ec6de8fa635b40"
+    },
+    "pa12-b954aafc82a1": {
+      "group": "pa12",
+      "label": "外周ガード",
+      "file": "pa12-b954aafc82a1.stl",
+      "size_mm": [8,3,54.13099670410156],
+      "volume_mm3": 1284.5551122674296,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "b954aafc82a15e292e56cab1f56c4694c2044aa112a2cff05f9d8d9c29520682"
+    },
+    "home-2e14742ce4d5": {
+      "group": "home",
+      "label": "内座金",
+      "file": "home-2e14742ce4d5.stl",
+      "size_mm": [13.400001525878906,13.400001525878906,0.5],
+      "volume_mm3": 57.8247815490904,
+      "triangles": 256,
+      "openings_mm": [
+        [5.6,5.6]
+      ],
+      "sha256": "2e14742ce4d5393b8b414255883ef64ea29d74c7c9bd6a7304b3be4255050a10"
+    },
+    "home-12b166ab20c6": {
+      "group": "home",
+      "label": "脚座",
+      "file": "home-12b166ab20c6.stl",
+      "size_mm": [26,26,4.5],
+      "volume_mm3": 3032.1635150638294,
+      "triangles": 236,
+      "openings_mm": [],
+      "sha256": "12b166ab20c6029109bfdf278140ef1adffb86014559c2ea77e367fa6e54ca9d"
+    }
+  },
+  "cases": {
+    "7u40-metal": {
+      "30": {
+        "totals": {
+          "pa12": 120,
+          "home": 94
+        },
+        "quantities": {
+          "pa12-2b6eb3d42220": {
+            "qty": 4,
+            "indices": [0,4,114,118],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-dd1f60bacb03": {
+            "qty": 4,
+            "indices": [1,5,115,119],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-5bdc2249c977": {
+            "qty": 8,
+            "indices": [2,6,116,120,359,363,408,412],
+            "layers": {
+              "body": 4,
+              "lid": 4
+            }
+          },
+          "pa12-8008cb5a1c5c": {
+            "qty": 4,
+            "indices": [3,7,117,121],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-13ee0915ba23": {
+            "qty": 8,
+            "indices": [8,9,122,123,236,237,301,302],
+            "layers": {
+              "body": 8
+            }
+          },
+          "home-2e60841da590": {
+            "qty": 16,
+            "indices": [12,13,31,32,126,127,145,146,240,241,259,260,305,306,324,325],
+            "layers": {
+              "body": 16
+            }
+          },
+          "pa12-67f0cff993e2": {
+            "qty": 8,
+            "indices": [14,33,128,147,242,261,307,326],
+            "layers": {
+              "body": 8
+            }
+          },
+          "home-daff117aaf23": {
+            "qty": 44,
+            "indices": [15,22,34,41,65,90,98,106,129,136,148,155,179,204,212,220,243,250,262,269,277,285,308,315,327,334,342,350,374,381,393,400,423,430,442,449,472,479,491,498,525,532,544,551],
+            "layers": {
+              "body": 28,
+              "lid": 16
+            }
+          },
+          "home-bf14140f50ee": {
+            "qty": 8,
+            "indices": [48,56,73,81,162,170,187,195],
+            "layers": {
+              "body": 8
+            }
+          },
+          "home-a164f60d9b2c": {
+            "qty": 10,
+            "indices": [55,63,72,80,88,169,177,186,194,202],
+            "layers": {
+              "body": 10
+            }
+          },
+          "pa12-ea53db42b178": {
+            "qty": 10,
+            "indices": [64,89,97,178,203,211,276,284,341,349],
+            "layers": {
+              "body": 10
+            }
+          },
+          "pa12-f06901ab3e20": {
+            "qty": 2,
+            "indices": [105,219],
+            "layers": {
+              "body": 2
+            }
+          },
+          "pa12-a557941045f7": {
+            "qty": 4,
+            "indices": [228,232,293,297],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-2c0c7a63c140": {
+            "qty": 4,
+            "indices": [229,233,294,298],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-443ed47bf1c4": {
+            "qty": 8,
+            "indices": [230,234,295,299,457,461,510,514],
+            "layers": {
+              "body": 4,
+              "lid": 4
+            }
+          },
+          "pa12-67ea23ae806b": {
+            "qty": 4,
+            "indices": [231,235,296,300],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-325384755188": {
+            "qty": 4,
+            "indices": [360,364,409,413],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-67aff171723a": {
+            "qty": 4,
+            "indices": [361,365,410,414],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-1c524c89a034": {
+            "qty": 4,
+            "indices": [362,366,411,415],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-cd6b91265ef7": {
+            "qty": 8,
+            "indices": [367,368,416,417,465,466,518,519],
+            "layers": {
+              "lid": 8
+            }
+          },
+          "home-24310fe387b7": {
+            "qty": 16,
+            "indices": [371,372,390,391,420,421,439,440,469,470,488,489,522,523,541,542],
+            "layers": {
+              "lid": 16
+            }
+          },
+          "pa12-60554430c76d": {
+            "qty": 8,
+            "indices": [373,392,422,441,471,490,524,543],
+            "layers": {
+              "lid": 8
+            }
+          },
+          "pa12-7a6453226064": {
+            "qty": 4,
+            "indices": [458,462,511,515],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-748be71b042d": {
+            "qty": 4,
+            "indices": [459,463,512,516],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-b7e1f9e2e183": {
+            "qty": 4,
+            "indices": [460,464,513,517],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-fa2908169b18": {
+            "qty": 4,
+            "indices": [505,507,558,560],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-bf3c3643779a": {
+            "qty": 4,
+            "indices": [506,508,559,561],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-39c21ba5e68b": {
+            "qty": 4,
+            "indices": [598,600,602,604],
+            "layers": {
+              "base": 4
+            }
+          }
+        },
+        "other": {
+          "hardware": {
+            "body / L金具 20 × 20 × 16": 8,
+            "body / 締結 M5 · 軸": 36,
+            "body / 締結 M5 · 六角ナット": 36,
+            "lid / L金具 20 × 20 × 16": 8,
+            "lid / 締結 M5 · 軸": 16,
+            "lid / 締結 M5 · 六角ナット": 16
+          },
+          "acrylic": {
+            "body / 本体 · 左板": 1,
+            "body / 本体 · 右板": 1,
+            "body / 本体 · 前板": 1,
+            "body / 本体 · 後板": 1,
+            "body / 本体 · 底板（一枚板）": 1,
+            "lid / 蓋 · 左板": 1,
+            "lid / 蓋 · 右板": 1,
+            "lid / 蓋 · 前板": 1,
+            "lid / 蓋 · 後板": 1,
+            "lid / 蓋 · 天板（一枚板）": 1
+          },
+          "rail_pcb": {
+            "rail / nuts-v2 · 204 mm": 6,
+            "rail / レール端ねじ": 12,
+            "rail / Fixer · 1.6 mm": 2,
+            "rail / Padder · 1.6 mm": 2
+          },
+          "rubber": {
+            "base / ゴム脚（仮）": 4
+          }
+        }
+      },
+      "50": {
+        "totals": {
+          "pa12": 120,
+          "home": 94
+        },
+        "quantities": {
+          "pa12-2b6eb3d42220": {
+            "qty": 4,
+            "indices": [0,4,114,118],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-dd1f60bacb03": {
+            "qty": 4,
+            "indices": [1,5,115,119],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-5bdc2249c977": {
+            "qty": 8,
+            "indices": [2,6,116,120,359,363,408,412],
+            "layers": {
+              "body": 4,
+              "lid": 4
+            }
+          },
+          "pa12-8008cb5a1c5c": {
+            "qty": 4,
+            "indices": [3,7,117,121],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-13ee0915ba23": {
+            "qty": 8,
+            "indices": [8,9,122,123,236,237,301,302],
+            "layers": {
+              "body": 8
+            }
+          },
+          "home-2e60841da590": {
+            "qty": 16,
+            "indices": [12,13,31,32,126,127,145,146,240,241,259,260,305,306,324,325],
+            "layers": {
+              "body": 16
+            }
+          },
+          "pa12-67f0cff993e2": {
+            "qty": 8,
+            "indices": [14,33,128,147,242,261,307,326],
+            "layers": {
+              "body": 8
+            }
+          },
+          "home-daff117aaf23": {
+            "qty": 44,
+            "indices": [15,22,34,41,65,90,98,106,129,136,148,155,179,204,212,220,243,250,262,269,277,285,308,315,327,334,342,350,374,381,393,400,423,430,442,449,472,479,491,498,525,532,544,551],
+            "layers": {
+              "body": 28,
+              "lid": 16
+            }
+          },
+          "home-bf14140f50ee": {
+            "qty": 8,
+            "indices": [48,56,73,81,162,170,187,195],
+            "layers": {
+              "body": 8
+            }
+          },
+          "home-a164f60d9b2c": {
+            "qty": 10,
+            "indices": [55,63,72,80,88,169,177,186,194,202],
+            "layers": {
+              "body": 10
+            }
+          },
+          "pa12-ea53db42b178": {
+            "qty": 10,
+            "indices": [64,89,97,178,203,211,276,284,341,349],
+            "layers": {
+              "body": 10
+            }
+          },
+          "pa12-f06901ab3e20": {
+            "qty": 2,
+            "indices": [105,219],
+            "layers": {
+              "body": 2
+            }
+          },
+          "pa12-a557941045f7": {
+            "qty": 4,
+            "indices": [228,232,293,297],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-2c0c7a63c140": {
+            "qty": 4,
+            "indices": [229,233,294,298],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-443ed47bf1c4": {
+            "qty": 8,
+            "indices": [230,234,295,299,457,461,510,514],
+            "layers": {
+              "body": 4,
+              "lid": 4
+            }
+          },
+          "pa12-67ea23ae806b": {
+            "qty": 4,
+            "indices": [231,235,296,300],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-325384755188": {
+            "qty": 4,
+            "indices": [360,364,409,413],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-67aff171723a": {
+            "qty": 4,
+            "indices": [361,365,410,414],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-1c524c89a034": {
+            "qty": 4,
+            "indices": [362,366,411,415],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-3a207d442d39": {
+            "qty": 8,
+            "indices": [367,368,416,417,465,466,518,519],
+            "layers": {
+              "lid": 8
+            }
+          },
+          "home-24310fe387b7": {
+            "qty": 16,
+            "indices": [371,372,390,391,420,421,439,440,469,470,488,489,522,523,541,542],
+            "layers": {
+              "lid": 16
+            }
+          },
+          "pa12-60554430c76d": {
+            "qty": 8,
+            "indices": [373,392,422,441,471,490,524,543],
+            "layers": {
+              "lid": 8
+            }
+          },
+          "pa12-7a6453226064": {
+            "qty": 4,
+            "indices": [458,462,511,515],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-748be71b042d": {
+            "qty": 4,
+            "indices": [459,463,512,516],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-b7e1f9e2e183": {
+            "qty": 4,
+            "indices": [460,464,513,517],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-fa2908169b18": {
+            "qty": 4,
+            "indices": [505,507,558,560],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-bf3c3643779a": {
+            "qty": 4,
+            "indices": [506,508,559,561],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-39c21ba5e68b": {
+            "qty": 4,
+            "indices": [598,600,602,604],
+            "layers": {
+              "base": 4
+            }
+          }
+        },
+        "other": {
+          "hardware": {
+            "body / L金具 20 × 20 × 16": 8,
+            "body / 締結 M5 · 軸": 36,
+            "body / 締結 M5 · 六角ナット": 36,
+            "lid / L金具 20 × 20 × 16": 8,
+            "lid / 締結 M5 · 軸": 16,
+            "lid / 締結 M5 · 六角ナット": 16
+          },
+          "acrylic": {
+            "body / 本体 · 左板": 1,
+            "body / 本体 · 右板": 1,
+            "body / 本体 · 前板": 1,
+            "body / 本体 · 後板": 1,
+            "body / 本体 · 底板（一枚板）": 1,
+            "lid / 蓋 · 左板": 1,
+            "lid / 蓋 · 右板": 1,
+            "lid / 蓋 · 前板": 1,
+            "lid / 蓋 · 後板": 1,
+            "lid / 蓋 · 天板（一枚板）": 1
+          },
+          "rail_pcb": {
+            "rail / nuts-v2 · 204 mm": 6,
+            "rail / レール端ねじ": 12,
+            "rail / Fixer · 1.6 mm": 2,
+            "rail / Padder · 1.6 mm": 2
+          },
+          "rubber": {
+            "base / ゴム脚（仮）": 4
+          }
+        }
+      }
+    },
+    "7u60-metal": {
+      "30": {
+        "totals": {
+          "pa12": 120,
+          "home": 94
+        },
+        "quantities": {
+          "pa12-2b6eb3d42220": {
+            "qty": 4,
+            "indices": [0,4,114,118],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-dd1f60bacb03": {
+            "qty": 4,
+            "indices": [1,5,115,119],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-5bdc2249c977": {
+            "qty": 8,
+            "indices": [2,6,116,120,359,363,408,412],
+            "layers": {
+              "body": 4,
+              "lid": 4
+            }
+          },
+          "pa12-8008cb5a1c5c": {
+            "qty": 4,
+            "indices": [3,7,117,121],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-13ee0915ba23": {
+            "qty": 8,
+            "indices": [8,9,122,123,236,237,301,302],
+            "layers": {
+              "body": 8
+            }
+          },
+          "home-2e60841da590": {
+            "qty": 16,
+            "indices": [12,13,31,32,126,127,145,146,240,241,259,260,305,306,324,325],
+            "layers": {
+              "body": 16
+            }
+          },
+          "pa12-67f0cff993e2": {
+            "qty": 8,
+            "indices": [14,33,128,147,242,261,307,326],
+            "layers": {
+              "body": 8
+            }
+          },
+          "home-daff117aaf23": {
+            "qty": 44,
+            "indices": [15,22,34,41,65,90,98,106,129,136,148,155,179,204,212,220,243,250,262,269,277,285,308,315,327,334,342,350,374,381,393,400,423,430,442,449,472,479,491,498,525,532,544,551],
+            "layers": {
+              "body": 28,
+              "lid": 16
+            }
+          },
+          "home-bf14140f50ee": {
+            "qty": 8,
+            "indices": [48,56,73,81,162,170,187,195],
+            "layers": {
+              "body": 8
+            }
+          },
+          "home-a164f60d9b2c": {
+            "qty": 10,
+            "indices": [55,63,72,80,88,169,177,186,194,202],
+            "layers": {
+              "body": 10
+            }
+          },
+          "pa12-04a1017d1c46": {
+            "qty": 10,
+            "indices": [64,89,97,178,203,211,276,284,341,349],
+            "layers": {
+              "body": 10
+            }
+          },
+          "pa12-f06901ab3e20": {
+            "qty": 2,
+            "indices": [105,219],
+            "layers": {
+              "body": 2
+            }
+          },
+          "pa12-2c0584498870": {
+            "qty": 4,
+            "indices": [228,232,293,297],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-bc7d6101ce73": {
+            "qty": 4,
+            "indices": [229,233,294,298],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-a4f4f2c718ce": {
+            "qty": 8,
+            "indices": [230,234,295,299,457,461,510,514],
+            "layers": {
+              "body": 4,
+              "lid": 4
+            }
+          },
+          "pa12-f7c535e4c8b9": {
+            "qty": 4,
+            "indices": [231,235,296,300],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-325384755188": {
+            "qty": 4,
+            "indices": [360,364,409,413],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-67aff171723a": {
+            "qty": 4,
+            "indices": [361,365,410,414],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-1c524c89a034": {
+            "qty": 4,
+            "indices": [362,366,411,415],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-cd6b91265ef7": {
+            "qty": 8,
+            "indices": [367,368,416,417,465,466,518,519],
+            "layers": {
+              "lid": 8
+            }
+          },
+          "home-24310fe387b7": {
+            "qty": 16,
+            "indices": [371,372,390,391,420,421,439,440,469,470,488,489,522,523,541,542],
+            "layers": {
+              "lid": 16
+            }
+          },
+          "pa12-60554430c76d": {
+            "qty": 8,
+            "indices": [373,392,422,441,471,490,524,543],
+            "layers": {
+              "lid": 8
+            }
+          },
+          "pa12-21662f5f952e": {
+            "qty": 4,
+            "indices": [458,462,511,515],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-812cab25f93c": {
+            "qty": 4,
+            "indices": [459,463,512,516],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-3a856ba7c2e9": {
+            "qty": 4,
+            "indices": [460,464,513,517],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-fa2908169b18": {
+            "qty": 4,
+            "indices": [505,507,558,560],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-bf3c3643779a": {
+            "qty": 4,
+            "indices": [506,508,559,561],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-39c21ba5e68b": {
+            "qty": 4,
+            "indices": [598,600,602,604],
+            "layers": {
+              "base": 4
+            }
+          }
+        },
+        "other": {
+          "hardware": {
+            "body / L金具 20 × 20 × 16": 8,
+            "body / 締結 M5 · 軸": 36,
+            "body / 締結 M5 · 六角ナット": 36,
+            "lid / L金具 20 × 20 × 16": 8,
+            "lid / 締結 M5 · 軸": 16,
+            "lid / 締結 M5 · 六角ナット": 16
+          },
+          "acrylic": {
+            "body / 本体 · 左板": 1,
+            "body / 本体 · 右板": 1,
+            "body / 本体 · 前板": 1,
+            "body / 本体 · 後板": 1,
+            "body / 本体 · 底板（一枚板）": 1,
+            "lid / 蓋 · 左板": 1,
+            "lid / 蓋 · 右板": 1,
+            "lid / 蓋 · 前板": 1,
+            "lid / 蓋 · 後板": 1,
+            "lid / 蓋 · 天板（一枚板）": 1
+          },
+          "rail_pcb": {
+            "rail / nuts-v2 · 305 mm": 6,
+            "rail / レール端ねじ": 12,
+            "rail / Fixer · 1.6 mm": 2,
+            "rail / Padder · 1.6 mm": 2
+          },
+          "rubber": {
+            "base / ゴム脚（仮）": 4
+          }
+        }
+      },
+      "50": {
+        "totals": {
+          "pa12": 120,
+          "home": 94
+        },
+        "quantities": {
+          "pa12-2b6eb3d42220": {
+            "qty": 4,
+            "indices": [0,4,114,118],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-dd1f60bacb03": {
+            "qty": 4,
+            "indices": [1,5,115,119],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-5bdc2249c977": {
+            "qty": 8,
+            "indices": [2,6,116,120,359,363,408,412],
+            "layers": {
+              "body": 4,
+              "lid": 4
+            }
+          },
+          "pa12-8008cb5a1c5c": {
+            "qty": 4,
+            "indices": [3,7,117,121],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-13ee0915ba23": {
+            "qty": 8,
+            "indices": [8,9,122,123,236,237,301,302],
+            "layers": {
+              "body": 8
+            }
+          },
+          "home-2e60841da590": {
+            "qty": 16,
+            "indices": [12,13,31,32,126,127,145,146,240,241,259,260,305,306,324,325],
+            "layers": {
+              "body": 16
+            }
+          },
+          "pa12-67f0cff993e2": {
+            "qty": 8,
+            "indices": [14,33,128,147,242,261,307,326],
+            "layers": {
+              "body": 8
+            }
+          },
+          "home-daff117aaf23": {
+            "qty": 44,
+            "indices": [15,22,34,41,65,90,98,106,129,136,148,155,179,204,212,220,243,250,262,269,277,285,308,315,327,334,342,350,374,381,393,400,423,430,442,449,472,479,491,498,525,532,544,551],
+            "layers": {
+              "body": 28,
+              "lid": 16
+            }
+          },
+          "home-bf14140f50ee": {
+            "qty": 8,
+            "indices": [48,56,73,81,162,170,187,195],
+            "layers": {
+              "body": 8
+            }
+          },
+          "home-a164f60d9b2c": {
+            "qty": 10,
+            "indices": [55,63,72,80,88,169,177,186,194,202],
+            "layers": {
+              "body": 10
+            }
+          },
+          "pa12-04a1017d1c46": {
+            "qty": 10,
+            "indices": [64,89,97,178,203,211,276,284,341,349],
+            "layers": {
+              "body": 10
+            }
+          },
+          "pa12-f06901ab3e20": {
+            "qty": 2,
+            "indices": [105,219],
+            "layers": {
+              "body": 2
+            }
+          },
+          "pa12-2c0584498870": {
+            "qty": 4,
+            "indices": [228,232,293,297],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-bc7d6101ce73": {
+            "qty": 4,
+            "indices": [229,233,294,298],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-a4f4f2c718ce": {
+            "qty": 8,
+            "indices": [230,234,295,299,457,461,510,514],
+            "layers": {
+              "body": 4,
+              "lid": 4
+            }
+          },
+          "pa12-f7c535e4c8b9": {
+            "qty": 4,
+            "indices": [231,235,296,300],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-325384755188": {
+            "qty": 4,
+            "indices": [360,364,409,413],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-67aff171723a": {
+            "qty": 4,
+            "indices": [361,365,410,414],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-1c524c89a034": {
+            "qty": 4,
+            "indices": [362,366,411,415],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-3a207d442d39": {
+            "qty": 8,
+            "indices": [367,368,416,417,465,466,518,519],
+            "layers": {
+              "lid": 8
+            }
+          },
+          "home-24310fe387b7": {
+            "qty": 16,
+            "indices": [371,372,390,391,420,421,439,440,469,470,488,489,522,523,541,542],
+            "layers": {
+              "lid": 16
+            }
+          },
+          "pa12-60554430c76d": {
+            "qty": 8,
+            "indices": [373,392,422,441,471,490,524,543],
+            "layers": {
+              "lid": 8
+            }
+          },
+          "pa12-21662f5f952e": {
+            "qty": 4,
+            "indices": [458,462,511,515],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-812cab25f93c": {
+            "qty": 4,
+            "indices": [459,463,512,516],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-3a856ba7c2e9": {
+            "qty": 4,
+            "indices": [460,464,513,517],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-fa2908169b18": {
+            "qty": 4,
+            "indices": [505,507,558,560],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-bf3c3643779a": {
+            "qty": 4,
+            "indices": [506,508,559,561],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-39c21ba5e68b": {
+            "qty": 4,
+            "indices": [598,600,602,604],
+            "layers": {
+              "base": 4
+            }
+          }
+        },
+        "other": {
+          "hardware": {
+            "body / L金具 20 × 20 × 16": 8,
+            "body / 締結 M5 · 軸": 36,
+            "body / 締結 M5 · 六角ナット": 36,
+            "lid / L金具 20 × 20 × 16": 8,
+            "lid / 締結 M5 · 軸": 16,
+            "lid / 締結 M5 · 六角ナット": 16
+          },
+          "acrylic": {
+            "body / 本体 · 左板": 1,
+            "body / 本体 · 右板": 1,
+            "body / 本体 · 前板": 1,
+            "body / 本体 · 後板": 1,
+            "body / 本体 · 底板（一枚板）": 1,
+            "lid / 蓋 · 左板": 1,
+            "lid / 蓋 · 右板": 1,
+            "lid / 蓋 · 前板": 1,
+            "lid / 蓋 · 後板": 1,
+            "lid / 蓋 · 天板（一枚板）": 1
+          },
+          "rail_pcb": {
+            "rail / nuts-v2 · 305 mm": 6,
+            "rail / レール端ねじ": 12,
+            "rail / Fixer · 1.6 mm": 2,
+            "rail / Padder · 1.6 mm": 2
+          },
+          "rubber": {
+            "base / ゴム脚（仮）": 4
+          }
+        }
+      }
+    },
+    "7u84-metal": {
+      "30": {
+        "totals": {
+          "pa12": 136,
+          "home": 94
+        },
+        "quantities": {
+          "pa12-2b6eb3d42220": {
+            "qty": 4,
+            "indices": [0,4,114,118],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-dd1f60bacb03": {
+            "qty": 4,
+            "indices": [1,5,115,119],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-5bdc2249c977": {
+            "qty": 8,
+            "indices": [2,6,116,120,367,371,416,420],
+            "layers": {
+              "body": 4,
+              "lid": 4
+            }
+          },
+          "pa12-8008cb5a1c5c": {
+            "qty": 4,
+            "indices": [3,7,117,121],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-72f4514cbdab": {
+            "qty": 8,
+            "indices": [8,9,122,123,240,241,309,310],
+            "layers": {
+              "body": 8
+            }
+          },
+          "home-2e60841da590": {
+            "qty": 16,
+            "indices": [12,13,31,32,126,127,145,146,244,245,263,264,313,314,332,333],
+            "layers": {
+              "body": 16
+            }
+          },
+          "pa12-67f0cff993e2": {
+            "qty": 8,
+            "indices": [14,33,128,147,246,265,315,334],
+            "layers": {
+              "body": 8
+            }
+          },
+          "home-daff117aaf23": {
+            "qty": 44,
+            "indices": [15,22,34,41,65,90,98,106,129,136,148,155,179,204,212,220,247,254,266,273,281,289,316,323,335,342,350,358,382,389,401,408,431,438,450,457,484,491,503,510,541,548,560,567],
+            "layers": {
+              "body": 28,
+              "lid": 16
+            }
+          },
+          "home-bf14140f50ee": {
+            "qty": 8,
+            "indices": [48,56,73,81,162,170,187,195],
+            "layers": {
+              "body": 8
+            }
+          },
+          "home-a164f60d9b2c": {
+            "qty": 10,
+            "indices": [55,63,72,80,88,169,177,186,194,202],
+            "layers": {
+              "body": 10
+            }
+          },
+          "pa12-04a1017d1c46": {
+            "qty": 10,
+            "indices": [64,89,97,178,203,211,280,288,349,357],
+            "layers": {
+              "body": 10
+            }
+          },
+          "pa12-f06901ab3e20": {
+            "qty": 2,
+            "indices": [105,219],
+            "layers": {
+              "body": 2
+            }
+          },
+          "pa12-2bd32bc9a92d": {
+            "qty": 6,
+            "indices": [228,232,236,297,301,305],
+            "layers": {
+              "body": 6
+            }
+          },
+          "pa12-1396cde04b88": {
+            "qty": 6,
+            "indices": [229,233,237,298,302,306],
+            "layers": {
+              "body": 6
+            }
+          },
+          "pa12-e372a0f6c383": {
+            "qty": 12,
+            "indices": [230,234,238,299,303,307,465,469,473,522,526,530],
+            "layers": {
+              "body": 6,
+              "lid": 6
+            }
+          },
+          "pa12-174a929159a6": {
+            "qty": 6,
+            "indices": [231,235,239,300,304,308],
+            "layers": {
+              "body": 6
+            }
+          },
+          "pa12-325384755188": {
+            "qty": 4,
+            "indices": [368,372,417,421],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-67aff171723a": {
+            "qty": 4,
+            "indices": [369,373,418,422],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-1c524c89a034": {
+            "qty": 4,
+            "indices": [370,374,419,423],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-6053b91b8d05": {
+            "qty": 8,
+            "indices": [375,376,424,425,477,478,534,535],
+            "layers": {
+              "lid": 8
+            }
+          },
+          "home-24310fe387b7": {
+            "qty": 16,
+            "indices": [379,380,398,399,428,429,447,448,481,482,500,501,538,539,557,558],
+            "layers": {
+              "lid": 16
+            }
+          },
+          "pa12-60554430c76d": {
+            "qty": 8,
+            "indices": [381,400,430,449,483,502,540,559],
+            "layers": {
+              "lid": 8
+            }
+          },
+          "pa12-ffc3a81eda74": {
+            "qty": 6,
+            "indices": [466,470,474,523,527,531],
+            "layers": {
+              "lid": 6
+            }
+          },
+          "pa12-72f9f441c2e7": {
+            "qty": 6,
+            "indices": [467,471,475,524,528,532],
+            "layers": {
+              "lid": 6
+            }
+          },
+          "pa12-47e4c418bfdc": {
+            "qty": 6,
+            "indices": [468,472,476,525,529,533],
+            "layers": {
+              "lid": 6
+            }
+          },
+          "pa12-fa2908169b18": {
+            "qty": 4,
+            "indices": [517,519,574,576],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-bf3c3643779a": {
+            "qty": 4,
+            "indices": [518,520,575,577],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-39c21ba5e68b": {
+            "qty": 4,
+            "indices": [620,622,624,626],
+            "layers": {
+              "base": 4
+            }
+          }
+        },
+        "other": {
+          "hardware": {
+            "body / L金具 20 × 20 × 16": 8,
+            "body / 締結 M5 · 軸": 36,
+            "body / 締結 M5 · 六角ナット": 36,
+            "lid / L金具 20 × 20 × 16": 8,
+            "lid / 締結 M5 · 軸": 16,
+            "lid / 締結 M5 · 六角ナット": 16
+          },
+          "acrylic": {
+            "body / 本体 · 左板": 1,
+            "body / 本体 · 右板": 1,
+            "body / 本体 · 前板": 1,
+            "body / 本体 · 後板": 1,
+            "body / 本体 · 底板（一枚板）": 1,
+            "lid / 蓋 · 左板": 1,
+            "lid / 蓋 · 右板": 1,
+            "lid / 蓋 · 前板": 1,
+            "lid / 蓋 · 後板": 1,
+            "lid / 蓋 · 天板（一枚板）": 1
+          },
+          "rail_pcb": {
+            "rail / Gie-Tec 84HP · 432 mm": 6,
+            "rail / M3 ストリップ · 84穴": 6,
+            "rail / レール端ねじ": 12,
+            "rail / Fixer · 1.6 mm": 2,
+            "rail / Padder · 1.6 mm": 2
+          },
+          "rubber": {
+            "base / ゴム脚（仮）": 4
+          }
+        }
+      },
+      "50": {
+        "totals": {
+          "pa12": 136,
+          "home": 94
+        },
+        "quantities": {
+          "pa12-2b6eb3d42220": {
+            "qty": 4,
+            "indices": [0,4,114,118],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-dd1f60bacb03": {
+            "qty": 4,
+            "indices": [1,5,115,119],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-5bdc2249c977": {
+            "qty": 8,
+            "indices": [2,6,116,120,367,371,416,420],
+            "layers": {
+              "body": 4,
+              "lid": 4
+            }
+          },
+          "pa12-8008cb5a1c5c": {
+            "qty": 4,
+            "indices": [3,7,117,121],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-72f4514cbdab": {
+            "qty": 8,
+            "indices": [8,9,122,123,240,241,309,310],
+            "layers": {
+              "body": 8
+            }
+          },
+          "home-2e60841da590": {
+            "qty": 16,
+            "indices": [12,13,31,32,126,127,145,146,244,245,263,264,313,314,332,333],
+            "layers": {
+              "body": 16
+            }
+          },
+          "pa12-67f0cff993e2": {
+            "qty": 8,
+            "indices": [14,33,128,147,246,265,315,334],
+            "layers": {
+              "body": 8
+            }
+          },
+          "home-daff117aaf23": {
+            "qty": 44,
+            "indices": [15,22,34,41,65,90,98,106,129,136,148,155,179,204,212,220,247,254,266,273,281,289,316,323,335,342,350,358,382,389,401,408,431,438,450,457,484,491,503,510,541,548,560,567],
+            "layers": {
+              "body": 28,
+              "lid": 16
+            }
+          },
+          "home-bf14140f50ee": {
+            "qty": 8,
+            "indices": [48,56,73,81,162,170,187,195],
+            "layers": {
+              "body": 8
+            }
+          },
+          "home-a164f60d9b2c": {
+            "qty": 10,
+            "indices": [55,63,72,80,88,169,177,186,194,202],
+            "layers": {
+              "body": 10
+            }
+          },
+          "pa12-04a1017d1c46": {
+            "qty": 10,
+            "indices": [64,89,97,178,203,211,280,288,349,357],
+            "layers": {
+              "body": 10
+            }
+          },
+          "pa12-f06901ab3e20": {
+            "qty": 2,
+            "indices": [105,219],
+            "layers": {
+              "body": 2
+            }
+          },
+          "pa12-2bd32bc9a92d": {
+            "qty": 6,
+            "indices": [228,232,236,297,301,305],
+            "layers": {
+              "body": 6
+            }
+          },
+          "pa12-1396cde04b88": {
+            "qty": 6,
+            "indices": [229,233,237,298,302,306],
+            "layers": {
+              "body": 6
+            }
+          },
+          "pa12-e372a0f6c383": {
+            "qty": 12,
+            "indices": [230,234,238,299,303,307,465,469,473,522,526,530],
+            "layers": {
+              "body": 6,
+              "lid": 6
+            }
+          },
+          "pa12-174a929159a6": {
+            "qty": 6,
+            "indices": [231,235,239,300,304,308],
+            "layers": {
+              "body": 6
+            }
+          },
+          "pa12-325384755188": {
+            "qty": 4,
+            "indices": [368,372,417,421],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-67aff171723a": {
+            "qty": 4,
+            "indices": [369,373,418,422],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-1c524c89a034": {
+            "qty": 4,
+            "indices": [370,374,419,423],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-69ea8e07ddbf": {
+            "qty": 8,
+            "indices": [375,376,424,425,477,478,534,535],
+            "layers": {
+              "lid": 8
+            }
+          },
+          "home-24310fe387b7": {
+            "qty": 16,
+            "indices": [379,380,398,399,428,429,447,448,481,482,500,501,538,539,557,558],
+            "layers": {
+              "lid": 16
+            }
+          },
+          "pa12-60554430c76d": {
+            "qty": 8,
+            "indices": [381,400,430,449,483,502,540,559],
+            "layers": {
+              "lid": 8
+            }
+          },
+          "pa12-ffc3a81eda74": {
+            "qty": 6,
+            "indices": [466,470,474,523,527,531],
+            "layers": {
+              "lid": 6
+            }
+          },
+          "pa12-72f9f441c2e7": {
+            "qty": 6,
+            "indices": [467,471,475,524,528,532],
+            "layers": {
+              "lid": 6
+            }
+          },
+          "pa12-47e4c418bfdc": {
+            "qty": 6,
+            "indices": [468,472,476,525,529,533],
+            "layers": {
+              "lid": 6
+            }
+          },
+          "pa12-fa2908169b18": {
+            "qty": 4,
+            "indices": [517,519,574,576],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-bf3c3643779a": {
+            "qty": 4,
+            "indices": [518,520,575,577],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-39c21ba5e68b": {
+            "qty": 4,
+            "indices": [620,622,624,626],
+            "layers": {
+              "base": 4
+            }
+          }
+        },
+        "other": {
+          "hardware": {
+            "body / L金具 20 × 20 × 16": 8,
+            "body / 締結 M5 · 軸": 36,
+            "body / 締結 M5 · 六角ナット": 36,
+            "lid / L金具 20 × 20 × 16": 8,
+            "lid / 締結 M5 · 軸": 16,
+            "lid / 締結 M5 · 六角ナット": 16
+          },
+          "acrylic": {
+            "body / 本体 · 左板": 1,
+            "body / 本体 · 右板": 1,
+            "body / 本体 · 前板": 1,
+            "body / 本体 · 後板": 1,
+            "body / 本体 · 底板（一枚板）": 1,
+            "lid / 蓋 · 左板": 1,
+            "lid / 蓋 · 右板": 1,
+            "lid / 蓋 · 前板": 1,
+            "lid / 蓋 · 後板": 1,
+            "lid / 蓋 · 天板（一枚板）": 1
+          },
+          "rail_pcb": {
+            "rail / Gie-Tec 84HP · 432 mm": 6,
+            "rail / M3 ストリップ · 84穴": 6,
+            "rail / レール端ねじ": 12,
+            "rail / Fixer · 1.6 mm": 2,
+            "rail / Padder · 1.6 mm": 2
+          },
+          "rubber": {
+            "base / ゴム脚（仮）": 4
+          }
+        }
+      }
+    },
+    "3u60-metal": {
+      "30": {
+        "totals": {
+          "pa12": 96,
+          "home": 70
+        },
+        "quantities": {
+          "pa12-784e44255ff1": {
+            "qty": 2,
+            "indices": [0,50],
+            "layers": {
+              "body": 2
+            }
+          },
+          "pa12-ac8b04ab64ee": {
+            "qty": 2,
+            "indices": [1,51],
+            "layers": {
+              "body": 2
+            }
+          },
+          "pa12-43d9844e9751": {
+            "qty": 4,
+            "indices": [2,52,231,276],
+            "layers": {
+              "body": 2,
+              "lid": 2
+            }
+          },
+          "pa12-281d6ff2ab30": {
+            "qty": 2,
+            "indices": [3,53],
+            "layers": {
+              "body": 2
+            }
+          },
+          "pa12-72f4514cbdab": {
+            "qty": 8,
+            "indices": [4,5,54,55,108,109,173,174],
+            "layers": {
+              "body": 8
+            }
+          },
+          "home-2e60841da590": {
+            "qty": 12,
+            "indices": [8,9,58,59,112,113,131,132,177,178,196,197],
+            "layers": {
+              "body": 12
+            }
+          },
+          "pa12-67f0cff993e2": {
+            "qty": 6,
+            "indices": [10,60,114,133,179,198],
+            "layers": {
+              "body": 6
+            }
+          },
+          "home-daff117aaf23": {
+            "qty": 34,
+            "indices": [11,18,42,61,68,92,115,122,134,141,149,157,180,187,199,206,214,222,242,249,261,268,287,294,306,313,336,343,355,362,389,396,408,415],
+            "layers": {
+              "body": 18,
+              "lid": 16
+            }
+          },
+          "home-bf14140f50ee": {
+            "qty": 4,
+            "indices": [25,33,75,83],
+            "layers": {
+              "body": 4
+            }
+          },
+          "home-a164f60d9b2c": {
+            "qty": 4,
+            "indices": [32,40,82,90],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-6d9c1d396dd5": {
+            "qty": 6,
+            "indices": [41,91,148,156,213,221],
+            "layers": {
+              "body": 6
+            }
+          },
+          "pa12-2c0584498870": {
+            "qty": 4,
+            "indices": [100,104,165,169],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-bc7d6101ce73": {
+            "qty": 4,
+            "indices": [101,105,166,170],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-a4f4f2c718ce": {
+            "qty": 8,
+            "indices": [102,106,167,171,321,325,374,378],
+            "layers": {
+              "body": 4,
+              "lid": 4
+            }
+          },
+          "pa12-f7c535e4c8b9": {
+            "qty": 4,
+            "indices": [103,107,168,172],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-7ce4dc8dd411": {
+            "qty": 2,
+            "indices": [232,277],
+            "layers": {
+              "lid": 2
+            }
+          },
+          "pa12-90a8ef071dde": {
+            "qty": 2,
+            "indices": [233,278],
+            "layers": {
+              "lid": 2
+            }
+          },
+          "pa12-e333ac5fc067": {
+            "qty": 2,
+            "indices": [234,279],
+            "layers": {
+              "lid": 2
+            }
+          },
+          "pa12-bb9cc605e13b": {
+            "qty": 8,
+            "indices": [235,236,280,281,329,330,382,383],
+            "layers": {
+              "lid": 8
+            }
+          },
+          "home-24310fe387b7": {
+            "qty": 16,
+            "indices": [239,240,258,259,284,285,303,304,333,334,352,353,386,387,405,406],
+            "layers": {
+              "lid": 16
+            }
+          },
+          "pa12-60554430c76d": {
+            "qty": 8,
+            "indices": [241,260,286,305,335,354,388,407],
+            "layers": {
+              "lid": 8
+            }
+          },
+          "pa12-21662f5f952e": {
+            "qty": 4,
+            "indices": [322,326,375,379],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-812cab25f93c": {
+            "qty": 4,
+            "indices": [323,327,376,380],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-3a856ba7c2e9": {
+            "qty": 4,
+            "indices": [324,328,377,381],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-fa2908169b18": {
+            "qty": 4,
+            "indices": [369,371,422,424],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-bf3c3643779a": {
+            "qty": 4,
+            "indices": [370,372,423,425],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-39c21ba5e68b": {
+            "qty": 4,
+            "indices": [442,444,446,448],
+            "layers": {
+              "base": 4
+            }
+          }
+        },
+        "other": {
+          "hardware": {
+            "body / L金具 20 × 20 × 16": 6,
+            "body / 締結 M5 · 軸": 22,
+            "body / 締結 M5 · 六角ナット": 22,
+            "lid / L金具 20 × 20 × 16": 8,
+            "lid / 締結 M5 · 軸": 16,
+            "lid / 締結 M5 · 六角ナット": 16
+          },
+          "acrylic": {
+            "body / 本体 · 左板": 1,
+            "body / 本体 · 右板": 1,
+            "body / 本体 · 前板": 1,
+            "body / 本体 · 後板": 1,
+            "body / 本体 · 底板（一枚板）": 1,
+            "lid / 蓋 · 左板": 1,
+            "lid / 蓋 · 右板": 1,
+            "lid / 蓋 · 前板": 1,
+            "lid / 蓋 · 後板": 1,
+            "lid / 蓋 · 天板（一枚板）": 1
+          },
+          "rail_pcb": {
+            "rail / nuts-v2 · 305 mm": 2,
+            "rail / レール端ねじ": 4,
+            "rail / Fixer · 1.6 mm": 2,
+            "rail / Padder · 1.6 mm": 2
+          },
+          "rubber": {
+            "base / ゴム脚（仮）": 4
+          }
+        }
+      },
+      "50": {
+        "totals": {
+          "pa12": 96,
+          "home": 70
+        },
+        "quantities": {
+          "pa12-784e44255ff1": {
+            "qty": 2,
+            "indices": [0,50],
+            "layers": {
+              "body": 2
+            }
+          },
+          "pa12-ac8b04ab64ee": {
+            "qty": 2,
+            "indices": [1,51],
+            "layers": {
+              "body": 2
+            }
+          },
+          "pa12-43d9844e9751": {
+            "qty": 4,
+            "indices": [2,52,231,276],
+            "layers": {
+              "body": 2,
+              "lid": 2
+            }
+          },
+          "pa12-281d6ff2ab30": {
+            "qty": 2,
+            "indices": [3,53],
+            "layers": {
+              "body": 2
+            }
+          },
+          "pa12-72f4514cbdab": {
+            "qty": 8,
+            "indices": [4,5,54,55,108,109,173,174],
+            "layers": {
+              "body": 8
+            }
+          },
+          "home-2e60841da590": {
+            "qty": 12,
+            "indices": [8,9,58,59,112,113,131,132,177,178,196,197],
+            "layers": {
+              "body": 12
+            }
+          },
+          "pa12-67f0cff993e2": {
+            "qty": 6,
+            "indices": [10,60,114,133,179,198],
+            "layers": {
+              "body": 6
+            }
+          },
+          "home-daff117aaf23": {
+            "qty": 34,
+            "indices": [11,18,42,61,68,92,115,122,134,141,149,157,180,187,199,206,214,222,242,249,261,268,287,294,306,313,336,343,355,362,389,396,408,415],
+            "layers": {
+              "body": 18,
+              "lid": 16
+            }
+          },
+          "home-bf14140f50ee": {
+            "qty": 4,
+            "indices": [25,33,75,83],
+            "layers": {
+              "body": 4
+            }
+          },
+          "home-a164f60d9b2c": {
+            "qty": 4,
+            "indices": [32,40,82,90],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-6d9c1d396dd5": {
+            "qty": 6,
+            "indices": [41,91,148,156,213,221],
+            "layers": {
+              "body": 6
+            }
+          },
+          "pa12-2c0584498870": {
+            "qty": 4,
+            "indices": [100,104,165,169],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-bc7d6101ce73": {
+            "qty": 4,
+            "indices": [101,105,166,170],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-a4f4f2c718ce": {
+            "qty": 8,
+            "indices": [102,106,167,171,321,325,374,378],
+            "layers": {
+              "body": 4,
+              "lid": 4
+            }
+          },
+          "pa12-f7c535e4c8b9": {
+            "qty": 4,
+            "indices": [103,107,168,172],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-7ce4dc8dd411": {
+            "qty": 2,
+            "indices": [232,277],
+            "layers": {
+              "lid": 2
+            }
+          },
+          "pa12-90a8ef071dde": {
+            "qty": 2,
+            "indices": [233,278],
+            "layers": {
+              "lid": 2
+            }
+          },
+          "pa12-e333ac5fc067": {
+            "qty": 2,
+            "indices": [234,279],
+            "layers": {
+              "lid": 2
+            }
+          },
+          "pa12-fe4b202cc76a": {
+            "qty": 8,
+            "indices": [235,236,280,281,329,330,382,383],
+            "layers": {
+              "lid": 8
+            }
+          },
+          "home-24310fe387b7": {
+            "qty": 16,
+            "indices": [239,240,258,259,284,285,303,304,333,334,352,353,386,387,405,406],
+            "layers": {
+              "lid": 16
+            }
+          },
+          "pa12-60554430c76d": {
+            "qty": 8,
+            "indices": [241,260,286,305,335,354,388,407],
+            "layers": {
+              "lid": 8
+            }
+          },
+          "pa12-21662f5f952e": {
+            "qty": 4,
+            "indices": [322,326,375,379],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-812cab25f93c": {
+            "qty": 4,
+            "indices": [323,327,376,380],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-3a856ba7c2e9": {
+            "qty": 4,
+            "indices": [324,328,377,381],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-fa2908169b18": {
+            "qty": 4,
+            "indices": [369,371,422,424],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-bf3c3643779a": {
+            "qty": 4,
+            "indices": [370,372,423,425],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-39c21ba5e68b": {
+            "qty": 4,
+            "indices": [442,444,446,448],
+            "layers": {
+              "base": 4
+            }
+          }
+        },
+        "other": {
+          "hardware": {
+            "body / L金具 20 × 20 × 16": 6,
+            "body / 締結 M5 · 軸": 22,
+            "body / 締結 M5 · 六角ナット": 22,
+            "lid / L金具 20 × 20 × 16": 8,
+            "lid / 締結 M5 · 軸": 16,
+            "lid / 締結 M5 · 六角ナット": 16
+          },
+          "acrylic": {
+            "body / 本体 · 左板": 1,
+            "body / 本体 · 右板": 1,
+            "body / 本体 · 前板": 1,
+            "body / 本体 · 後板": 1,
+            "body / 本体 · 底板（一枚板）": 1,
+            "lid / 蓋 · 左板": 1,
+            "lid / 蓋 · 右板": 1,
+            "lid / 蓋 · 前板": 1,
+            "lid / 蓋 · 後板": 1,
+            "lid / 蓋 · 天板（一枚板）": 1
+          },
+          "rail_pcb": {
+            "rail / nuts-v2 · 305 mm": 2,
+            "rail / レール端ねじ": 4,
+            "rail / Fixer · 1.6 mm": 2,
+            "rail / Padder · 1.6 mm": 2
+          },
+          "rubber": {
+            "base / ゴム脚（仮）": 4
+          }
+        }
+      }
+    },
+    "3u84-metal": {
+      "30": {
+        "totals": {
+          "pa12": 112,
+          "home": 70
+        },
+        "quantities": {
+          "pa12-784e44255ff1": {
+            "qty": 2,
+            "indices": [0,50],
+            "layers": {
+              "body": 2
+            }
+          },
+          "pa12-ac8b04ab64ee": {
+            "qty": 2,
+            "indices": [1,51],
+            "layers": {
+              "body": 2
+            }
+          },
+          "pa12-43d9844e9751": {
+            "qty": 4,
+            "indices": [2,52,239,284],
+            "layers": {
+              "body": 2,
+              "lid": 2
+            }
+          },
+          "pa12-281d6ff2ab30": {
+            "qty": 2,
+            "indices": [3,53],
+            "layers": {
+              "body": 2
+            }
+          },
+          "pa12-72f4514cbdab": {
+            "qty": 8,
+            "indices": [4,5,54,55,112,113,181,182],
+            "layers": {
+              "body": 8
+            }
+          },
+          "home-2e60841da590": {
+            "qty": 12,
+            "indices": [8,9,58,59,116,117,135,136,185,186,204,205],
+            "layers": {
+              "body": 12
+            }
+          },
+          "pa12-67f0cff993e2": {
+            "qty": 6,
+            "indices": [10,60,118,137,187,206],
+            "layers": {
+              "body": 6
+            }
+          },
+          "home-daff117aaf23": {
+            "qty": 34,
+            "indices": [11,18,42,61,68,92,119,126,138,145,153,161,188,195,207,214,222,230,250,257,269,276,295,302,314,321,348,355,367,374,405,412,424,431],
+            "layers": {
+              "body": 18,
+              "lid": 16
+            }
+          },
+          "home-bf14140f50ee": {
+            "qty": 4,
+            "indices": [25,33,75,83],
+            "layers": {
+              "body": 4
+            }
+          },
+          "home-a164f60d9b2c": {
+            "qty": 4,
+            "indices": [32,40,82,90],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-6d9c1d396dd5": {
+            "qty": 6,
+            "indices": [41,91,152,160,221,229],
+            "layers": {
+              "body": 6
+            }
+          },
+          "pa12-2bd32bc9a92d": {
+            "qty": 6,
+            "indices": [100,104,108,169,173,177],
+            "layers": {
+              "body": 6
+            }
+          },
+          "pa12-1396cde04b88": {
+            "qty": 6,
+            "indices": [101,105,109,170,174,178],
+            "layers": {
+              "body": 6
+            }
+          },
+          "pa12-e372a0f6c383": {
+            "qty": 12,
+            "indices": [102,106,110,171,175,179,329,333,337,386,390,394],
+            "layers": {
+              "body": 6,
+              "lid": 6
+            }
+          },
+          "pa12-174a929159a6": {
+            "qty": 6,
+            "indices": [103,107,111,172,176,180],
+            "layers": {
+              "body": 6
+            }
+          },
+          "pa12-7ce4dc8dd411": {
+            "qty": 2,
+            "indices": [240,285],
+            "layers": {
+              "lid": 2
+            }
+          },
+          "pa12-90a8ef071dde": {
+            "qty": 2,
+            "indices": [241,286],
+            "layers": {
+              "lid": 2
+            }
+          },
+          "pa12-e333ac5fc067": {
+            "qty": 2,
+            "indices": [242,287],
+            "layers": {
+              "lid": 2
+            }
+          },
+          "pa12-90910233c7ad": {
+            "qty": 8,
+            "indices": [243,244,288,289,341,342,398,399],
+            "layers": {
+              "lid": 8
+            }
+          },
+          "home-24310fe387b7": {
+            "qty": 16,
+            "indices": [247,248,266,267,292,293,311,312,345,346,364,365,402,403,421,422],
+            "layers": {
+              "lid": 16
+            }
+          },
+          "pa12-60554430c76d": {
+            "qty": 8,
+            "indices": [249,268,294,313,347,366,404,423],
+            "layers": {
+              "lid": 8
+            }
+          },
+          "pa12-ffc3a81eda74": {
+            "qty": 6,
+            "indices": [330,334,338,387,391,395],
+            "layers": {
+              "lid": 6
+            }
+          },
+          "pa12-72f9f441c2e7": {
+            "qty": 6,
+            "indices": [331,335,339,388,392,396],
+            "layers": {
+              "lid": 6
+            }
+          },
+          "pa12-47e4c418bfdc": {
+            "qty": 6,
+            "indices": [332,336,340,389,393,397],
+            "layers": {
+              "lid": 6
+            }
+          },
+          "pa12-fa2908169b18": {
+            "qty": 4,
+            "indices": [381,383,438,440],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-bf3c3643779a": {
+            "qty": 4,
+            "indices": [382,384,439,441],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-39c21ba5e68b": {
+            "qty": 4,
+            "indices": [460,462,464,466],
+            "layers": {
+              "base": 4
+            }
+          }
+        },
+        "other": {
+          "hardware": {
+            "body / L金具 20 × 20 × 16": 6,
+            "body / 締結 M5 · 軸": 22,
+            "body / 締結 M5 · 六角ナット": 22,
+            "lid / L金具 20 × 20 × 16": 8,
+            "lid / 締結 M5 · 軸": 16,
+            "lid / 締結 M5 · 六角ナット": 16
+          },
+          "acrylic": {
+            "body / 本体 · 左板": 1,
+            "body / 本体 · 右板": 1,
+            "body / 本体 · 前板": 1,
+            "body / 本体 · 後板": 1,
+            "body / 本体 · 底板（一枚板）": 1,
+            "lid / 蓋 · 左板": 1,
+            "lid / 蓋 · 右板": 1,
+            "lid / 蓋 · 前板": 1,
+            "lid / 蓋 · 後板": 1,
+            "lid / 蓋 · 天板（一枚板）": 1
+          },
+          "rail_pcb": {
+            "rail / Gie-Tec 84HP · 432 mm": 2,
+            "rail / M3 ストリップ · 84穴": 2,
+            "rail / レール端ねじ": 4,
+            "rail / Fixer · 1.6 mm": 2,
+            "rail / Padder · 1.6 mm": 2
+          },
+          "rubber": {
+            "base / ゴム脚（仮）": 4
+          }
+        }
+      },
+      "50": {
+        "totals": {
+          "pa12": 112,
+          "home": 70
+        },
+        "quantities": {
+          "pa12-784e44255ff1": {
+            "qty": 2,
+            "indices": [0,50],
+            "layers": {
+              "body": 2
+            }
+          },
+          "pa12-ac8b04ab64ee": {
+            "qty": 2,
+            "indices": [1,51],
+            "layers": {
+              "body": 2
+            }
+          },
+          "pa12-43d9844e9751": {
+            "qty": 4,
+            "indices": [2,52,239,284],
+            "layers": {
+              "body": 2,
+              "lid": 2
+            }
+          },
+          "pa12-281d6ff2ab30": {
+            "qty": 2,
+            "indices": [3,53],
+            "layers": {
+              "body": 2
+            }
+          },
+          "pa12-72f4514cbdab": {
+            "qty": 8,
+            "indices": [4,5,54,55,112,113,181,182],
+            "layers": {
+              "body": 8
+            }
+          },
+          "home-2e60841da590": {
+            "qty": 12,
+            "indices": [8,9,58,59,116,117,135,136,185,186,204,205],
+            "layers": {
+              "body": 12
+            }
+          },
+          "pa12-67f0cff993e2": {
+            "qty": 6,
+            "indices": [10,60,118,137,187,206],
+            "layers": {
+              "body": 6
+            }
+          },
+          "home-daff117aaf23": {
+            "qty": 34,
+            "indices": [11,18,42,61,68,92,119,126,138,145,153,161,188,195,207,214,222,230,250,257,269,276,295,302,314,321,348,355,367,374,405,412,424,431],
+            "layers": {
+              "body": 18,
+              "lid": 16
+            }
+          },
+          "home-bf14140f50ee": {
+            "qty": 4,
+            "indices": [25,33,75,83],
+            "layers": {
+              "body": 4
+            }
+          },
+          "home-a164f60d9b2c": {
+            "qty": 4,
+            "indices": [32,40,82,90],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-6d9c1d396dd5": {
+            "qty": 6,
+            "indices": [41,91,152,160,221,229],
+            "layers": {
+              "body": 6
+            }
+          },
+          "pa12-2bd32bc9a92d": {
+            "qty": 6,
+            "indices": [100,104,108,169,173,177],
+            "layers": {
+              "body": 6
+            }
+          },
+          "pa12-1396cde04b88": {
+            "qty": 6,
+            "indices": [101,105,109,170,174,178],
+            "layers": {
+              "body": 6
+            }
+          },
+          "pa12-e372a0f6c383": {
+            "qty": 12,
+            "indices": [102,106,110,171,175,179,329,333,337,386,390,394],
+            "layers": {
+              "body": 6,
+              "lid": 6
+            }
+          },
+          "pa12-174a929159a6": {
+            "qty": 6,
+            "indices": [103,107,111,172,176,180],
+            "layers": {
+              "body": 6
+            }
+          },
+          "pa12-7ce4dc8dd411": {
+            "qty": 2,
+            "indices": [240,285],
+            "layers": {
+              "lid": 2
+            }
+          },
+          "pa12-90a8ef071dde": {
+            "qty": 2,
+            "indices": [241,286],
+            "layers": {
+              "lid": 2
+            }
+          },
+          "pa12-e333ac5fc067": {
+            "qty": 2,
+            "indices": [242,287],
+            "layers": {
+              "lid": 2
+            }
+          },
+          "pa12-34b346591011": {
+            "qty": 8,
+            "indices": [243,244,288,289,341,342,398,399],
+            "layers": {
+              "lid": 8
+            }
+          },
+          "home-24310fe387b7": {
+            "qty": 16,
+            "indices": [247,248,266,267,292,293,311,312,345,346,364,365,402,403,421,422],
+            "layers": {
+              "lid": 16
+            }
+          },
+          "pa12-60554430c76d": {
+            "qty": 8,
+            "indices": [249,268,294,313,347,366,404,423],
+            "layers": {
+              "lid": 8
+            }
+          },
+          "pa12-ffc3a81eda74": {
+            "qty": 6,
+            "indices": [330,334,338,387,391,395],
+            "layers": {
+              "lid": 6
+            }
+          },
+          "pa12-72f9f441c2e7": {
+            "qty": 6,
+            "indices": [331,335,339,388,392,396],
+            "layers": {
+              "lid": 6
+            }
+          },
+          "pa12-47e4c418bfdc": {
+            "qty": 6,
+            "indices": [332,336,340,389,393,397],
+            "layers": {
+              "lid": 6
+            }
+          },
+          "pa12-fa2908169b18": {
+            "qty": 4,
+            "indices": [381,383,438,440],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-bf3c3643779a": {
+            "qty": 4,
+            "indices": [382,384,439,441],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-39c21ba5e68b": {
+            "qty": 4,
+            "indices": [460,462,464,466],
+            "layers": {
+              "base": 4
+            }
+          }
+        },
+        "other": {
+          "hardware": {
+            "body / L金具 20 × 20 × 16": 6,
+            "body / 締結 M5 · 軸": 22,
+            "body / 締結 M5 · 六角ナット": 22,
+            "lid / L金具 20 × 20 × 16": 8,
+            "lid / 締結 M5 · 軸": 16,
+            "lid / 締結 M5 · 六角ナット": 16
+          },
+          "acrylic": {
+            "body / 本体 · 左板": 1,
+            "body / 本体 · 右板": 1,
+            "body / 本体 · 前板": 1,
+            "body / 本体 · 後板": 1,
+            "body / 本体 · 底板（一枚板）": 1,
+            "lid / 蓋 · 左板": 1,
+            "lid / 蓋 · 右板": 1,
+            "lid / 蓋 · 前板": 1,
+            "lid / 蓋 · 後板": 1,
+            "lid / 蓋 · 天板（一枚板）": 1
+          },
+          "rail_pcb": {
+            "rail / Gie-Tec 84HP · 432 mm": 2,
+            "rail / M3 ストリップ · 84穴": 2,
+            "rail / レール端ねじ": 4,
+            "rail / Fixer · 1.6 mm": 2,
+            "rail / Padder · 1.6 mm": 2
+          },
+          "rubber": {
+            "base / ゴム脚（仮）": 4
+          }
+        }
+      }
+    },
+    "10box-metal": {
+      "30": {
+        "totals": {
+          "pa12": 116,
+          "home": 106
+        },
+        "quantities": {
+          "pa12-e49b8df1ad2c": {
+            "qty": 4,
+            "indices": [0,5,120,125],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-e47c48deb333": {
+            "qty": 4,
+            "indices": [1,6,121,126],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-7b64576df27e": {
+            "qty": 4,
+            "indices": [2,7,122,127],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-e58b264f4d57": {
+            "qty": 4,
+            "indices": [3,8,123,128],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-f48703ff1e7d": {
+            "qty": 4,
+            "indices": [4,124,248,249],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-3d8e8d6823b4": {
+            "qty": 4,
+            "indices": [9,129,321,322],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-f1916f856314": {
+            "qty": 2,
+            "indices": [10,130],
+            "layers": {
+              "body": 2
+            }
+          },
+          "home-2e60841da590": {
+            "qty": 24,
+            "indices": [13,14,32,33,51,52,70,71,133,134,152,153,171,172,190,191,252,253,271,272,325,326,344,345],
+            "layers": {
+              "body": 24
+            }
+          },
+          "pa12-67f0cff993e2": {
+            "qty": 12,
+            "indices": [15,34,53,72,135,154,173,192,254,273,327,346],
+            "layers": {
+              "body": 12
+            }
+          },
+          "home-daff117aaf23": {
+            "qty": 52,
+            "indices": [16,23,35,42,54,61,73,80,87,103,111,136,143,155,162,174,181,193,200,207,223,231,255,262,274,281,289,297,305,328,335,347,354,362,370,378,403,410,422,429,452,459,471,478,501,508,520,527,554,561,573,580],
+            "layers": {
+              "body": 36,
+              "lid": 16
+            }
+          },
+          "home-a164f60d9b2c": {
+            "qty": 8,
+            "indices": [94,102,110,118,214,222,230,238],
+            "layers": {
+              "body": 8
+            }
+          },
+          "home-bf14140f50ee": {
+            "qty": 2,
+            "indices": [95,215],
+            "layers": {
+              "body": 2
+            }
+          },
+          "pa12-2c0584498870": {
+            "qty": 4,
+            "indices": [240,244,313,317],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-bc7d6101ce73": {
+            "qty": 4,
+            "indices": [241,245,314,318],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-a4f4f2c718ce": {
+            "qty": 8,
+            "indices": [242,246,315,319,486,490,539,543],
+            "layers": {
+              "body": 4,
+              "lid": 4
+            }
+          },
+          "pa12-f7c535e4c8b9": {
+            "qty": 4,
+            "indices": [243,247,316,320],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-aaac23e90c32": {
+            "qty": 6,
+            "indices": [288,296,304,361,369,377],
+            "layers": {
+              "body": 6
+            }
+          },
+          "pa12-3c46f0549acd": {
+            "qty": 4,
+            "indices": [388,392,437,441],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-b1228d0cc3c2": {
+            "qty": 4,
+            "indices": [389,393,438,442],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-24cf89ac1147": {
+            "qty": 4,
+            "indices": [390,394,439,443],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-04a62b502b0f": {
+            "qty": 4,
+            "indices": [391,395,440,444],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-960d1a76d6fa": {
+            "qty": 8,
+            "indices": [396,397,445,446,494,495,547,548],
+            "layers": {
+              "lid": 8
+            }
+          },
+          "home-24310fe387b7": {
+            "qty": 16,
+            "indices": [400,401,419,420,449,450,468,469,498,499,517,518,551,552,570,571],
+            "layers": {
+              "lid": 16
+            }
+          },
+          "pa12-60554430c76d": {
+            "qty": 8,
+            "indices": [402,421,451,470,500,519,553,572],
+            "layers": {
+              "lid": 8
+            }
+          },
+          "pa12-21662f5f952e": {
+            "qty": 4,
+            "indices": [487,491,540,544],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-812cab25f93c": {
+            "qty": 4,
+            "indices": [488,492,541,545],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-3a856ba7c2e9": {
+            "qty": 4,
+            "indices": [489,493,542,546],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-fa2908169b18": {
+            "qty": 4,
+            "indices": [534,536,587,589],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-bf3c3643779a": {
+            "qty": 4,
+            "indices": [535,537,588,590],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "home-f15ef757d4ca": {
+            "qty": 2,
+            "indices": [622,623],
+            "layers": {
+              "base": 2
+            }
+          },
+          "home-a4d8683b6707": {
+            "qty": 2,
+            "indices": [624,625],
+            "layers": {
+              "base": 2
+            }
+          }
+        },
+        "other": {
+          "hardware": {
+            "body / L金具 20 × 20 × 16": 12,
+            "body / 締結 M5 · 軸": 38,
+            "body / 締結 M5 · 六角ナット": 38,
+            "lid / L金具 20 × 20 × 16": 8,
+            "lid / 締結 M5 · 軸": 16,
+            "lid / 締結 M5 · 六角ナット": 16
+          },
+          "acrylic": {
+            "body / 本体 · 左板": 1,
+            "body / 本体 · 右板": 1,
+            "body / 本体 · 前板": 1,
+            "body / 本体 · 後板": 1,
+            "body / 本体 · 前底板": 1,
+            "body / 本体 · 後底板": 1,
+            "lid / 蓋 · 左板": 1,
+            "lid / 蓋 · 右板": 1,
+            "lid / 蓋 · 前板": 1,
+            "lid / 蓋 · 後板": 1,
+            "lid / 蓋 · 天板（一枚板）": 1
+          },
+          "rail_pcb": {
+            "rail / nuts-v2 · 305 mm": 2,
+            "rail / レール端ねじ": 8,
+            "rail / 60HP · 中央ダブル（近似）": 2,
+            "rail / 中央連結（近似）": 1,
+            "rail / Fixer · 1.6 mm": 4,
+            "rail / Padder · 1.6 mm": 4
+          }
+        }
+      },
+      "50": {
+        "totals": {
+          "pa12": 116,
+          "home": 106
+        },
+        "quantities": {
+          "pa12-e49b8df1ad2c": {
+            "qty": 4,
+            "indices": [0,5,120,125],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-e47c48deb333": {
+            "qty": 4,
+            "indices": [1,6,121,126],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-7b64576df27e": {
+            "qty": 4,
+            "indices": [2,7,122,127],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-e58b264f4d57": {
+            "qty": 4,
+            "indices": [3,8,123,128],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-f48703ff1e7d": {
+            "qty": 4,
+            "indices": [4,124,248,249],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-3d8e8d6823b4": {
+            "qty": 4,
+            "indices": [9,129,321,322],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-f1916f856314": {
+            "qty": 2,
+            "indices": [10,130],
+            "layers": {
+              "body": 2
+            }
+          },
+          "home-2e60841da590": {
+            "qty": 24,
+            "indices": [13,14,32,33,51,52,70,71,133,134,152,153,171,172,190,191,252,253,271,272,325,326,344,345],
+            "layers": {
+              "body": 24
+            }
+          },
+          "pa12-67f0cff993e2": {
+            "qty": 12,
+            "indices": [15,34,53,72,135,154,173,192,254,273,327,346],
+            "layers": {
+              "body": 12
+            }
+          },
+          "home-daff117aaf23": {
+            "qty": 52,
+            "indices": [16,23,35,42,54,61,73,80,87,103,111,136,143,155,162,174,181,193,200,207,223,231,255,262,274,281,289,297,305,328,335,347,354,362,370,378,403,410,422,429,452,459,471,478,501,508,520,527,554,561,573,580],
+            "layers": {
+              "body": 36,
+              "lid": 16
+            }
+          },
+          "home-a164f60d9b2c": {
+            "qty": 8,
+            "indices": [94,102,110,118,214,222,230,238],
+            "layers": {
+              "body": 8
+            }
+          },
+          "home-bf14140f50ee": {
+            "qty": 2,
+            "indices": [95,215],
+            "layers": {
+              "body": 2
+            }
+          },
+          "pa12-2c0584498870": {
+            "qty": 4,
+            "indices": [240,244,313,317],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-bc7d6101ce73": {
+            "qty": 4,
+            "indices": [241,245,314,318],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-a4f4f2c718ce": {
+            "qty": 8,
+            "indices": [242,246,315,319,486,490,539,543],
+            "layers": {
+              "body": 4,
+              "lid": 4
+            }
+          },
+          "pa12-f7c535e4c8b9": {
+            "qty": 4,
+            "indices": [243,247,316,320],
+            "layers": {
+              "body": 4
+            }
+          },
+          "pa12-aaac23e90c32": {
+            "qty": 6,
+            "indices": [288,296,304,361,369,377],
+            "layers": {
+              "body": 6
+            }
+          },
+          "pa12-3c46f0549acd": {
+            "qty": 4,
+            "indices": [388,392,437,441],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-b1228d0cc3c2": {
+            "qty": 4,
+            "indices": [389,393,438,442],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-24cf89ac1147": {
+            "qty": 4,
+            "indices": [390,394,439,443],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-04a62b502b0f": {
+            "qty": 4,
+            "indices": [391,395,440,444],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-b954aafc82a1": {
+            "qty": 8,
+            "indices": [396,397,445,446,494,495,547,548],
+            "layers": {
+              "lid": 8
+            }
+          },
+          "home-24310fe387b7": {
+            "qty": 16,
+            "indices": [400,401,419,420,449,450,468,469,498,499,517,518,551,552,570,571],
+            "layers": {
+              "lid": 16
+            }
+          },
+          "pa12-60554430c76d": {
+            "qty": 8,
+            "indices": [402,421,451,470,500,519,553,572],
+            "layers": {
+              "lid": 8
+            }
+          },
+          "pa12-21662f5f952e": {
+            "qty": 4,
+            "indices": [487,491,540,544],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-812cab25f93c": {
+            "qty": 4,
+            "indices": [488,492,541,545],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-3a856ba7c2e9": {
+            "qty": 4,
+            "indices": [489,493,542,546],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-fa2908169b18": {
+            "qty": 4,
+            "indices": [534,536,587,589],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "pa12-bf3c3643779a": {
+            "qty": 4,
+            "indices": [535,537,588,590],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "home-f15ef757d4ca": {
+            "qty": 2,
+            "indices": [622,623],
+            "layers": {
+              "base": 2
+            }
+          },
+          "home-a4d8683b6707": {
+            "qty": 2,
+            "indices": [624,625],
+            "layers": {
+              "base": 2
+            }
+          }
+        },
+        "other": {
+          "hardware": {
+            "body / L金具 20 × 20 × 16": 12,
+            "body / 締結 M5 · 軸": 38,
+            "body / 締結 M5 · 六角ナット": 38,
+            "lid / L金具 20 × 20 × 16": 8,
+            "lid / 締結 M5 · 軸": 16,
+            "lid / 締結 M5 · 六角ナット": 16
+          },
+          "acrylic": {
+            "body / 本体 · 左板": 1,
+            "body / 本体 · 右板": 1,
+            "body / 本体 · 前板": 1,
+            "body / 本体 · 後板": 1,
+            "body / 本体 · 前底板": 1,
+            "body / 本体 · 後底板": 1,
+            "lid / 蓋 · 左板": 1,
+            "lid / 蓋 · 右板": 1,
+            "lid / 蓋 · 前板": 1,
+            "lid / 蓋 · 後板": 1,
+            "lid / 蓋 · 天板（一枚板）": 1
+          },
+          "rail_pcb": {
+            "rail / nuts-v2 · 305 mm": 2,
+            "rail / レール端ねじ": 8,
+            "rail / 60HP · 中央ダブル（近似）": 2,
+            "rail / 中央連結（近似）": 1,
+            "rail / Fixer · 1.6 mm": 4,
+            "rail / Padder · 1.6 mm": 4
+          }
+        }
+      }
+    },
+    "tenbox-v2": {
+      "30": {
+        "totals": {
+          "pa12": 0,
+          "home": 88
+        },
+        "quantities": {
+          "home-2e14742ce4d5": {
+            "qty": 16,
+            "indices": [2,3,20,21,38,39,56,57,107,108,125,126,143,144,161,162],
+            "layers": {
+              "body": 16
+            }
+          },
+          "home-daff117aaf23": {
+            "qty": 40,
+            "indices": [4,11,22,29,40,47,58,65,72,80,88,96,109,116,127,134,145,152,163,170,177,185,193,201,218,225,236,243,255,262,273,280,292,299,310,317,342,349,360,367],
+            "layers": {
+              "body": 24,
+              "lid": 16
+            }
+          },
+          "home-a164f60d9b2c": {
+            "qty": 8,
+            "indices": [79,87,95,103,184,192,200,208],
+            "layers": {
+              "body": 8
+            }
+          },
+          "home-24310fe387b7": {
+            "qty": 16,
+            "indices": [216,217,234,235,253,254,271,272,290,291,308,309,340,341,358,359],
+            "layers": {
+              "lid": 16
+            }
+          },
+          "home-bf14140f50ee": {
+            "qty": 4,
+            "indices": [325,331,375,381],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "home-f15ef757d4ca": {
+            "qty": 2,
+            "indices": [418,419],
+            "layers": {
+              "base": 2
+            }
+          },
+          "home-a4d8683b6707": {
+            "qty": 2,
+            "indices": [420,421],
+            "layers": {
+              "base": 2
+            }
+          }
+        },
+        "other": {
+          "hardware": {
+            "body / L金具 20 × 20 × 16": 8,
+            "body / 締結 M5 · 軸": 24,
+            "body / 締結 M5 · 六角ナット": 24,
+            "lid / L金具 20 × 20 × 16": 8,
+            "lid / 締結 M5 · 軸": 16,
+            "lid / 締結 M5 · 六角ナット": 16,
+            "lid / ヘリ固定 M5 · 軸": 4,
+            "lid / ヘリ固定 M5 · 六角ナット": 4
+          },
+          "acrylic": {
+            "body / 本体 · 左板": 1,
+            "body / 本体 · 右板": 1,
+            "body / 本体 · 前板": 1,
+            "body / 本体 · 後板": 1,
+            "body / 本体 · 前底板": 1,
+            "body / 本体 · 後底板": 1,
+            "lid / 蓋 · 左板": 1,
+            "lid / 蓋 · 右板": 1,
+            "lid / 前 · 内ヘリ": 1,
+            "lid / 蓋 · 前板": 1,
+            "lid / 後 · 内ヘリ": 1,
+            "lid / 蓋 · 後板": 1,
+            "lid / 蓋 · 天板（一枚板）": 1
+          },
+          "rail_pcb": {
+            "rail / nuts-v2 · 305 mm": 2,
+            "rail / レール端ねじ": 8,
+            "rail / 60HP · 中央ダブル（近似）": 2,
+            "rail / 中央連結（近似）": 1,
+            "rail / Fixer · 1.6 mm": 4,
+            "rail / Padder · 1.6 mm": 4
+          }
+        }
+      },
+      "50": {
+        "totals": {
+          "pa12": 0,
+          "home": 88
+        },
+        "quantities": {
+          "home-2e14742ce4d5": {
+            "qty": 16,
+            "indices": [2,3,20,21,38,39,56,57,107,108,125,126,143,144,161,162],
+            "layers": {
+              "body": 16
+            }
+          },
+          "home-daff117aaf23": {
+            "qty": 40,
+            "indices": [4,11,22,29,40,47,58,65,72,80,88,96,109,116,127,134,145,152,163,170,177,185,193,201,218,225,236,243,255,262,273,280,292,299,310,317,342,349,360,367],
+            "layers": {
+              "body": 24,
+              "lid": 16
+            }
+          },
+          "home-a164f60d9b2c": {
+            "qty": 8,
+            "indices": [79,87,95,103,184,192,200,208],
+            "layers": {
+              "body": 8
+            }
+          },
+          "home-24310fe387b7": {
+            "qty": 16,
+            "indices": [216,217,234,235,253,254,271,272,290,291,308,309,340,341,358,359],
+            "layers": {
+              "lid": 16
+            }
+          },
+          "home-bf14140f50ee": {
+            "qty": 4,
+            "indices": [325,331,375,381],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "home-f15ef757d4ca": {
+            "qty": 2,
+            "indices": [418,419],
+            "layers": {
+              "base": 2
+            }
+          },
+          "home-a4d8683b6707": {
+            "qty": 2,
+            "indices": [420,421],
+            "layers": {
+              "base": 2
+            }
+          }
+        },
+        "other": {
+          "hardware": {
+            "body / L金具 20 × 20 × 16": 8,
+            "body / 締結 M5 · 軸": 24,
+            "body / 締結 M5 · 六角ナット": 24,
+            "lid / L金具 20 × 20 × 16": 8,
+            "lid / 締結 M5 · 軸": 16,
+            "lid / 締結 M5 · 六角ナット": 16,
+            "lid / ヘリ固定 M5 · 軸": 4,
+            "lid / ヘリ固定 M5 · 六角ナット": 4
+          },
+          "acrylic": {
+            "body / 本体 · 左板": 1,
+            "body / 本体 · 右板": 1,
+            "body / 本体 · 前板": 1,
+            "body / 本体 · 後板": 1,
+            "body / 本体 · 前底板": 1,
+            "body / 本体 · 後底板": 1,
+            "lid / 蓋 · 左板": 1,
+            "lid / 蓋 · 右板": 1,
+            "lid / 前 · 内ヘリ": 1,
+            "lid / 蓋 · 前板": 1,
+            "lid / 後 · 内ヘリ": 1,
+            "lid / 蓋 · 後板": 1,
+            "lid / 蓋 · 天板（一枚板）": 1
+          },
+          "rail_pcb": {
+            "rail / nuts-v2 · 305 mm": 2,
+            "rail / レール端ねじ": 8,
+            "rail / 60HP · 中央ダブル（近似）": 2,
+            "rail / 中央連結（近似）": 1,
+            "rail / Fixer · 1.6 mm": 4,
+            "rail / Padder · 1.6 mm": 4
+          }
+        }
+      }
+    },
+    "printed-5mm": {
+      "30": {
+        "totals": {
+          "pa12": 0,
+          "home": 92
+        },
+        "quantities": {
+          "home-2e60841da590": {
+            "qty": 16,
+            "indices": [2,3,20,21,38,39,56,57,115,116,133,134,151,152,169,170],
+            "layers": {
+              "body": 16
+            }
+          },
+          "home-daff117aaf23": {
+            "qty": 42,
+            "indices": [4,11,22,29,40,47,58,65,72,80,88,96,104,117,124,135,142,153,160,171,178,185,193,201,209,217,233,240,251,258,270,277,288,295,307,314,325,332,357,364,375,382],
+            "layers": {
+              "body": 26,
+              "lid": 16
+            }
+          },
+          "home-a164f60d9b2c": {
+            "qty": 10,
+            "indices": [79,87,95,103,111,192,200,208,216,224],
+            "layers": {
+              "body": 10
+            }
+          },
+          "home-24310fe387b7": {
+            "qty": 16,
+            "indices": [231,232,249,250,268,269,286,287,305,306,323,324,355,356,373,374],
+            "layers": {
+              "lid": 16
+            }
+          },
+          "home-bf14140f50ee": {
+            "qty": 4,
+            "indices": [340,346,390,396],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "home-12b166ab20c6": {
+            "qty": 4,
+            "indices": [438,440,442,444],
+            "layers": {
+              "base": 4
+            }
+          }
+        },
+        "other": {
+          "hardware": {
+            "body / L金具 20 × 20 × 16": 8,
+            "body / 締結 M5 · 軸": 26,
+            "body / 締結 M5 · 六角ナット": 26,
+            "lid / L金具 20 × 20 × 16": 8,
+            "lid / 締結 M5 · 軸": 16,
+            "lid / 締結 M5 · 六角ナット": 16,
+            "lid / ヘリ固定 M5 · 軸": 4,
+            "lid / ヘリ固定 M5 · 六角ナット": 4
+          },
+          "acrylic": {
+            "body / 本体 · 左板": 1,
+            "body / 本体 · 右板": 1,
+            "body / 本体 · 前板": 1,
+            "body / 本体 · 後板": 1,
+            "body / 本体 · 底板（一枚板）": 1,
+            "lid / 蓋 · 左板": 1,
+            "lid / 蓋 · 右板": 1,
+            "lid / 前 · 内ヘリ": 1,
+            "lid / 蓋 · 前板": 1,
+            "lid / 後 · 内ヘリ": 1,
+            "lid / 蓋 · 後板": 1,
+            "lid / 蓋 · 天板（一枚板）": 1
+          },
+          "rail_pcb": {
+            "rail / nuts-v2 · 204 mm": 6,
+            "rail / レール端ねじ": 12,
+            "rail / Fixer · 1.6 mm": 2,
+            "rail / Padder · 1.6 mm": 2
+          },
+          "rubber": {
+            "base / ゴム脚（仮）": 4
+          }
+        }
+      },
+      "50": {
+        "totals": {
+          "pa12": 0,
+          "home": 92
+        },
+        "quantities": {
+          "home-2e60841da590": {
+            "qty": 16,
+            "indices": [2,3,20,21,38,39,56,57,115,116,133,134,151,152,169,170],
+            "layers": {
+              "body": 16
+            }
+          },
+          "home-daff117aaf23": {
+            "qty": 42,
+            "indices": [4,11,22,29,40,47,58,65,72,80,88,96,104,117,124,135,142,153,160,171,178,185,193,201,209,217,233,240,251,258,270,277,288,295,307,314,325,332,357,364,375,382],
+            "layers": {
+              "body": 26,
+              "lid": 16
+            }
+          },
+          "home-a164f60d9b2c": {
+            "qty": 10,
+            "indices": [79,87,95,103,111,192,200,208,216,224],
+            "layers": {
+              "body": 10
+            }
+          },
+          "home-24310fe387b7": {
+            "qty": 16,
+            "indices": [231,232,249,250,268,269,286,287,305,306,323,324,355,356,373,374],
+            "layers": {
+              "lid": 16
+            }
+          },
+          "home-bf14140f50ee": {
+            "qty": 4,
+            "indices": [340,346,390,396],
+            "layers": {
+              "lid": 4
+            }
+          },
+          "home-12b166ab20c6": {
+            "qty": 4,
+            "indices": [438,440,442,444],
+            "layers": {
+              "base": 4
+            }
+          }
+        },
+        "other": {
+          "hardware": {
+            "body / L金具 20 × 20 × 16": 8,
+            "body / 締結 M5 · 軸": 26,
+            "body / 締結 M5 · 六角ナット": 26,
+            "lid / L金具 20 × 20 × 16": 8,
+            "lid / 締結 M5 · 軸": 16,
+            "lid / 締結 M5 · 六角ナット": 16,
+            "lid / ヘリ固定 M5 · 軸": 4,
+            "lid / ヘリ固定 M5 · 六角ナット": 4
+          },
+          "acrylic": {
+            "body / 本体 · 左板": 1,
+            "body / 本体 · 右板": 1,
+            "body / 本体 · 前板": 1,
+            "body / 本体 · 後板": 1,
+            "body / 本体 · 底板（一枚板）": 1,
+            "lid / 蓋 · 左板": 1,
+            "lid / 蓋 · 右板": 1,
+            "lid / 前 · 内ヘリ": 1,
+            "lid / 蓋 · 前板": 1,
+            "lid / 後 · 内ヘリ": 1,
+            "lid / 蓋 · 後板": 1,
+            "lid / 蓋 · 天板（一枚板）": 1
+          },
+          "rail_pcb": {
+            "rail / nuts-v2 · 204 mm": 6,
+            "rail / レール端ねじ": 12,
+            "rail / Fixer · 1.6 mm": 2,
+            "rail / Padder · 1.6 mm": 2
+          },
+          "rubber": {
+            "base / ゴム脚（仮）": 4
+          }
+        }
+      }
+    }
+  }
+}

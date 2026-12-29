@@ -4,6 +4,8 @@ description: "グラスシアンの板で作る8機種を比較し、PA12枠と�
 sidebar_position: 45
 ---
 
+import { PreviewLink } from '../../../components/preview-links.jsx';
+
 [3Dで8機種を比較する](./preview.mdx)と、透明な側板を通してレールと蓋の位置関係が分かります。ACRYLIC-01 は既存の8機種から派生した閲覧用の試作です。各系列の採用設計や製作ファイルは変わりません。
 
 ## 3つの構成
@@ -15,6 +17,16 @@ sidebar_position: 45
 - [zudo-block-v2-7U40HP](../printed-5mm/index.mdx)では平らな底板を1枚で使います。10BOX-v2と同様、本体と蓋の板の縁をかみ合わせます。プリンターに合わせた分割や板面から突き出す位置決め部はありません。
 
 自宅造形から派生した2機種は、前後だけに高さ27.5 mmの内ヘリを付けます。各ヘリを蓋にM5ねじ2本で固定し、蓋1枚につきねじ・六角ナット・外座金を各4個使います。蓋壁とヘリの通し穴はφ5.5 mmです。本体への差し込みは5.5 mm、隙間は片側0.6 mmの仮設定です。
+
+## 3DP部品の見積用STL
+
+<PreviewLink path="/downloads/studies/acrylic-case/quote.html">機種と蓋を選んで部品別のSTLを取得する</PreviewLink>
+
+浅蓋か深蓋のどちらかを選ぶと、外注候補の黒染めPA12と自宅造形候補を分けて、1台分の数量を表示します。同じIDの部品は1ファイルにまとめています。STLは立体1個をmm単位で読み込む見積用です。3D比較のGLBは組み合わせの確認に使います。
+
+外周ガードはプレビュー上で重なる立体を個別に数えています。実際の分割や接合、脚座やスタンドの取付穴、強度、公差は未検証です。この数量での合計は比較用で、製作部品数や発注額は未確定です。
+
+<PreviewLink path="/downloads/studies/acrylic-case/manifest.json">全16構成の数量・寸法・体積・SHA-256一覧（JSON）</PreviewLink>
 
 ## 調達先メモ
 
