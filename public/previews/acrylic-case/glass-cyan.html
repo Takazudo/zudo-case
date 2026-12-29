@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>ZUDO CASE | Glass Cyan</title>
+<meta name="theme-color" content="#f5f7f8"/>
+<link rel="stylesheet" href="./style.css"/>
+</head>
+<body>
+<header>
+ <a class="brand" href="#7u40-metal" aria-label="ZUDO CASE"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M2 10 18 2 34 10 18 18Z" fill="#173636"/><path d="M2 13 18 21 34 13 34 18 18 26 2 18Z" fill="#239e96"/><path d="M2 21 18 29 34 21 34 26 18 34 2 26Z" fill="#173636"/></svg><span>ZUDO CASE</span></a>
+ <nav id="families" aria-label="系列">
+ <button data-key="metal">PA12フレーム</button><button data-key="tenbox-v2">10BOX-v2</button><button data-key="printed-5mm">7U40HP v2</button>
+ </nav>
+ <button class="note" id="about"><i data-i="book"></i> 設計メモ</button>
+</header>
+<main>
+ <section class="stage">
+  <div id="workspace">
+    <div class="bar">
+     <div class="buttons directions" id="directions"><button data-key="iso">立体</button><button data-key="front">正面</button><button data-key="side">側面</button><button data-key="top">上面</button><button data-key="bottom">底面</button></div>
+     <div class="tools"><button id="center" title="画面に収める" aria-label="画面に収める"><i data-i="fit"></i></button><button id="reset" title="視点を戻す" aria-label="視点を戻す"><i data-i="reset"></i></button></div>
+    </div>
+    <div id="surface">
+      <div id="loading" role="status">3Dモデルを読み込み中…</div>
+      <canvas id="view" tabindex="0" aria-label="3Dプレビュー。ドラッグで回転、ホイールまたはピンチで拡大、矢印キーで回転"></canvas>
+      <div id="selection" hidden><div><strong id="partName"></strong><span id="partSize"></span></div><button id="unselect" aria-label="選択を解除"><i data-i="close"></i></button></div>
+      <div class="zoom"><button id="plus" aria-label="拡大"><i data-i="plus"></i></button><button id="minus" aria-label="縮小"><i data-i="minus"></i></button></div>
+      <div class="scalebar" id="scale"><span></span></div>
+    </div>
+    <div class="dock">
+     <div id="modes" class="buttons">
+      <button data-key="closed"><i data-i="closed"></i>組立</button>
+      <button data-key="open"><i data-i="open"></i>開く</button>
+      <button data-key="base"><i data-i="base"></i>本体</button>
+      <button data-key="cover"><i data-i="cover"></i>蓋裏</button>
+      <button data-key="explode"><i data-i="explode"></i>分解</button>
+     </div>
+     <div class="travel"><label id="travelCaption" for="travel">蓋の高さ</label><input type="range" min="0" max="160" step="1" id="travel" value="76"><output id="travelLabel" for="travel"></output></div>
+     <span class="hint">ドラッグで回転　·　スクロールで拡大　·　アクリル板を選択して寸法を表示</span>
+    </div>
+  </div>
+  <div id="cutaway" hidden>
+    <div class="bar"><h2>前板と蓋の断面</h2><button class="note" id="closeSection"><i data-i="cube"></i> 3Dに戻る</button></div>
+    <div id="drawing"></div>
+    <div class="section-foot"><p id="sectionNote"></p><div class="travel"><label for="sep">蓋の高さ</label><input type="range" min="0" max="22" value="0" step=".5" id="sep"><output id="sepLabel"></output></div></div>
+  </div>
+ </section>
+ <aside>
+  <div class="identity">
+   <div class="eyebrow"><span class="swatch"></span>GLASS CYAN <span class="divider"></span> 5 mm</div>
+   <h1 id="modelTitle"></h1><p id="subtitle"></p>
+  </div>
+  <div class="sub" id="sizeField"><div class="label">元の金属ケース</div><div id="sizes" class="buttons">
+    <button data-key="7u40-metal">7U 40HP</button><button data-key="7u60-metal">7U 60HP</button><button data-key="7u84-metal">7U 84HP</button>
+    <button data-key="3u60-metal">3U 60HP</button><button data-key="3u84-metal">3U 84HP</button><button data-key="10box-metal">10BOX</button>
+  </div></div>
+  <div class="sub rise"><div class="label">蓋の深さ <small>パネル面から天板内面</small></div><div class="buttons" id="height"><button data-key="30">浅蓋　30 mm</button><button data-key="50">深蓋　50 mm</button></div></div>
+  <div class="sub dim">
+   <div class="label">アクリル外寸 <small>ガード・脚・金具を除く</small></div>
+   <div class="dimension"><div><small>幅</small><b id="width"></b></div><div><small>奥行</small><b id="depth"></b></div><div><small>閉蓋時の高さ</small><b id="heightValue"></b></div><span>mm</span></div>
+   <div class="difference" id="difference"></div>
+  </div>
+  <div class="sub joint">
+   <div class="label" id="jointTitle"></div>
+   <p id="jointDesc"></p>
+   <button class="section-btn" id="section"><i data-i="section"></i><span>接合部を断面で見る</span></button>
+  </div>
+  <div class="sub controls">
+   <div class="label">表示</div>
+   <div class="buttons" id="surfaceStyle"><button data-key="glass">グラスシアン</button><button data-key="solid">形状を強調</button></div>
+   <div id="checks">
+    <label><input id="rails" type="checkbox" checked>レール</label><label><input id="hardware" type="checkbox" checked>締結部品</label>
+    <label><input id="stand" type="checkbox" checked><span id="standName">脚</span></label><label><input id="detail" type="checkbox" checked><span id="specialName">PA12</span></label>
+   </div>
+  </div>
+  <footer><span>設計検討用　/　実機未確認</span><button id="export" title="現在表示中の形状をGLBで保存"><i data-i="download"></i>GLB</button></footer>
+ </aside>
+</main>
+<dialog id="info">
+ <div class="bar"><h2>設計メモ</h2><button class="x" id="exit" aria-label="閉じる"><i data-i="close"></i></button></div>
+ <article>
+  <h3 id="noteHeading"></h3><div id="detailNote"></div>
+  <div class="label">アクリル板の構成 <small>輪郭の最大寸法 / mm</small></div>
+  <table><thead><tr><th>部位</th><th>長辺 × 短辺</th><th>枚数</th></tr></thead><tbody id="sheetList"></tbody></table><p id="lipParts"></p>
+  <h3>プレビューの読み方</h3>
+  <p>タップでアクリル板を選ぶと、その板の外形寸法を確認できます。内部の板はレールや金具を非表示にするか、分解して選んでください。GLBには現在表示している部品と開き量を反映します。</p>
+  <p>蓋は上に引き抜く方式です。位置決め部にはロック機能がありません。閉蓋時の高さは底板下面から天板上面までです。30 / 50 mm は、厚さ2 mmのモジュールパネルを想定した上面からの空間です。</p>
+  <h3>基準と検証範囲</h3>
+  <p id="refNote"></p>
+  <p>40 / 60HPのシングルレールは原寸メッシュを使用。84HPの断面、10BOXの中央ダブル、基板、ガードと金具は表示用の近似です。色は zzmod の Glass cyan を参考にした可視化です。</p>
+  <p>板同士の公称形状を照合しています。切りしろ、板厚公差、ねじの長さ、工具の入り方、締結力・強度と実際の嵌合は未検証です。部品表や加工図には使用できません。</p>
+ </article>
+</dialog>
+<script type="module">
+import("./app.js").catch(() => {
+  document.getElementById("loading").textContent = "3Dの読み込みに失敗しました。ページを再読み込みしてください。";
+});
+</script>
+</body></html>

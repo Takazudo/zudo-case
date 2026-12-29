@@ -17,6 +17,7 @@ export const OWNER_LABELS = {
   'printed-5mm': 'zudo-block-v2-7U40HP',
   'tenbox-v2': '10BOX-v2',
   'two-way': '2WAY 実験設計',
+  'acrylic-case': 'アクリルケース試作',
   shared: '共通部品・元データ',
   development: '開発・保守',
   archive: 'アーカイブ',

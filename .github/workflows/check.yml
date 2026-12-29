@@ -208,6 +208,8 @@ jobs:
         run: |
           pnpm test:case-viewer:browser --out "$RUNNER_TEMP/viewer-src"
           pnpm test:case-viewer:browser --built --out "$RUNNER_TEMP/viewer-built"
+      - run: pnpm prepare:worker-assets
+      - run: node scripts/verify-acrylic-case.mjs
       - name: Case viewers, split-origin embedding, navigation and full HTTP download verification
         run: |
           pnpm dev --port 4391 > "$RUNNER_TEMP/site.log" 2>&1 &
