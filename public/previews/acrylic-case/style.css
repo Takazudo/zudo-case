@@ -93,5 +93,8 @@ nav button[aria-pressed=true]:hover{background:#fff;color:#123e3a}
 aside .buttons button[aria-pressed=true]:hover,aside .buttons button[aria-pressed=true]{background:#d7efeb;color:#08554f}
 @media(min-width:901px) and (max-height:980px){aside{padding-top:20px}.sub{padding:14px 0}.identity{padding-bottom:14px}.label{margin-bottom:8px}}
 @media(min-width:901px) and (max-height:850px){aside{padding-top:16px}.sub{padding:11px 0}.identity{padding-bottom:12px}.label{margin-bottom:7px}aside .buttons button{height:36px}#checks{margin-top:11px;gap:7px}}
-@media(max-width:900px){nav button{font-size:.875rem}.stage .bar{font-size:.875rem}.stage{scroll-margin-top:2px}}
+@media(max-width:900px){nav button{font-size:.875rem}.stage .bar{font-size:.875rem}.stage{scroll-margin-top:2px}
+ /* Keep the controls below the 56px Graphite header when scrollIntoView also scrolls the parent. */
+ .embedded .stage{scroll-margin-top:60px}
+}
 @media(max-width:375px){nav button{font-size:.79rem}}

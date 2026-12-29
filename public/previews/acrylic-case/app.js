@@ -3,6 +3,7 @@ import {specs} from './data.js';
 import {section} from './section.js';
 import {download} from './export.js';
 const $=id=>document.getElementById(id);
+if(window.self!==window.top)document.documentElement.classList.add('embedded');
 const icons={
  book:'M4 3h12a2 2 0 0 1 2 2v16H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M3 19q0-2 2-2h13M7 7h7m-7 4h4',
  fit:'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M9 9h6v6H9z',
@@ -104,7 +105,7 @@ $('about').onclick=()=>{notes();$('info').showModal();$('info').scrollTop=0};
 $('exit').onclick=()=>$('info').close();
 $('info').addEventListener('click',e=>{if(e.target===$('info'))$('info').close()});
 listen('families',v=>select(v==='metal'?lastMetal:v));listen('sizes',select);
-listen('height',v=>{state.depth=+v;draw();if(innerWidth<=900&&scrollY>150)$('workspace').parentElement.scrollIntoView({block:'start'})});listen('directions',setView);listen('modes',mode);
+listen('height',v=>{state.depth=+v;draw();if(innerWidth<=900&&(window.self!==window.top||scrollY>150))$('workspace').parentElement.scrollIntoView({block:'start'})});listen('directions',setView);listen('modes',mode);
 listen('surfaceStyle',v=>{state.style=v;draw({refit:false})});
 $('travel').oninput=e=>{
  const n=+e.target.value;

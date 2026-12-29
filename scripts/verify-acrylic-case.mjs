@@ -53,6 +53,65 @@ async function checkExport(page, id) {
   assert.equal(scene.nodes.filter((n) => n.name === 'ヘリ固定 M5 · 軸').length, id.endsWith('metal') ? 0 : 4);
 }
 
+async function checkStatusTables(page) {
+  await page.goto(docs + '/docs/overview/status/');
+  for (const [heading, columns, revisionColumn] of [
+    ['系列', 4, 2],
+    ['版名', 3, 0],
+  ]) {
+    const table = page
+      .locator('main table')
+      .filter({ has: page.locator('thead th:first-child', { hasText: heading }) });
+    const rows = await table
+      .locator('tbody tr')
+      .evaluateAll((rows) => rows.map((row) => Array.from(row.cells, (cell) => cell.textContent.trim())));
+    assert.ok(rows.length > 0 && rows.every((row) => row.length === columns), heading);
+    const acrylic = rows.filter((row) => row.includes(study.revision) || row.includes('アクリルケース試作'));
+    assert.equal(acrylic.length, 1, heading);
+    assert.equal(acrylic[0][revisionColumn], study.revision);
+    assert.equal(acrylic[0][revisionColumn === 0 ? 1 : 0], 'アクリルケース試作');
+    if (revisionColumn === 2) assert.equal(await table.locator('a[href*="/docs/acrylic-case"]').count(), 1);
+  }
+}
+
+async function checkEmbeddedControls(page, frame) {
+  await frame.click('#families [data-key="tenbox-v2"]');
+  // Locator.click() could scroll a covered button back into view, hiding a regression.
+  async function pressVisible(selector) {
+    const button = frame.locator(selector);
+    await button.waitFor();
+    const box = await button.boundingBox();
+    const x = box.x + box.width / 2,
+      y = box.y + box.height / 2;
+    const header = await page.locator('header').first().boundingBox();
+    assert.ok(box.y >= header.y + header.height, selector + ' below docs header');
+    assert.ok(
+      await page.evaluate(
+        ([x, y]) => document.elementFromPoint(x, y) === document.querySelector('main iframe'),
+        [x, y],
+      ),
+      selector,
+    );
+    await page.mouse.click(x, y);
+  }
+  async function camera() {
+    await pressVisible('#directions [data-key="front"]');
+    await frame.locator('#directions [data-key="front"][aria-pressed="true"]').waitFor();
+    await pressVisible('#reset');
+    await frame.locator('#directions [data-key="iso"][aria-pressed="true"]').waitFor();
+  }
+  await frame.click('#section');
+  await pressVisible('#closeSection');
+  await frame.locator('#view').waitFor();
+  await camera();
+  for (const depth of [50, 30]) {
+    await frame.click(`#height [data-key="${depth}"]`);
+    await frame.locator(`#height [data-key="${depth}"][aria-pressed="true"]`).waitFor();
+    await camera();
+  }
+  console.log('Unobstructed section and camera buttons', page.viewportSize());
+}
+
 try {
   const context = await browser.newContext({ locale: 'ja-JP', viewport: { width: 1440, height: 1040 } });
   context.setDefaultTimeout(90000);
@@ -74,6 +133,7 @@ try {
       if (m.type() === 'error') failures.push(m.text());
     });
     if (soft) {
+      await checkStatusTables(page);
       await page.setViewportSize({ width: 390, height: 844 });
       await page.addInitScript(() => {
         const get = HTMLCanvasElement.prototype.getContext;
@@ -88,7 +148,16 @@ try {
     assert.equal(await iframe.getAttribute('src'), preview + path);
     assert.equal(await iframe.getAttribute('loading'), 'lazy');
     await iframe.scrollIntoViewIfNeeded();
-    await populated(await (await iframe.elementHandle()).contentFrame(), soft);
+    const frame = await (await iframe.elementHandle()).contentFrame();
+    await populated(frame, soft);
+    if (soft) {
+      await checkEmbeddedControls(page, frame);
+      await page.setViewportSize({ width: 1440, height: 1040 });
+      await frame.goto(preview + path);
+      await populated(frame, soft);
+      await checkEmbeddedControls(page, frame);
+      await page.setViewportSize({ width: 390, height: 844 });
+    }
     await page.locator(`main a[href="${preview + path}"]`).click();
     await page.waitForURL(preview + path);
     await populated(page, soft);
