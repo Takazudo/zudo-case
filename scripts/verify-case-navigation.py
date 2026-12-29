@@ -97,10 +97,10 @@ def exercise_printed(page, width):
         case_toggle.focus()
         page.keyboard.press("Enter")
         expect(menu.get_by_role("button", name="「ケース」を折りたたむ", exact=True)).to_have_attribute("aria-expanded", "true")
-        for slug in ["metal-case", "printed-5mm", "tenbox-v2", "two-way"]:
+        for slug in ["metal-case", "printed-5mm", "tenbox-v2", "two-way", "acrylic-case"]:
             expect(doc_link(menu, slug)).to_have_count(1)
             expect(doc_link(menu, slug)).to_be_visible()
-        checks.append("390 mobile keyboard menu exposes all four independent case families")
+        checks.append("390 mobile keyboard menu exposes all five independent case families")
         page.screenshot(path=str(OUT / "mobile-case-menu-390.png"), full_page=True)
         doc_link(menu, "tenbox-v2").click()
         page.wait_for_url("**/docs/tenbox-v2*")
@@ -109,9 +109,9 @@ def exercise_printed(page, width):
         case = page.locator('header a[data-nav-category="overview"][aria-haspopup="true"]')
         case.focus()
         expect(case).to_have_attribute("aria-expanded", "true")
-        for section in ["metal-case", "printed-5mm", "tenbox-v2", "two-way"]:
+        for section in ["metal-case", "printed-5mm", "tenbox-v2", "two-way", "acrylic-case"]:
             expect(page.locator(f'header [data-nav-item-dropdown] a[data-nav-category="{section}"]')).to_be_visible()
-        checks.append("1440 keyboard focus opens case dropdown with four children")
+        checks.append("1440 keyboard focus opens case dropdown with all model and family links")
         page.keyboard.press("Escape")
         expect(case).to_have_attribute("aria-expanded", "false")
         checks.append("1440 Escape closes keyboard dropdown")
@@ -121,6 +121,7 @@ def exercise_sections(page, width):
     representatives = {
         "overview": "overview/start", "metal-case": "metal-case/status",
         "tenbox-v2": "tenbox-v2/printing", "two-way": "two-way",
+        "acrylic-case": "acrylic-case/preview",
         "shared": "shared", "development": "development/maintenance",
         "archive": "archive/metal-case",
     }
@@ -161,6 +162,15 @@ def exercise_origin(page, width):
     # Native ModelStage loads on the documentation origin. The standalone
     # compatibility link and downloads must still honor the preview origin.
     expected = os.environ.get("EXPECTED_PREVIEW_ORIGIN", BASE).rstrip("/")
+    visit(page, "/docs/acrylic-case/preview/")
+    acrylic = expected + "/previews/acrylic-case/glass-cyan.html"
+    frame = page.locator("main iframe")
+    expect(frame).to_have_count(1)
+    check(f"{width} acrylic iframe origin", urljoin(BASE, frame.get_attribute("src")) == acrylic)
+    link = page.get_by_role("link", name="全画面で開く", exact=True)
+    check(f"{width} acrylic full page origin", urljoin(BASE, link.get_attribute("href")) == acrylic)
+    frame.scroll_into_view_if_needed()
+    expect(page.frame_locator("main iframe").locator("#scale span")).to_have_text(re.compile(r"mm"), timeout=90000)
     for project, registry in FAMILIES.items():
         visit(page, f"/docs/{project}/preview/")
         stage = page.locator('.zcd-stage[data-stage-phase="ready"]')

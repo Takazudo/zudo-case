@@ -10,6 +10,7 @@ export const sidebars = {
   "printed-5mm": printedSidebar,
   "tenbox-v2": section(),
   "two-way": section(),
+  "acrylic-case": section(),
   shared: section(),
   development: section(),
   archive: section(),

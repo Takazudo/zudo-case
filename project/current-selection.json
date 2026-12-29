@@ -9,6 +9,7 @@
       "printed-5mm",
       "tenbox-v2",
       "two-way",
+      "acrylic-case",
       "shared",
       "development"
     ],
@@ -209,6 +210,23 @@
         "label": "2WAY TW-01 ワークベンチ（A/B/C）"
       },
       "immutable_reference": "F5 (engineering/two-way/f5-reference/), an input of TW-01, not a competing current version",
+      "production_approved": false
+    },
+    {
+      "project": "acrylic-case",
+      "model": "Glass Cyan",
+      "purpose": "experimental-workbench",
+      "revision": "ACRYLIC-01",
+      "label": "アクリルケース試作",
+      "registry": {
+        "file": "project/acrylic-case/study-spec.json",
+        "key": "revision"
+      },
+      "current_doc": "acrylic-case/index.mdx",
+      "preview": {
+        "path": "/previews/acrylic-case/glass-cyan.html",
+        "label": "アクリルケース試作 グラスシアンの3D比較"
+      },
       "production_approved": false
     },
     {

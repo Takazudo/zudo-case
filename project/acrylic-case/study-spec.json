@@ -1,0 +1,187 @@
+{
+  "revision": "ACRYLIC-01",
+  "purpose": "ブラウザーで板構成と蓋を比較する試作",
+  "source": "Glass Cyan R01",
+  "source_commit": "cc39e43c74353a103ead2fb3d8fdf4757cf7c883",
+  "source_paths": [
+    "project/current-selection.json",
+    "project/exposed-rail.json",
+    "engineering/exposed-rail/sheets.py"
+  ],
+  "physical_validation": false,
+  "production_approved": false,
+  "lid_mm": [
+    30,
+    50
+  ],
+  "datum": "モジュールパネル表面から天板内面",
+  "sheet_mm": 5,
+  "printed_lips": "前後各2組のM5、穴φ5.5、外座金φ12×1、ナット高さ4.6 mm。穴中心と輪郭は維持。",
+  "candidates": [
+    "https://www.elecrow.com/acrylic-cutting.html",
+    "https://jlc3dp.com/3d-printing-quote"
+  ],
+  "limits": "84HP・中央レール・金具は近似。材料の入手性、公差、費用、実物の嵌合は未確認。",
+  "models": {
+    "7u40-metal": {
+      "reference": "EXPOSED-RAIL-02",
+      "footprint_mm": [
+        236.4,
+        341
+      ],
+      "sheets": 10,
+      "parts": 606,
+      "checks": {
+        "30": {
+          "profiles_sha256": "7458c8e31848428fbad53027c2c2bd1a063576815e2ee0d0343dd7cb3024da49",
+          "glb_sha256": "ced6c15d3bf31a8a5a2ceacdaca7aa7a81b2b0344f80b0fefa2b97a32e59a10a"
+        },
+        "50": {
+          "profiles_sha256": "a0b3fb55c74c21d72de909767a5f5805b60e009b3b48200a4bfa53bee30944a4",
+          "glb_sha256": "2f1c8b6917594dc5671569172b81c1c61fcb41c524124312ce098d5f2398b55c"
+        }
+      }
+    },
+    "7u60-metal": {
+      "reference": "EXPOSED-RAIL-02",
+      "footprint_mm": [
+        337.4,
+        341
+      ],
+      "sheets": 10,
+      "parts": 606,
+      "checks": {
+        "30": {
+          "profiles_sha256": "0c9cf02670cb9b3cad9789c345d5d8d50ce2c1d6ce138d83d9d55e1462783e57",
+          "glb_sha256": "5173b42ac33b038d8c5961af5b6e25dbbe777bfb30db6ee645fdac29edb35227"
+        },
+        "50": {
+          "profiles_sha256": "e7ae71034e1ae096ad836de89595af4a60b78f683a65a6b1632c6a30dff1db52",
+          "glb_sha256": "d39acf7ad694bfcb69f0aa84fae9402e570eb7d4e86699b87914ced7f66171ef"
+        }
+      }
+    },
+    "7u84-metal": {
+      "reference": "EXPOSED-RAIL-02",
+      "footprint_mm": [
+        464.4,
+        341
+      ],
+      "sheets": 10,
+      "parts": 628,
+      "checks": {
+        "30": {
+          "profiles_sha256": "58df5c14dc2cddc03f678b546b4c61451cb3b49e63bf047711f2f73c6b466d8c",
+          "glb_sha256": "1f75086f2bb83c8817860251280200cf52405571e3ca79ef3cde970722591dc3"
+        },
+        "50": {
+          "profiles_sha256": "76284138c5d9d298126bc8d53794cd9747054667e37434934720551c63c5c8f8",
+          "glb_sha256": "fe6c688f616638791d7b439643493f5fcb474b3447ae3aac413846f3bc27214f"
+        }
+      }
+    },
+    "3u60-metal": {
+      "reference": "EXPOSED-RAIL-02",
+      "footprint_mm": [
+        337.4,
+        161
+      ],
+      "sheets": 10,
+      "parts": 450,
+      "checks": {
+        "30": {
+          "profiles_sha256": "82a60d518fc63132ba1343ace176f9d14d54990ddb9ae6963babb4f472c5131d",
+          "glb_sha256": "ac8ad47ce1e795d51a2b1ea7d52ecfd013e0ba7701a76a9eedb27a27bc3bf461"
+        },
+        "50": {
+          "profiles_sha256": "54c1262d51663c57e8bb46226f30106f0ad556f653073c5c9c71b8e5f67c77df",
+          "glb_sha256": "ff2c0d80ef1445cdae244191ed26d7bf9b60ad662845bb96687c03dac57c8d3c"
+        }
+      }
+    },
+    "3u84-metal": {
+      "reference": "EXPOSED-RAIL-02",
+      "footprint_mm": [
+        464.4,
+        161
+      ],
+      "sheets": 10,
+      "parts": 468,
+      "checks": {
+        "30": {
+          "profiles_sha256": "81d00e77ad604b465705126d66026dde3d48ccaab4f2ba52d786332a4f6d4df7",
+          "glb_sha256": "105851dd2bd1e2ca94c6dd31d1d9e36496bbe8cf0e18f8f735f3afa4950c5302"
+        },
+        "50": {
+          "profiles_sha256": "d145138414fc80724ee75eead45bb8d0f9e4baca6b46204bd46bf3895ea11830",
+          "glb_sha256": "e520aad97e5fe0f41bb91dd6b88e54c64cb44c1dacd52ad22df7f6706d562772"
+        }
+      }
+    },
+    "10box-metal": {
+      "reference": "EXPOSED-RAIL-01",
+      "footprint_mm": [
+        337.4,
+        301
+      ],
+      "sheets": 11,
+      "parts": 626,
+      "checks": {
+        "30": {
+          "profiles_sha256": "5008efaa84bd2b5f5307e5364c8f54b02f2d56728e7be4b8cdea35438f632671",
+          "glb_sha256": "4b82378936c4a1b33c7b4696bb198d4a44d420ef55295091f6b07bbe7095772b"
+        },
+        "50": {
+          "profiles_sha256": "d1a7432cd5a79cf049bbf7b9c0e5110984a7217e92d1445e969b43bf10236c5c",
+          "glb_sha256": "9c8f46bdc8436063a649172c5f7c04f6e11341549e519418245fa8120f617fac"
+        }
+      }
+    },
+    "tenbox-v2": {
+      "reference": "EXPOSED-RAIL-01",
+      "footprint_mm": [
+        337.4,
+        300
+      ],
+      "sheets": 13,
+      "parts": 422,
+      "checks": {
+        "30": {
+          "profiles_sha256": "274e120c5129e7640a028d2f1f25406a00580b55c4c0b27ceed502db66c7d12b",
+          "glb_sha256": "8e2a97e4fcdff0ebf2ac0a51e6ea0f92f3ba9636b798415742f7d88a3cef456e",
+          "original_profiles_sha256": "0a43bbd90f0371366c43dd10da1f59f1cea1c6d7d7f672709fd8569829a2cce6",
+          "original_glb_sha256": "6f9f975abadfb163be323d53850cfe43442756a47a84ee6da5ce81512603c8aa"
+        },
+        "50": {
+          "profiles_sha256": "dc90375f55440fbe6b41e08d96130ba94cbd69adecf7bb75c4f3817803332e8a",
+          "glb_sha256": "6da2cc89a242ebc3e9523b87d77f4000bb8e9e8fb4d51cef1cd913ecee5845c7",
+          "original_profiles_sha256": "faa617e1bdf5adb0bdd5eefeafe6e8c3c7434fce7acc78c6250245aac1afa6a5",
+          "original_glb_sha256": "609886392b6208613bed5f303cc568fbfc442b4c8b094bdb20089e9b9aa5b3ab"
+        }
+      }
+    },
+    "printed-5mm": {
+      "reference": "EXPOSED-RAIL-01",
+      "footprint_mm": [
+        236.4,
+        341
+      ],
+      "sheets": 12,
+      "parts": 446,
+      "checks": {
+        "30": {
+          "profiles_sha256": "389bc3507f7099ac9889ae7ee7304377ab41e13a4d920921db3e127e57b8c00c",
+          "glb_sha256": "4398e1f71213aba24f8ccd59f7d15da1e8a5aedfa40c1ff7078319c7c36e2c28",
+          "original_profiles_sha256": "3bd98c769e4db4865818c2945481a232be51129f8f32352da86b38760e8985f7",
+          "original_glb_sha256": "56d8d59c5a05abd54b05b25da665d787ce13115d23c4c256b100f1c904b1099d"
+        },
+        "50": {
+          "profiles_sha256": "e72d3681a4bc609d7f78127aec5e746e30292d52dbb6da6c92a54ba57d78034e",
+          "glb_sha256": "177a6641ae57d5369f893c348f38052c2670bea5fc818f4a5b779b03a426a666",
+          "original_profiles_sha256": "602dfd5cc34f4a29778029f36d317e6c004e34b8e0df713037531f5dd4aef50b",
+          "original_glb_sha256": "efff3bca137779bc88dd8ebfd2bce51c1281fdd3fd9a679c01213eb3a0461fde"
+        }
+      }
+    }
+  }
+}

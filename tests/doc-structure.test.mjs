@@ -12,7 +12,7 @@ import { sidebars } from '../src/sidebars.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const docs = path.join(root, 'src/content/docs');
-const SECTIONS = ['overview', ...models.map(m=>m.owner), 'metal-case', 'printed-5mm', 'tenbox-v2', 'two-way', 'shared', 'development', 'archive'];
+const SECTIONS = ['overview', ...models.map(m=>m.owner), 'metal-case', 'printed-5mm', 'tenbox-v2', 'two-way', 'acrylic-case', 'shared', 'development', 'archive'];
 
 async function walk(dir) {
   const out = [];
@@ -82,7 +82,7 @@ test('independent sections own every canonical page and nested header destinatio
   assert.deepEqual(Array.from(owners), SECTIONS);
   assert.equal(header[0].label, 'ケース');
   assert.equal(header[0].path, '/docs/overview/start');
-  assert.deepEqual(Array.from(header[0].children, item => item.categoryMatch), [...models.map(m=>m.owner), 'metal-case', 'printed-5mm', 'tenbox-v2', 'two-way']);
+  assert.deepEqual(Array.from(header[0].children, item => item.categoryMatch), [...models.map(m=>m.owner), 'metal-case', 'printed-5mm', 'tenbox-v2', 'two-way', 'acrylic-case']);
   assert.equal(header.filter(item => item.categoryMatch === 'overview').length, 1);
   assert.equal(header.find(item => item.path === '/files').versioned, false);
   for (const section of SECTIONS) {
