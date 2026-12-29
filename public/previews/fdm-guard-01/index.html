@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>自宅造形の細枠案 | ZUDO CASE</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    { "imports": { "three": "../viewer/shared/vendor/three.module.js" } }
+  </script>
+  <header>
+    <strong>ZUDO CASE</strong>
+    <h1>自宅造形の細枠案</h1>
+    <small>FDM-GUARD-01　現物・スライス未確認／製造未承認</small>
+  </header>
+  <main>
+    <section>
+      <form>
+        <label
+          >素材<select id="material">
+            <option value="metal">金属</option>
+            <option value="acrylic">アクリル</option>
+            <option value="printed">自宅造形</option>
+          </select></label
+        >
+        <label>機種<select id="model"></select></label>
+        <label
+          >蓋<select id="lid">
+            <option value="30">浅 30 mm</option>
+            <option value="50">深 50 mm</option>
+          </select></label
+        >
+      </form>
+      <div class="bar" id="versions">
+        <button value="before">現行</button><button value="after">細枠案</button
+        ><a id="share" target="_blank" rel="noopener">この条件で開く ↗</a>
+      </div>
+      <div id="stage">
+        <span id="caption" aria-live="polite"></span>
+        <canvas
+          tabindex="0"
+          aria-label="ケースの3D表示。矢印で回転、プラスとマイナスで拡縮"
+        ></canvas>
+        <img hidden alt="小口の断面" />
+        <output role="status">読み込み中…</output>
+      </div>
+      <div class="bar" id="modes">
+        <button value="seat">着座</button><button value="body">本体</button
+        ><button value="explode">分解</button><button value="corner">角</button
+        ><button value="upper">上断面</button
+        ><button value="lower">下断面</button
+        ><button value="fit">全体に戻す</button>
+      </div>
+      <small>ドラッグで回転 · ピンチで拡大 · キーボードは矢印と ＋／−</small>
+    </section>
+    <aside>
+      <h2 id="name">比較条件</h2>
+      <div id="metrics"></div>
+      <div id="parts"></div>
+    </aside>
+  </main>
+  <script type="module" src="app.js"></script>
+</html>

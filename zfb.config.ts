@@ -52,6 +52,7 @@ export default defineConfig(
           { label: "10BOX-v2", path: "/docs/tenbox-v2", categoryMatch: "tenbox-v2" },
           { label: "2WAY", path: "/docs/two-way", categoryMatch: "two-way" },
           { label: "アクリルケース試作", path: "/docs/acrylic-case", categoryMatch: "acrylic-case" },
+          { label: "自宅造形の細枠案", path: "/docs/fdm-guard", categoryMatch: "fdm-guard" },
         ],
       },
       { label: "共通部品", path: "/docs/shared", categoryMatch: "shared" },

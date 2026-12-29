@@ -10,6 +10,7 @@
       "tenbox-v2",
       "two-way",
       "acrylic-case",
+      "fdm-guard",
       "shared",
       "development"
     ],
@@ -226,6 +227,23 @@
       "preview": {
         "path": "/previews/acrylic-case/glass-cyan.html",
         "label": "アクリルケース試作 グラスシアンの3D比較"
+      },
+      "production_approved": false
+    },
+    {
+      "project": "fdm-guard",
+      "model": "FDM",
+      "purpose": "experimental-workbench",
+      "revision": "FDM-GUARD-01",
+      "label": "自宅造形の細枠案",
+      "registry": {
+        "file": "project/fdm-guard-01/study-spec.json",
+        "key": "revision"
+      },
+      "current_doc": "fdm-guard/index.mdx",
+      "preview": {
+        "path": "/previews/fdm-guard-01/index.html",
+        "label": "自宅造形の細枠案の3D比較"
       },
       "production_approved": false
     },
