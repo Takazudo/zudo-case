@@ -197,5 +197,5 @@ export function paths(k,after,frames){
       sample(asSolid(wall),offset,[after.find(p=>p.id===f.id)]);
     }
   }
-  return {checks,liftMm:lift,outwardMm:[.3,2,4,6,12],benchLiftMm:3,guideClearanceMm:.65,seatZMm:k.c.z,engagementMm:5.5};
+  return {checks,liftMm:lift,outwardMm:[.3,2,4,6,12],benchLiftMm:3};
 }

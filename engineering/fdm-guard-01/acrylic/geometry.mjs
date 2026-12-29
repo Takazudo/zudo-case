@@ -104,12 +104,25 @@ function whole(k,f){
     const width=side?2.4:7.2+D;
     const x=dir<0?-a:a-width;
     skin.push(rect(x,z,x+width,high));
-    if(!side){
+    if(side){
+      // Back the 0.40 mm corner seam from the side. This tongue reaches 0.8 mm
+      // underneath the 3 mm return. Leave 0.24 mm between tongue and return.
+      const start=dir<0?-a-1.2:a;
+      features.push(box(start,start+1.2,z,high,.96,D));
+    }else{
       const u=dir<0?-a:end+.3;
-      features.push(box(u,u+D-.3,z,high,D,D+3));
+      const tip=dir<0?-a:end+.72;
+      features.push(box(u,u+D-.3,z,high,D,D+2),
+        box(tip,tip+.72,z,high,D+2,D+3));
     }
   }
-  if(stepped)skin.push(rect(0,base,2.4,base+44.4));
+  if(stepped){
+    skin.push(rect(0,base,2.4,base+44.4));
+    // The underside of the forward floor already has a 1.2 mm flange.
+    // Meet it below, leaving 0.30 mm to the vertical 5 mm sheet edge.
+    skin.push(rect(-1.5,base+5,0,base+36));
+    features.push(box(-1.5,-.3,base+5,base+34.8,D,D+5));
+  }
   // Use the exact source tab paths and through cuts, including the central shared axes.
   const face=new C([...skin,...tabs.map(t=>t.outer)]).subtract(C.union(tabs.map(t=>C.nonZero([t.hole]))));
   features.push(face.extrude(D));
@@ -136,7 +149,14 @@ export function frames(k,allTabs){
       if(split){
         // End-to-end sliding lap. Exterior butt is 0.4 mm. Inner shoulders overlap by 3.6 mm.
         const trim=(x,y,Y,d,e)=>box(dir<0?-500:x,dir<0?x:500,y,Y,d,e);
-        const masks=[trim(cut+dir*.2,-50,250,-1,D)];
+        // Keep the full depth outside the central 4.4 mm machining zone, including
+        // the guides and corner returns. A second lap backs both vertical bands.
+        const masks=[
+          trim(cut+dir*2.2,-50,250,-1,20),
+          // Fill the left root to full thickness, avoiding a blind slit.
+          trim(cut+dir*.2,-50,250,-1,dir<0?D:.72),
+          trim(cut+2+dir*.2,-50,250,.96,D),
+        ];
         const unique=new Set();
         for(const [b,t] of f.caps){
           if(unique.has(b))continue;
