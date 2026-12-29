@@ -19,6 +19,7 @@
 | 10BOX-v2 | 二段3U60HP。10BOX-metalと各高さの蓋とスタンドを共用 | [tenbox-v2](src/content/docs/tenbox-v2/index.mdx)・[印刷ファイル](src/content/docs/tenbox-v2/print-files.mdx) |
 | 2WAY | TW-01が作業版（A/B/Cはどれも現行の比較対象）、F5はその入力の不変の原資料。製造用CADではない | [two-way](src/content/docs/two-way/index.mdx) |
 | アクリルケース試作 | ACRYLIC-01。8機種の板構成と浅蓋・深蓋をブラウザーで比較 | [アクリルケース試作](src/content/docs/acrylic-case/index.mdx) |
+| 自宅造形の細枠案 | FDM-GUARD-01。12仕様の試作と枠なし4仕様を浅蓋・深蓋で比較。現物未確認・製造未承認 | [自宅造形の細枠案](src/content/docs/fdm-guard/index.mdx) |
 | 共通部品・元データ | 家庭印刷8mmスペーサーHOME-PRINT-SPACER-01（外径・穴径は仮寸法）、元レール・PCBと出典 | [shared](src/content/docs/shared/index.mdx) |
 | アーカイブ | 置き換わった金属ケースの旧版の記録（7U40のR10以前など）。現行の作業には使わない | [archive](src/content/docs/archive/index.mdx) |
 

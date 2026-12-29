@@ -9,6 +9,7 @@
   "scripts": {
     "setup": "node scripts/setup.mjs",
     "check:docs": "node scripts/check-docs.mjs",
+    "test:fdm-guard": "node --test tests/fdm-guard*.test.mjs && python3 tests/fdm-guard-metal.py",
     "sync:doc-routes": "node scripts/sync-doc-routes.mjs",
     "check:doc-routes": "node scripts/sync-doc-routes.mjs --check",
     "build:acrylic-quote": "node scripts/export-acrylic-quote.mjs",

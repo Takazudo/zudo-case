@@ -1,0 +1,328 @@
+{
+  "revision": "FDM-GUARD-01",
+  "units": "mm",
+  "production_approved": false,
+  "physical_validation": false,
+  "slicer_validation": false,
+  "price_jpy": null,
+  "base": "a22315aea6d0c784215d12f6a866b7089770db23",
+  "sources": {
+    "metal": "project/exposed-rail.json",
+    "acrylic": "project/acrylic-case/study-spec.json",
+    "printed": "project/exposed-rail.json"
+  },
+  "excluded": {
+    "two-way": {
+      "reason": "独立した2トレー実験",
+      "href": "/docs/two-way/"
+    }
+  },
+  "groups": {
+    "metal": {
+      "owner": "M #192",
+      "manifest": "public/downloads/studies/fdm-guard-01/metal/manifest.json",
+      "sha256": "6fefacb9c50a88dbf0bcf3dc4f5d492850a745035a1a53bd896d7713d0b406ec",
+      "evidence": [
+        "project/fdm-guard-01/metal/inputs.json",
+        "project/fdm-guard-01/metal/results.md",
+        "public/downloads/studies/fdm-guard-01/metal/SHA256SUMS",
+        "project/fdm-guard-01/metal/sightlines.json"
+      ],
+      "regenerate": "python3 engineering/fdm-guard-01/metal/build.py",
+      "cases": [
+        {
+          "key": "metal/7u40-metal",
+          "lidMm": 30,
+          "sourceRevision": "EXPOSED-RAIL-02",
+          "status": "study",
+          "bom": "#/cases/0/parts",
+          "checks": "#/cases/0/checks"
+        },
+        {
+          "key": "metal/7u40-metal",
+          "lidMm": 50,
+          "sourceRevision": "EXPOSED-RAIL-02",
+          "status": "study",
+          "bom": "#/cases/1/parts",
+          "checks": "#/cases/1/checks"
+        },
+        {
+          "key": "metal/7u60-metal",
+          "lidMm": 30,
+          "sourceRevision": "EXPOSED-RAIL-02",
+          "status": "study",
+          "bom": "#/cases/2/parts",
+          "checks": "#/cases/2/checks"
+        },
+        {
+          "key": "metal/7u60-metal",
+          "lidMm": 50,
+          "sourceRevision": "EXPOSED-RAIL-02",
+          "status": "study",
+          "bom": "#/cases/3/parts",
+          "checks": "#/cases/3/checks"
+        },
+        {
+          "key": "metal/10box-metal",
+          "lidMm": 30,
+          "sourceRevision": "EXPOSED-RAIL-01",
+          "status": "study",
+          "bom": "#/cases/4/parts",
+          "checks": "#/cases/4/checks"
+        },
+        {
+          "key": "metal/10box-metal",
+          "lidMm": 50,
+          "sourceRevision": "EXPOSED-RAIL-01",
+          "status": "study",
+          "bom": "#/cases/5/parts",
+          "checks": "#/cases/5/checks"
+        },
+        {
+          "key": "metal/3u60-metal",
+          "lidMm": 30,
+          "sourceRevision": "EXPOSED-RAIL-02",
+          "status": "study",
+          "bom": "#/cases/6/parts",
+          "checks": "#/cases/6/checks"
+        },
+        {
+          "key": "metal/3u60-metal",
+          "lidMm": 50,
+          "sourceRevision": "EXPOSED-RAIL-02",
+          "status": "study",
+          "bom": "#/cases/7/parts",
+          "checks": "#/cases/7/checks"
+        },
+        {
+          "key": "metal/3u84-metal",
+          "lidMm": 30,
+          "sourceRevision": "EXPOSED-RAIL-02",
+          "status": "study",
+          "bom": "#/cases/8/parts",
+          "checks": "#/cases/8/checks"
+        },
+        {
+          "key": "metal/3u84-metal",
+          "lidMm": 50,
+          "sourceRevision": "EXPOSED-RAIL-02",
+          "status": "study",
+          "bom": "#/cases/9/parts",
+          "checks": "#/cases/9/checks"
+        },
+        {
+          "key": "metal/7u84-metal",
+          "lidMm": 30,
+          "sourceRevision": "EXPOSED-RAIL-02",
+          "status": "study",
+          "bom": "#/cases/10/parts",
+          "checks": "#/cases/10/checks"
+        },
+        {
+          "key": "metal/7u84-metal",
+          "lidMm": 50,
+          "sourceRevision": "EXPOSED-RAIL-02",
+          "status": "study",
+          "bom": "#/cases/11/parts",
+          "checks": "#/cases/11/checks"
+        }
+      ],
+      "verifySightlines": "python3 engineering/fdm-guard-01/metal/sightlines.py"
+    },
+    "acrylic": {
+      "owner": "A #195",
+      "manifest": "public/downloads/studies/fdm-guard-01/acrylic/manifest.json",
+      "sha256": "67e61561319d5b7aa2fdc96b6c053895c71ff13af1aaa8330272d689353f034f",
+      "evidence": [
+        "project/fdm-guard-01/acrylic/evidence.json"
+      ],
+      "regenerate": "node engineering/fdm-guard-01/acrylic/build.mjs",
+      "cases": [
+        {
+          "key": "acrylic/7u40-metal",
+          "lidMm": 30,
+          "sourceRevision": "ACRYLIC-01",
+          "status": "study",
+          "bom": "#/cases/0/parts",
+          "checks": "#/cases/0/checks"
+        },
+        {
+          "key": "acrylic/7u40-metal",
+          "lidMm": 50,
+          "sourceRevision": "ACRYLIC-01",
+          "status": "study",
+          "bom": "#/cases/1/parts",
+          "checks": "#/cases/1/checks"
+        },
+        {
+          "key": "acrylic/7u60-metal",
+          "lidMm": 30,
+          "sourceRevision": "ACRYLIC-01",
+          "status": "study",
+          "bom": "#/cases/2/parts",
+          "checks": "#/cases/2/checks"
+        },
+        {
+          "key": "acrylic/7u60-metal",
+          "lidMm": 50,
+          "sourceRevision": "ACRYLIC-01",
+          "status": "study",
+          "bom": "#/cases/3/parts",
+          "checks": "#/cases/3/checks"
+        },
+        {
+          "key": "acrylic/7u84-metal",
+          "lidMm": 30,
+          "sourceRevision": "ACRYLIC-01",
+          "status": "study",
+          "bom": "#/cases/4/parts",
+          "checks": "#/cases/4/checks"
+        },
+        {
+          "key": "acrylic/7u84-metal",
+          "lidMm": 50,
+          "sourceRevision": "ACRYLIC-01",
+          "status": "study",
+          "bom": "#/cases/5/parts",
+          "checks": "#/cases/5/checks"
+        },
+        {
+          "key": "acrylic/3u60-metal",
+          "lidMm": 30,
+          "sourceRevision": "ACRYLIC-01",
+          "status": "study",
+          "bom": "#/cases/6/parts",
+          "checks": "#/cases/6/checks"
+        },
+        {
+          "key": "acrylic/3u60-metal",
+          "lidMm": 50,
+          "sourceRevision": "ACRYLIC-01",
+          "status": "study",
+          "bom": "#/cases/7/parts",
+          "checks": "#/cases/7/checks"
+        },
+        {
+          "key": "acrylic/3u84-metal",
+          "lidMm": 30,
+          "sourceRevision": "ACRYLIC-01",
+          "status": "study",
+          "bom": "#/cases/8/parts",
+          "checks": "#/cases/8/checks"
+        },
+        {
+          "key": "acrylic/3u84-metal",
+          "lidMm": 50,
+          "sourceRevision": "ACRYLIC-01",
+          "status": "study",
+          "bom": "#/cases/9/parts",
+          "checks": "#/cases/9/checks"
+        },
+        {
+          "key": "acrylic/10box-metal",
+          "lidMm": 30,
+          "sourceRevision": "ACRYLIC-01",
+          "status": "study",
+          "bom": "#/cases/10/parts",
+          "checks": "#/cases/10/checks"
+        },
+        {
+          "key": "acrylic/10box-metal",
+          "lidMm": 50,
+          "sourceRevision": "ACRYLIC-01",
+          "status": "study",
+          "bom": "#/cases/11/parts",
+          "checks": "#/cases/11/checks"
+        }
+      ],
+      "verifyEdges": "node --test tests/fdm-guard-acrylic-edges.test.mjs"
+    },
+    "reference": {
+      "owner": "A #195",
+      "manifest": "public/downloads/studies/fdm-guard-01/reference/manifest.json",
+      "sha256": "444f2b56b06aa6bed752d003774a32a6487d9217fbef909702a313dcd54faf3f",
+      "evidence": [
+        "project/fdm-guard-01/reference/evidence.json"
+      ],
+      "regenerate": "node engineering/fdm-guard-01/acrylic/build.mjs",
+      "cases": [
+        {
+          "key": "acrylic/tenbox-v2",
+          "lidMm": 30,
+          "sourceRevision": "ACRYLIC-01",
+          "status": "reference",
+          "bom": "#/cases/0/parts",
+          "checks": "#/cases/0/checks"
+        },
+        {
+          "key": "printed/tenbox-v2",
+          "lidMm": 30,
+          "sourceRevision": "EXPOSED-RAIL-01",
+          "status": "reference",
+          "bom": "#/cases/1/parts",
+          "checks": "#/cases/1/checks"
+        },
+        {
+          "key": "acrylic/tenbox-v2",
+          "lidMm": 50,
+          "sourceRevision": "ACRYLIC-01",
+          "status": "reference",
+          "bom": "#/cases/2/parts",
+          "checks": "#/cases/2/checks"
+        },
+        {
+          "key": "printed/tenbox-v2",
+          "lidMm": 50,
+          "sourceRevision": "EXPOSED-RAIL-01",
+          "status": "reference",
+          "bom": "#/cases/3/parts",
+          "checks": "#/cases/3/checks"
+        },
+        {
+          "key": "acrylic/printed-5mm",
+          "lidMm": 30,
+          "sourceRevision": "ACRYLIC-01",
+          "status": "reference",
+          "bom": "#/cases/4/parts",
+          "checks": "#/cases/4/checks"
+        },
+        {
+          "key": "printed/printed-5mm",
+          "lidMm": 30,
+          "sourceRevision": "EXPOSED-RAIL-01",
+          "status": "reference",
+          "bom": "#/cases/5/parts",
+          "checks": "#/cases/5/checks"
+        },
+        {
+          "key": "acrylic/printed-5mm",
+          "lidMm": 50,
+          "sourceRevision": "ACRYLIC-01",
+          "status": "reference",
+          "bom": "#/cases/6/parts",
+          "checks": "#/cases/6/checks"
+        },
+        {
+          "key": "printed/printed-5mm",
+          "lidMm": 50,
+          "sourceRevision": "EXPOSED-RAIL-01",
+          "status": "reference",
+          "bom": "#/cases/7/parts",
+          "checks": "#/cases/7/checks"
+        }
+      ]
+    }
+  },
+  "integration": {
+    "owner": "I #193",
+    "viewer": "D #194",
+    "commands": [
+      "pnpm sync:doc-routes",
+      "pnpm check:docs",
+      "pnpm test:fdm-guard",
+      "pnpm build",
+      "pnpm prepare:worker-assets",
+      "node scripts/verify-fdm-guard.mjs"
+    ]
+  }
+}

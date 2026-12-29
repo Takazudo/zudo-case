@@ -66,6 +66,7 @@ jobs:
         run: pnpm test:case-viewer
       - run: pnpm check:tables
       - run: pnpm check:assets
+      - run: pnpm test:fdm-guard
       - run: pnpm test:setup
       - run: pnpm test:ledger
       - run: pnpm check
@@ -210,6 +211,7 @@ jobs:
           pnpm test:case-viewer:browser --built --out "$RUNNER_TEMP/viewer-built"
       - run: pnpm prepare:worker-assets
       - run: node scripts/verify-acrylic-case.mjs
+      - run: node scripts/verify-fdm-guard.mjs
       - name: Case viewers, split-origin embedding, navigation and full HTTP download verification
         run: |
           pnpm dev --port 4391 > "$RUNNER_TEMP/site.log" 2>&1 &

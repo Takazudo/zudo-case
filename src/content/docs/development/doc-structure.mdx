@@ -1,12 +1,12 @@
 ---
 title: "文書の構成と旧URL"
-description: "13の現行区分とアーカイブ、各ページの所有区分、旧URLから正式なページへの対応。"
+description: "15の現行区分とアーカイブ、各ページの所有区分、旧URLから正式なページへの対応。"
 sidebar_position: 30
 ---
 
 ## 区分
 
-正式なページは次の14区分のどれか１つが所有します。13の現行区分は各系列の最新の状態だけを持ち、置き換わった旧版の読み物は`archive/`が所有します。現行版の指定は`project/current-selection.json`にあり、方針は[文書・表・資産の更新](./maintenance.mdx#現行とアーカイブ)にあります。
+正式なページは次の16区分のどれか１つが所有します。15の現行区分は各系列の最新の状態だけを持ち、置き換わった旧版の読み物は`archive/`が所有します。現行版の指定は`project/current-selection.json`にあり、方針は[文書・表・資産の更新](./maintenance.mdx#現行とアーカイブ)にあります。
 
 | 区分 | 内容 |
 |---|---|
@@ -16,6 +16,8 @@ sidebar_position: 30
 | 家庭印刷ケース（`printed-5mm/`） | 7U40・5mmのEXPOSED-RAIL-01 |
 | 10BOX-v2（`tenbox-v2/`） | 二段3U60HPの独立した家庭印刷ケース。EXPOSED-RAIL-01 |
 | 2WAY 実験設計（`two-way/`） | TW-01の作業版（A/B/C）とその入力であるF5原資料の参照 |
+| アクリルケース試作（`acrylic-case/`） | グラスシアンの板構成と蓋 |
+| 自宅造形の細枠案（`fdm-guard/`） | 素材をまたぐ現行枠と試作の比較、造形配置 |
 | 共通部品・元データ（`shared/`） | 複数の系列で使う部品と元データ |
 | 開発・保守（`development/`） | サイトの起動、更新手順、この表 |
 | アーカイブ（`archive/`） | 置き換わった旧版（金属7U40のR12以前など）の記録。系列ごとに分ける |
@@ -93,6 +95,9 @@ sidebar_position: 30
 | `/docs/handoff/` | 開発・保守 | [開発・保守](./index.mdx) | 移動 |
 | `/docs/handoff/maintenance/` | 開発・保守 | [文書・表・資産の更新](./maintenance.mdx) | 移動 |
 | `/docs/handoff/setup/` | 開発・保守 | [ローカルでzudo-docを起動する](./setup.mdx) | 移動 |
+| — | 自宅造形の細枠案 | [部品と造形配置](../fdm-guard/files.mdx) | 新規 |
+| — | 自宅造形の細枠案 | [自宅造形の細枠案](../fdm-guard/index.mdx) | 新規 |
+| — | 自宅造形の細枠案 | [現行と細枠の3D比較](../fdm-guard/preview.mdx) | 新規 |
 | `/docs/design/brackets-slots/` | 金属ケース | [ブラケットと公差吸収用の長穴](../metal-case/design/brackets-slots.mdx) | 移動 |
 | `/docs/design/construction/` | 金属ケース | [本体の平板と役割分担](../metal-case/design/construction.mdx) | 移動 |
 | `/docs/design/fasteners-feet/` | 金属ケース | [締結材・底面・接地](../metal-case/design/fasteners-feet.mdx) | 移動 |

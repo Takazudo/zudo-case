@@ -1,0 +1,2215 @@
+{
+  "channels": {
+    "front": {
+      "strokeMm": 30,
+      "overlapMm3": 0.0
+    },
+    "front-pad-1": {
+      "strokeMm": 20,
+      "overlapMm3": 0.0
+    },
+    "front-pad-2": {
+      "strokeMm": 20,
+      "overlapMm3": 0.0
+    },
+    "back": {
+      "strokeMm": 30,
+      "overlapMm3": 0.0
+    },
+    "back-pad-1": {
+      "strokeMm": 20,
+      "overlapMm3": 0.0
+    },
+    "back-pad-2": {
+      "strokeMm": 20,
+      "overlapMm3": 0.0
+    },
+    "left": {
+      "strokeMm": 340,
+      "overlapMm3": 0.0
+    },
+    "right": {
+      "strokeMm": 340,
+      "overlapMm3": 0.0
+    }
+  },
+  "sourceSha256": {
+    "BOM.csv": "a3c5febd7695e5acbc93b2cabe2171cbab65ea9803992dc793e52c0af42139ce",
+    "holes.csv": "5baebb5a00dc2d4da3bb867272132d93f3589bd7b811bea0338fe2404b6a221a",
+    "quantities.csv": "30dcb0c951630cb94380b9f15937cff5761ed79f58381bbae468ef965e65e70a",
+    "7u60-metal/panel-front.step": "dc151c8f9a515bc4915c90c9fa037c960e3dda30c11d340702b9698172a69c0e",
+    "7u60-metal/panel-back.step": "6e0d5a2dbeb490b355ebdd364649a126f8c51225ecf1be5d1ac542fc6e50ef58",
+    "7u60-metal/panel-right.step": "29baf403abdfdae249af5bdcd5bde799b2dcf7f9c0350fffab5763eb4fca0cb0",
+    "7u60-metal/panel-left.step": "6e59d60b90eba8eefe30329ec39a2c0cbdba5098d04e8b9c305d88048f22656c",
+    "7u60-metal/panel-floor.step": "3c7e082eb60662897e7b17d0c4c22c08963aac8130402452345636f303f70223",
+    "7u60-metal/body-top-front.step": "d57ad12cc0a619441fbe5a1f9ba23ed54a76cd7e122802c03bce2aac4e602755",
+    "7u60-metal/body-bottom-front.step": "db1728d7d858d9696fc06921d1f3fa82a3d8627bc1219c879686cb7cd935d0cf",
+    "7u60-metal/body-top-back.step": "5ea1a41b396c1ef65e3e866675a71d0f048d2540176165256cb053f67ef91330",
+    "7u60-metal/body-bottom-back.step": "5ef7929fa476a97dfd87158a457e6b944f1ef30ffceb283d8770f4432b1634cd",
+    "7u60-metal/body-top-right-under.step": "924b0308d5c09f4b802de372c02f361067f9da7cf59cee47ee2d93c2ae409b9b",
+    "7u60-metal/body-top-right-over.step": "ef39c8a9d77ef505193e90c3885a8b62b9da7d32fdd6bab41c99939dda889b89",
+    "7u60-metal/body-bottom-right-under.step": "95fc21dbd75a04e458594687ca2eb13361543d18f4f9fb92b0de028bf786e02e",
+    "7u60-metal/body-bottom-right-over.step": "cb552b5d2fe69d38c7ea90dcb6c3b87c0f081d0a1a446e99069076fe9c96b181",
+    "7u60-metal/body-top-left-under.step": "76905412e14e06b9d4fc45b935c142c6300c35be2197186566a299f2a2c6cad2",
+    "7u60-metal/body-top-left-over.step": "326ebd137e2a538e1af468edb6dbd91969e31a8bc8a74fe4b0cff9763b4a17b7",
+    "7u60-metal/body-bottom-left-under.step": "54743e6b7c2183d4ce8853d082ffd8f5976ca7cd31ff93e050d7c587d592dace",
+    "7u60-metal/body-bottom-left-over.step": "46b6e09f2088cc822881acc06dfe5efbcaf96e0e70d09d2427fcb6424079fc9e",
+    "7u60-metal/body-corner--1--1.step": "307bf027ac2ccde8950a6778e162d65a8681edb49b2a2998a5d15aebd1caddd1",
+    "7u60-metal/body-corner--1-1.step": "52eb66a1644bc826dfd71f543b27fe2f70a553bca4ab127c011f2512caf0316f",
+    "7u60-metal/body-corner-1--1.step": "c148745e818a629df2b3fc5de52d64e697eb334c2b1873bbe8be0dfb68bc1f1a",
+    "7u60-metal/body-corner-1-1.step": "9c6ea724db47446c5d8661765eada2e3ce8bcb588389a84e42b90dfce2c559ed",
+    "aux/fittings/L-12.2.step": "bc21d3ae74fd76aaf9637c75725a72840ce45c0927b73ece77417b10369f5e6b",
+    "resin/washer-15.step": "ae835192d66bbff41d99db8d9bf7a239d0703ffb425e80d5ca5473604cfbcd34",
+    "mounts/hardware/head-1.4.step": "92ab85dcca05ec4e796eeb5fb37d7aa76ac85e9233850b5bc36f49f4a65e0fcc",
+    "mounts/hardware/shaft-14.step": "1e26a3e4c8ef78e954b8582ebb03b402013cb9431b01e1a5b1c4b96c8d0cfdea",
+    "mounts/hardware/nut-5.step": "46f2a80319ac8852d38e6b6adec5236ef2546e6dac60f14027f8c339a2cc3fac",
+    "aux/fittings/inner-15-5.step": "151e24f0ccb461cbbfbfe6787617db13489c22c1e582c157b944e80a16f7e462",
+    "mounts/hardware/shaft-13.step": "eb3996803355094acab47354cd796b12f2b3d28aba9269790b8b5682c28daa76",
+    "mounts/hardware/shaft-12.step": "5628a114bb45ccbc003d2f8dc0a21abc8352ec51328330aae557350a109b4bd4",
+    "mounts/hardware/nut-4.step": "191642093a3cddca64229479dc144a0ad294f3b1d4a4543f0a98a31ee230f1d6",
+    "aux/fittings/foot-reference.step": "9d3cb7fb6c0b1d48ec3b507bf7d24a6300e4c87b0402b9beee3034174033b3a3",
+    "mounts/hardware/spacer-8.step": "c24975835a7523b2b1b2808584a2c869f06832068fcbc283234422c37bbd9e99",
+    "mounts/hardware/bolt-20-head9.step": "377606100a3ebd0e4d49f4383667540d7ccf21d7f94d05300bcaebb0df8cb5fd",
+    "resin/washer-12.step": "afb323ced13a94789311b71bb06b74acb073b59f9a058613e237add1fa349809",
+    "mounts/hardware/bolt-22-head9.step": "e8eed7807fda86b32fed24b37977d62c9f34880e478665d81aaff182950d82f1",
+    "stock/7u60-metal/fixer--1.step": "980f3d0c255b437d7aa6d66302b744b5ff65665c87c3c5b7c79f51976c90b932",
+    "stock/7u60-metal/padder--1-row0.step": "5f3fd4050e723559abe7930742db51a03cee87c4b2487a864f5f2da8d0666823",
+    "stock/7u60-metal/padder--1-row1.step": "a73d893d06560d365b77f8d11b1cd3c8d171413e82a47de42d63a49717871ca1",
+    "stock/7u60-metal/padder--1-row2.step": "58be7438e9faac22e93216527eec47094f42a41209ce9eadbf470b66c2723588",
+    "stock/7u60-metal/fixer-1.step": "4f7d48bf4bc8c32ceed94b2a1b32d7ba026f290485b98fe70ec61bb31d5cefbb",
+    "stock/7u60-metal/padder-1-row0.step": "c6c726b5ec84005e6b91badfe0224d1b816f4675a9c80e23a162e5d8ed3d6e64",
+    "stock/7u60-metal/padder-1-row1.step": "90153acf1805e5514d0619d2f4876dd436080016b008caf91010c47a1517f6b2",
+    "stock/7u60-metal/padder-1-row2.step": "d1ae668946aa12e11a162a85447ae54199c2b9a978b64f8da857522bd250b37b",
+    "stock/7u60-metal/profile-1.step": "e3dde488f57cb1c7222d04cdd2a23ed9430c3a8dce735205bd9e5c60dbd1ea9d",
+    "mounts/hardware/bolt-3.2-head9.step": "7dfa4c154f20cd834dafa9cac7a2c808e29a61f05ddba2974eef0e27a5c53143",
+    "stock/7u60-metal/profile-2.step": "5e376e9609917e812bffe984dc5cb2cd957e1ee3be2c6466086351cf001b2068",
+    "stock/7u60-metal/profile-3.step": "d48536d789a396cc94bce5ff39ac110b8f42081c32992b7fbcf9f6f1a4bb50e8",
+    "stock/7u60-metal/profile-4.step": "a44279de3531e61c734f145423a2116879acec4090299ec2cec4969ee5ac5f69",
+    "stock/7u60-metal/profile-5.step": "a673adcb700862c0a9b1fee69251bdefda3f209c17963b3536d7b07411fbb289",
+    "stock/7u60-metal/profile-6.step": "bd9773a1d87185285d1c5eb90f95510c9590925a16f8f824ecd171e5458d52bf",
+    "7u60-metal/30-lid-edge-front.step": "cccc63708cbf467166e30f6ee18bbfd5df317c87a15e729b6b2db74d004c56dc",
+    "aux/fittings/L-10.step": "06838800f4ef10f812b63b1f0aee6c259b7a921caf59f6c5ec687e35116a9a17",
+    "aux/fittings/shim-20x12.step": "c372508f089fcb5e2ab7bb674ae33132d9074473d8f31719e25daf4b398a7959",
+    "mounts/hardware/bolt-16-head12.step": "0f80e11e9da3c0ab1a3243356f5afdf1abda76c3fdbb64d88d78bf98c79c579d",
+    "7u60-metal/30-lid-edge-back.step": "328aca896075ee7e86956c9614e942fe3aa2a4cb09c9056f391ce23177277cad",
+    "7u60-metal/30-lid-edge-right.step": "de157cd7995f8ce07d0af6cd1fe6b42a0fa2728a276a82adcde797e853ab7936",
+    "7u60-metal/30-lid-edge-left.step": "e24c006ddb31f7bde8e7401e45ae991c9d3322941dc9b710fe6fa9c72343233a",
+    "7u60-metal/30-lid-top-1-A.step": "c7ebc1e183064c33731907116cd2f132734afa78aa4d05f6eb7457e4a2ab9cd7",
+    "7u60-metal/30-lid-top-1-B.step": "c2ffe8534065e6ee74ba275168005e1b7a409cfde4751f20ef6c4522e7129d50",
+    "7u60-metal/30-lid-top-2-A.step": "2792d0179e049e496f69fcc706bb8882a7376b061b5785a847e7f8ea4b3971cb",
+    "7u60-metal/30-lid-top-2-B.step": "10522fdfb9353931565166037918eaa58e90fd9936a8b28608228a6477f07ae1",
+    "aux/fittings/inner-10-5.5.step": "9cdfd6a3cc2c14a063f32011423fd78b6f429b97783fdbeeaf4d0be42a76e686",
+    "7u60-metal/50-lid-edge-front.step": "3832ce6f997f6ed7cae452b41dd98b1ded6a1a0d292c7e4e9c8d3ea0d1be32fb",
+    "7u60-metal/50-lid-edge-back.step": "b02557bc12a363455108d8962757f436c5338e1397b3e334068c599665d102d8",
+    "7u60-metal/50-lid-edge-right.step": "779f1617fc06be6c32335c1f45dd64e45546a9bacd10061b1dc7e00543576b8e",
+    "7u60-metal/50-lid-edge-left.step": "1c692f1729f419106fc1b5579a7a42523862021499add15c29802b373120e7e8",
+    "7u60-metal/50-lid-top-1-A.step": "482e93d0845829969121e46a373266332140948e359d66e9a09d8176d19b2edb",
+    "7u60-metal/50-lid-top-1-B.step": "c48684bb1139dacd9d0fabb5be0f7fca2d617bd9bc097cc70e429d6f82389a5a",
+    "7u60-metal/50-lid-top-2-A.step": "c33484f451ea70b1d785bf6dd409554b7cd0b09038f06320ef3d46109ef44e72",
+    "7u60-metal/50-lid-top-2-B.step": "7df86bc375d78c003e557f239c757410849c966f8cc7f1555c4ba7f06b676d69"
+  },
+  "holes": [
+    {
+      "face": "front",
+      "axisMm": [
+        -59.5,
+        -167.0,
+        53.189426499999996
+      ],
+      "angleDeg": null,
+      "widthMm": 5.5,
+      "lengthMm": 5.5,
+      "travelMm": 0,
+      "purpose": "guard",
+      "washer": "washer-out-front-2",
+      "nut": "nut-front-2",
+      "bolt": "shaft-front-2",
+      "axisErrorMm": 3.5e-06,
+      "stackErrorMm": 0.0,
+      "toolGapMm": 1.0,
+      "guardHole": true,
+      "piece": "front"
+    },
+    {
+      "face": "front",
+      "axisMm": [
+        59.5,
+        -167.0,
+        53.189426499999996
+      ],
+      "angleDeg": null,
+      "widthMm": 5.5,
+      "lengthMm": 5.5,
+      "travelMm": 0,
+      "purpose": "guard",
+      "washer": "washer-out-front-3",
+      "nut": "nut-front-3",
+      "bolt": "shaft-front-3",
+      "axisErrorMm": 3.5e-06,
+      "stackErrorMm": 0.0,
+      "toolGapMm": 1.0,
+      "guardHole": true,
+      "piece": "front"
+    },
+    {
+      "face": "front",
+      "axisMm": [
+        -59.5,
+        -167.0,
+        14.7
+      ],
+      "angleDeg": 90,
+      "widthMm": 5.5,
+      "lengthMm": 8.5,
+      "travelMm": 1.5,
+      "purpose": "floor bracket",
+      "washer": "washer-out-front-0",
+      "nut": "nut-front-0",
+      "bolt": "shaft-front-0",
+      "axisErrorMm": 5e-07,
+      "stackErrorMm": 5e-07,
+      "toolGapMm": 1.0,
+      "guardHole": true,
+      "piece": "front"
+    },
+    {
+      "face": "front",
+      "axisMm": [
+        59.5,
+        -167.0,
+        14.7
+      ],
+      "angleDeg": 90,
+      "widthMm": 5.5,
+      "lengthMm": 8.5,
+      "travelMm": 1.5,
+      "purpose": "floor bracket",
+      "washer": "washer-out-front-1",
+      "nut": "nut-front-1",
+      "bolt": "shaft-front-1",
+      "axisErrorMm": 5e-07,
+      "stackErrorMm": 5e-07,
+      "toolGapMm": 1.0,
+      "guardHole": true,
+      "piece": "front"
+    },
+    {
+      "face": "back",
+      "axisMm": [
+        -59.5,
+        167.0,
+        53.189426499999996
+      ],
+      "angleDeg": null,
+      "widthMm": 5.5,
+      "lengthMm": 5.5,
+      "travelMm": 0,
+      "purpose": "guard",
+      "washer": "washer-out-back-3",
+      "nut": "nut-back-3",
+      "bolt": "shaft-back-3",
+      "axisErrorMm": 3.5e-06,
+      "stackErrorMm": 0.0,
+      "toolGapMm": 1.0,
+      "guardHole": true,
+      "piece": "back"
+    },
+    {
+      "face": "back",
+      "axisMm": [
+        59.5,
+        167.0,
+        53.189426499999996
+      ],
+      "angleDeg": null,
+      "widthMm": 5.5,
+      "lengthMm": 5.5,
+      "travelMm": 0,
+      "purpose": "guard",
+      "washer": "washer-out-back-2",
+      "nut": "nut-back-2",
+      "bolt": "shaft-back-2",
+      "axisErrorMm": 3.5e-06,
+      "stackErrorMm": 0.0,
+      "toolGapMm": 1.0,
+      "guardHole": true,
+      "piece": "back"
+    },
+    {
+      "face": "back",
+      "axisMm": [
+        -59.5,
+        167.0,
+        14.7
+      ],
+      "angleDeg": 90,
+      "widthMm": 5.5,
+      "lengthMm": 8.5,
+      "travelMm": 1.5,
+      "purpose": "floor bracket",
+      "washer": "washer-out-back-1",
+      "nut": "nut-back-1",
+      "bolt": "shaft-back-1",
+      "axisErrorMm": 5e-07,
+      "stackErrorMm": 5e-07,
+      "toolGapMm": 1.0,
+      "guardHole": true,
+      "piece": "back"
+    },
+    {
+      "face": "back",
+      "axisMm": [
+        59.5,
+        167.0,
+        14.7
+      ],
+      "angleDeg": 90,
+      "widthMm": 5.5,
+      "lengthMm": 8.5,
+      "travelMm": 1.5,
+      "purpose": "floor bracket",
+      "washer": "washer-out-back-0",
+      "nut": "nut-back-0",
+      "bolt": "shaft-back-0",
+      "axisErrorMm": 5e-07,
+      "stackErrorMm": 5e-07,
+      "toolGapMm": 1.0,
+      "guardHole": true,
+      "piece": "back"
+    },
+    {
+      "face": "left",
+      "axisMm": [
+        -165.2,
+        -95.0,
+        14.7
+      ],
+      "angleDeg": 90,
+      "widthMm": 5.5,
+      "lengthMm": 8.5,
+      "travelMm": 1.5,
+      "purpose": "floor bracket",
+      "washer": "washer-out-left-1",
+      "nut": "nut-left-1",
+      "bolt": "shaft-left-1",
+      "axisErrorMm": 5e-07,
+      "stackErrorMm": 5e-07,
+      "toolGapMm": 1.000003,
+      "guardHole": true,
+      "piece": "left"
+    },
+    {
+      "face": "left",
+      "axisMm": [
+        -165.2,
+        95.0,
+        14.7
+      ],
+      "angleDeg": 90,
+      "widthMm": 5.5,
+      "lengthMm": 8.5,
+      "travelMm": 1.5,
+      "purpose": "floor bracket",
+      "washer": "washer-out-left-0",
+      "nut": "nut-left-0",
+      "bolt": "shaft-left-0",
+      "axisErrorMm": 5e-07,
+      "stackErrorMm": 5e-07,
+      "toolGapMm": 1.000003,
+      "guardHole": true,
+      "piece": "left"
+    },
+    {
+      "face": "left",
+      "axisMm": [
+        -165.2,
+        -95.0,
+        53.189426499999996
+      ],
+      "angleDeg": null,
+      "widthMm": 5.5,
+      "lengthMm": 5.5,
+      "travelMm": 0,
+      "purpose": "guard",
+      "washer": "washer-out-left-3",
+      "nut": "nut-left-3",
+      "bolt": "shaft-left-3",
+      "axisErrorMm": 3.5e-06,
+      "stackErrorMm": 0.0,
+      "toolGapMm": 1.000003,
+      "guardHole": true,
+      "piece": "left"
+    },
+    {
+      "face": "left",
+      "axisMm": [
+        -165.2,
+        95.0,
+        53.189426499999996
+      ],
+      "angleDeg": null,
+      "widthMm": 5.5,
+      "lengthMm": 5.5,
+      "travelMm": 0,
+      "purpose": "guard",
+      "washer": "washer-out-left-2",
+      "nut": "nut-left-2",
+      "bolt": "shaft-left-2",
+      "axisErrorMm": 3.5e-06,
+      "stackErrorMm": 0.0,
+      "toolGapMm": 1.000003,
+      "guardHole": true,
+      "piece": "left"
+    },
+    {
+      "face": "left",
+      "axisMm": [
+        -165.2,
+        0.0,
+        14.7
+      ],
+      "angleDeg": null,
+      "widthMm": 5.5,
+      "lengthMm": 5.5,
+      "travelMm": 0,
+      "purpose": "guard",
+      "washer": "washer-out-left-9",
+      "nut": "nut-left-9",
+      "bolt": "shaft-left-9",
+      "axisErrorMm": 5e-07,
+      "stackErrorMm": 5e-07,
+      "toolGapMm": 1.000003,
+      "guardHole": true,
+      "piece": "left"
+    },
+    {
+      "face": "left",
+      "axisMm": [
+        -165.2,
+        -134.5318715,
+        53.189426499999996
+      ],
+      "angleDeg": null,
+      "widthMm": 5.5,
+      "lengthMm": 5.5,
+      "travelMm": 0,
+      "purpose": "rail",
+      "washer": "mount-washer--1-1",
+      "nut": "mount-nut--1-1",
+      "bolt": "mount-bolt--1-1",
+      "axisErrorMm": 0.0004458,
+      "stackErrorMm": 0.0004672,
+      "toolGapMm": 1.311001,
+      "guardHole": false
+    },
+    {
+      "face": "left",
+      "axisMm": [
+        -165.2,
+        -67.26594,
+        53.189426499999996
+      ],
+      "angleDeg": null,
+      "widthMm": 5.5,
+      "lengthMm": 5.5,
+      "travelMm": 0,
+      "purpose": "rail",
+      "washer": "mount-washer--1-2",
+      "nut": "mount-nut--1-2",
+      "bolt": "mount-bolt--1-2",
+      "axisErrorMm": 0.0004316,
+      "stackErrorMm": 0.0004286,
+      "toolGapMm": 1.311001,
+      "guardHole": false
+    },
+    {
+      "face": "left",
+      "axisMm": [
+        -165.2,
+        -8e-06,
+        53.189426499999996
+      ],
+      "angleDeg": null,
+      "widthMm": 5.5,
+      "lengthMm": 5.5,
+      "travelMm": 0,
+      "purpose": "rail",
+      "washer": "mount-washer--1-3",
+      "nut": "mount-nut--1-3",
+      "bolt": "mount-bolt--1-3",
+      "axisErrorMm": 8.7e-06,
+      "stackErrorMm": 0.00043,
+      "toolGapMm": 1.000003,
+      "guardHole": true,
+      "piece": "left"
+    },
+    {
+      "face": "left",
+      "axisMm": [
+        -165.2,
+        67.2659145,
+        53.189426499999996
+      ],
+      "angleDeg": null,
+      "widthMm": 5.5,
+      "lengthMm": 5.5,
+      "travelMm": 0,
+      "purpose": "rail",
+      "washer": "mount-washer--1-4",
+      "nut": "mount-nut--1-4",
+      "bolt": "mount-bolt--1-4",
+      "axisErrorMm": 0.0004358,
+      "stackErrorMm": 0.0004286,
+      "toolGapMm": 1.311001,
+      "guardHole": false
+    },
+    {
+      "face": "left",
+      "axisMm": [
+        -165.2,
+        134.496536,
+        53.189426499999996
+      ],
+      "angleDeg": null,
+      "widthMm": 5.5,
+      "lengthMm": 5.5,
+      "travelMm": 0,
+      "purpose": "rail",
+      "washer": "mount-washer--1-5",
+      "nut": "mount-nut--1-5",
+      "bolt": "mount-bolt--1-5",
+      "axisErrorMm": 0.0004286,
+      "stackErrorMm": 0.0004352,
+      "toolGapMm": 1.311001,
+      "guardHole": false
+    },
+    {
+      "face": "right",
+      "axisMm": [
+        165.2,
+        -95.0,
+        14.7
+      ],
+      "angleDeg": 90,
+      "widthMm": 5.5,
+      "lengthMm": 8.5,
+      "travelMm": 1.5,
+      "purpose": "floor bracket",
+      "washer": "washer-out-right-0",
+      "nut": "nut-right-0",
+      "bolt": "shaft-right-0",
+      "axisErrorMm": 5e-07,
+      "stackErrorMm": 5e-07,
+      "toolGapMm": 1.000003,
+      "guardHole": true,
+      "piece": "right"
+    },
+    {
+      "face": "right",
+      "axisMm": [
+        165.2,
+        95.0,
+        14.7
+      ],
+      "angleDeg": 90,
+      "widthMm": 5.5,
+      "lengthMm": 8.5,
+      "travelMm": 1.5,
+      "purpose": "floor bracket",
+      "washer": "washer-out-right-1",
+      "nut": "nut-right-1",
+      "bolt": "shaft-right-1",
+      "axisErrorMm": 5e-07,
+      "stackErrorMm": 5e-07,
+      "toolGapMm": 1.000003,
+      "guardHole": true,
+      "piece": "right"
+    },
+    {
+      "face": "right",
+      "axisMm": [
+        165.2,
+        -95.0,
+        53.189426499999996
+      ],
+      "angleDeg": null,
+      "widthMm": 5.5,
+      "lengthMm": 5.5,
+      "travelMm": 0,
+      "purpose": "guard",
+      "washer": "washer-out-right-2",
+      "nut": "nut-right-2",
+      "bolt": "shaft-right-2",
+      "axisErrorMm": 3.5e-06,
+      "stackErrorMm": 0.0,
+      "toolGapMm": 1.000003,
+      "guardHole": true,
+      "piece": "right"
+    },
+    {
+      "face": "right",
+      "axisMm": [
+        165.2,
+        95.0,
+        53.189426499999996
+      ],
+      "angleDeg": null,
+      "widthMm": 5.5,
+      "lengthMm": 5.5,
+      "travelMm": 0,
+      "purpose": "guard",
+      "washer": "washer-out-right-3",
+      "nut": "nut-right-3",
+      "bolt": "shaft-right-3",
+      "axisErrorMm": 3.5e-06,
+      "stackErrorMm": 0.0,
+      "toolGapMm": 1.000003,
+      "guardHole": true,
+      "piece": "right"
+    },
+    {
+      "face": "right",
+      "axisMm": [
+        165.2,
+        0.0,
+        14.7
+      ],
+      "angleDeg": null,
+      "widthMm": 5.5,
+      "lengthMm": 5.5,
+      "travelMm": 0,
+      "purpose": "guard",
+      "washer": "washer-out-right-9",
+      "nut": "nut-right-9",
+      "bolt": "shaft-right-9",
+      "axisErrorMm": 5e-07,
+      "stackErrorMm": 5e-07,
+      "toolGapMm": 1.000003,
+      "guardHole": true,
+      "piece": "right"
+    },
+    {
+      "face": "right",
+      "axisMm": [
+        165.2,
+        -134.5318715,
+        53.189426499999996
+      ],
+      "angleDeg": null,
+      "widthMm": 5.5,
+      "lengthMm": 5.5,
+      "travelMm": 0,
+      "purpose": "rail",
+      "washer": "mount-washer-1-1",
+      "nut": "mount-nut-1-1",
+      "bolt": "mount-bolt-1-1",
+      "axisErrorMm": 0.0004458,
+      "stackErrorMm": 0.0004672,
+      "toolGapMm": 1.311001,
+      "guardHole": false
+    },
+    {
+      "face": "right",
+      "axisMm": [
+        165.2,
+        -67.26594,
+        53.189426499999996
+      ],
+      "angleDeg": null,
+      "widthMm": 5.5,
+      "lengthMm": 5.5,
+      "travelMm": 0,
+      "purpose": "rail",
+      "washer": "mount-washer-1-2",
+      "nut": "mount-nut-1-2",
+      "bolt": "mount-bolt-1-2",
+      "axisErrorMm": 0.0004316,
+      "stackErrorMm": 0.0004286,
+      "toolGapMm": 1.311001,
+      "guardHole": false
+    },
+    {
+      "face": "right",
+      "axisMm": [
+        165.2,
+        -8e-06,
+        53.189426499999996
+      ],
+      "angleDeg": null,
+      "widthMm": 5.5,
+      "lengthMm": 5.5,
+      "travelMm": 0,
+      "purpose": "rail",
+      "washer": "mount-washer-1-3",
+      "nut": "mount-nut-1-3",
+      "bolt": "mount-bolt-1-3",
+      "axisErrorMm": 8.7e-06,
+      "stackErrorMm": 0.00043,
+      "toolGapMm": 1.000003,
+      "guardHole": true,
+      "piece": "right"
+    },
+    {
+      "face": "right",
+      "axisMm": [
+        165.2,
+        67.2659145,
+        53.189426499999996
+      ],
+      "angleDeg": null,
+      "widthMm": 5.5,
+      "lengthMm": 5.5,
+      "travelMm": 0,
+      "purpose": "rail",
+      "washer": "mount-washer-1-4",
+      "nut": "mount-nut-1-4",
+      "bolt": "mount-bolt-1-4",
+      "axisErrorMm": 0.0004358,
+      "stackErrorMm": 0.0004286,
+      "toolGapMm": 1.311001,
+      "guardHole": false
+    },
+    {
+      "face": "right",
+      "axisMm": [
+        165.2,
+        134.496536,
+        53.189426499999996
+      ],
+      "angleDeg": null,
+      "widthMm": 5.5,
+      "lengthMm": 5.5,
+      "travelMm": 0,
+      "purpose": "rail",
+      "washer": "mount-washer-1-5",
+      "nut": "mount-nut-1-5",
+      "bolt": "mount-bolt-1-5",
+      "axisErrorMm": 0.0004286,
+      "stackErrorMm": 0.0004352,
+      "toolGapMm": 1.311001,
+      "guardHole": false
+    },
+    {
+      "face": "floor",
+      "axisMm": [
+        -59.5,
+        -152.3,
+        0.0
+      ],
+      "angleDeg": 90,
+      "widthMm": 5.5,
+      "lengthMm": 8.5,
+      "travelMm": 1.5,
+      "purpose": "floor bracket",
+      "washer": "washer-out-floor-2",
+      "nut": "nut-floor-2",
+      "bolt": "shaft-floor-2",
+      "axisErrorMm": 3e-06,
+      "stackErrorMm": 3e-06,
+      "toolGapMm": 1.0,
+      "guardHole": true,
+      "piece": "front"
+    },
+    {
+      "face": "floor",
+      "axisMm": [
+        -59.5,
+        152.3,
+        0.0
+      ],
+      "angleDeg": 90,
+      "widthMm": 5.5,
+      "lengthMm": 8.5,
+      "travelMm": 1.5,
+      "purpose": "floor bracket",
+      "washer": "washer-out-floor-0",
+      "nut": "nut-floor-0",
+      "bolt": "shaft-floor-0",
+      "axisErrorMm": 3e-06,
+      "stackErrorMm": 3e-06,
+      "toolGapMm": 1.0,
+      "guardHole": true,
+      "piece": "back"
+    },
+    {
+      "face": "floor",
+      "axisMm": [
+        59.5,
+        -152.3,
+        0.0
+      ],
+      "angleDeg": 90,
+      "widthMm": 5.5,
+      "lengthMm": 8.5,
+      "travelMm": 1.5,
+      "purpose": "floor bracket",
+      "washer": "washer-out-floor-3",
+      "nut": "nut-floor-3",
+      "bolt": "shaft-floor-3",
+      "axisErrorMm": 3e-06,
+      "stackErrorMm": 3e-06,
+      "toolGapMm": 1.0,
+      "guardHole": true,
+      "piece": "front"
+    },
+    {
+      "face": "floor",
+      "axisMm": [
+        59.5,
+        152.3,
+        0.0
+      ],
+      "angleDeg": 90,
+      "widthMm": 5.5,
+      "lengthMm": 8.5,
+      "travelMm": 1.5,
+      "purpose": "floor bracket",
+      "washer": "washer-out-floor-1",
+      "nut": "nut-floor-1",
+      "bolt": "shaft-floor-1",
+      "axisErrorMm": 3e-06,
+      "stackErrorMm": 3e-06,
+      "toolGapMm": 1.0,
+      "guardHole": true,
+      "piece": "back"
+    },
+    {
+      "face": "floor",
+      "axisMm": [
+        -150.5,
+        -95.0,
+        0.0
+      ],
+      "angleDeg": 0,
+      "widthMm": 5.5,
+      "lengthMm": 8.5,
+      "travelMm": 1.5,
+      "purpose": "floor bracket",
+      "washer": "washer-out-floor-5",
+      "nut": "nut-floor-5",
+      "bolt": "shaft-floor-5",
+      "axisErrorMm": 0.0,
+      "stackErrorMm": 0.0,
+      "toolGapMm": 1.0,
+      "guardHole": true,
+      "piece": "left"
+    },
+    {
+      "face": "floor",
+      "axisMm": [
+        -150.5,
+        95.0,
+        0.0
+      ],
+      "angleDeg": 0,
+      "widthMm": 5.5,
+      "lengthMm": 8.5,
+      "travelMm": 1.5,
+      "purpose": "floor bracket",
+      "washer": "washer-out-floor-4",
+      "nut": "nut-floor-4",
+      "bolt": "shaft-floor-4",
+      "axisErrorMm": 0.0,
+      "stackErrorMm": 0.0,
+      "toolGapMm": 1.0,
+      "guardHole": true,
+      "piece": "left"
+    },
+    {
+      "face": "floor",
+      "axisMm": [
+        150.5,
+        -95.0,
+        0.0
+      ],
+      "angleDeg": 0,
+      "widthMm": 5.5,
+      "lengthMm": 8.5,
+      "travelMm": 1.5,
+      "purpose": "floor bracket",
+      "washer": "washer-out-floor-7",
+      "nut": "nut-floor-7",
+      "bolt": "shaft-floor-7",
+      "axisErrorMm": 0.0,
+      "stackErrorMm": 0.0,
+      "toolGapMm": 1.0,
+      "guardHole": true,
+      "piece": "right"
+    },
+    {
+      "face": "floor",
+      "axisMm": [
+        150.5,
+        95.0,
+        0.0
+      ],
+      "angleDeg": 0,
+      "widthMm": 5.5,
+      "lengthMm": 8.5,
+      "travelMm": 1.5,
+      "purpose": "floor bracket",
+      "washer": "washer-out-floor-6",
+      "nut": "nut-floor-6",
+      "bolt": "shaft-floor-6",
+      "axisErrorMm": 0.0,
+      "stackErrorMm": 0.0,
+      "toolGapMm": 1.0,
+      "guardHole": true,
+      "piece": "right"
+    }
+  ],
+  "small": [
+    {
+      "part": "mount-washer--1-1",
+      "washerMm": 1.311001,
+      "toolMm": 1.311001,
+      "nutMm": 3.311
+    },
+    {
+      "part": "mount-washer--1-2",
+      "washerMm": 1.311001,
+      "toolMm": 1.311001,
+      "nutMm": 3.311
+    },
+    {
+      "part": "mount-washer--1-4",
+      "washerMm": 1.311001,
+      "toolMm": 1.311001,
+      "nutMm": 3.311
+    },
+    {
+      "part": "mount-washer--1-5",
+      "washerMm": 1.311001,
+      "toolMm": 1.311001,
+      "nutMm": 3.311
+    },
+    {
+      "part": "mount-washer-1-1",
+      "washerMm": 1.311001,
+      "toolMm": 1.311001,
+      "nutMm": 3.311
+    },
+    {
+      "part": "mount-washer-1-2",
+      "washerMm": 1.311001,
+      "toolMm": 1.311001,
+      "nutMm": 3.311
+    },
+    {
+      "part": "mount-washer-1-4",
+      "washerMm": 1.311001,
+      "toolMm": 1.311001,
+      "nutMm": 3.311
+    },
+    {
+      "part": "mount-washer-1-5",
+      "washerMm": 1.311001,
+      "toolMm": 1.311001,
+      "nutMm": 3.311
+    }
+  ],
+  "tabs": [
+    {
+      "face": "front",
+      "axisMm": [
+        -59.5,
+        53.189426499999996
+      ],
+      "xorMm2": 0.0
+    },
+    {
+      "face": "front",
+      "axisMm": [
+        59.5,
+        53.189426499999996
+      ],
+      "xorMm2": 0.0
+    },
+    {
+      "face": "front",
+      "axisMm": [
+        -59.5,
+        14.7
+      ],
+      "xorMm2": 0.0
+    },
+    {
+      "face": "front",
+      "axisMm": [
+        59.5,
+        14.7
+      ],
+      "xorMm2": 0.0
+    },
+    {
+      "face": "back",
+      "axisMm": [
+        -59.5,
+        53.189426499999996
+      ],
+      "xorMm2": 0.0
+    },
+    {
+      "face": "back",
+      "axisMm": [
+        59.5,
+        53.189426499999996
+      ],
+      "xorMm2": 0.0
+    },
+    {
+      "face": "back",
+      "axisMm": [
+        -59.5,
+        14.7
+      ],
+      "xorMm2": 0.0
+    },
+    {
+      "face": "back",
+      "axisMm": [
+        59.5,
+        14.7
+      ],
+      "xorMm2": 0.0
+    },
+    {
+      "face": "left",
+      "axisMm": [
+        -95,
+        14.7
+      ],
+      "xorMm2": 0.0
+    },
+    {
+      "face": "left",
+      "axisMm": [
+        95,
+        14.7
+      ],
+      "xorMm2": 0.0
+    },
+    {
+      "face": "left",
+      "axisMm": [
+        -95,
+        53.189426499999996
+      ],
+      "xorMm2": 0.0
+    },
+    {
+      "face": "left",
+      "axisMm": [
+        95,
+        53.189426499999996
+      ],
+      "xorMm2": 0.0
+    },
+    {
+      "face": "left",
+      "axisMm": [
+        0,
+        14.7
+      ],
+      "xorMm2": 0.0
+    },
+    {
+      "face": "left",
+      "axisMm": [
+        -8e-06,
+        53.189426499999996
+      ],
+      "xorMm2": 0.00049
+    },
+    {
+      "face": "right",
+      "axisMm": [
+        -95,
+        14.7
+      ],
+      "xorMm2": 0.0
+    },
+    {
+      "face": "right",
+      "axisMm": [
+        95,
+        14.7
+      ],
+      "xorMm2": 0.0
+    },
+    {
+      "face": "right",
+      "axisMm": [
+        -95,
+        53.189426499999996
+      ],
+      "xorMm2": 0.0
+    },
+    {
+      "face": "right",
+      "axisMm": [
+        95,
+        53.189426499999996
+      ],
+      "xorMm2": 0.0
+    },
+    {
+      "face": "right",
+      "axisMm": [
+        0,
+        14.7
+      ],
+      "xorMm2": 0.0
+    },
+    {
+      "face": "right",
+      "axisMm": [
+        -8e-06,
+        53.189426499999996
+      ],
+      "xorMm2": 0.00049
+    }
+  ],
+  "outlineXorMm2": {
+    "front": 506.3,
+    "back": 506.3,
+    "left": 378.4045,
+    "right": 378.4045
+  },
+  "wholeFaceFit": {
+    "front": {
+      "angleDeg": 48.08,
+      "marginPerSideMm": [
+        7.82105,
+        7.81369
+      ],
+      "footprintMm": [
+        278.3579,
+        298.37262
+      ],
+      "brimMm": 3
+    },
+    "back": {
+      "angleDeg": 48.08,
+      "marginPerSideMm": [
+        7.82105,
+        7.81369
+      ],
+      "footprintMm": [
+        278.3579,
+        298.37262
+      ],
+      "brimMm": 3
+    },
+    "left": {
+      "angleDeg": 48.11,
+      "marginPerSideMm": [
+        13.01161,
+        13.01045
+      ],
+      "footprintMm": [
+        267.97677,
+        287.9791
+      ],
+      "brimMm": 3
+    },
+    "right": {
+      "angleDeg": 48.11,
+      "marginPerSideMm": [
+        13.01161,
+        13.01045
+      ],
+      "footprintMm": [
+        267.97677,
+        287.9791
+      ],
+      "brimMm": 3
+    }
+  },
+  "coverage": {
+    "topAreaMm2": 1978.2,
+    "topExposedMm2": 0.0,
+    "bottom": [
+      {
+        "z": 0,
+        "areaMm2": 1984.2,
+        "exposedMm2": 0.0
+      }
+    ]
+  },
+  "motion": {
+    "lids": [
+      {
+        "lidMm": 30,
+        "seatZ": 66.5,
+        "roofInsideZ": 106.5,
+        "locatorSweepMm": 0.45,
+        "lidEdges": 4
+      },
+      {
+        "lidMm": 50,
+        "seatZ": 66.5,
+        "roofInsideZ": 126.5,
+        "locatorSweepMm": 0.45,
+        "lidEdges": 4
+      }
+    ],
+    "railVerticalSweepMm": 7.0,
+    "spacers8mm": 10
+  },
+  "collision": {
+    "pairs": 2964,
+    "booleanPairs": [
+      [
+        "front",
+        "panel-front"
+      ],
+      [
+        "front",
+        "panel-right"
+      ],
+      [
+        "front",
+        "panel-left"
+      ],
+      [
+        "front",
+        "panel-floor"
+      ],
+      [
+        "front",
+        "bracket-front-0"
+      ],
+      [
+        "front",
+        "bracket-front-1"
+      ],
+      [
+        "front",
+        "washer-out-front-0"
+      ],
+      [
+        "front",
+        "shaft-front-0"
+      ],
+      [
+        "front",
+        "nut-front-0"
+      ],
+      [
+        "front",
+        "washer-bracket-front-0"
+      ],
+      [
+        "front",
+        "washer-out-front-1"
+      ],
+      [
+        "front",
+        "shaft-front-1"
+      ],
+      [
+        "front",
+        "nut-front-1"
+      ],
+      [
+        "front",
+        "washer-bracket-front-1"
+      ],
+      [
+        "front",
+        "washer-out-front-2"
+      ],
+      [
+        "front",
+        "shaft-front-2"
+      ],
+      [
+        "front",
+        "nut-front-2"
+      ],
+      [
+        "front",
+        "washer-in-front-2"
+      ],
+      [
+        "front",
+        "washer-out-front-3"
+      ],
+      [
+        "front",
+        "shaft-front-3"
+      ],
+      [
+        "front",
+        "nut-front-3"
+      ],
+      [
+        "front",
+        "washer-in-front-3"
+      ],
+      [
+        "front",
+        "washer-out-floor-2"
+      ],
+      [
+        "front",
+        "head-floor-2"
+      ],
+      [
+        "front",
+        "shaft-floor-2"
+      ],
+      [
+        "front",
+        "nut-floor-2"
+      ],
+      [
+        "front",
+        "washer-bracket-floor-2"
+      ],
+      [
+        "front",
+        "washer-out-floor-3"
+      ],
+      [
+        "front",
+        "head-floor-3"
+      ],
+      [
+        "front",
+        "shaft-floor-3"
+      ],
+      [
+        "front",
+        "nut-floor-3"
+      ],
+      [
+        "front",
+        "washer-bracket-floor-3"
+      ],
+      [
+        "front",
+        "foot--1--1"
+      ],
+      [
+        "front",
+        "foot-1--1"
+      ],
+      [
+        "front",
+        "fixer--1"
+      ],
+      [
+        "front",
+        "padder--1-row0"
+      ],
+      [
+        "front",
+        "fixer-1"
+      ],
+      [
+        "front",
+        "padder-1-row0"
+      ],
+      [
+        "front",
+        "profile-1"
+      ],
+      [
+        "front",
+        "end--1-1"
+      ],
+      [
+        "front",
+        "end-1-1"
+      ],
+      [
+        "front",
+        "30-lid-edge-front"
+      ],
+      [
+        "front",
+        "30-lid-edge-right"
+      ],
+      [
+        "front",
+        "30-lid-edge-left"
+      ],
+      [
+        "front",
+        "50-lid-edge-front"
+      ],
+      [
+        "front",
+        "50-lid-edge-right"
+      ],
+      [
+        "front",
+        "50-lid-edge-left"
+      ],
+      [
+        "front-pad-1",
+        "panel-front"
+      ],
+      [
+        "front-pad-1",
+        "shaft-front-2"
+      ],
+      [
+        "front-pad-1",
+        "washer-in-front-2"
+      ],
+      [
+        "front-pad-1",
+        "30-lid-edge-front"
+      ],
+      [
+        "front-pad-1",
+        "50-lid-edge-front"
+      ],
+      [
+        "front-pad-1",
+        "front"
+      ],
+      [
+        "front-pad-2",
+        "panel-front"
+      ],
+      [
+        "front-pad-2",
+        "shaft-front-3"
+      ],
+      [
+        "front-pad-2",
+        "washer-in-front-3"
+      ],
+      [
+        "front-pad-2",
+        "30-lid-edge-front"
+      ],
+      [
+        "front-pad-2",
+        "50-lid-edge-front"
+      ],
+      [
+        "front-pad-2",
+        "front"
+      ],
+      [
+        "back",
+        "panel-back"
+      ],
+      [
+        "back",
+        "panel-right"
+      ],
+      [
+        "back",
+        "panel-left"
+      ],
+      [
+        "back",
+        "panel-floor"
+      ],
+      [
+        "back",
+        "bracket-back-0"
+      ],
+      [
+        "back",
+        "bracket-back-1"
+      ],
+      [
+        "back",
+        "washer-out-back-0"
+      ],
+      [
+        "back",
+        "shaft-back-0"
+      ],
+      [
+        "back",
+        "nut-back-0"
+      ],
+      [
+        "back",
+        "washer-bracket-back-0"
+      ],
+      [
+        "back",
+        "washer-out-back-1"
+      ],
+      [
+        "back",
+        "shaft-back-1"
+      ],
+      [
+        "back",
+        "nut-back-1"
+      ],
+      [
+        "back",
+        "washer-bracket-back-1"
+      ],
+      [
+        "back",
+        "washer-out-back-2"
+      ],
+      [
+        "back",
+        "shaft-back-2"
+      ],
+      [
+        "back",
+        "nut-back-2"
+      ],
+      [
+        "back",
+        "washer-in-back-2"
+      ],
+      [
+        "back",
+        "washer-out-back-3"
+      ],
+      [
+        "back",
+        "shaft-back-3"
+      ],
+      [
+        "back",
+        "nut-back-3"
+      ],
+      [
+        "back",
+        "washer-in-back-3"
+      ],
+      [
+        "back",
+        "washer-out-floor-0"
+      ],
+      [
+        "back",
+        "head-floor-0"
+      ],
+      [
+        "back",
+        "shaft-floor-0"
+      ],
+      [
+        "back",
+        "nut-floor-0"
+      ],
+      [
+        "back",
+        "washer-bracket-floor-0"
+      ],
+      [
+        "back",
+        "washer-out-floor-1"
+      ],
+      [
+        "back",
+        "head-floor-1"
+      ],
+      [
+        "back",
+        "shaft-floor-1"
+      ],
+      [
+        "back",
+        "nut-floor-1"
+      ],
+      [
+        "back",
+        "washer-bracket-floor-1"
+      ],
+      [
+        "back",
+        "foot--1-1"
+      ],
+      [
+        "back",
+        "foot-1-1"
+      ],
+      [
+        "back",
+        "fixer--1"
+      ],
+      [
+        "back",
+        "padder--1-row2"
+      ],
+      [
+        "back",
+        "fixer-1"
+      ],
+      [
+        "back",
+        "padder-1-row2"
+      ],
+      [
+        "back",
+        "profile-6"
+      ],
+      [
+        "back",
+        "end--1-6"
+      ],
+      [
+        "back",
+        "end-1-6"
+      ],
+      [
+        "back",
+        "30-lid-edge-back"
+      ],
+      [
+        "back",
+        "30-lid-edge-right"
+      ],
+      [
+        "back",
+        "30-lid-edge-left"
+      ],
+      [
+        "back",
+        "50-lid-edge-back"
+      ],
+      [
+        "back",
+        "50-lid-edge-right"
+      ],
+      [
+        "back",
+        "50-lid-edge-left"
+      ],
+      [
+        "back-pad-1",
+        "panel-back"
+      ],
+      [
+        "back-pad-1",
+        "shaft-back-3"
+      ],
+      [
+        "back-pad-1",
+        "washer-in-back-3"
+      ],
+      [
+        "back-pad-1",
+        "30-lid-edge-back"
+      ],
+      [
+        "back-pad-1",
+        "50-lid-edge-back"
+      ],
+      [
+        "back-pad-1",
+        "back"
+      ],
+      [
+        "back-pad-2",
+        "panel-back"
+      ],
+      [
+        "back-pad-2",
+        "shaft-back-2"
+      ],
+      [
+        "back-pad-2",
+        "washer-in-back-2"
+      ],
+      [
+        "back-pad-2",
+        "30-lid-edge-back"
+      ],
+      [
+        "back-pad-2",
+        "50-lid-edge-back"
+      ],
+      [
+        "back-pad-2",
+        "back"
+      ],
+      [
+        "left",
+        "panel-left"
+      ],
+      [
+        "left",
+        "panel-floor"
+      ],
+      [
+        "left",
+        "bracket-left-0"
+      ],
+      [
+        "left",
+        "bracket-left-1"
+      ],
+      [
+        "left",
+        "washer-out-left-0"
+      ],
+      [
+        "left",
+        "head-left-0"
+      ],
+      [
+        "left",
+        "shaft-left-0"
+      ],
+      [
+        "left",
+        "washer-bracket-left-0"
+      ],
+      [
+        "left",
+        "washer-out-left-1"
+      ],
+      [
+        "left",
+        "head-left-1"
+      ],
+      [
+        "left",
+        "shaft-left-1"
+      ],
+      [
+        "left",
+        "washer-bracket-left-1"
+      ],
+      [
+        "left",
+        "washer-out-left-2"
+      ],
+      [
+        "left",
+        "head-left-2"
+      ],
+      [
+        "left",
+        "shaft-left-2"
+      ],
+      [
+        "left",
+        "washer-out-left-3"
+      ],
+      [
+        "left",
+        "head-left-3"
+      ],
+      [
+        "left",
+        "shaft-left-3"
+      ],
+      [
+        "left",
+        "washer-out-left-9"
+      ],
+      [
+        "left",
+        "head-left-9"
+      ],
+      [
+        "left",
+        "shaft-left-9"
+      ],
+      [
+        "left",
+        "washer-out-floor-4"
+      ],
+      [
+        "left",
+        "shaft-floor-4"
+      ],
+      [
+        "left",
+        "nut-floor-4"
+      ],
+      [
+        "left",
+        "washer-bracket-floor-4"
+      ],
+      [
+        "left",
+        "washer-out-floor-5"
+      ],
+      [
+        "left",
+        "shaft-floor-5"
+      ],
+      [
+        "left",
+        "nut-floor-5"
+      ],
+      [
+        "left",
+        "washer-bracket-floor-5"
+      ],
+      [
+        "left",
+        "spacer--1-1"
+      ],
+      [
+        "left",
+        "mount-bolt--1-1"
+      ],
+      [
+        "left",
+        "mount-washer--1-1"
+      ],
+      [
+        "left",
+        "mount-nut--1-1"
+      ],
+      [
+        "left",
+        "spacer--1-2"
+      ],
+      [
+        "left",
+        "mount-bolt--1-2"
+      ],
+      [
+        "left",
+        "mount-washer--1-2"
+      ],
+      [
+        "left",
+        "mount-nut--1-2"
+      ],
+      [
+        "left",
+        "spacer--1-3"
+      ],
+      [
+        "left",
+        "mount-bolt--1-3"
+      ],
+      [
+        "left",
+        "mount-washer--1-3"
+      ],
+      [
+        "left",
+        "spacer--1-4"
+      ],
+      [
+        "left",
+        "mount-bolt--1-4"
+      ],
+      [
+        "left",
+        "mount-washer--1-4"
+      ],
+      [
+        "left",
+        "mount-nut--1-4"
+      ],
+      [
+        "left",
+        "spacer--1-5"
+      ],
+      [
+        "left",
+        "mount-bolt--1-5"
+      ],
+      [
+        "left",
+        "mount-washer--1-5"
+      ],
+      [
+        "left",
+        "mount-nut--1-5"
+      ],
+      [
+        "left",
+        "fixer--1"
+      ],
+      [
+        "left",
+        "padder--1-row0"
+      ],
+      [
+        "left",
+        "padder--1-row1"
+      ],
+      [
+        "left",
+        "padder--1-row2"
+      ],
+      [
+        "left",
+        "profile-1"
+      ],
+      [
+        "left",
+        "end--1-1"
+      ],
+      [
+        "left",
+        "profile-2"
+      ],
+      [
+        "left",
+        "end--1-2"
+      ],
+      [
+        "left",
+        "profile-3"
+      ],
+      [
+        "left",
+        "end--1-3"
+      ],
+      [
+        "left",
+        "profile-4"
+      ],
+      [
+        "left",
+        "end--1-4"
+      ],
+      [
+        "left",
+        "profile-5"
+      ],
+      [
+        "left",
+        "end--1-5"
+      ],
+      [
+        "left",
+        "profile-6"
+      ],
+      [
+        "left",
+        "end--1-6"
+      ],
+      [
+        "left",
+        "30-lid-edge-front"
+      ],
+      [
+        "left",
+        "30-lid-edge-back"
+      ],
+      [
+        "left",
+        "30-lid-edge-left"
+      ],
+      [
+        "left",
+        "50-lid-edge-front"
+      ],
+      [
+        "left",
+        "50-lid-edge-back"
+      ],
+      [
+        "left",
+        "50-lid-edge-left"
+      ],
+      [
+        "left",
+        "front"
+      ],
+      [
+        "left",
+        "back"
+      ],
+      [
+        "right",
+        "panel-right"
+      ],
+      [
+        "right",
+        "panel-floor"
+      ],
+      [
+        "right",
+        "bracket-right-0"
+      ],
+      [
+        "right",
+        "bracket-right-1"
+      ],
+      [
+        "right",
+        "washer-out-right-0"
+      ],
+      [
+        "right",
+        "head-right-0"
+      ],
+      [
+        "right",
+        "shaft-right-0"
+      ],
+      [
+        "right",
+        "washer-bracket-right-0"
+      ],
+      [
+        "right",
+        "washer-out-right-1"
+      ],
+      [
+        "right",
+        "head-right-1"
+      ],
+      [
+        "right",
+        "shaft-right-1"
+      ],
+      [
+        "right",
+        "washer-bracket-right-1"
+      ],
+      [
+        "right",
+        "washer-out-right-2"
+      ],
+      [
+        "right",
+        "head-right-2"
+      ],
+      [
+        "right",
+        "shaft-right-2"
+      ],
+      [
+        "right",
+        "washer-out-right-3"
+      ],
+      [
+        "right",
+        "head-right-3"
+      ],
+      [
+        "right",
+        "shaft-right-3"
+      ],
+      [
+        "right",
+        "washer-out-right-9"
+      ],
+      [
+        "right",
+        "head-right-9"
+      ],
+      [
+        "right",
+        "shaft-right-9"
+      ],
+      [
+        "right",
+        "washer-out-floor-6"
+      ],
+      [
+        "right",
+        "shaft-floor-6"
+      ],
+      [
+        "right",
+        "nut-floor-6"
+      ],
+      [
+        "right",
+        "washer-bracket-floor-6"
+      ],
+      [
+        "right",
+        "washer-out-floor-7"
+      ],
+      [
+        "right",
+        "shaft-floor-7"
+      ],
+      [
+        "right",
+        "nut-floor-7"
+      ],
+      [
+        "right",
+        "washer-bracket-floor-7"
+      ],
+      [
+        "right",
+        "spacer-1-1"
+      ],
+      [
+        "right",
+        "mount-bolt-1-1"
+      ],
+      [
+        "right",
+        "mount-washer-1-1"
+      ],
+      [
+        "right",
+        "mount-nut-1-1"
+      ],
+      [
+        "right",
+        "spacer-1-2"
+      ],
+      [
+        "right",
+        "mount-bolt-1-2"
+      ],
+      [
+        "right",
+        "mount-washer-1-2"
+      ],
+      [
+        "right",
+        "mount-nut-1-2"
+      ],
+      [
+        "right",
+        "spacer-1-3"
+      ],
+      [
+        "right",
+        "mount-bolt-1-3"
+      ],
+      [
+        "right",
+        "mount-washer-1-3"
+      ],
+      [
+        "right",
+        "spacer-1-4"
+      ],
+      [
+        "right",
+        "mount-bolt-1-4"
+      ],
+      [
+        "right",
+        "mount-washer-1-4"
+      ],
+      [
+        "right",
+        "mount-nut-1-4"
+      ],
+      [
+        "right",
+        "spacer-1-5"
+      ],
+      [
+        "right",
+        "mount-bolt-1-5"
+      ],
+      [
+        "right",
+        "mount-washer-1-5"
+      ],
+      [
+        "right",
+        "mount-nut-1-5"
+      ],
+      [
+        "right",
+        "fixer-1"
+      ],
+      [
+        "right",
+        "padder-1-row0"
+      ],
+      [
+        "right",
+        "padder-1-row1"
+      ],
+      [
+        "right",
+        "padder-1-row2"
+      ],
+      [
+        "right",
+        "profile-1"
+      ],
+      [
+        "right",
+        "end-1-1"
+      ],
+      [
+        "right",
+        "profile-2"
+      ],
+      [
+        "right",
+        "end-1-2"
+      ],
+      [
+        "right",
+        "profile-3"
+      ],
+      [
+        "right",
+        "end-1-3"
+      ],
+      [
+        "right",
+        "profile-4"
+      ],
+      [
+        "right",
+        "end-1-4"
+      ],
+      [
+        "right",
+        "profile-5"
+      ],
+      [
+        "right",
+        "end-1-5"
+      ],
+      [
+        "right",
+        "profile-6"
+      ],
+      [
+        "right",
+        "end-1-6"
+      ],
+      [
+        "right",
+        "30-lid-edge-front"
+      ],
+      [
+        "right",
+        "30-lid-edge-back"
+      ],
+      [
+        "right",
+        "30-lid-edge-right"
+      ],
+      [
+        "right",
+        "50-lid-edge-front"
+      ],
+      [
+        "right",
+        "50-lid-edge-back"
+      ],
+      [
+        "right",
+        "50-lid-edge-right"
+      ],
+      [
+        "right",
+        "front"
+      ],
+      [
+        "right",
+        "back"
+      ]
+    ],
+    "sourceRounding": [],
+    "newIntersections": 0
+  }
+}

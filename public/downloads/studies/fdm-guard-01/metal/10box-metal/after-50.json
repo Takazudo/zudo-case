@@ -1,0 +1,27 @@
+{
+  "key": "metal/10box-metal",
+  "lidMm": 50,
+  "units": "m",
+  "up": "Y",
+  "version": "after",
+  "sources": [
+    {
+      "path": "10box-metal/body.glb",
+      "sha256": "e398e023c9e8d79c2bb73052e46f840828a8af1f8d7fa7bd1ad457a22345c629",
+      "nodes": 215,
+      "group": "body"
+    },
+    {
+      "path": "10box-metal/after.glb",
+      "sha256": "095cee880c853e8c5d1170c1cbe9085945c012dec18dd5c939ff5710d20128af",
+      "nodes": 10,
+      "group": "after"
+    },
+    {
+      "path": "10box-metal/lid50.glb",
+      "sha256": "8c6e88360b17f4bdd4f5dea7b25f3850d845aec15a7c0c358d1fce70c3fadcea",
+      "nodes": 77,
+      "group": "lid50"
+    }
+  ]
+}

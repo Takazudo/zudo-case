@@ -506,7 +506,7 @@
   {
     "path": "development/doc-structure.mdx",
     "title": "文書の構成と旧URL",
-    "description": "13の現行区分とアーカイブ、各ページの所有区分、旧URLから正式なページへの対応。",
+    "description": "15の現行区分とアーカイブ、各ページの所有区分、旧URLから正式なページへの対応。",
     "sidebar_position": 30
   },
   {
@@ -525,6 +525,24 @@
     "path": "development/setup.mdx",
     "title": "ローカルでzudo-docを起動する",
     "description": "現在のチェックアウトの起動、プレビュー配信元、依存・scaffold保守と配信・復旧の手順。",
+    "sidebar_position": 10
+  },
+  {
+    "path": "fdm-guard/files.mdx",
+    "title": "部品と造形配置",
+    "description": "細枠の部品ごとにSTLの向きと分割理由を確認し、比較元の資料と区別する。",
+    "sidebar_position": 20
+  },
+  {
+    "path": "fdm-guard/index.mdx",
+    "title": "自宅造形の細枠案",
+    "description": "金属とアクリルの12仕様で板の上下の小口を保護する細枠を検討し、枠のない板組み4仕様と比較する。",
+    "sidebar_position": 46
+  },
+  {
+    "path": "fdm-guard/preview.mdx",
+    "title": "現行と細枠の3D比較",
+    "description": "素材と蓋を選び、同じ視点で板の露出率、角、上下の断面を確かめる。",
     "sidebar_position": 10
   },
   {
@@ -1012,7 +1030,7 @@
   {
     "path": "overview/start.mdx",
     "title": "プロジェクトを選ぶ",
-    "description": "金属ケース、zudo-block-v2-7U40HP、10BOX-v2、2WAY実験設計、アクリルケース試作、共通部品のどれを読むかを選び、現行候補・プレビュー・ファイルへ進む。",
+    "description": "金属ケース、zudo-block-v2-7U40HP、10BOX-v2、2WAY実験設計、アクリルケース試作、自宅造形の細枠案、共通部品のどれを読むかを選び、現行候補・プレビュー・ファイルへ進む。",
     "sidebar_position": 10
   },
   {

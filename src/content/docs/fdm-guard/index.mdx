@@ -1,0 +1,35 @@
+---
+title: "自宅造形の細枠案"
+description: "金属とアクリルの12仕様で板の上下の小口を保護する細枠を検討し、枠のない板組み4仕様と比較する。"
+sidebar_position: 46
+---
+
+import { PreviewLink } from '../../../components/preview-links.jsx';
+
+**FDM-GUARD-01 は比較用の試作です。現物・スライス未確認、製造未承認です。** 各系列の設計候補と既定の配布物は変わりません。
+
+板の上下の小口を覆いながら角を細くすると、どれだけ板が見えるでしょうか。[3D比較](./preview.mdx)で同じ向きから現行と細枠を見比べます。固定タブは平らな先端と隅の小さな丸みを保ち、穴と長穴の位置も維持する方針です。
+
+## 機種と蓋を選ぶ
+
+リンク先の数値はモジュールパネル表面から天板内面までの距離です。浅蓋は30 mm、深蓋は50 mmです。金属の3U・7UはEXPOSED-RAIL-02、10BOX-metalはEXPOSED-RAIL-01、アクリルはACRYLIC-01を比較元にします。
+
+| 機種 | 金属 | アクリル | 確認する場所 |
+|---|---|---|---|
+| 7U 40HP | <PreviewLink path="/previews/fdm-guard-01/index.html#metal_7u40-metal_30">30</PreviewLink> ／ <PreviewLink path="/previews/fdm-guard-01/index.html#metal_7u40-metal_50">50</PreviewLink> | <PreviewLink path="/previews/fdm-guard-01/index.html#acrylic_7u40-metal_30">30</PreviewLink> ／ <PreviewLink path="/previews/fdm-guard-01/index.html#acrylic_7u40-metal_50">50</PreviewLink> | 角とネジ座 |
+| 7U 60HP | <PreviewLink path="/previews/fdm-guard-01/index.html#metal_7u60-metal_30">30</PreviewLink> ／ <PreviewLink path="/previews/fdm-guard-01/index.html#metal_7u60-metal_50">50</PreviewLink> | <PreviewLink path="/previews/fdm-guard-01/index.html#acrylic_7u60-metal_30">30</PreviewLink> ／ <PreviewLink path="/previews/fdm-guard-01/index.html#acrylic_7u60-metal_50">50</PreviewLink> | 長辺の小口 |
+| 7U 84HP | <PreviewLink path="/previews/fdm-guard-01/index.html#metal_7u84-metal_30">30</PreviewLink> ／ <PreviewLink path="/previews/fdm-guard-01/index.html#metal_7u84-metal_50">50</PreviewLink> | <PreviewLink path="/previews/fdm-guard-01/index.html#acrylic_7u84-metal_30">30</PreviewLink> ／ <PreviewLink path="/previews/fdm-guard-01/index.html#acrylic_7u84-metal_50">50</PreviewLink> | 長辺の分割位置 |
+| 3U 60HP | <PreviewLink path="/previews/fdm-guard-01/index.html#metal_3u60-metal_30">30</PreviewLink> ／ <PreviewLink path="/previews/fdm-guard-01/index.html#metal_3u60-metal_50">50</PreviewLink> | <PreviewLink path="/previews/fdm-guard-01/index.html#acrylic_3u60-metal_30">30</PreviewLink> ／ <PreviewLink path="/previews/fdm-guard-01/index.html#acrylic_3u60-metal_50">50</PreviewLink> | 短辺の固定 |
+| 3U 84HP | <PreviewLink path="/previews/fdm-guard-01/index.html#metal_3u84-metal_30">30</PreviewLink> ／ <PreviewLink path="/previews/fdm-guard-01/index.html#metal_3u84-metal_50">50</PreviewLink> | <PreviewLink path="/previews/fdm-guard-01/index.html#acrylic_3u84-metal_30">30</PreviewLink> ／ <PreviewLink path="/previews/fdm-guard-01/index.html#acrylic_3u84-metal_50">50</PreviewLink> | 短辺中央のタブ |
+| 10BOX-metal | <PreviewLink path="/previews/fdm-guard-01/index.html#metal_10box-metal_30">30</PreviewLink> ／ <PreviewLink path="/previews/fdm-guard-01/index.html#metal_10box-metal_50">50</PreviewLink> | <PreviewLink path="/previews/fdm-guard-01/index.html#acrylic_10box-metal_30">30</PreviewLink> ／ <PreviewLink path="/previews/fdm-guard-01/index.html#acrylic_10box-metal_50">50</PreviewLink> | 前後の底板の段差 |
+
+## 枠のない板組み
+
+板同士がかみ合い、置き換える本体ガードがありません。自宅造形の現行版（EXPOSED-RAIL-01）とアクリル試作で、内ヘリと蓋の着座を比較します。
+
+| 機種 | 自宅造形 | アクリル |
+|---|---|---|
+| zudo-block-v2-7U40HP | <PreviewLink path="/previews/fdm-guard-01/index.html#printed_printed-5mm_30">30</PreviewLink> ／ <PreviewLink path="/previews/fdm-guard-01/index.html#printed_printed-5mm_50">50</PreviewLink> | <PreviewLink path="/previews/fdm-guard-01/index.html#acrylic_printed-5mm_30">30</PreviewLink> ／ <PreviewLink path="/previews/fdm-guard-01/index.html#acrylic_printed-5mm_50">50</PreviewLink> |
+| 10BOX-v2 | <PreviewLink path="/previews/fdm-guard-01/index.html#printed_tenbox-v2_30">30</PreviewLink> ／ <PreviewLink path="/previews/fdm-guard-01/index.html#printed_tenbox-v2_50">50</PreviewLink> | <PreviewLink path="/previews/fdm-guard-01/index.html#acrylic_tenbox-v2_30">30</PreviewLink> ／ <PreviewLink path="/previews/fdm-guard-01/index.html#acrylic_tenbox-v2_50">50</PreviewLink> |
+
+[部品と造形配置](./files.mdx)では試作用のデータと確認項目を案内します。[2WAY](../two-way/index.mdx)は2枚のトレーを組み合わせる別の研究で、単一の本体に浅蓋・深蓋を載せる今回の比較から外しています。

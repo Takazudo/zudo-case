@@ -1,0 +1,226 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: light dark;
+  --accent: light-dark(#9a4919, #e9aa79);
+  --paper: light-dark(#fff, #202428);
+  --wash: light-dark(#f2f4f5, #2e363c);
+  --line: light-dark(#d6dbdd, #4f585e);
+  color: light-dark(#2e363c, #e0e3e6);
+  font:
+    16px/1.6 Inter,
+    Arial,
+    "Noto Sans JP",
+    sans-serif;
+  background: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+header,
+form,
+.bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+header {
+  border-bottom: 1px solid var(--line);
+  padding: 12px 2vw;
+  gap: 6px 20px;
+}
+strong,
+a {
+  color: var(--accent);
+}
+h1 {
+  font-size: 1.25rem;
+}
+small {
+  font-size: 0.875rem;
+}
+header small,
+#share {
+  margin-left: auto;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(340px, 25vw, 386px);
+}
+aside,
+form,
+.bar,
+section > small {
+  padding: 12px clamp(12px, 2vw, 28px);
+}
+aside {
+  border-left: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+section {
+  min-width: 0;
+}
+section > small {
+  display: block;
+  padding-top: 0;
+}
+form {
+  padding-bottom: 0;
+}
+label {
+  display: grid;
+  gap: 3px;
+  flex: 1;
+  font-size: 0.875rem;
+}
+label:nth-child(2) {
+  flex: 2;
+}
+button,
+select {
+  background: var(--paper);
+  color: inherit;
+  border: 1px solid var(--line);
+  font-weight: 600;
+  line-height: 1.4;
+  font-family: inherit;
+  font-size: 0.875rem;
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+button:hover,
+select:hover {
+  border-color: var(--accent);
+}
+button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--paper);
+  border-color: var(--accent);
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+#stage {
+  position: relative;
+  background: var(--wash);
+  height: clamp(360px, calc(100svh - 300px), 840px);
+}
+img,
+canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+img {
+  background: white;
+}
+canvas:focus-visible {
+  outline-offset: -4px;
+}
+output {
+  position: absolute;
+  inset: 40% 10% auto;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+h2 {
+  font-size: 1.2rem;
+}
+h3 {
+  font-size: 1rem;
+  margin: 18px 0 6px;
+}
+aside,
+p,
+a {
+  font-size: 0.875rem;
+}
+p {
+  margin-bottom: 8px;
+}
+details {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+details button {
+  margin: 6px 6px 6px 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+td,
+th {
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  padding: 7px 0;
+}
+td:first-child,
+th:first-child {
+  text-align: left;
+}
+@media (max-width: 899px) {
+  main {
+    display: block;
+  }
+  aside {
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+  #stage {
+    height: clamp(320px, 44svh, 520px);
+  }
+  header small {
+    margin: 0;
+    width: 100%;
+  }
+  form {
+    gap: 6px;
+  }
+  button,
+  select {
+    padding: 6px;
+  }
+  label {
+    min-width: 0;
+  }
+  select {
+    width: 100%;
+    min-width: 0;
+  }
+  label:nth-child(2) {
+    flex: 1.45;
+  }
+  label:last-child {
+    flex: 1.12;
+  }
+  .bar {
+    gap: 6px;
+  }
+}
+
+#caption:not(:empty) {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  max-width: 95%;
+  background: var(--paper);
+  padding: 4px 8px;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
