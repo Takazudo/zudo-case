@@ -1,15 +1,14 @@
 """Package only checked, editable projects and their self-contained plate map."""
 import json
+import re
 import shutil
 
-import project
-import zslice
-from build import CASES, LOCK, PIN, R6, filename, require, sha
-from compare import compare
+from build import CASES, LOCK, PIN, R6, filename, model_path, require, sha
 
 INTRO = """<!doctype html>
 <html lang="ja"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23075c62'/%3E%3Cpath fill='white' d='M4 3h2v4h4V3h2v10h-2V9H6v4H4z'/%3E%3C/svg%3E">
 <title>H2D 右ノズル | プレート配置と見積もり</title>
 <style>
 :root{color-scheme:light dark;font:16px/1.65 system-ui,sans-serif;--ink:#203139;--bg:#f5f6f4;--card:white;--line:#b8c7c9;--accent:#075c62}
@@ -30,7 +29,7 @@ ul{padding-left:1.25rem;margin-bottom:0}li,code{font: .85rem/1.6 ui-monospace,mo
 <p>金属は本体だけです。アクリルは本体に浅蓋 30 mm か深蓋 50 mm の片方を加えます。板と細枠・当て板は別のプレートです。</p>
 <p>上から見たメッシュの投影です。青緑は板、紺は細枠・当て板、薄赤は使用範囲外です。サポートとブリムは図に含みません。</p>
 <p>時間と重量は Studio 02.09.02.65 で PLA Basic を使った試算です。実材の性質は再現しません。現物未確認・製造未承認です。</p>
-<p>全プレートの警告欄は空ですが、ログには T1001、T65535、T65279、プリセット読込と画面初期化の診断が残ります。金属の R6 には Qhull 警告があります。金属の 7U40HP の6番と 3U60HP の4番では実行によって充填処理の ZFiller エラーが出ます。Studio で再確認してください。</p>"""
+<p>全プレートの警告欄は空ですが、ログには T1001、T65535、T65279、プリセット読込と画面初期化の診断が残ります。金属の R6 には Qhull 警告があります。金属の 7U40HP と 10BOX の6番、3U60HP の4番で充填処理の ZFiller エラーを観測しました。発生回数は実行によって変わります。充填品質への影響は未確認です。Studio で再確認してください。</p>"""
 GROUPS = {'body': '本体', 'lid30': '浅蓋 30 mm', 'lid50': '深蓋 50 mm'}
 MAT = {'board': '板', 'guard': '細枠・当て板'}
 
@@ -40,6 +39,8 @@ def title(case):
 
 
 def cards(case, row, meshes):
+    import zslice
+
     yield f'<section id="{case}"><h2>{title(case)}</h2>'
     yield f'<a download href="{row["file"]}">{row["file"]}</a>　{len(row["plates"])} 枚'
     yield f'<p><code>SHA-256　{row["sha256"]}</code></p>'
@@ -82,11 +83,28 @@ def diagnostics(studio):
         **{f'Invalid T command ({t}).': t for t in ('T1001', 'T65535', 'T65279')},
     }
     require(studio['status'] == 'sliced' and studio['version'] == '02.09.02.65', 'Studio status')
-    return {allowed[k]: dict(count=v, contextPlates=studio['errors_by_plate'].get(k, []))
-            for k, v in studio['diagnostics'].items()}
+    counts, contexts = studio['diagnostics'], studio['errors_by_plate']
+    require(contexts.keys() <= counts.keys(), 'missing Studio diagnostic counts')
+    result = {}
+    for message, count in counts.items():
+        clip = re.fullmatch(r'ZFiller: encounter idx from clip: ([0-9]+)', message)
+        category = 'ZFillerClip' if clip else allowed.get(message)
+        require(category is not None, 'unclassified Studio diagnostic, inspect private receipt')
+        require(type(count) is int and count > 0, 'invalid diagnostic count')
+        entry = result.setdefault(category, dict(count=0, contextPlates=[]))
+        entry['count'] += count
+        plates = contexts.get(message, [])
+        require(all(type(p) is int and p > 0 for p in plates), 'invalid diagnostic context')
+        entry['contextPlates'] = sorted(set(entry['contextPlates']).union(plates))
+        if clip:
+            entry.setdefault('indices', {})[clip[1]] = dict(count=count, contextPlates=plates)
+    return result
 
 
 def assemble(work, r6):
+    import project
+    from compare import compare
+
     dest = work / 'downloads'
     dest.mkdir()
     cases = [f'{f}-{s}' for s in ('7u40', '10box', '3u60', '3u84', '7u60', '7u84')
@@ -98,8 +116,7 @@ def assemble(work, r6):
     page.append('</nav>')
     for case in cases:
         name = filename(case)
-        folder = r6 if case in R6 else work if case == 'acrylic-7u60' else work / 'out'
-        src = folder / name
+        src = model_path(case, work, r6)
         receipt = json.loads((work / 'reports' / (name + '.json')).read_bytes())
         plates = receipt['plates']
         require(receipt['sha256'] == sha(src), name)

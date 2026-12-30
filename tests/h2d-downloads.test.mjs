@@ -28,7 +28,8 @@ test('study links, hashes, self-contained map and exact distribution inventory',
     expected.map(n => root.slice(6)+n));
   assert.match(load('src/content/docs/fdm-guard/files.mdx'), /\(\.\/h2d\.mdx\)/);
   assert.doesNotMatch(html, /<script|<iframe|<image|(?:href|src)="(?:\/|https?:)/i);
-  assert.equal(html.match(/<svg /g).length, 159);
+  assert.match(html, /<link rel="icon" href="data:image\/svg\+xml,%3Csvg [^"]+%3C\/svg%3E">/);
+  assert.equal(html.match(/<svg /g).length, 149);
   assert.equal(html.match(/<path d="M/g).length, 306);
   for (const [name, data] of [...Object.entries(record.assets), ...models.map(([,p]) => [p.file,p])]) {
     const bytes = readFileSync(root+name);
@@ -36,6 +37,65 @@ test('study links, hashes, self-contained map and exact distribution inventory',
     assert.ok(bytes.length <= 25*1024*1024);
     assert.equal(hash('sha256',bytes), data.sha256);
   }
+});
+
+test('reviewed replacements retain their exact grouping and plate-local bounds', () => {
+  const layouts = JSON.parse(load('engineering/h2d-right-01/outputs/placements.json'));
+  const counts = {'acrylic-3u60':15, 'metal-7u60':8, 'acrylic-7u60':24, 'acrylic-7u84':24};
+  assert.deepEqual(Object.keys(layouts).sort(), Object.keys(counts).sort());
+  const objects = models.flatMap(([,row]) => row.plates.flatMap(p => p.objects));
+  assert.equal(objects.length,306);
+  assert.equal(objects.filter(o => o.source.includes('pad')).length,18);
+  assert.equal(objects.filter(o => o.support).length,29);
+  let replaced = 0;
+  const moved = new Set();
+  for (const [key, {plates}] of Object.entries(layouts)) {
+    const row = record.projects[key];
+    assert.equal(row.plates.length,counts[key]);
+    const width = Math.ceil(Math.sqrt(row.plates.length));
+    for (const placements of plates) {
+      const p = row.plates.find(x => x.objects[0].name === placements[0][0]);
+      assert.deepEqual(p.objects.map(o => o.name),placements.map(x => x[0]));
+      replaced++;
+      for (const [i,[name,,x,y]] of placements.entries()) {
+        const [u,v] = p.objects[i].bbox;
+        assert.ok(Math.abs(u - ((p.id-1)%width)*420 - x) < 1e-5, name);
+        assert.ok(Math.abs(v + Math.floor((p.id-1)/width)*384 - y) < 1e-5, name);
+        moved.add(name);
+      }
+    }
+  }
+  assert.equal(replaced,15);
+  assert.equal(moved.size,34);
+});
+
+test('Studio diagnostic variants keep counts and context, unknown messages stop publication', () => {
+  execFileSync('python3',['-B','-c',String.raw`
+import sys
+sys.path.insert(0,'engineering/h2d-right-01/outputs')
+from publish import diagnostics
+clip = 'ZFiller: encounter idx from clip: '
+keys = [clip + str(i) for i in (1531,837,1452)]
+subject = 'ZFiller: both point in subject : 1, 2, 4, 3'
+report = dict(status='sliced', version='02.09.02.65',
+              diagnostics=dict(zip(keys+[subject],[1,2,1,2])),
+              errors_by_plate={k:[6] for k in keys+[subject]})
+out = diagnostics(report)
+assert out['ZFiller'] == dict(count=2, contextPlates=[6])
+assert out['ZFillerClip'] == dict(count=4, contextPlates=[6], indices={
+    '1531':dict(count=1, contextPlates=[6]), '837':dict(count=2, contextPlates=[6]),
+    '1452':dict(count=1, contextPlates=[6])})
+report['errors_by_plate'][keys[1]] = [4,6]
+assert diagnostics(report)['ZFillerClip']['contextPlates'] == [4,6]
+for changes in [dict(status='failed'), dict(version='other'), dict(diagnostics={}),
+                *[dict(diagnostics={**report['diagnostics'],k:1})
+                  for k in [clip,clip+'1531 unclassified','overlap','unexpected error']]]:
+    try:
+        diagnostics({**report,**changes})
+    except ValueError:
+        continue
+    raise AssertionError(changes)
+`]);
 });
 
 test('both lid alternatives, one body, mapped supports, Studio evidence and R6 quantities', () => {

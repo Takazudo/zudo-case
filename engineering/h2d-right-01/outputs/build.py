@@ -15,6 +15,7 @@ R6 = {
     'acrylic-7u40': '606c624fbcac9bddd0259204d6da3f709d5018a99233cc661e6c585ad2f6dd64',
     'acrylic-10box': '31db55f133d27cb3ebe8ced9abe5843ca2368389760f58eee0798fe906b5468c',
 }
+LAYOUTS = json.loads((HERE / 'placements.json').read_bytes())
 LOCK = ROOT / 'project/h2d-right-01/inputs.json'
 CASES = json.loads(LOCK.read_bytes())['outputs']
 
@@ -43,6 +44,11 @@ def filename(case):
     model = size.upper() + ('' if size == '10box' else 'HP')
     kind = 'Metal' if family == 'metal' else 'Acryl'
     return f"{model}-{kind}-H2D-Right-{'R6' if case in R6 else '01'}.3mf"
+
+
+def model_path(case, work, r6):
+    folder = r6 if case in R6 else work / ('packed' if case in LAYOUTS else 'out')
+    return folder / filename(case)
 
 
 def prepare(cad):
@@ -87,13 +93,19 @@ def main():
     subprocess.run(cli + ['verify-set', '--manifest', manifest, '--index', out / 'index.json'], check=True)
     reports.mkdir()
     from inset import inset
-    name = filename('acrylic-7u60')
-    inset(manifest, out / name, work / name)
+    from repack import repack
+    (work / 'packed').mkdir()
+    for case, spec in LAYOUTS.items():
+        require(case in CASES and case not in R6, 'unexpected repacking case')
+        name = filename(case)
+        initial = out / name
+        if case == 'acrylic-7u60':
+            inset(manifest, initial, work / name)
+            initial = work / name
+        repack(initial, spec, work / 'packed' / name)
     for case in CASES:
         name = filename(case)
-        model = (args.r6 if case in R6 else out) / name
-        if case == 'acrylic-7u60':
-            model = work / name
+        model = model_path(case, work, args.r6)
         if case in R6:
             require(sha(model) == R6[case], name)
         print('Slicing', name, flush=True)
