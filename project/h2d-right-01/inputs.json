@@ -1,0 +1,48 @@
+{
+  "revision": "H2D-RIGHT-01",
+  "base": "60f5fb59f9dc226d8433b0d44ccfabe3c5989cc4",
+  "units": "mm",
+  "production_approved": false,
+  "physical_validation": false,
+  "slicer_validation": false,
+  "command": "python3 engineering/h2d-right-01/inputs/export.py --out tmp-h2d",
+  "versions": {
+    "python": "3.12.14",
+    "node": "26.15.1",
+    "pnpm": "10.30.3",
+    "manifold-3d": "4.0.0"
+  },
+  "sources": {
+    "project/current-selection.json": "f6d10baa8c348edbcb4a346f76d109aa20957f51ae4b7f81ef448549766ede18",
+    "project/exposed-rail.json": "2accabced8d9d281a8ca2cebc256d5fe024da7e6fa1e249e77388fd80b8039f7",
+    "project/acrylic-case/study-spec.json": "8c811a57436583868709ce317dea58749ff5921038d7c656baef96f5f13e575f",
+    "project/fdm-guard-01/study-spec.json": "4727310df9662c1cfa70d47ff884160560c6f1a1be915d2452136bfe2b6c2c26",
+    "project/fdm-guard-01/metal/inputs.json": "d2a7dc9207c71669837afb1b8095996f942bc4606f7b7c3993c741bc1b5f5a14",
+    "project/fdm-guard-01/acrylic/evidence.json": "d983367773e3143ec763458a010ab247d4b6886a27448eeaf0795950e4570773",
+    "engineering/exposed-rail/placements.csv": "72d8c6c5be94fc731187c642ae133ac4bf344325c5e101341b106b971b540cd5",
+    "public/downloads/studies/fdm-guard-01/metal/manifest.json": "6fefacb9c50a88dbf0bcf3dc4f5d492850a745035a1a53bd896d7713d0b406ec",
+    "public/downloads/studies/fdm-guard-01/acrylic/manifest.json": "67e61561319d5b7aa2fdc96b6c053895c71ff13af1aaa8330272d689353f034f",
+    "engineering/fdm-guard-01/acrylic/geometry.mjs": "b337b81717abf35a3c100e015a36ac1c5a41281476509f826b9508a708c9d793",
+    "engineering/fdm-guard-01/acrylic/formats.mjs": "cd950fee52c221e51117e1e7d7395a674aaa763ea749c92db9c3331307befa8f",
+    "public/previews/acrylic-case/data.js": "94255d72de42af3753a0acfa52a29c774b54fc77eebf04a89e9ddcc10fddf2ec",
+    "public/previews/acrylic-case/panels.js": "f0c171225d1abc4d628036237097fe8a6946cde07cab761c47c90d5c90cd3c2a",
+    "public/previews/acrylic-case/solids.js": "bc26c58e49957dac0ecc632ebe7cbf153b6556f9010c3c27aebff77d1d4130bb",
+    "public/previews/acrylic-case/rail.js": "a802098637d9476bf53acbf5c64e4b79fd00ffb5d204078e79d0f4ffb0403d31",
+    "public/previews/viewer/shared/vendor/three.module.js": "7e3f279cfbe02600a507abfa0930564292412d05bcaf854a6f6783b9bb84c71f",
+    "public/previews/viewer/shared/vendor/three.core.js": "7be0e00456c1736162fd6afa07315c13e9ceecbe6247128bfd453efb27585fe7"
+  },
+  "outputs": {
+    "acrylic-10box": "4abd5150cc4825ff9143ef192453f09c7923361a977bdd2c0635281b43fe8d4a",
+    "acrylic-3u60": "3401e93c57b1f27643b822468a968e65782ea6393311ad90f6b1c23a269c2e44",
+    "acrylic-3u84": "5a6758f4882dda9eb050b5528f67b61689a61993ef307d3e6399da346e24870a",
+    "acrylic-7u40": "9bf0567268e3c944f8a5636d282328f0ce1664cd38f5e7d582ebb6550283600f",
+    "acrylic-7u60": "88080ed73911e45774018b2b8f3d2026332eb13f31a4198b38b9bbb4f57a0945",
+    "acrylic-7u84": "1e726a2f7142ef3a3d8b2c5365edec67845d168242ec417176f6c078da0d0f8f",
+    "metal-10box": "166036cd42ef1dab903866cd1ac093e5d73d12a665fac898d2572e3e7d57297a",
+    "metal-3u60": "940a08d4b0ad89378195e93490a8a51c58713dd5a65d229eeb6ff33c48824bbd",
+    "metal-3u84": "a215f8a77f69f396d02085973ef1244a82daf2475404c284c0d507ff36be2859",
+    "metal-7u40": "9d9e79d2be028bfc549360f0397ddf06dfcff1015cd38e14219593e4ba357b81",
+    "metal-7u60": "359486518fadf7f6968114e504f1b99ef3c0cba74044a4765bd5ec0b6cf3203c",
+    "metal-7u84": "f74199c6c25975c898ab2c094dff4ea8c38cd08520be597e8470b4acfc617f27"
+  }
+}
