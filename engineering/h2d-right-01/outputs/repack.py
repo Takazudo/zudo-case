@@ -1,4 +1,4 @@
-"""Replace only reviewed plates of the four pinned intermediate projects."""
+"""Replace only reviewed plates of the pinned intermediate projects."""
 from collections import defaultdict
 
 import geometry

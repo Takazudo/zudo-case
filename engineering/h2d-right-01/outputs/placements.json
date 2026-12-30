@@ -1,13 +1,33 @@
 {
   "acrylic-3u60": {
     "beforeSha256": "0bbeb8d53a0e4e2b18cab2249ba3ca24ce59ea1133fb78cddb351dcc97c40a85",
-    "replace": [10, 11],
+    "replace": [7, 8, 9, 10, 11, 12, 13, 14],
     "plates": [
       [
         ["lid30-guard-acrylic-3u60-lid30-front-1.1", -3.5, 29.3, 45.049817003],
         ["lid30-guard-acrylic-3u60-lid30-left-1.1", 0.0, 29.3, 159.099998965],
         ["lid30-guard-acrylic-3u60-lid30-right-1.1", 0.0, 299.599995785, 4.3],
         ["lid30-guard-acrylic-3u60-lid30-rear-1.1", -3.5, 69.967123536, 4.3]
+      ],
+      [
+        ["lid30-board-acrylic-3u60-lid30-panel-front.1", -23.699999999999932, 29, 162.48695287406176],
+        ["lid30-board-acrylic-3u60-lid30-panel-roof-A.1", 0.0, 177.3000030517578, 4],
+        ["lid30-board-acrylic-3u60-lid30-panel-left.1", -90.0, 131.4000015258789, 4]
+      ],
+      [
+        ["lid30-board-acrylic-3u60-lid30-panel-rear.1", -23.699999999999932, 29, 162.48695287406173],
+        ["lid30-board-acrylic-3u60-lid30-panel-roof-B.1", 0.0, 177.3000030517578, 4],
+        ["lid30-board-acrylic-3u60-lid30-panel-right.1", -90.0, 131.4000015258789, 4]
+      ],
+      [
+        ["lid50-board-acrylic-3u60-lid50-panel-front.1", 69.40000000000012, 27.372399183295215, 130.47484347088198],
+        ["lid50-board-acrylic-3u60-lid50-panel-roof-A.1", -90.0, 186.62760081670478, 2.372399183295215],
+        ["lid50-board-acrylic-3u60-lid50-panel-left.1", 51.0, 35.56547306605444, 2.372399183295215]
+      ],
+      [
+        ["lid50-board-acrylic-3u60-lid50-panel-rear.1", 69.40000000000012, 27.372399183295244, 130.47484347088198],
+        ["lid50-board-acrylic-3u60-lid50-panel-roof-B.1", -90.0, 186.62760081670478, 2.3723991832952436],
+        ["lid50-board-acrylic-3u60-lid50-panel-right.1", -39.0, 35.56547306605438, 2.3723991832952436]
       ]
     ]
   },
@@ -31,7 +51,7 @@
   },
   "acrylic-7u60": {
     "beforeSha256": "efec7572deff63c64266a7241479ef928030e9c3c47dc0bcb83aaebef389063f",
-    "replace": [1, 2, 4, 5, 19, 20, 27, 28],
+    "replace": [1, 2, 4, 5, 12, 13, 15, 16, 19, 20, 27, 28],
     "plates": [
       [
         ["body-board-acrylic-7u60-body-panel-left.1", -12.0, 27.4, 79.041843279],
@@ -48,6 +68,18 @@
       [
         ["lid50-guard-acrylic-7u60-lid50-left-1.1", -16.000000558, 27.1, 84.024305454],
         ["lid50-guard-acrylic-7u60-lid50-right-1.1", 163.999999442, 28.002260895, 2.1]
+      ],
+      [
+        ["lid30-board-acrylic-7u60-lid30-panel-left.1", -90.0, 30, 3],
+        ["lid30-board-acrylic-7u60-lid30-panel-right.1", -90.0, 79.00652993029848, 49.006529930298484]
+      ],
+      [
+        ["lid30-board-acrylic-7u60-lid30-panel-front.1", -24.199999999999932, 28.656833017475435, 165.26798787926876],
+        ["lid30-board-acrylic-7u60-lid30-panel-roof-B.1", 0.0, 87.64317003428238, 3.656833017475435]
+      ],
+      [
+        ["lid30-board-acrylic-7u60-lid30-panel-rear.1", -24.199999999999932, 28.656833017475435, 165.26798787926876],
+        ["lid30-board-acrylic-7u60-lid30-panel-roof-C.1", 0.0, 87.64317003428238, 3.656833017475435]
       ]
     ]
   },
@@ -84,6 +116,30 @@
         ["lid50-guard-acrylic-7u84-lid50-rear-0.1", -49.700001256, 33.0, 81.0],
         ["lid50-guard-acrylic-7u84-lid50-front-2.1", 89.999997951, 33.0, 155.0],
         ["lid50-guard-acrylic-7u84-lid50-rear-2.1", 90.000001171, 33.0, 229.0]
+      ]
+    ]
+  },
+  "metal-7u84": {
+    "beforeSha256": "10067e454d3a263ed9348273c07cd81bcb4b05e0cb529c06556b7ec459d1c902",
+    "replace": [7, 10],
+    "plates": [
+      [
+        ["body-guard-metal-7u84-body-left.1", 166.75, 30.0, 60.37188361037343],
+        ["body-guard-metal-7u84-body-back-B.1", 305.0, 105.58793958852635, 5.0]
+      ]
+    ]
+  },
+  "acrylic-3u84": {
+    "beforeSha256": "4e8a2d0398b887b5d44187db25e9be2927d3e6eac73f86dfca0a963599170e7f",
+    "replace": [11, 12],
+    "plates": [
+      [
+        ["lid50-guard-acrylic-3u84-lid50-front-0.1", 0, 109, 71.5],
+        ["lid50-guard-acrylic-3u84-lid50-rear-0.1", 0, 189, 71.5],
+        ["lid50-guard-acrylic-3u84-lid50-front-2.1", 180, 279, 71.5],
+        ["lid50-guard-acrylic-3u84-lid50-rear-2.1", 180, 28, 71.5],
+        ["lid50-guard-acrylic-3u84-lid50-left-1.1", -90, 190, 3.5],
+        ["lid50-guard-acrylic-3u84-lid50-right-1.1", 90, 28, 3.5]
       ]
     ]
   }

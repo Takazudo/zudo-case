@@ -29,7 +29,7 @@ test('study links, hashes, self-contained map and exact distribution inventory',
   assert.match(load('src/content/docs/fdm-guard/files.mdx'), /\(\.\/h2d\.mdx\)/);
   assert.doesNotMatch(html, /<script|<iframe|<image|(?:href|src)="(?:\/|https?:)/i);
   assert.match(html, /<link rel="icon" href="data:image\/svg\+xml,%3Csvg [^"]+%3C\/svg%3E">/);
-  assert.equal(html.match(/<svg /g).length, 149);
+  assert.equal(html.match(/<svg /g).length, 144);
   assert.equal(html.match(/<path d="M/g).length, 306);
   for (const [name, data] of [...Object.entries(record.assets), ...models.map(([,p]) => [p.file,p])]) {
     const bytes = readFileSync(root+name);
@@ -41,7 +41,10 @@ test('study links, hashes, self-contained map and exact distribution inventory',
 
 test('reviewed replacements retain their exact grouping and plate-local bounds', () => {
   const layouts = JSON.parse(load('engineering/h2d-right-01/outputs/placements.json'));
-  const counts = {'acrylic-3u60':15, 'metal-7u60':8, 'acrylic-7u60':24, 'acrylic-7u84':24};
+  const counts = {
+    'acrylic-3u60':13, 'acrylic-3u84':11, 'metal-7u60':8,
+    'acrylic-7u60':23, 'metal-7u84':9, 'acrylic-7u84':24,
+  };
   assert.deepEqual(Object.keys(layouts).sort(), Object.keys(counts).sort());
   const objects = models.flatMap(([,row]) => row.plates.flatMap(p => p.objects));
   assert.equal(objects.length,306);
@@ -65,8 +68,23 @@ test('reviewed replacements retain their exact grouping and plate-local bounds',
       }
     }
   }
-  assert.equal(replaced,15);
-  assert.equal(moved.size,34);
+  assert.equal(replaced,24);
+  assert.equal(moved.size,60);
+});
+
+test('Qhull disclosures include every affected project in the Studio ledger', () => {
+  const observed = {};
+  for (const [key,row] of models) {
+    const entry = row.diagnostics.Qhull;
+    if (!entry) continue;
+    observed[key] = entry.count;
+    const [size,material] = row.file.split('-');
+    const family = material === 'Metal' ? '金属' : 'アクリル';
+    assert.ok(html.includes(size+'　'+family+' '+entry.count+'件'));
+    assert.ok(guide.split('\n').some(line=>line.includes('Qhull') &&
+      line.replaceAll(' ', '').includes(size) && line.includes(entry.count+'件')));
+  }
+  assert.deepEqual(observed, {'metal-7u40':4, 'metal-10box':4, 'metal-7u60':8});
 });
 
 test('Studio diagnostic variants keep counts and context, unknown messages stop publication', () => {
@@ -154,6 +172,11 @@ from zipfile import ZipFile
 import json,xml.etree.ElementTree as ET,re
 base=Path('public/downloads/studies/h2d-right-01')
 rows=json.loads(Path('project/h2d-right-01/outputs.json').read_text())['projects']
+estimates=json.loads(Path('engineering/h2d-right-01/outputs/estimates.json').read_text())
+assert estimates.keys()==rows.keys()
+for name,row in rows.items():
+ assert estimates[name]['sha256']==row['sha256']
+ assert estimates[name]['minutesGrams']==[[round(p['seconds']/60),round(p['grams'],2)] for p in row['plates']]
 with ZipFile(base/'H2D-Right-01.zip') as z:
  assert sorted(z.namelist())==sorted(['Plates.html']+[r['file'] for r in rows.values()])
  for name in z.namelist():assert z.read(name)==(base/name).read_bytes()

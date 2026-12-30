@@ -9,12 +9,12 @@
   "studio": "02.09.02.65",
   "assets": {
     "Plates.html": {
-      "bytes": 9233331,
-      "sha256": "ea2e016cb84bd1b7c7879e1c067fa80ecd66b03446fec3a1e184d813621135ea"
+      "bytes": 9259531,
+      "sha256": "01916b021bff8aa674e367d1f7cc1792147506ce4366101b12b6f8bf649dfbc4"
     },
     "H2D-Right-01.zip": {
-      "bytes": 7682882,
-      "sha256": "ded76c8c2ba8a9b14d91661719f2eb1fd8c0eb4bf831da250aa89538d784db11"
+      "bytes": 7742867,
+      "sha256": "86bb244d852a74f7d4623da69ff0d80e070635f9ebc58994e221393a8bed9970"
     }
   },
   "projects": {
@@ -89,6 +89,12 @@
             3,
             4,
             5,
+            6
+          ]
+        },
+        "ZFiller": {
+          "count": 2,
+          "contextPlates": [
             6
           ]
         },
@@ -318,8 +324,8 @@
             }
           ],
           "min_gap": 4.367694212531389,
-          "seconds": 4277.60107421875,
-          "grams": 62.247039794921875,
+          "seconds": 4269.283203125,
+          "grams": 62.24703598022461,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {
@@ -395,8 +401,8 @@
             }
           ],
           "min_gap": 4.367693710700518,
-          "seconds": 4257.83154296875,
-          "grams": 62.30043411254883,
+          "seconds": 4250.81494140625,
+          "grams": 62.30135726928711,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {
@@ -577,8 +583,8 @@
             }
           ],
           "min_gap": 5.0,
-          "seconds": 7053.8837890625,
-          "grams": 170.4881591796875,
+          "seconds": 7074.1884765625,
+          "grams": 170.49951171875,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -621,8 +627,8 @@
             }
           ],
           "min_gap": 5.0,
-          "seconds": 7048.17236328125,
-          "grams": 170.48390197753906,
+          "seconds": 7068.94140625,
+          "grams": 170.49526977539062,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -650,7 +656,7 @@
             }
           ],
           "min_gap": null,
-          "seconds": 3333.861083984375,
+          "seconds": 3334.357177734375,
           "grams": 68.69429779052734,
           "filament": "GFA00",
           "warning_message": "",
@@ -811,8 +817,8 @@
             }
           ],
           "min_gap": 5.0,
-          "seconds": 6377.53076171875,
-          "grams": 152.96414184570312,
+          "seconds": 6390.28076171875,
+          "grams": 152.9708251953125,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -855,8 +861,8 @@
             }
           ],
           "min_gap": 5.0,
-          "seconds": 6375.8291015625,
-          "grams": 152.9640350341797,
+          "seconds": 6387.79541015625,
+          "grams": 152.970703125,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -943,8 +949,8 @@
             }
           ],
           "min_gap": 4.367695877617343,
-          "seconds": 1929.004150390625,
-          "grams": 27.366884231567383,
+          "seconds": 1931.7718505859375,
+          "grams": 27.366880416870117,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {
@@ -989,8 +995,8 @@
             }
           ],
           "min_gap": 4.367695877617333,
-          "seconds": 1922.42138671875,
-          "grams": 27.36731719970703,
+          "seconds": 1925.1885986328125,
+          "grams": 27.367313385009766,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {
@@ -1035,7 +1041,7 @@
             }
           ],
           "min_gap": 5.0,
-          "seconds": 6866.791015625,
+          "seconds": 6867.39697265625,
           "grams": 166.5250701904297,
           "filament": "GFA00",
           "warning_message": "",
@@ -1079,8 +1085,8 @@
             }
           ],
           "min_gap": 5.0,
-          "seconds": 6864.18701171875,
-          "grams": 166.5262908935547,
+          "seconds": 6876.1533203125,
+          "grams": 166.532958984375,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -1108,7 +1114,7 @@
             }
           ],
           "min_gap": null,
-          "seconds": 2912.58056640625,
+          "seconds": 2912.277587890625,
           "grams": 63.274139404296875,
           "filament": "GFA00",
           "warning_message": "",
@@ -1137,7 +1143,7 @@
             }
           ],
           "min_gap": null,
-          "seconds": 2912.579833984375,
+          "seconds": 2912.27734375,
           "grams": 63.274139404296875,
           "filament": "GFA00",
           "warning_message": "",
@@ -1181,8 +1187,8 @@
             }
           ],
           "min_gap": 4.367697307740374,
-          "seconds": 2007.9283447265625,
-          "grams": 28.289113998413086,
+          "seconds": 2010.6888427734375,
+          "grams": 28.289108276367188,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {
@@ -1227,8 +1233,8 @@
             }
           ],
           "min_gap": 4.367697307740384,
-          "seconds": 1999.003173828125,
-          "grams": 28.289642333984375,
+          "seconds": 2001.762939453125,
+          "grams": 28.28963851928711,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {
@@ -1312,44 +1318,6 @@
             5,
             6
           ]
-        },
-        "ZFillerClip": {
-          "count": 6,
-          "contextPlates": [
-            6
-          ],
-          "indices": {
-            "915": {
-              "count": 1,
-              "contextPlates": [
-                6
-              ]
-            },
-            "916": {
-              "count": 1,
-              "contextPlates": [
-                6
-              ]
-            },
-            "1531": {
-              "count": 1,
-              "contextPlates": [
-                6
-              ]
-            },
-            "837": {
-              "count": 2,
-              "contextPlates": [
-                6
-              ]
-            },
-            "1452": {
-              "count": 1,
-              "contextPlates": [
-                6
-              ]
-            }
-          }
         },
         "Wayland": {
           "count": 1,
@@ -1593,8 +1561,8 @@
             }
           ],
           "min_gap": 8.899999619999988,
-          "seconds": 2652.0712890625,
-          "grams": 34.13192367553711,
+          "seconds": 2646.080810546875,
+          "grams": 34.12987518310547,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -1667,8 +1635,8 @@
             }
           ],
           "min_gap": 8.899999620000017,
-          "seconds": 2478.619384765625,
-          "grams": 31.626712799072266,
+          "seconds": 2478.191650390625,
+          "grams": 31.629289627075195,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -1711,8 +1679,8 @@
             }
           ],
           "min_gap": 5.0,
-          "seconds": 4554.98388671875,
-          "grams": 63.06001663208008,
+          "seconds": 4547.75830078125,
+          "grams": 63.057071685791016,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -1905,8 +1873,8 @@
             }
           ],
           "min_gap": 5.000000002000007,
-          "seconds": 9000.66015625,
-          "grams": 214.9435577392578,
+          "seconds": 9032.5615234375,
+          "grams": 214.95985412597656,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -1964,8 +1932,8 @@
             }
           ],
           "min_gap": 5.000000002000007,
-          "seconds": 9001.328125,
-          "grams": 214.9437255859375,
+          "seconds": 9033.3173828125,
+          "grams": 214.96002197265625,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -2008,8 +1976,8 @@
             }
           ],
           "min_gap": 4.199999992901808,
-          "seconds": 5491.56298828125,
-          "grams": 122.05722045898438,
+          "seconds": 5469.97900390625,
+          "grams": 122.05723571777344,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -2154,8 +2122,8 @@
             }
           ],
           "min_gap": 4.999999998100066,
-          "seconds": 7944.60400390625,
-          "grams": 194.80909729003906,
+          "seconds": 7969.66064453125,
+          "grams": 194.81988525390625,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -2198,8 +2166,8 @@
             }
           ],
           "min_gap": 4.999999998100066,
-          "seconds": 7939.251953125,
-          "grams": 194.80897521972656,
+          "seconds": 7964.26953125,
+          "grams": 194.81976318359375,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -2242,7 +2210,7 @@
             }
           ],
           "min_gap": 4.999999991266954,
-          "seconds": 3914.66259765625,
+          "seconds": 3894.5478515625,
           "grams": 82.46565246582031,
           "filament": "GFA00",
           "warning_message": "",
@@ -2286,8 +2254,8 @@
             }
           ],
           "min_gap": 5.000000034923009,
-          "seconds": 2058.63671875,
-          "grams": 29.623945236206055,
+          "seconds": 2055.868408203125,
+          "grams": 29.623950958251953,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {
@@ -2332,8 +2300,8 @@
             }
           ],
           "min_gap": 5.000000034922771,
-          "seconds": 2049.760986328125,
-          "grams": 29.625194549560547,
+          "seconds": 2046.98828125,
+          "grams": 29.625198364257812,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {
@@ -2378,8 +2346,8 @@
             }
           ],
           "min_gap": 4.999999998000021,
-          "seconds": 8590.0185546875,
-          "grams": 212.93373107910156,
+          "seconds": 8615.6904296875,
+          "grams": 212.94485473632812,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -2422,8 +2390,8 @@
             }
           ],
           "min_gap": 4.999999998000021,
-          "seconds": 8584.791015625,
-          "grams": 212.93362426757812,
+          "seconds": 8610.423828125,
+          "grams": 212.9447479248047,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -2466,8 +2434,8 @@
             }
           ],
           "min_gap": 4.999999999442331,
-          "seconds": 5297.921875,
-          "grams": 120.95460510253906,
+          "seconds": 5276.5888671875,
+          "grams": 120.9546127319336,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -2495,8 +2463,8 @@
             }
           ],
           "min_gap": null,
-          "seconds": 1417.96728515625,
-          "grams": 18.254066467285156,
+          "seconds": 1415.204833984375,
+          "grams": 18.254070281982422,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -2524,8 +2492,8 @@
             }
           ],
           "min_gap": null,
-          "seconds": 1416.5233154296875,
-          "grams": 18.256580352783203,
+          "seconds": 1413.75634765625,
+          "grams": 18.25658416748047,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -2643,6 +2611,12 @@
             3,
             4,
             5
+          ]
+        },
+        "ZFiller": {
+          "count": 2,
+          "contextPlates": [
+            4
           ]
         },
         "Wayland": {
@@ -2902,8 +2876,8 @@
             }
           ],
           "min_gap": 4.0,
-          "seconds": 4493.94287109375,
-          "grams": 64.39828491210938,
+          "seconds": 4493.5126953125,
+          "grams": 64.39871215820312,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {
@@ -2934,8 +2908,8 @@
             }
           ],
           "min_gap": null,
-          "seconds": 2512.517822265625,
-          "grams": 34.82038116455078,
+          "seconds": 2520.15087890625,
+          "grams": 34.8263053894043,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -2946,8 +2920,8 @@
     },
     "acrylic-3u60": {
       "file": "3U60HP-Acryl-H2D-Right-01.3mf",
-      "bytes": 148469,
-      "sha256": "799a4d0a57e637ec5b3505fd8143aacf555abb2b56e418750196e569bae41e2d",
+      "bytes": 160052,
+      "sha256": "fa460af8b6bb154147123be96d83f33e1196470ac6aed99aa4594247e2336997",
       "inputSha256": "3401e93c57b1f27643b822468a968e65782ea6393311ad90f6b1c23a269c2e44",
       "objects": 30,
       "ranges": {
@@ -2961,19 +2935,19 @@
         ],
         "lid30 board": [
           7,
-          9
+          8
         ],
         "lid30 guard": [
-          10,
-          10
+          9,
+          9
         ],
         "lid50 board": [
-          11,
-          13
+          10,
+          11
         ],
         "lid50 guard": [
-          14,
-          15
+          12,
+          13
         ]
       },
       "diagnostics": {
@@ -2990,7 +2964,7 @@
           "contextPlates": []
         },
         "nozzleList": {
-          "count": 15,
+          "count": 13,
           "contextPlates": []
         },
         "organicSupport": {
@@ -2998,7 +2972,7 @@
           "contextPlates": []
         },
         "T1001": {
-          "count": 15,
+          "count": 13,
           "contextPlates": [
             1,
             2,
@@ -3012,13 +2986,11 @@
             10,
             11,
             12,
-            13,
-            14,
-            15
+            13
           ]
         },
         "T65535": {
-          "count": 15,
+          "count": 13,
           "contextPlates": [
             1,
             2,
@@ -3032,13 +3004,11 @@
             10,
             11,
             12,
-            13,
-            14,
-            15
+            13
           ]
         },
         "T65279": {
-          "count": 15,
+          "count": 13,
           "contextPlates": [
             1,
             2,
@@ -3052,21 +3022,19 @@
             10,
             11,
             12,
-            13,
-            14,
-            15
+            13
           ]
         },
         "Wayland": {
           "count": 1,
           "contextPlates": [
-            15
+            13
           ]
         },
         "glfwInit": {
           "count": 1,
           "contextPlates": [
-            15
+            13
           ]
         }
       },
@@ -3122,7 +3090,7 @@
             }
           ],
           "min_gap": 8.37615433949869,
-          "seconds": 6792.38134765625,
+          "seconds": 6781.03466796875,
           "grams": 159.57334899902344,
           "filament": "GFA00",
           "warning_message": "",
@@ -3151,7 +3119,7 @@
             }
           ],
           "min_gap": null,
-          "seconds": 3418.071533203125,
+          "seconds": 3407.060791015625,
           "grams": 79.88721466064453,
           "filament": "GFA00",
           "warning_message": "",
@@ -3180,7 +3148,7 @@
             }
           ],
           "min_gap": null,
-          "seconds": 3652.344482421875,
+          "seconds": 3653.04345703125,
           "grams": 84.92619323730469,
           "filament": "GFA00",
           "warning_message": "",
@@ -3209,7 +3177,7 @@
             }
           ],
           "min_gap": null,
-          "seconds": 3664.376220703125,
+          "seconds": 3664.618408203125,
           "grams": 84.92127990722656,
           "filament": "GFA00",
           "warning_message": "",
@@ -3314,29 +3282,29 @@
               "support": false,
               "triangles": 228,
               "bbox": [
-                867.0,
-                -382.0,
+                869.0,
+                -221.513047,
                 0.0,
-                256.89189,
-                256.89189,
+                316.939542,
+                153.513047,
                 5.0
               ],
               "source": "lid30-panel-front",
               "errorMm": 0.0
             },
             {
-              "name": "lid30-board-acrylic-3u60-lid30-panel-rear.1",
+              "name": "lid30-board-acrylic-3u60-lid30-panel-roof-A.1",
               "support": false,
-              "triangles": 228,
+              "triangles": 444,
               "bbox": [
-                931.10811,
-                -382.0,
+                1017.300003,
+                -380.0,
                 0.0,
-                256.89189,
-                256.89189,
+                168.699997,
+                161.0,
                 5.0
               ],
-              "source": "lid30-panel-rear",
+              "source": "lid30-panel-roof-A",
               "errorMm": 0.0
             },
             {
@@ -3344,35 +3312,20 @@
               "support": false,
               "triangles": 228,
               "bbox": [
-                867.0,
-                -113.900002,
+                971.400002,
+                -380.0,
                 0.0,
-                161.0,
                 37.900002,
+                161.0,
                 5.0
               ],
               "source": "lid30-panel-left",
               "errorMm": 0.0
-            },
-            {
-              "name": "lid30-board-acrylic-3u60-lid30-panel-right.1",
-              "support": false,
-              "triangles": 228,
-              "bbox": [
-                867.0,
-                -163.008111,
-                0.0,
-                161.0,
-                37.900002,
-                5.0
-              ],
-              "source": "lid30-panel-right",
-              "errorMm": 0.0
             }
           ],
-          "min_gap": 7.431277523821202,
-          "seconds": 5475.8916015625,
-          "grams": 122.38516998291016,
+          "min_gap": 8.0,
+          "seconds": 6364.1455078125,
+          "grams": 145.4417724609375,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -3384,24 +3337,54 @@
           "label": "lid30 board 8",
           "objects": [
             {
-              "name": "lid30-board-acrylic-3u60-lid30-panel-roof-A.1",
+              "name": "lid30-board-acrylic-3u60-lid30-panel-rear.1",
+              "support": false,
+              "triangles": 228,
+              "bbox": [
+                1289.0,
+                -221.513047,
+                0.0,
+                316.939542,
+                153.513047,
+                5.0
+              ],
+              "source": "lid30-panel-rear",
+              "errorMm": 0.0
+            },
+            {
+              "name": "lid30-board-acrylic-3u60-lid30-panel-roof-B.1",
               "support": false,
               "triangles": 444,
               "bbox": [
-                1287.0,
-                -382.0,
+                1437.300003,
+                -380.0,
                 0.0,
                 168.699997,
                 161.0,
                 5.0
               ],
-              "source": "lid30-panel-roof-A",
+              "source": "lid30-panel-roof-B",
+              "errorMm": 0.0
+            },
+            {
+              "name": "lid30-board-acrylic-3u60-lid30-panel-right.1",
+              "support": false,
+              "triangles": 228,
+              "bbox": [
+                1391.400002,
+                -380.0,
+                0.0,
+                37.900002,
+                161.0,
+                5.0
+              ],
+              "source": "lid30-panel-right",
               "errorMm": 0.0
             }
           ],
-          "min_gap": null,
-          "seconds": 3691.106201171875,
-          "grams": 84.83300018310547,
+          "min_gap": 8.0,
+          "seconds": 6364.4912109375,
+          "grams": 145.44410705566406,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -3410,43 +3393,14 @@
         },
         {
           "id": 9,
-          "label": "lid30 board 9",
-          "objects": [
-            {
-              "name": "lid30-board-acrylic-3u60-lid30-panel-roof-B.1",
-              "support": false,
-              "triangles": 444,
-              "bbox": [
-                27.0,
-                -766.0,
-                0.0,
-                168.699997,
-                161.0,
-                5.0
-              ],
-              "source": "lid30-panel-roof-B",
-              "errorMm": 0.0
-            }
-          ],
-          "min_gap": null,
-          "seconds": 3687.697509765625,
-          "grams": 84.8353271484375,
-          "filament": "GFA00",
-          "warning_message": "",
-          "paths": {},
-          "group": "lid30",
-          "material": "board"
-        },
-        {
-          "id": 10,
-          "label": "lid30 guard 10",
+          "label": "lid30 guard 9",
           "objects": [
             {
               "name": "lid30-guard-acrylic-3u60-lid30-front-1.1",
               "support": false,
               "triangles": 588,
               "bbox": [
-                449.3,
+                29.3,
                 -722.950183,
                 0.0,
                 275.732876,
@@ -3461,7 +3415,7 @@
               "support": false,
               "triangles": 448,
               "bbox": [
-                449.3,
+                29.3,
                 -608.900001,
                 0.0,
                 46.100001,
@@ -3476,7 +3430,7 @@
               "support": false,
               "triangles": 448,
               "bbox": [
-                719.599996,
+                299.599996,
                 -763.7,
                 0.0,
                 46.100004,
@@ -3491,7 +3445,7 @@
               "support": false,
               "triangles": 588,
               "bbox": [
-                489.967124,
+                69.967124,
                 -763.7,
                 0.0,
                 275.732876,
@@ -3502,9 +3456,9 @@
               "errorMm": 0.0
             }
           ],
-          "min_gap": 5.966882152136017,
-          "seconds": 3297.95654296875,
-          "grams": 48.816776275634766,
+          "min_gap": 5.966882152136052,
+          "seconds": 3292.4189453125,
+          "grams": 48.81678009033203,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -3512,37 +3466,37 @@
           "material": "guard"
         },
         {
-          "id": 11,
-          "label": "lid50 board 11",
+          "id": 10,
+          "label": "lid50 board 10",
           "objects": [
             {
               "name": "lid50-board-acrylic-3u60-lid50-panel-front.1",
               "support": false,
               "triangles": 228,
               "bbox": [
-                867.0,
-                -766.0,
+                447.372399,
+                -637.525157,
                 0.0,
-                271.034021,
-                271.034021,
+                320.255202,
+                187.152757,
                 5.0
               ],
               "source": "lid50-panel-front",
               "errorMm": 0.0
             },
             {
-              "name": "lid50-board-acrylic-3u60-lid50-panel-rear.1",
+              "name": "lid50-board-acrylic-3u60-lid50-panel-roof-A.1",
               "support": false,
-              "triangles": 228,
+              "triangles": 444,
               "bbox": [
-                916.965979,
-                -721.034021,
+                606.627601,
+                -765.627601,
                 0.0,
-                271.034021,
-                271.034021,
+                161.0,
+                168.699997,
                 5.0
               ],
-              "source": "lid50-panel-rear",
+              "source": "lid50-panel-roof-A",
               "errorMm": 0.0
             },
             {
@@ -3550,14 +3504,58 @@
               "support": false,
               "triangles": 228,
               "bbox": [
-                867.0,
-                -766.0,
+                455.565473,
+                -765.627601,
                 0.0,
-                161.0,
-                57.899994,
+                146.317329,
+                161.558147,
                 5.0
               ],
               "source": "lid50-panel-left",
+              "errorMm": 0.0
+            }
+          ],
+          "min_gap": 4.74479836659043,
+          "seconds": 7358.8720703125,
+          "grams": 175.29397583007812,
+          "filament": "GFA00",
+          "warning_message": "",
+          "paths": {},
+          "group": "lid50",
+          "material": "board"
+        },
+        {
+          "id": 11,
+          "label": "lid50 board 11",
+          "objects": [
+            {
+              "name": "lid50-board-acrylic-3u60-lid50-panel-rear.1",
+              "support": false,
+              "triangles": 228,
+              "bbox": [
+                867.372399,
+                -637.525157,
+                0.0,
+                320.255202,
+                187.152757,
+                5.0
+              ],
+              "source": "lid50-panel-rear",
+              "errorMm": 0.0
+            },
+            {
+              "name": "lid50-board-acrylic-3u60-lid50-panel-roof-B.1",
+              "support": false,
+              "triangles": 444,
+              "bbox": [
+                1026.627601,
+                -765.627601,
+                0.0,
+                161.0,
+                168.699997,
+                5.0
+              ],
+              "source": "lid50-panel-roof-B",
               "errorMm": 0.0
             },
             {
@@ -3565,20 +3563,20 @@
               "support": false,
               "triangles": 228,
               "bbox": [
-                1130.100006,
-                -611.0,
+                875.565473,
+                -765.627601,
                 0.0,
-                57.899994,
-                161.0,
+                146.317329,
+                161.558147,
                 5.0
               ],
               "source": "lid50-panel-right",
               "errorMm": 0.0
             }
           ],
-          "min_gap": 7.914326862344142,
-          "seconds": 7846.34619140625,
-          "grams": 180.48037719726562,
+          "min_gap": 4.744798366590317,
+          "seconds": 7368.74658203125,
+          "grams": 175.2937774658203,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -3587,73 +3585,15 @@
         },
         {
           "id": 12,
-          "label": "lid50 board 12",
-          "objects": [
-            {
-              "name": "lid50-board-acrylic-3u60-lid50-panel-roof-A.1",
-              "support": false,
-              "triangles": 444,
-              "bbox": [
-                1287.0,
-                -766.0,
-                0.0,
-                168.699997,
-                161.0,
-                5.0
-              ],
-              "source": "lid50-panel-roof-A",
-              "errorMm": 0.0
-            }
-          ],
-          "min_gap": null,
-          "seconds": 3691.11083984375,
-          "grams": 84.83300018310547,
-          "filament": "GFA00",
-          "warning_message": "",
-          "paths": {},
-          "group": "lid50",
-          "material": "board"
-        },
-        {
-          "id": 13,
-          "label": "lid50 board 13",
-          "objects": [
-            {
-              "name": "lid50-board-acrylic-3u60-lid50-panel-roof-B.1",
-              "support": false,
-              "triangles": 444,
-              "bbox": [
-                27.0,
-                -1150.0,
-                0.0,
-                168.699997,
-                161.0,
-                5.0
-              ],
-              "source": "lid50-panel-roof-B",
-              "errorMm": 0.0
-            }
-          ],
-          "min_gap": null,
-          "seconds": 3687.691650390625,
-          "grams": 84.8353271484375,
-          "filament": "GFA00",
-          "warning_message": "",
-          "paths": {},
-          "group": "lid50",
-          "material": "board"
-        },
-        {
-          "id": 14,
-          "label": "lid50 guard 14",
+          "label": "lid50 guard 12",
           "objects": [
             {
               "name": "lid50-guard-acrylic-3u60-lid50-front-1.1",
               "support": false,
               "triangles": 588,
               "bbox": [
-                447.0,
-                -1150.0,
+                1287.0,
+                -766.0,
                 0.0,
                 276.813629,
                 297.106842,
@@ -3667,8 +3607,8 @@
               "support": false,
               "triangles": 448,
               "bbox": [
-                447.0,
-                -990.600006,
+                1287.0,
+                -606.600006,
                 0.0,
                 66.099998,
                 156.600006,
@@ -3682,8 +3622,8 @@
               "support": false,
               "triangles": 448,
               "bbox": [
-                701.900002,
-                -1150.0,
+                1541.900002,
+                -766.0,
                 0.0,
                 66.099998,
                 156.600006,
@@ -3694,7 +3634,7 @@
             }
           ],
           "min_gap": 27.942206631860458,
-          "seconds": 2363.03759765625,
+          "seconds": 2360.269775390625,
           "grams": 32.65927505493164,
           "filament": "GFA00",
           "warning_message": "",
@@ -3703,15 +3643,15 @@
           "material": "guard"
         },
         {
-          "id": 15,
-          "label": "lid50 guard 15",
+          "id": 13,
+          "label": "lid50 guard 13",
           "objects": [
             {
               "name": "lid50-guard-acrylic-3u60-lid50-rear-1.1",
               "support": false,
               "triangles": 588,
               "bbox": [
-                867.0,
+                27.0,
                 -1150.0,
                 0.0,
                 276.813629,
@@ -3723,8 +3663,8 @@
             }
           ],
           "min_gap": null,
-          "seconds": 1420.7330322265625,
-          "grams": 18.327598571777344,
+          "seconds": 1417.965087890625,
+          "grams": 18.32760238647461,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -4104,8 +4044,8 @@
     },
     "acrylic-3u84": {
       "file": "3U84HP-Acryl-H2D-Right-01.3mf",
-      "bytes": 148489,
-      "sha256": "4e8a2d0398b887b5d44187db25e9be2927d3e6eac73f86dfca0a963599170e7f",
+      "bytes": 149421,
+      "sha256": "b0ec21eaa53378123b2595fee270f05dc4746974bf5cbf84ee5a0198987eb60c",
       "inputSha256": "5a6758f4882dda9eb050b5528f67b61689a61993ef307d3e6399da346e24870a",
       "objects": 42,
       "ranges": {
@@ -4131,7 +4071,7 @@
         ],
         "lid50 guard": [
           11,
-          12
+          11
         ]
       },
       "diagnostics": {
@@ -4148,7 +4088,7 @@
           "contextPlates": []
         },
         "nozzleList": {
-          "count": 12,
+          "count": 11,
           "contextPlates": []
         },
         "organicSupport": {
@@ -4156,7 +4096,7 @@
           "contextPlates": []
         },
         "T1001": {
-          "count": 12,
+          "count": 11,
           "contextPlates": [
             1,
             2,
@@ -4168,12 +4108,11 @@
             8,
             9,
             10,
-            11,
-            12
+            11
           ]
         },
         "T65535": {
-          "count": 12,
+          "count": 11,
           "contextPlates": [
             1,
             2,
@@ -4185,12 +4124,11 @@
             8,
             9,
             10,
-            11,
-            12
+            11
           ]
         },
         "T65279": {
-          "count": 12,
+          "count": 11,
           "contextPlates": [
             1,
             2,
@@ -4202,20 +4140,19 @@
             8,
             9,
             10,
-            11,
-            12
+            11
           ]
         },
         "Wayland": {
           "count": 1,
           "contextPlates": [
-            12
+            11
           ]
         },
         "glfwInit": {
           "count": 1,
           "contextPlates": [
-            12
+            11
           ]
         }
       },
@@ -4271,8 +4208,8 @@
             }
           ],
           "min_gap": 10.800003051757812,
-          "seconds": 9281.1572265625,
-          "grams": 227.2915802001953,
+          "seconds": 9271.111328125,
+          "grams": 227.28724670410156,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -4330,8 +4267,8 @@
             }
           ],
           "min_gap": 10.800003051757812,
-          "seconds": 9279.923828125,
-          "grams": 227.29019165039062,
+          "seconds": 9269.4228515625,
+          "grams": 227.2858428955078,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -4374,7 +4311,7 @@
             }
           ],
           "min_gap": 41.0,
-          "seconds": 3702.17626953125,
+          "seconds": 3700.70458984375,
           "grams": 79.71644592285156,
           "filament": "GFA00",
           "warning_message": "",
@@ -4596,8 +4533,8 @@
             }
           ],
           "min_gap": 4.0,
-          "seconds": 10070.564453125,
-          "grams": 233.5869903564453,
+          "seconds": 10054.7939453125,
+          "grams": 233.57965087890625,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -4640,7 +4577,7 @@
             }
           ],
           "min_gap": 111.52999877929688,
-          "seconds": 5674.1787109375,
+          "seconds": 5672.40673828125,
           "grams": 133.88925170898438,
           "filament": "GFA00",
           "warning_message": "",
@@ -4744,8 +4681,8 @@
             }
           ],
           "min_gap": 4.000000108379896,
-          "seconds": 4026.546630859375,
-          "grams": 57.37679672241211,
+          "seconds": 4020.798095703125,
+          "grams": 57.37379837036133,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -4818,8 +4755,8 @@
             }
           ],
           "min_gap": 4.0,
-          "seconds": 9658.0166015625,
-          "grams": 232.6118927001953,
+          "seconds": 9648.271484375,
+          "grams": 232.6073455810547,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -4892,8 +4829,8 @@
             }
           ],
           "min_gap": 4.0,
-          "seconds": 8854.4033203125,
-          "grams": 210.5024871826172,
+          "seconds": 8845.8291015625,
+          "grams": 210.4990234375,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -4909,8 +4846,8 @@
               "support": false,
               "triangles": 350,
               "bbox": [
-                867.0,
-                -766.0,
+                949.0,
+                -696.5,
                 0.0,
                 67.170009,
                 235.440004,
@@ -4924,8 +4861,8 @@
               "support": false,
               "triangles": 350,
               "bbox": [
-                1120.829991,
-                -766.0,
+                1029.0,
+                -696.5,
                 0.0,
                 67.170009,
                 235.440003,
@@ -4939,8 +4876,8 @@
               "support": false,
               "triangles": 358,
               "bbox": [
-                993.914996,
-                -766.0,
+                1119.0,
+                -696.5,
                 0.0,
                 67.170008,
                 235.440008,
@@ -4948,28 +4885,14 @@
               ],
               "source": "lid50-front-2",
               "errorMm": 0.0
-            }
-          ],
-          "min_gap": 59.74498837951261,
-          "seconds": 2522.478271484375,
-          "grams": 33.87284851074219,
-          "filament": "GFA00",
-          "warning_message": "",
-          "paths": {},
-          "group": "lid50",
-          "material": "guard"
-        },
-        {
-          "id": 12,
-          "label": "lid50 guard 12",
-          "objects": [
+            },
             {
               "name": "lid50-guard-acrylic-3u84-lid50-rear-2.1",
               "support": false,
               "triangles": 358,
               "bbox": [
-                1287.0,
-                -766.0,
+                868.0,
+                -696.5,
                 0.0,
                 67.17001,
                 235.44001,
@@ -4983,11 +4906,11 @@
               "support": false,
               "triangles": 448,
               "bbox": [
-                1546.330002,
-                -766.0,
+                1030.0,
+                -764.5,
                 0.0,
-                61.669998,
                 156.600006,
+                61.669998,
                 6.44
               ],
               "source": "lid50-left-1",
@@ -4998,20 +4921,20 @@
               "support": false,
               "triangles": 448,
               "bbox": [
-                1416.665001,
-                -766.0,
+                868.0,
+                -764.5,
                 0.0,
-                61.669998,
                 156.600006,
+                61.669998,
                 6.44
               ],
               "source": "lid50-right-1",
               "errorMm": 0.0
             }
           ],
-          "min_gap": 62.49499111138789,
-          "seconds": 1990.007080078125,
-          "grams": 25.525861740112305,
+          "min_gap": 5.399993896484375,
+          "seconds": 4174.1474609375,
+          "grams": 59.363365173339844,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -5370,8 +5293,8 @@
             }
           ],
           "min_gap": 4.0,
-          "seconds": 2668.35302734375,
-          "grams": 36.15943145751953,
+          "seconds": 2661.709716796875,
+          "grams": 36.162506103515625,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -5399,8 +5322,8 @@
             }
           ],
           "min_gap": null,
-          "seconds": 2453.039306640625,
-          "grams": 33.74687576293945,
+          "seconds": 2449.97265625,
+          "grams": 33.748661041259766,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -5443,8 +5366,8 @@
             }
           ],
           "min_gap": 8.8028145912966,
-          "seconds": 4633.87646484375,
-          "grams": 65.1256103515625,
+          "seconds": 4608.8798828125,
+          "grams": 65.1255874633789,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {
@@ -5458,8 +5381,8 @@
     },
     "acrylic-7u60": {
       "file": "7U60HP-Acryl-H2D-Right-01.3mf",
-      "bytes": 203478,
-      "sha256": "05796dba824f831157d76d69b5193d2e0dab3872f5790ce292815a1cc06517a3",
+      "bytes": 203251,
+      "sha256": "ef86a0e79d6525a2b78f9d04289191ac9077be46b6a3f74f4fd7f647c662e6e4",
       "inputSha256": "88080ed73911e45774018b2b8f3d2026332eb13f31a4198b38b9bbb4f57a0945",
       "objects": 33,
       "ranges": {
@@ -5473,19 +5396,19 @@
         ],
         "lid30 board": [
           10,
-          14
+          13
         ],
         "lid30 guard": [
-          15,
-          16
+          14,
+          15
         ],
         "lid50 board": [
-          17,
-          21
+          16,
+          20
         ],
         "lid50 guard": [
-          22,
-          24
+          21,
+          23
         ]
       },
       "diagnostics": {
@@ -5502,7 +5425,7 @@
           "contextPlates": []
         },
         "nozzleList": {
-          "count": 24,
+          "count": 23,
           "contextPlates": []
         },
         "organicSupport": {
@@ -5510,7 +5433,7 @@
           "contextPlates": []
         },
         "T1001": {
-          "count": 24,
+          "count": 23,
           "contextPlates": [
             1,
             2,
@@ -5534,12 +5457,11 @@
             20,
             21,
             22,
-            23,
-            24
+            23
           ]
         },
         "T65535": {
-          "count": 24,
+          "count": 23,
           "contextPlates": [
             1,
             2,
@@ -5563,12 +5485,11 @@
             20,
             21,
             22,
-            23,
-            24
+            23
           ]
         },
         "T65279": {
-          "count": 24,
+          "count": 23,
           "contextPlates": [
             1,
             2,
@@ -5592,20 +5513,19 @@
             20,
             21,
             22,
-            23,
-            24
+            23
           ]
         },
         "Wayland": {
           "count": 1,
           "contextPlates": [
-            24
+            23
           ]
         },
         "glfwInit": {
           "count": 1,
           "contextPlates": [
-            24
+            23
           ]
         }
       },
@@ -5748,7 +5668,7 @@
             }
           ],
           "min_gap": null,
-          "seconds": 5537.03564453125,
+          "seconds": 5537.3212890625,
           "grams": 136.68069458007812,
           "filament": "GFA00",
           "warning_message": "",
@@ -5777,7 +5697,7 @@
             }
           ],
           "min_gap": null,
-          "seconds": 5541.08203125,
+          "seconds": 5541.3408203125,
           "grams": 136.6743927001953,
           "filament": "GFA00",
           "warning_message": "",
@@ -5910,8 +5830,8 @@
               "support": false,
               "triangles": 228,
               "bbox": [
-                1707.0,
-                -382.0,
+                1710.0,
+                -381.0,
                 0.0,
                 267.99347,
                 267.99347,
@@ -5921,24 +5841,24 @@
               "errorMm": 0.0
             },
             {
-              "name": "lid30-board-acrylic-7u60-lid30-panel-front.1",
+              "name": "lid30-board-acrylic-7u60-lid30-panel-right.1",
               "support": false,
               "triangles": 228,
               "bbox": [
-                1771.0374,
-                -382.0,
+                1759.00653,
+                -334.99347,
                 0.0,
-                256.9626,
-                256.9626,
+                267.99347,
+                267.99347,
                 5.0
               ],
-              "source": "lid30-panel-front",
+              "source": "lid30-panel-right",
               "errorMm": 0.0
             }
           ],
-          "min_gap": 7.2812798126395615,
-          "seconds": 3682.108154296875,
-          "grams": 84.08550262451172,
+          "min_gap": 29.184378928711496,
+          "seconds": 4059.115234375,
+          "grams": 86.03338623046875,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -5950,39 +5870,39 @@
           "label": "lid30 board 11",
           "objects": [
             {
-              "name": "lid30-board-acrylic-7u60-lid30-panel-right.1",
+              "name": "lid30-board-acrylic-7u60-lid30-panel-front.1",
               "support": false,
               "triangles": 228,
               "bbox": [
-                27.0,
-                -766.0,
+                28.656833,
+                -602.732012,
                 0.0,
-                267.99347,
-                267.99347,
+                317.686334,
+                151.075179,
                 5.0
               ],
-              "source": "lid30-panel-right",
+              "source": "lid30-panel-front",
               "errorMm": 0.0
             },
             {
-              "name": "lid30-board-acrylic-7u60-lid30-panel-rear.1",
+              "name": "lid30-board-acrylic-7u60-lid30-panel-roof-B.1",
               "support": false,
               "triangles": 228,
               "bbox": [
-                91.0374,
-                -766.0,
+                87.64317,
+                -764.343167,
                 0.0,
-                256.9626,
-                256.9626,
+                258.699997,
+                170.5,
                 5.0
               ],
-              "source": "lid30-panel-rear",
+              "source": "lid30-panel-roof-B",
               "errorMm": 0.0
             }
           ],
-          "min_gap": 7.281279812639574,
-          "seconds": 3682.107177734375,
-          "grams": 84.08550262451172,
+          "min_gap": 7.845102012389555,
+          "seconds": 7252.107421875,
+          "grams": 177.16693115234375,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -5994,24 +5914,39 @@
           "label": "lid30 board 12",
           "objects": [
             {
-              "name": "lid30-board-acrylic-7u60-lid30-panel-roof-A.1",
+              "name": "lid30-board-acrylic-7u60-lid30-panel-rear.1",
               "support": false,
-              "triangles": 444,
+              "triangles": 228,
               "bbox": [
-                447.0,
-                -766.0,
+                448.656833,
+                -602.732012,
                 0.0,
-                296.772714,
-                296.772714,
+                317.686334,
+                151.075179,
                 5.0
               ],
-              "source": "lid30-panel-roof-A",
+              "source": "lid30-panel-rear",
+              "errorMm": 0.0
+            },
+            {
+              "name": "lid30-board-acrylic-7u60-lid30-panel-roof-C.1",
+              "support": false,
+              "triangles": 228,
+              "bbox": [
+                507.64317,
+                -764.343167,
+                0.0,
+                258.699997,
+                170.5,
+                5.0
+              ],
+              "source": "lid30-panel-roof-C",
               "errorMm": 0.0
             }
           ],
-          "min_gap": null,
-          "seconds": 3728.967529296875,
-          "grams": 84.23714447021484,
+          "min_gap": 7.84510201238956,
+          "seconds": 7246.46923828125,
+          "grams": 177.17279052734375,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -6023,24 +5958,24 @@
           "label": "lid30 board 13",
           "objects": [
             {
-              "name": "lid30-board-acrylic-7u60-lid30-panel-roof-B.1",
+              "name": "lid30-board-acrylic-7u60-lid30-panel-roof-A.1",
               "support": false,
-              "triangles": 228,
+              "triangles": 444,
               "bbox": [
                 867.0,
                 -766.0,
                 0.0,
-                258.699997,
-                170.5,
+                296.772714,
+                296.772714,
                 5.0
               ],
-              "source": "lid30-panel-roof-B",
+              "source": "lid30-panel-roof-A",
               "errorMm": 0.0
             }
           ],
           "min_gap": null,
-          "seconds": 5511.2470703125,
-          "grams": 136.60537719726562,
+          "seconds": 3729.8779296875,
+          "grams": 84.23714447021484,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -6049,43 +5984,14 @@
         },
         {
           "id": 14,
-          "label": "lid30 board 14",
-          "objects": [
-            {
-              "name": "lid30-board-acrylic-7u60-lid30-panel-roof-C.1",
-              "support": false,
-              "triangles": 228,
-              "bbox": [
-                1287.0,
-                -766.0,
-                0.0,
-                258.699997,
-                170.5,
-                5.0
-              ],
-              "source": "lid30-panel-roof-C",
-              "errorMm": 0.0
-            }
-          ],
-          "min_gap": null,
-          "seconds": 5495.693359375,
-          "grams": 136.60630798339844,
-          "filament": "GFA00",
-          "warning_message": "",
-          "paths": {},
-          "group": "lid30",
-          "material": "board"
-        },
-        {
-          "id": 15,
-          "label": "lid30 guard 15",
+          "label": "lid30 guard 14",
           "objects": [
             {
               "name": "lid30-guard-acrylic-7u60-lid30-front-1.1",
               "support": false,
               "triangles": 588,
               "bbox": [
-                1707.0,
+                1287.0,
                 -766.0,
                 0.0,
                 273.282621,
@@ -6100,7 +6006,7 @@
               "support": false,
               "triangles": 588,
               "bbox": [
-                1754.717379,
+                1334.717379,
                 -723.282623,
                 0.0,
                 273.282621,
@@ -6121,16 +6027,16 @@
           "material": "guard"
         },
         {
-          "id": 16,
-          "label": "lid30 guard 16",
+          "id": 15,
+          "label": "lid30 guard 15",
           "objects": [
             {
               "name": "lid30-guard-acrylic-7u60-lid30-left-1.1",
               "support": true,
               "triangles": 448,
               "bbox": [
-                32.0,
-                -1145.0,
+                1712.0,
+                -761.0,
                 0.0,
                 269.831954,
                 269.831953,
@@ -6144,8 +6050,8 @@
               "support": true,
               "triangles": 448,
               "bbox": [
-                73.168046,
-                -1108.831953,
+                1753.168046,
+                -724.831953,
                 0.0,
                 269.831954,
                 269.831953,
@@ -6155,8 +6061,8 @@
               "errorMm": 0.0
             }
           ],
-          "min_gap": 8.484861517880125,
-          "seconds": 1797.0640869140625,
+          "min_gap": 8.484861517880285,
+          "seconds": 1797.1148681640625,
           "grams": 27.19190788269043,
           "filament": "GFA00",
           "warning_message": "",
@@ -6167,15 +6073,15 @@
           "material": "guard"
         },
         {
-          "id": 17,
-          "label": "lid50 board 17",
+          "id": 16,
+          "label": "lid50 board 16",
           "objects": [
             {
               "name": "lid50-board-acrylic-7u60-lid50-panel-left.1",
               "support": false,
               "triangles": 228,
               "bbox": [
-                447.5,
+                27.5,
                 -1068.864804,
                 0.0,
                 317.575728,
@@ -6190,7 +6096,7 @@
               "support": false,
               "triangles": 228,
               "bbox": [
-                449.924272,
+                29.924272,
                 -1149.5,
                 0.0,
                 317.575728,
@@ -6201,8 +6107,8 @@
               "errorMm": 0.0
             }
           ],
-          "min_gap": 10.946719051598022,
-          "seconds": 5385.81787109375,
+          "min_gap": 10.94671905159806,
+          "seconds": 5387.01416015625,
           "grams": 126.76819610595703,
           "filament": "GFA00",
           "warning_message": "",
@@ -6211,15 +6117,15 @@
           "material": "board"
         },
         {
-          "id": 18,
-          "label": "lid50 board 18",
+          "id": 17,
+          "label": "lid50 board 17",
           "objects": [
             {
               "name": "lid50-board-acrylic-7u60-lid50-panel-roof-A.1",
               "support": false,
               "triangles": 444,
               "bbox": [
-                867.0,
+                447.0,
                 -1150.0,
                 0.0,
                 296.772714,
@@ -6231,7 +6137,7 @@
             }
           ],
           "min_gap": null,
-          "seconds": 3728.96630859375,
+          "seconds": 3729.877685546875,
           "grams": 84.23714447021484,
           "filament": "GFA00",
           "warning_message": "",
@@ -6240,15 +6146,15 @@
           "material": "board"
         },
         {
-          "id": 19,
-          "label": "lid50 board 19",
+          "id": 18,
+          "label": "lid50 board 18",
           "objects": [
             {
               "name": "lid50-board-acrylic-7u60-lid50-panel-front.1",
               "support": false,
               "triangles": 228,
               "bbox": [
-                1287.0,
+                867.0,
                 -1150.0,
                 0.0,
                 271.104736,
@@ -6263,7 +6169,7 @@
               "support": false,
               "triangles": 228,
               "bbox": [
-                1336.895264,
+                916.895264,
                 -1105.104736,
                 0.0,
                 271.104736,
@@ -6275,7 +6181,7 @@
             }
           ],
           "min_gap": 9.027025719346234,
-          "seconds": 5286.974609375,
+          "seconds": 5286.671875,
           "grams": 120.97184753417969,
           "filament": "GFA00",
           "warning_message": "",
@@ -6284,15 +6190,15 @@
           "material": "board"
         },
         {
-          "id": 20,
-          "label": "lid50 board 20",
+          "id": 19,
+          "label": "lid50 board 19",
           "objects": [
             {
               "name": "lid50-board-acrylic-7u60-lid50-panel-roof-B.1",
               "support": false,
               "triangles": 228,
               "bbox": [
-                1707.0,
+                1287.0,
                 -1150.0,
                 0.0,
                 258.699997,
@@ -6304,8 +6210,8 @@
             }
           ],
           "min_gap": null,
-          "seconds": 5498.4404296875,
-          "grams": 136.60044860839844,
+          "seconds": 5511.8662109375,
+          "grams": 136.60537719726562,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -6313,16 +6219,16 @@
           "material": "board"
         },
         {
-          "id": 21,
-          "label": "lid50 board 21",
+          "id": 20,
+          "label": "lid50 board 20",
           "objects": [
             {
               "name": "lid50-board-acrylic-7u60-lid50-panel-roof-C.1",
               "support": false,
               "triangles": 228,
               "bbox": [
-                27.0,
-                -1534.0,
+                1707.0,
+                -1150.0,
                 0.0,
                 258.699997,
                 170.5,
@@ -6333,8 +6239,8 @@
             }
           ],
           "min_gap": null,
-          "seconds": 5495.69287109375,
-          "grams": 136.60630798339844,
+          "seconds": 5508.27099609375,
+          "grams": 136.61123657226562,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -6342,15 +6248,15 @@
           "material": "board"
         },
         {
-          "id": 22,
-          "label": "lid50 guard 22",
+          "id": 21,
+          "label": "lid50 guard 21",
           "objects": [
             {
               "name": "lid50-guard-acrylic-7u60-lid50-front-1.1",
               "support": false,
               "triangles": 588,
               "bbox": [
-                447.0,
+                27.0,
                 -1534.0,
                 0.0,
                 276.887939,
@@ -6362,7 +6268,7 @@
             }
           ],
           "min_gap": null,
-          "seconds": 1417.2999267578125,
+          "seconds": 1417.300048828125,
           "grams": 18.32514762878418,
           "filament": "GFA00",
           "warning_message": "",
@@ -6371,15 +6277,15 @@
           "material": "guard"
         },
         {
-          "id": 23,
-          "label": "lid50 guard 23",
+          "id": 22,
+          "label": "lid50 guard 22",
           "objects": [
             {
               "name": "lid50-guard-acrylic-7u60-lid50-rear-1.1",
               "support": false,
               "triangles": 588,
               "bbox": [
-                867.0,
+                447.0,
                 -1534.0,
                 0.0,
                 276.887939,
@@ -6391,7 +6297,7 @@
             }
           ],
           "min_gap": null,
-          "seconds": 1419.44287109375,
+          "seconds": 1419.4429931640625,
           "grams": 18.325332641601562,
           "filament": "GFA00",
           "warning_message": "",
@@ -6400,15 +6306,15 @@
           "material": "guard"
         },
         {
-          "id": 24,
-          "label": "lid50 guard 24",
+          "id": 23,
+          "label": "lid50 guard 23",
           "objects": [
             {
               "name": "lid50-guard-acrylic-7u60-lid50-left-1.1",
               "support": false,
               "triangles": 448,
               "bbox": [
-                1287.1,
+                867.1,
                 -1451.975695,
                 0.0,
                 319.897739,
@@ -6423,7 +6329,7 @@
               "support": false,
               "triangles": 448,
               "bbox": [
-                1288.002261,
+                868.002261,
                 -1533.9,
                 0.0,
                 319.897739,
@@ -6434,7 +6340,7 @@
               "errorMm": 0.0
             }
           ],
-          "min_gap": 4.630131324222919,
+          "min_gap": 4.630131324222724,
           "seconds": 1855.008056640625,
           "grams": 27.412256240844727,
           "filament": "GFA00",
@@ -6447,8 +6353,8 @@
     },
     "metal-7u84": {
       "file": "7U84HP-Metal-H2D-Right-01.3mf",
-      "bytes": 971834,
-      "sha256": "10067e454d3a263ed9348273c07cd81bcb4b05e0cb529c06556b7ec459d1c902",
+      "bytes": 1008936,
+      "sha256": "e43842696ddf8c35fb62d677d978cd81991e2610f55c9c6d7b37c97659b848c5",
       "inputSha256": "f74199c6c25975c898ab2c094dff4ea8c38cd08520be597e8470b4acfc617f27",
       "objects": 16,
       "ranges": {
@@ -6458,7 +6364,7 @@
         ],
         "body guard": [
           7,
-          10
+          9
         ]
       },
       "diagnostics": {
@@ -6475,7 +6381,7 @@
           "contextPlates": []
         },
         "nozzleList": {
-          "count": 10,
+          "count": 9,
           "contextPlates": []
         },
         "organicSupport": {
@@ -6483,7 +6389,7 @@
           "contextPlates": []
         },
         "T1001": {
-          "count": 10,
+          "count": 9,
           "contextPlates": [
             1,
             2,
@@ -6493,12 +6399,11 @@
             6,
             7,
             8,
-            9,
-            10
+            9
           ]
         },
         "T65535": {
-          "count": 10,
+          "count": 9,
           "contextPlates": [
             1,
             2,
@@ -6508,12 +6413,11 @@
             6,
             7,
             8,
-            9,
-            10
+            9
           ]
         },
         "T65279": {
-          "count": 10,
+          "count": 9,
           "contextPlates": [
             1,
             2,
@@ -6523,20 +6427,19 @@
             6,
             7,
             8,
-            9,
-            10
+            9
           ]
         },
         "Wayland": {
           "count": 1,
           "contextPlates": [
-            10
+            9
           ]
         },
         "glfwInit": {
           "count": 1,
           "contextPlates": [
-            10
+            9
           ]
         }
       },
@@ -6667,8 +6570,8 @@
               "support": false,
               "triangles": 2052,
               "bbox": [
-                1287.0,
-                2.0,
+                27.0,
+                -382.0,
                 0.0,
                 228.699997,
                 167.0,
@@ -6682,8 +6585,8 @@
               "support": false,
               "triangles": 2044,
               "bbox": [
-                1287.0,
-                230.0,
+                27.0,
+                -154.0,
                 0.0,
                 226.199997,
                 78.0,
@@ -6697,8 +6600,8 @@
               "support": false,
               "triangles": 2044,
               "bbox": [
-                1530.0,
-                2.0,
+                270.0,
+                -382.0,
                 0.0,
                 78.0,
                 226.199997,
@@ -6709,7 +6612,7 @@
             }
           ],
           "min_gap": 14.300003051757812,
-          "seconds": 5289.31689453125,
+          "seconds": 5289.078125,
           "grams": 135.78367614746094,
           "filament": "GFA00",
           "warning_message": "",
@@ -6726,7 +6629,7 @@
               "support": false,
               "triangles": 2052,
               "bbox": [
-                27.0,
+                447.0,
                 -382.0,
                 0.0,
                 228.699997,
@@ -6755,7 +6658,7 @@
               "support": false,
               "triangles": 2052,
               "bbox": [
-                447.0,
+                867.0,
                 -382.0,
                 0.0,
                 228.699997,
@@ -6767,7 +6670,7 @@
             }
           ],
           "min_gap": null,
-          "seconds": 2816.202880859375,
+          "seconds": 2816.20263671875,
           "grams": 70.63787078857422,
           "filament": "GFA00",
           "warning_message": "",
@@ -6784,25 +6687,40 @@
               "support": true,
               "triangles": 9932,
               "bbox": [
-                867.0,
-                -382.0,
+                30.0,
+                -707.628116,
                 0.0,
-                278.514374,
-                298.516296,
+                314.667383,
+                254.628116,
                 27.999996
               ],
               "source": "body-left",
               "errorMm": 0.0
+            },
+            {
+              "name": "body-guard-metal-7u84-body-back-B.1",
+              "support": true,
+              "triangles": 4704,
+              "bbox": [
+                105.58794,
+                -763.0,
+                0.0,
+                239.41206,
+                202.001293,
+                28.0
+              ],
+              "source": "body-back-B",
+              "errorMm": 0.0
             }
           ],
-          "min_gap": null,
-          "seconds": 2514.295166015625,
-          "grams": 32.38903045654297,
+          "min_gap": 5.194529094854288,
+          "seconds": 3875.79052734375,
+          "grams": 53.99776840209961,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {
-            "Support": 1216,
-            "Support interface": 202
+            "Support": 1716,
+            "Support interface": 434
           },
           "group": "body",
           "material": "guard"
@@ -6816,8 +6734,8 @@
               "support": true,
               "triangles": 9932,
               "bbox": [
-                1287.0,
-                -382.0,
+                447.0,
+                -766.0,
                 0.0,
                 278.514374,
                 298.516296,
@@ -6828,8 +6746,8 @@
             }
           ],
           "min_gap": null,
-          "seconds": 2512.689697265625,
-          "grams": 32.3307991027832,
+          "seconds": 2503.377197265625,
+          "grams": 32.330902099609375,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {
@@ -6848,7 +6766,7 @@
               "support": true,
               "triangles": 4704,
               "bbox": [
-                27.0,
+                867.0,
                 -766.0,
                 0.0,
                 87.5,
@@ -6863,7 +6781,7 @@
               "support": true,
               "triangles": 4704,
               "bbox": [
-                260.5,
+                1100.5,
                 -766.0,
                 0.0,
                 87.5,
@@ -6878,7 +6796,7 @@
               "support": true,
               "triangles": 4704,
               "bbox": [
-                143.75,
+                983.75,
                 -766.0,
                 0.0,
                 87.5,
@@ -6889,46 +6807,14 @@
               "errorMm": 0.0
             }
           ],
-          "min_gap": 29.249999999999986,
-          "seconds": 4735.7060546875,
-          "grams": 64.8598403930664,
+          "min_gap": 29.25,
+          "seconds": 4725.23583984375,
+          "grams": 64.86012268066406,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {
             "Support": 2082,
             "Support interface": 391
-          },
-          "group": "body",
-          "material": "guard"
-        },
-        {
-          "id": 10,
-          "label": "body guard 10",
-          "objects": [
-            {
-              "name": "body-guard-metal-7u84-body-back-B.1",
-              "support": true,
-              "triangles": 4704,
-              "bbox": [
-                447.0,
-                -766.0,
-                0.0,
-                87.5,
-                231.5,
-                28.0
-              ],
-              "source": "body-back-B",
-              "errorMm": 0.0
-            }
-          ],
-          "min_gap": null,
-          "seconds": 2103.3349609375,
-          "grams": 21.55613899230957,
-          "filament": "GFA00",
-          "warning_message": "",
-          "paths": {
-            "Support": 689,
-            "Support interface": 131
           },
           "group": "body",
           "material": "guard"
@@ -7110,7 +6996,7 @@
             }
           ],
           "min_gap": null,
-          "seconds": 3739.00830078125,
+          "seconds": 3728.521240234375,
           "grams": 83.80430603027344,
           "filament": "GFA00",
           "warning_message": "",
@@ -7139,7 +7025,7 @@
             }
           ],
           "min_gap": null,
-          "seconds": 3739.0078125,
+          "seconds": 3728.5205078125,
           "grams": 83.80430603027344,
           "filament": "GFA00",
           "warning_message": "",
@@ -7198,8 +7084,8 @@
             }
           ],
           "min_gap": 10.800003051757812,
-          "seconds": 9453.5849609375,
-          "grams": 234.22523498535156,
+          "seconds": 9484.70703125,
+          "grams": 234.23805236816406,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -7257,8 +7143,8 @@
             }
           ],
           "min_gap": 10.800003051757812,
-          "seconds": 9450.7744140625,
-          "grams": 234.22520446777344,
+          "seconds": 9481.8984375,
+          "grams": 234.2379913330078,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -7286,8 +7172,8 @@
             }
           ],
           "min_gap": null,
-          "seconds": 4984.75244140625,
-          "grams": 123.03347778320312,
+          "seconds": 4996.8525390625,
+          "grams": 123.04008483886719,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -7315,8 +7201,8 @@
             }
           ],
           "min_gap": null,
-          "seconds": 4984.3623046875,
-          "grams": 123.03463745117188,
+          "seconds": 4996.4521484375,
+          "grams": 123.04124450683594,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -7550,8 +7436,8 @@
             }
           ],
           "min_gap": 6.223780880754837,
-          "seconds": 6487.18115234375,
-          "grams": 148.9324188232422,
+          "seconds": 6460.38134765625,
+          "grams": 148.93666076660156,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -7594,8 +7480,8 @@
             }
           ],
           "min_gap": 101.99500274658203,
-          "seconds": 6088.18310546875,
-          "grams": 147.91868591308594,
+          "seconds": 6107.89599609375,
+          "grams": 147.92950439453125,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -7623,8 +7509,8 @@
             }
           ],
           "min_gap": null,
-          "seconds": 4992.19677734375,
-          "grams": 122.9752426147461,
+          "seconds": 5004.31640625,
+          "grams": 122.98184967041016,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -7652,8 +7538,8 @@
             }
           ],
           "min_gap": null,
-          "seconds": 4992.5361328125,
-          "grams": 122.97521209716797,
+          "seconds": 5004.931640625,
+          "grams": 122.98182678222656,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -7681,8 +7567,8 @@
             }
           ],
           "min_gap": null,
-          "seconds": 4991.005859375,
-          "grams": 122.97797393798828,
+          "seconds": 5003.42138671875,
+          "grams": 122.9845962524414,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -7755,7 +7641,7 @@
             }
           ],
           "min_gap": 6.085527879496887,
-          "seconds": 3027.37646484375,
+          "seconds": 3025.989990234375,
           "grams": 48.76936721801758,
           "filament": "GFA00",
           "warning_message": "",
@@ -7799,8 +7685,8 @@
             }
           ],
           "min_gap": 226.58999056455366,
-          "seconds": 1739.3631591796875,
-          "grams": 21.754663467407227,
+          "seconds": 1742.211181640625,
+          "grams": 21.75616455078125,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -7843,7 +7729,7 @@
             }
           ],
           "min_gap": 18.553399683131545,
-          "seconds": 5041.96826171875,
+          "seconds": 5043.16943359375,
           "grams": 117.41876220703125,
           "filament": "GFA00",
           "warning_message": "",
@@ -7887,8 +7773,8 @@
             }
           ],
           "min_gap": 16.5,
-          "seconds": 6594.498046875,
-          "grams": 161.8407440185547,
+          "seconds": 6615.09912109375,
+          "grams": 161.85189819335938,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -7931,8 +7817,8 @@
             }
           ],
           "min_gap": 16.5,
-          "seconds": 6593.3173828125,
-          "grams": 161.8385772705078,
+          "seconds": 6613.97314453125,
+          "grams": 161.84974670410156,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -7975,8 +7861,8 @@
             }
           ],
           "min_gap": 16.5,
-          "seconds": 6592.6748046875,
-          "grams": 161.8401336669922,
+          "seconds": 6612.91650390625,
+          "grams": 161.85130310058594,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -8019,8 +7905,8 @@
             }
           ],
           "min_gap": 16.5,
-          "seconds": 6591.25830078125,
-          "grams": 161.84132385253906,
+          "seconds": 6612.21142578125,
+          "grams": 161.8524932861328,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},
@@ -8137,8 +8023,8 @@
             }
           ],
           "min_gap": 6.794992727207958,
-          "seconds": 3245.855712890625,
-          "grams": 45.12831115722656,
+          "seconds": 3250.8349609375,
+          "grams": 45.131404876708984,
           "filament": "GFA00",
           "warning_message": "",
           "paths": {},

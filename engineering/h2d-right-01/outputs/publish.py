@@ -3,7 +3,7 @@ import json
 import re
 import shutil
 
-from build import CASES, LOCK, PIN, R6, filename, model_path, require, sha
+from build import CASES, HERE, LOCK, PIN, R6, filename, model_path, require, sha
 
 INTRO = """<!doctype html>
 <html lang="ja"><meta charset="utf-8">
@@ -28,8 +28,8 @@ ul{padding-left:1.25rem;margin-bottom:0}li,code{font: .85rem/1.6 ui-monospace,mo
 <h1>機種ごとのプレート配置</h1>
 <p>金属は本体だけです。アクリルは本体に浅蓋 30 mm か深蓋 50 mm の片方を加えます。板と細枠・当て板は別のプレートです。</p>
 <p>上から見たメッシュの投影です。青緑は板、紺は細枠・当て板、薄赤は使用範囲外です。サポートとブリムは図に含みません。</p>
-<p>時間と重量は Studio 02.09.02.65 で PLA Basic を使った試算です。実材の性質は再現しません。現物未確認・製造未承認です。</p>
-<p>全プレートの警告欄は空ですが、ログには T1001、T65535、T65279、プリセット読込と画面初期化の診断が残ります。金属の R6 には Qhull 警告があります。金属の 7U40HP と 10BOX の6番、3U60HP の4番で充填処理の ZFiller エラーを観測しました。発生回数は実行によって変わります。充填品質への影響は未確認です。Studio で再確認してください。</p>"""
+<p>時間と重量は Studio 02.09.02.65 で PLA Basic を使った初回の試算です。再スライスすると値が変わることがあります。実材の性質は再現しません。現物未確認・製造未承認です。</p>
+<p>全プレートの警告欄は空ですが、ログには T1001、T65535、T65279、プリセット読込と画面初期化の診断が残ります。{qhull}金属の 7U40HP と 10BOX の6番、3U60HP の4番で充填処理の ZFiller エラーを観測しました。発生回数は実行によって変わります。充填品質への影響は未確認です。Studio で再確認してください。</p>"""
 GROUPS = {'body': '本体', 'lid30': '浅蓋 30 mm', 'lid50': '深蓋 50 mm'}
 MAT = {'board': '板', 'guard': '細枠・当て板'}
 
@@ -38,7 +38,7 @@ def title(case):
     return filename(case).split('-')[0] + ('　金属' if case.startswith('metal') else '　アクリル')
 
 
-def cards(case, row, meshes):
+def cards(case, row, meshes, display):
     import zslice
 
     yield f'<section id="{case}"><h2>{title(case)}</h2>'
@@ -50,11 +50,14 @@ def cards(case, row, meshes):
         span = str(lo) if lo == hi else f'{lo}–{hi}'
         labels.append(f'{GROUPS[group]}の{MAT[mat]} {span}')
     yield '<p>' + ' ／ '.join(labels) + '</p><div class="plates">'
-    for p in row['plates']:
+    # Keep the published estimates tied to the exact 3MF they were measured on.
+    # Each fresh Studio run retains its own unrounded measurements in outputs.json.
+    require(display['sha256'] == row['sha256'], 'stale estimates: ' + case)
+    for p, (minutes, grams) in zip(row['plates'], display['minutesGrams'], strict=True):
         label = p['label']
         color = '#08645f' if p['material'] == 'board' else '#273b83'
         yield f'<article><h3>{label}</h3>'
-        yield f'<p>約 {round(p["seconds"]/60)} 分 ／ {p["grams"]:.2f} g</p>'
+        yield f'<p>約 {minutes} 分 ／ {grams:.2f} g</p>'
         yield f'<svg role="img" aria-label="{label} の上面図" viewBox="0 0 350 320" xmlns="http://www.w3.org/2000/svg">'
         yield '<rect width="350" height="320" fill="#eef2f4"/><path fill="#f3bab8" d="M0 0h25v320H0Z M145 0h111v10H145Z"/>'
         yield f'<g fill="{color}">'
@@ -110,6 +113,8 @@ def assemble(work, r6):
     cases = [f'{f}-{s}' for s in ('7u40', '10box', '3u60', '3u84', '7u60', '7u84')
              for f in ('metal', 'acrylic')]
     require(set(cases) == set(CASES), 'unexpected cases')
+    display = json.loads((HERE / 'estimates.json').read_bytes())
+    require(display.keys() == CASES.keys(), 'unexpected estimates')
     rows = {}
     page = [INTRO, '<nav aria-label="機種一覧">']
     page.extend(f'<a href="#{case}">{title(case)}</a>' for case in cases)
@@ -130,8 +135,12 @@ def assemble(work, r6):
         row = rows[case] = dict(file=name, bytes=src.stat().st_size, sha256=sha(src),
                                 inputSha256=CASES[case], objects=len(meshes), ranges=ranges,
                                 diagnostics=diagnostics(receipt['studio']), plates=plates)
-        page.extend(cards(case, row, meshes))
+        page.extend(cards(case, row, meshes, display[case]))
         shutil.copyfile(src, dest / name)
+    warnings = [f"{title(case)} {row['diagnostics']['Qhull']['count']}件"
+                for case, row in rows.items() if 'Qhull' in row['diagnostics']]
+    disclosure = '薄い板の凸包計算で Qhull の精度警告が出ました（' + '、'.join(warnings) + '）。'
+    page[0] = INTRO.replace('{qhull}', disclosure if warnings else '')
     html = dest / 'Plates.html'
     html.write_text('\n'.join(page + ['</main></html>\n']))
     package = dest / 'H2D-Right-01.zip'
