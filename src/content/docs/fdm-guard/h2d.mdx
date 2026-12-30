@@ -1,0 +1,47 @@
+---
+title: "H2D 右ノズル用の3MF"
+description: "金属・アクリルの形をPLAで試すために、機種ごとの板と細枠の配置、蓋の選び方、スライス結果を確認する。"
+sidebar_position: 30
+---
+
+import { PreviewLink } from '../../../components/preview-links.jsx';
+
+**H2D-RIGHT-01 は仮組み用の試作です。現物未確認・製造未承認です。** 金属板やアクリル板の形を PLA で再現して、穴の位置や細枠の収まりを確認します。実材の強度やたわみは再現できません。
+
+<PreviewLink path="/downloads/studies/h2d-right-01/H2D-Right-01.zip"><span class="text-accent underline">12仕様をまとめてダウンロード（ZIP）</span></PreviewLink> ／ <PreviewLink path="/downloads/studies/h2d-right-01/Plates.html"><span class="text-accent underline">プレートの上面図と見積もり</span></PreviewLink>
+
+ZIP を展開して「Plates.html」を開くと、オフラインでも部品名、プレート番号、時間と重量の目安、3MF の SHA-256 を確認できます。
+
+## 機種を選ぶ
+
+リンクの枚数はプレート数です。金属は本体のみです。アクリルのファイルには本体1組と、浅蓋・深蓋が各1組入っています。
+
+| 機種 | 金属 3MF | アクリル 3MF |
+|---|---|---|
+| 7U 40HP | <PreviewLink path="/downloads/studies/h2d-right-01/7U40HP-Metal-H2D-Right-R6.3mf"><span class="text-accent underline"><span class="sr-only">7U40HP 金属 3MF </span>↓ 6枚</span></PreviewLink> | <PreviewLink path="/downloads/studies/h2d-right-01/7U40HP-Acryl-H2D-Right-R6.3mf"><span class="text-accent underline"><span class="sr-only">7U40HP アクリル 3MF </span>↓ 17枚</span></PreviewLink> |
+| 10BOX | <PreviewLink path="/downloads/studies/h2d-right-01/10BOX-Metal-H2D-Right-R6.3mf"><span class="text-accent underline"><span class="sr-only">10BOX 金属 3MF </span>↓ 6枚</span></PreviewLink> | <PreviewLink path="/downloads/studies/h2d-right-01/10BOX-Acryl-H2D-Right-R6.3mf"><span class="text-accent underline"><span class="sr-only">10BOX アクリル 3MF </span>↓ 17枚</span></PreviewLink> |
+| 3U 60HP | <PreviewLink path="/downloads/studies/h2d-right-01/3U60HP-Metal-H2D-Right-01.3mf"><span class="text-accent underline"><span class="sr-only">3U60HP 金属 3MF </span>↓ 5枚</span></PreviewLink> | <PreviewLink path="/downloads/studies/h2d-right-01/3U60HP-Acryl-H2D-Right-01.3mf"><span class="text-accent underline"><span class="sr-only">3U60HP アクリル 3MF </span>↓ 16枚</span></PreviewLink> |
+| 3U 84HP | <PreviewLink path="/downloads/studies/h2d-right-01/3U84HP-Metal-H2D-Right-01.3mf"><span class="text-accent underline"><span class="sr-only">3U84HP 金属 3MF </span>↓ 5枚</span></PreviewLink> | <PreviewLink path="/downloads/studies/h2d-right-01/3U84HP-Acryl-H2D-Right-01.3mf"><span class="text-accent underline"><span class="sr-only">3U84HP アクリル 3MF </span>↓ 12枚</span></PreviewLink> |
+| 7U 60HP | <PreviewLink path="/downloads/studies/h2d-right-01/7U60HP-Metal-H2D-Right-01.3mf"><span class="text-accent underline"><span class="sr-only">7U60HP 金属 3MF </span>↓ 11枚</span></PreviewLink> | <PreviewLink path="/downloads/studies/h2d-right-01/7U60HP-Acryl-H2D-Right-01.3mf"><span class="text-accent underline"><span class="sr-only">7U60HP アクリル 3MF </span>↓ 28枚</span></PreviewLink> |
+| 7U 84HP | <PreviewLink path="/downloads/studies/h2d-right-01/7U84HP-Metal-H2D-Right-01.3mf"><span class="text-accent underline"><span class="sr-only">7U84HP 金属 3MF </span>↓ 10枚</span></PreviewLink> | <PreviewLink path="/downloads/studies/h2d-right-01/7U84HP-Acryl-H2D-Right-01.3mf"><span class="text-accent underline"><span class="sr-only">7U84HP アクリル 3MF </span>↓ 26枚</span></PreviewLink> |
+
+7U 40HP と 10BOX は既存の配置 R6 を維持しています。金属の板は 3U・7U が EXPOSED-RAIL-02、10BOX が EXPOSED-RAIL-01、アクリルは ACRYLIC-01 が元です。
+
+## プレートを選んで仮組みする
+
+1. 本体（body）の板（board）と細枠・当て板（guard）を選びます。別の材料を使えるようにプレートを分けています。従来の枠を重ねる必要はありません。
+2. アクリルは浅蓋（lid30）か深蓋（lid50）の片方を選び、同じ深さの板と枠を使います。30 mm と 50 mm はモジュールパネル表面から天板内面までの距離です。
+3. 分割した板は上面図の A・B などの記号を確認し、切り口を突き合わせてテープで仮止めします。穴とタブを合わせ、蓋が浮かないか確認します。分割部に接合機構はありません。荷重試験や持ち運びには使えません。
+
+金具、スタンド、レール、脚は含みません。[細枠のない4仕様](./index.mdx#枠のない板組み)と2WAYも対象外です。
+
+## スライスで確認した範囲
+
+Bambu Studio 02.09.02.65 のコマンドラインで全プレートをスライスし、部品名・数量・外形とサポートやブリムの経路を照合しました。配布する3MFは編集用です。G-code は含みません。
+
+- H2D の左右とも 0.6 mm です。手動で右ノズルを指定し、全点にスロット1の Bambu PLA Basic を使います。スロット2の Generic PLA は設定に残しています。
+- 初層 0.30 mm、積層 0.24 mm、外周2周、充填15%、自動ブリム、層ごとの造形です。材料を変える場合は設定と配置を確認し直してください。
+- プレートの警告欄はすべて空でした。ログには開始時の T1001 と終了時の T65535・T65279 が無効という診断、プリセットの読み込みと画面初期化のエラーが残ります。実機での命令の扱いは未確認です。
+- R6 の金属2機種には薄い板の凸包計算に関する Qhull 警告があります。同じファイルで2回確認したところ、**7U 40HP 金属の6番** と **3U 60HP 金属の4番** はそれぞれ片方の実行で充填処理の ZFiller エラーが出ました。Studio のプレビューで充填と支持の状態を確認してください。
+
+[元の細枠の比較](./files.mdx)は FDM-GUARD-01 として、スライス未確認の記録を保っています。
