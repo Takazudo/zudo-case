@@ -182,7 +182,7 @@ jobs:
       - name: Rebuild registries, full sets and viewer models from the committed inputs
         run: python3 scripts/build-current-cases.py --check
 
-  case-viewer-browser:
+  case-viewer-standalone:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -209,6 +209,30 @@ jobs:
         run: |
           pnpm test:case-viewer:browser --out "$RUNNER_TEMP/viewer-src"
           pnpm test:case-viewer:browser --built --out "$RUNNER_TEMP/viewer-built"
+
+  case-viewer-navigation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: astral-sh/setup-uv@557e51de59eb14aaaba2ed9621916900a91d50c6
+        with:
+          version: 0.10.2
+      - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa
+        with:
+          version: 10.30.3
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 26.15.1
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Install pinned browser verification tooling
+        run: |
+          uv venv --python 3.12 "$RUNNER_TEMP/browser-env"
+          uv pip install --python "$RUNNER_TEMP/browser-env/bin/python" playwright==1.62.0
+          "$RUNNER_TEMP/browser-env/bin/python" -m playwright install --with-deps chromium
+          npm install --prefix "$RUNNER_TEMP/node-pw" --no-save --no-package-lock playwright@1.62.0
+          echo "NODE_PATH=$RUNNER_TEMP/node-pw/node_modules" >> "$GITHUB_ENV"
       - run: pnpm prepare:worker-assets
       - run: node scripts/verify-acrylic-case.mjs
       - run: node scripts/verify-fdm-guard.mjs
@@ -225,3 +249,18 @@ jobs:
           done
           "$RUNNER_TEMP/browser-env/bin/python" scripts/verify-case-navigation.py
           SITE_URL=http://localhost:4392 EXPECTED_PREVIEW_ORIGIN=http://127.0.0.1:4391 CASE_NAV_EVIDENCE=.cache/case-navigation-override "$RUNNER_TEMP/browser-env/bin/python" scripts/verify-case-navigation.py
+
+  case-viewer-browser:
+    needs: [case-viewer-standalone, case-viewer-navigation]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Require both browser jobs to succeed
+        shell: bash
+        env:
+          VIEWERS: ${{ needs.case-viewer-standalone.result }}
+          NAVIGATION: ${{ needs.case-viewer-navigation.result }}
+        run: |
+          echo "viewers=$VIEWERS navigation=$NAVIGATION"
+          [[ "$VIEWERS" == success && "$NAVIGATION" == success ]]
