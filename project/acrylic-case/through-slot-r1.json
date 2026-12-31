@@ -1,0 +1,39 @@
+{
+  "revision": "ACRYLIC-01 / through-slot R1",
+  "base": "e8ed47da1a0932f9c27c5b8cebdf16f6c4d794a9",
+  "production_approved": false,
+  "physical_validation": false,
+  "price_jpy": null,
+  "models": {
+    "tenbox-v2": {
+      "case": "10box-v2",
+      "input": {
+        "path": "/downloads/current/tenbox-v2-exposed-rail-01.zip",
+        "bytes": 8006179,
+        "sha256": "28b77e184ec1a6f9e0d2484548acee5c6c4fc597f0ee00b2a8e3012f95ae4a37",
+        "members": 92
+      },
+      "files": {
+        "10box-v2-30.glb": "02881495c216ef1bcad69b7412756c9c4f101406e4882c3c9561a736b49334d1",
+        "10box-v2-50.glb": "2cd6db15a4662938b0fbde7a70228b12c7e4416edfb05814e4070fb8fa420cec",
+        "10box-v2-cad.zip": "6b9f3a340524c7110db30d8f224d5b1c097d3ee8c20353bcb8a98e5fa728e9c9",
+        "10box-v2.bin": "3fa38da83106d53640dec8cb9840d74ed752c73698ee48992e50234a976e5c63"
+      }
+    },
+    "printed-5mm": {
+      "case": "7u40hp-v2",
+      "input": {
+        "path": "/downloads/current/printed-5mm-exposed-rail-01.zip",
+        "bytes": 11773590,
+        "sha256": "959c313121fec98d4d95ff487bd910a22b86b320cde423b7e5bce8ddd7a8f99e",
+        "members": 94
+      },
+      "files": {
+        "7u40hp-v2-30.glb": "03eec3047b40a6e73379b40ab237100ca5c6b91e85e2913d116e1ebf4d8c495e",
+        "7u40hp-v2-50.glb": "a6a0b86410034e053ed27dca8c7ecce4a4fb9093521a841cc0fdc3547b8edd1d",
+        "7u40hp-v2-cad.zip": "f4b939ac424d996449616b06da6bfe904ce8741ed8578f52540470acbceed596",
+        "7u40hp-v2.bin": "60dd21475d1e104cec6010529e780f30c01e193ad3be8b07d89c4d284dfcc35e"
+      }
+    }
+  }
+}

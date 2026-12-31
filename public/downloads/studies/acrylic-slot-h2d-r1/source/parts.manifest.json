@@ -1,0 +1,1031 @@
+{
+  "units": "mm",
+  "items": [
+    {
+      "id": "10BOX-body-front",
+      "path": "10BOX-body-front.json",
+      "case": "10BOX-v2-Acrylic-H2D-Right",
+      "group": "body",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 32,
+      "split_hints": [],
+      "protected_holes": []
+    },
+    {
+      "id": "10BOX-body-back",
+      "path": "10BOX-body-back.json",
+      "case": "10BOX-v2-Acrylic-H2D-Right",
+      "group": "body",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 212,
+      "split_hints": [],
+      "protected_holes": [
+        "0 vent",
+        "1 vent",
+        "2 vent",
+        "3 vent",
+        "4 vent",
+        "5 vent",
+        "6 vent",
+        "7 vent",
+        "8 vent",
+        "9 vent",
+        "10 vent",
+        "11 vent",
+        "12 vent",
+        "13 vent",
+        "14 vent",
+        "15 vent",
+        "16 vent",
+        "17 vent",
+        "18 vent",
+        "19 vent",
+        "20 vent",
+        "21 vent",
+        "22 vent",
+        "23 vent",
+        "24 vent"
+      ]
+    },
+    {
+      "id": "10BOX-body-floor-front-minus",
+      "path": "10BOX-body-floor-front-minus.json",
+      "case": "10BOX-v2-Acrylic-H2D-Right",
+      "group": "body",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 90,
+      "split_hints": [
+        "Plain butt X 48 mm minus"
+      ],
+      "protected_holes": [
+        "0 socket",
+        "1 socket",
+        "3 slot",
+        "4 slot"
+      ]
+    },
+    {
+      "id": "10BOX-body-floor-front-plus",
+      "path": "10BOX-body-floor-front-plus.json",
+      "case": "10BOX-v2-Acrylic-H2D-Right",
+      "group": "body",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 0,
+      "split_hints": [
+        "Plain butt X 48 mm plus"
+      ],
+      "protected_holes": [
+        "2 socket",
+        "5 slot",
+        "6 slot"
+      ]
+    },
+    {
+      "id": "10BOX-body-floor-back-minus",
+      "path": "10BOX-body-floor-back-minus.json",
+      "case": "10BOX-v2-Acrylic-H2D-Right",
+      "group": "body",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 90,
+      "split_hints": [
+        "Plain butt X 48 mm minus"
+      ],
+      "protected_holes": [
+        "0 socket",
+        "1 socket",
+        "3 slot",
+        "4 slot"
+      ]
+    },
+    {
+      "id": "10BOX-body-floor-back-plus",
+      "path": "10BOX-body-floor-back-plus.json",
+      "case": "10BOX-v2-Acrylic-H2D-Right",
+      "group": "body",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 0,
+      "split_hints": [
+        "Plain butt X 48 mm plus"
+      ],
+      "protected_holes": [
+        "2 socket",
+        "5 slot",
+        "6 slot"
+      ]
+    },
+    {
+      "id": "10BOX-body-left",
+      "path": "10BOX-body-left.json",
+      "case": "10BOX-v2-Acrylic-H2D-Right",
+      "group": "body",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 0,
+      "split_hints": [],
+      "protected_holes": [
+        "0 vent",
+        "1 vent",
+        "2 vent",
+        "3 vent",
+        "4 vent",
+        "5 vent",
+        "6 vent",
+        "7 vent",
+        "8 vent",
+        "9 vent",
+        "10 vent",
+        "11 vent",
+        "12 vent",
+        "13 vent",
+        "14 vent",
+        "15 vent",
+        "16 slot",
+        "17 slot",
+        "18 slot",
+        "19 slot",
+        "20 m5",
+        "21 m5",
+        "22 m5",
+        "23 m5",
+        "24 socket",
+        "25 socket",
+        "26 socket",
+        "27 socket",
+        "28 socket",
+        "29 socket",
+        "30 socket"
+      ]
+    },
+    {
+      "id": "10BOX-body-right",
+      "path": "10BOX-body-right.json",
+      "case": "10BOX-v2-Acrylic-H2D-Right",
+      "group": "body",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 0,
+      "split_hints": [],
+      "protected_holes": [
+        "0 vent",
+        "1 vent",
+        "2 vent",
+        "3 vent",
+        "4 vent",
+        "5 vent",
+        "6 vent",
+        "7 vent",
+        "8 vent",
+        "9 vent",
+        "10 vent",
+        "11 vent",
+        "12 vent",
+        "13 vent",
+        "14 vent",
+        "15 vent",
+        "16 slot",
+        "17 slot",
+        "18 slot",
+        "19 slot",
+        "20 m5",
+        "21 m5",
+        "22 m5",
+        "23 m5",
+        "24 socket",
+        "25 socket",
+        "26 socket",
+        "27 socket",
+        "28 socket",
+        "29 socket",
+        "30 socket"
+      ]
+    },
+    {
+      "id": "10BOX-lid30-roof-minus",
+      "path": "10BOX-lid30-roof-minus.json",
+      "case": "10BOX-v2-Acrylic-H2D-Right",
+      "group": "lid30",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 90,
+      "split_hints": [
+        "Plain butt X 48 mm minus"
+      ],
+      "protected_holes": [
+        "0 socket",
+        "1 socket",
+        "3 socket",
+        "4 socket",
+        "6 slot",
+        "8 slot",
+        "9 slot",
+        "10 slot"
+      ]
+    },
+    {
+      "id": "10BOX-lid30-roof-plus",
+      "path": "10BOX-lid30-roof-plus.json",
+      "case": "10BOX-v2-Acrylic-H2D-Right",
+      "group": "lid30",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 90,
+      "split_hints": [
+        "Plain butt X 48 mm plus"
+      ],
+      "protected_holes": [
+        "2 socket",
+        "5 socket",
+        "7 slot",
+        "11 slot",
+        "12 slot",
+        "13 slot"
+      ]
+    },
+    {
+      "id": "10BOX-lid30-front",
+      "path": "10BOX-lid30-front.json",
+      "case": "10BOX-v2-Acrylic-H2D-Right",
+      "group": "lid30",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 25,
+      "split_hints": [],
+      "protected_holes": [
+        "0 slot",
+        "1 slot",
+        "2 m5",
+        "3 m5"
+      ]
+    },
+    {
+      "id": "10BOX-lid30-lip-front",
+      "path": "10BOX-lid30-lip-front.json",
+      "case": "10BOX-v2-Acrylic-H2D-Right",
+      "group": "lid30",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 25,
+      "split_hints": [],
+      "protected_holes": [
+        "0 m5",
+        "1 m5"
+      ]
+    },
+    {
+      "id": "10BOX-lid30-back",
+      "path": "10BOX-lid30-back.json",
+      "case": "10BOX-v2-Acrylic-H2D-Right",
+      "group": "lid30",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 205,
+      "split_hints": [],
+      "protected_holes": [
+        "0 slot",
+        "1 slot",
+        "2 m5",
+        "3 m5"
+      ]
+    },
+    {
+      "id": "10BOX-lid30-lip-back",
+      "path": "10BOX-lid30-lip-back.json",
+      "case": "10BOX-v2-Acrylic-H2D-Right",
+      "group": "lid30",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 25,
+      "split_hints": [],
+      "protected_holes": [
+        "0 m5",
+        "1 m5"
+      ]
+    },
+    {
+      "id": "10BOX-lid30-left",
+      "path": "10BOX-lid30-left.json",
+      "case": "10BOX-v2-Acrylic-H2D-Right",
+      "group": "lid30",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 0,
+      "split_hints": [],
+      "protected_holes": [
+        "0 slot",
+        "1 slot",
+        "2 socket",
+        "3 socket",
+        "4 socket",
+        "5 socket",
+        "6 socket",
+        "7 socket"
+      ]
+    },
+    {
+      "id": "10BOX-lid30-right",
+      "path": "10BOX-lid30-right.json",
+      "case": "10BOX-v2-Acrylic-H2D-Right",
+      "group": "lid30",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 0,
+      "split_hints": [],
+      "protected_holes": [
+        "0 slot",
+        "1 slot",
+        "2 socket",
+        "3 socket",
+        "4 socket",
+        "5 socket",
+        "6 socket",
+        "7 socket"
+      ]
+    },
+    {
+      "id": "10BOX-lid50-roof-minus",
+      "path": "10BOX-lid50-roof-minus.json",
+      "case": "10BOX-v2-Acrylic-H2D-Right",
+      "group": "lid50",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 90,
+      "split_hints": [
+        "Plain butt X 48 mm minus"
+      ],
+      "protected_holes": [
+        "0 socket",
+        "1 socket",
+        "3 socket",
+        "4 socket",
+        "6 slot",
+        "8 slot",
+        "9 slot",
+        "10 slot"
+      ]
+    },
+    {
+      "id": "10BOX-lid50-roof-plus",
+      "path": "10BOX-lid50-roof-plus.json",
+      "case": "10BOX-v2-Acrylic-H2D-Right",
+      "group": "lid50",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 90,
+      "split_hints": [
+        "Plain butt X 48 mm plus"
+      ],
+      "protected_holes": [
+        "2 socket",
+        "5 socket",
+        "7 slot",
+        "11 slot",
+        "12 slot",
+        "13 slot"
+      ]
+    },
+    {
+      "id": "10BOX-lid50-front",
+      "path": "10BOX-lid50-front.json",
+      "case": "10BOX-v2-Acrylic-H2D-Right",
+      "group": "lid50",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 45,
+      "split_hints": [],
+      "protected_holes": [
+        "0 slot",
+        "1 slot",
+        "2 m5",
+        "3 m5"
+      ]
+    },
+    {
+      "id": "10BOX-lid50-lip-front",
+      "path": "10BOX-lid50-lip-front.json",
+      "case": "10BOX-v2-Acrylic-H2D-Right",
+      "group": "lid50",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 45,
+      "split_hints": [],
+      "protected_holes": [
+        "0 m5",
+        "1 m5"
+      ]
+    },
+    {
+      "id": "10BOX-lid50-back",
+      "path": "10BOX-lid50-back.json",
+      "case": "10BOX-v2-Acrylic-H2D-Right",
+      "group": "lid50",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 45,
+      "split_hints": [],
+      "protected_holes": [
+        "0 slot",
+        "1 slot",
+        "2 m5",
+        "3 m5"
+      ]
+    },
+    {
+      "id": "10BOX-lid50-lip-back",
+      "path": "10BOX-lid50-lip-back.json",
+      "case": "10BOX-v2-Acrylic-H2D-Right",
+      "group": "lid50",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 45,
+      "split_hints": [],
+      "protected_holes": [
+        "0 m5",
+        "1 m5"
+      ]
+    },
+    {
+      "id": "10BOX-lid50-left",
+      "path": "10BOX-lid50-left.json",
+      "case": "10BOX-v2-Acrylic-H2D-Right",
+      "group": "lid50",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 0,
+      "split_hints": [],
+      "protected_holes": [
+        "0 slot",
+        "1 slot",
+        "2 socket",
+        "3 socket",
+        "4 socket",
+        "5 socket",
+        "6 socket",
+        "7 socket",
+        "8 socket",
+        "9 socket"
+      ]
+    },
+    {
+      "id": "10BOX-lid50-right",
+      "path": "10BOX-lid50-right.json",
+      "case": "10BOX-v2-Acrylic-H2D-Right",
+      "group": "lid50",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 0,
+      "split_hints": [],
+      "protected_holes": [
+        "0 slot",
+        "1 slot",
+        "2 socket",
+        "3 socket",
+        "4 socket",
+        "5 socket",
+        "6 socket",
+        "7 socket",
+        "8 socket",
+        "9 socket"
+      ]
+    },
+    {
+      "id": "7U40HP-body-front",
+      "path": "7U40HP-body-front.json",
+      "case": "7U40HP-v2-Acrylic-H2D-Right",
+      "group": "body",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 45,
+      "split_hints": [],
+      "protected_holes": [
+        "0 vent",
+        "1 vent",
+        "2 vent",
+        "3 vent",
+        "4 vent",
+        "5 vent",
+        "6 vent",
+        "7 vent",
+        "8 vent",
+        "9 vent",
+        "10 vent",
+        "11 vent",
+        "12 vent",
+        "13 vent",
+        "14 vent",
+        "15 vent"
+      ]
+    },
+    {
+      "id": "7U40HP-body-back",
+      "path": "7U40HP-body-back.json",
+      "case": "7U40HP-v2-Acrylic-H2D-Right",
+      "group": "body",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 45,
+      "split_hints": [],
+      "protected_holes": [
+        "0 vent",
+        "1 vent",
+        "2 vent",
+        "3 vent",
+        "4 vent",
+        "5 vent",
+        "6 vent",
+        "7 vent",
+        "8 vent",
+        "9 vent",
+        "10 vent",
+        "11 vent",
+        "12 vent",
+        "13 vent",
+        "14 vent",
+        "15 vent"
+      ]
+    },
+    {
+      "id": "7U40HP-body-floor-minus",
+      "path": "7U40HP-body-floor-minus.json",
+      "case": "7U40HP-v2-Acrylic-H2D-Right",
+      "group": "body",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 0,
+      "split_hints": [
+        "Plain butt Y 0 mm minus"
+      ],
+      "protected_holes": [
+        "0 socket",
+        "1 socket",
+        "4 slot",
+        "5 slot",
+        "8 slot",
+        "9 slot"
+      ]
+    },
+    {
+      "id": "7U40HP-body-floor-plus",
+      "path": "7U40HP-body-floor-plus.json",
+      "case": "7U40HP-v2-Acrylic-H2D-Right",
+      "group": "body",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 90,
+      "split_hints": [
+        "Plain butt Y 0 mm plus"
+      ],
+      "protected_holes": [
+        "2 socket",
+        "3 socket",
+        "6 slot",
+        "7 slot",
+        "10 slot",
+        "11 slot"
+      ]
+    },
+    {
+      "id": "7U40HP-body-left",
+      "path": "7U40HP-body-left.json",
+      "case": "7U40HP-v2-Acrylic-H2D-Right",
+      "group": "body",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 45,
+      "split_hints": [],
+      "protected_holes": [
+        "0 vent",
+        "1 vent",
+        "2 vent",
+        "3 vent",
+        "4 vent",
+        "5 vent",
+        "6 vent",
+        "7 vent",
+        "8 vent",
+        "9 vent",
+        "10 vent",
+        "11 vent",
+        "12 vent",
+        "13 vent",
+        "14 vent",
+        "15 vent",
+        "16 vent",
+        "17 vent",
+        "18 vent",
+        "19 vent",
+        "20 vent",
+        "21 vent",
+        "22 vent",
+        "23 vent",
+        "24 vent",
+        "25 vent",
+        "26 vent",
+        "27 slot",
+        "28 slot",
+        "29 slot",
+        "30 slot",
+        "31 m5",
+        "32 m5",
+        "33 m5",
+        "34 m5",
+        "35 m5",
+        "36 socket",
+        "37 socket",
+        "38 socket",
+        "39 socket",
+        "40 socket",
+        "41 socket"
+      ]
+    },
+    {
+      "id": "7U40HP-body-right",
+      "path": "7U40HP-body-right.json",
+      "case": "7U40HP-v2-Acrylic-H2D-Right",
+      "group": "body",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 45,
+      "split_hints": [],
+      "protected_holes": [
+        "0 vent",
+        "1 vent",
+        "2 vent",
+        "3 vent",
+        "4 vent",
+        "5 vent",
+        "6 vent",
+        "7 vent",
+        "8 vent",
+        "9 vent",
+        "10 vent",
+        "11 vent",
+        "12 vent",
+        "13 vent",
+        "14 vent",
+        "15 vent",
+        "16 vent",
+        "17 vent",
+        "18 vent",
+        "19 vent",
+        "20 vent",
+        "21 vent",
+        "22 vent",
+        "23 vent",
+        "24 vent",
+        "25 vent",
+        "26 vent",
+        "27 slot",
+        "28 slot",
+        "29 slot",
+        "30 slot",
+        "31 m5",
+        "32 m5",
+        "33 m5",
+        "34 m5",
+        "35 m5",
+        "36 socket",
+        "37 socket",
+        "38 socket",
+        "39 socket",
+        "40 socket",
+        "41 socket"
+      ]
+    },
+    {
+      "id": "7U40HP-lid30-roof-minus",
+      "path": "7U40HP-lid30-roof-minus.json",
+      "case": "7U40HP-v2-Acrylic-H2D-Right",
+      "group": "lid30",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 0,
+      "split_hints": [
+        "Plain butt Y 0 mm minus"
+      ],
+      "protected_holes": [
+        "0 socket",
+        "1 socket",
+        "4 slot",
+        "5 slot",
+        "6 slot",
+        "10 slot"
+      ]
+    },
+    {
+      "id": "7U40HP-lid30-roof-plus",
+      "path": "7U40HP-lid30-roof-plus.json",
+      "case": "7U40HP-v2-Acrylic-H2D-Right",
+      "group": "lid30",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 0,
+      "split_hints": [
+        "Plain butt Y 0 mm plus"
+      ],
+      "protected_holes": [
+        "2 socket",
+        "3 socket",
+        "7 slot",
+        "8 slot",
+        "9 slot",
+        "11 slot"
+      ]
+    },
+    {
+      "id": "7U40HP-lid30-front",
+      "path": "7U40HP-lid30-front.json",
+      "case": "7U40HP-v2-Acrylic-H2D-Right",
+      "group": "lid30",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 0,
+      "split_hints": [],
+      "protected_holes": [
+        "0 slot",
+        "1 slot",
+        "2 m5",
+        "3 m5"
+      ]
+    },
+    {
+      "id": "7U40HP-lid30-lip-front",
+      "path": "7U40HP-lid30-lip-front.json",
+      "case": "7U40HP-v2-Acrylic-H2D-Right",
+      "group": "lid30",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 0,
+      "split_hints": [],
+      "protected_holes": [
+        "0 m5",
+        "1 m5"
+      ]
+    },
+    {
+      "id": "7U40HP-lid30-back",
+      "path": "7U40HP-lid30-back.json",
+      "case": "7U40HP-v2-Acrylic-H2D-Right",
+      "group": "lid30",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 0,
+      "split_hints": [],
+      "protected_holes": [
+        "0 slot",
+        "1 slot",
+        "2 m5",
+        "3 m5"
+      ]
+    },
+    {
+      "id": "7U40HP-lid30-lip-back",
+      "path": "7U40HP-lid30-lip-back.json",
+      "case": "7U40HP-v2-Acrylic-H2D-Right",
+      "group": "lid30",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 0,
+      "split_hints": [],
+      "protected_holes": [
+        "0 m5",
+        "1 m5"
+      ]
+    },
+    {
+      "id": "7U40HP-lid30-left",
+      "path": "7U40HP-lid30-left.json",
+      "case": "7U40HP-v2-Acrylic-H2D-Right",
+      "group": "lid30",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 55,
+      "split_hints": [],
+      "protected_holes": [
+        "0 slot",
+        "1 slot",
+        "2 socket",
+        "3 socket",
+        "4 socket",
+        "5 socket",
+        "6 socket",
+        "7 socket"
+      ]
+    },
+    {
+      "id": "7U40HP-lid30-right",
+      "path": "7U40HP-lid30-right.json",
+      "case": "7U40HP-v2-Acrylic-H2D-Right",
+      "group": "lid30",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 54,
+      "split_hints": [],
+      "protected_holes": [
+        "0 slot",
+        "1 slot",
+        "2 socket",
+        "3 socket",
+        "4 socket",
+        "5 socket",
+        "6 socket",
+        "7 socket"
+      ]
+    },
+    {
+      "id": "7U40HP-lid50-roof-minus",
+      "path": "7U40HP-lid50-roof-minus.json",
+      "case": "7U40HP-v2-Acrylic-H2D-Right",
+      "group": "lid50",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 0,
+      "split_hints": [
+        "Plain butt Y 0 mm minus"
+      ],
+      "protected_holes": [
+        "0 socket",
+        "1 socket",
+        "4 slot",
+        "5 slot",
+        "6 slot",
+        "10 slot"
+      ]
+    },
+    {
+      "id": "7U40HP-lid50-roof-plus",
+      "path": "7U40HP-lid50-roof-plus.json",
+      "case": "7U40HP-v2-Acrylic-H2D-Right",
+      "group": "lid50",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 0,
+      "split_hints": [
+        "Plain butt Y 0 mm plus"
+      ],
+      "protected_holes": [
+        "2 socket",
+        "3 socket",
+        "7 slot",
+        "8 slot",
+        "9 slot",
+        "11 slot"
+      ]
+    },
+    {
+      "id": "7U40HP-lid50-front",
+      "path": "7U40HP-lid50-front.json",
+      "case": "7U40HP-v2-Acrylic-H2D-Right",
+      "group": "lid50",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 45,
+      "split_hints": [],
+      "protected_holes": [
+        "0 slot",
+        "1 slot",
+        "2 m5",
+        "3 m5"
+      ]
+    },
+    {
+      "id": "7U40HP-lid50-lip-front",
+      "path": "7U40HP-lid50-lip-front.json",
+      "case": "7U40HP-v2-Acrylic-H2D-Right",
+      "group": "lid50",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 0,
+      "split_hints": [],
+      "protected_holes": [
+        "0 m5",
+        "1 m5"
+      ]
+    },
+    {
+      "id": "7U40HP-lid50-back",
+      "path": "7U40HP-lid50-back.json",
+      "case": "7U40HP-v2-Acrylic-H2D-Right",
+      "group": "lid50",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 45,
+      "split_hints": [],
+      "protected_holes": [
+        "0 slot",
+        "1 slot",
+        "2 m5",
+        "3 m5"
+      ]
+    },
+    {
+      "id": "7U40HP-lid50-lip-back",
+      "path": "7U40HP-lid50-lip-back.json",
+      "case": "7U40HP-v2-Acrylic-H2D-Right",
+      "group": "lid50",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 0,
+      "split_hints": [],
+      "protected_holes": [
+        "0 m5",
+        "1 m5"
+      ]
+    },
+    {
+      "id": "7U40HP-lid50-left",
+      "path": "7U40HP-lid50-left.json",
+      "case": "7U40HP-v2-Acrylic-H2D-Right",
+      "group": "lid50",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 45,
+      "split_hints": [],
+      "protected_holes": [
+        "0 slot",
+        "1 slot",
+        "2 socket",
+        "3 socket",
+        "4 socket",
+        "5 socket",
+        "6 socket",
+        "7 socket",
+        "8 socket",
+        "9 socket"
+      ]
+    },
+    {
+      "id": "7U40HP-lid50-right",
+      "path": "7U40HP-lid50-right.json",
+      "case": "7U40HP-v2-Acrylic-H2D-Right",
+      "group": "lid50",
+      "qty": 1,
+      "material": "board",
+      "support": false,
+      "orientation": 45,
+      "split_hints": [],
+      "protected_holes": [
+        "0 slot",
+        "1 slot",
+        "2 socket",
+        "3 socket",
+        "4 socket",
+        "5 socket",
+        "6 socket",
+        "7 socket",
+        "8 socket",
+        "9 socket"
+      ]
+    }
+  ]
+}

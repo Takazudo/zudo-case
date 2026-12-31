@@ -1,7 +1,7 @@
 import * as T from '../viewer/shared/vendor/three.module.js';
 import {OrbitControls} from '../viewer/shared/vendor/OrbitControls.js';
 import {RoomEnvironment} from '../viewer/shared/vendor/RoomEnvironment.js';
-import {makeCase} from './panels.js';
+import {currentCase,inspection} from './current.js';
 const get=s=>document.getElementById(s);
 const vec=(...a)=>new T.Vector3(...a), Z=vec(0,0,1);
 const standard=(color,metalness,roughness)=>new T.MeshStandardMaterial({color,metalness,roughness,side:T.DoubleSide});
@@ -9,6 +9,7 @@ const glass=(color='#ffffff')=>new T.MeshPhysicalMaterial({color,metalness:0,rou
 const m={pa:standard('#24292e',.02,.76),stand:standard('#2e3338',.02,.81),washer:standard('#24282b',.06,.69),
   recess:standard('#101416',.14,.67),alloy:standard('#d2d3cf',.86,.28),satin:standard('#a8aead',.72,.35),
   strip:standard('#a1a3a1',.77,.41),pcb:standard('#283637',.2,.52),rail:standard('#22282d',.2,.42),
+  cyan:[glass('#c2eeed'),glass('#78d6cf')],
   glass:[glass(),glass('#c8e9e3')],solid:[standard('#9bd6ce',.06,.38),standard('#3d968b',.09,.4)],
   guide:[standard('#358f86',.06,.48),standard('#20635f',.06,.5)],pick:[standard('#f9be6d',.04,.38),standard('#b67330',.04,.52)]};
 const edge=new T.LineBasicMaterial({color:'#379e98',opacity:.52,transparent:true,depthWrite:false});
@@ -69,7 +70,7 @@ export async function setup(onCamera){
    if(pos&&Math.hypot(e.clientX-pos[0],e.clientY-pos[1])>4){pos=null;if(dragging&&e.buttons===1)onCamera();}
  });
  canvas.addEventListener('pointerup',e=>{
-   if(!pos||performance.now()-pos[2]>500||e.button!==0)return;
+   if(!kit||!pos||performance.now()-pos[2]>500||e.button!==0)return;
    const r=canvas.getBoundingClientRect();
    linePicker.setFromCamera({x:2*(e.clientX-r.left)/r.width-1,y:1-2*(e.clientY-r.top)/r.height},camera);
    const hits=linePicker.intersectObjects(kit.sheets.filter(p=>p.mesh.visible).map(p=>p.mesh),false);
@@ -90,10 +91,18 @@ function resize(){
  stageW=w;stageH=h;ren.setPixelRatio(Math.min(devicePixelRatio||1,window.innerWidth<700?2:1.65));ren.setSize(w,h,false);
  if(kit) fit();
 }
+// The tab overlay is a colour cue only. Never add it to kit.parts or export it.
+const orange=new T.MeshBasicMaterial({color:'#f58020'});
+let markers=[];
+function clearMarkers(){
+ for(const p of markers){p.mesh.removeFromParent();p.geo.dispose()}
+ markers=[];
+}
 function load(id,depth){
+ clearMarkers();
  if(kit) for(let p of kit.parts){p.mesh.removeFromParent();p.mesh.geometry.dispose();if(p.lines)p.lines.geometry.dispose()}
  selected=null;get('selection').hidden=true;
- kit=makeCase(id,depth);
+ kit=currentCase(id,depth);
  for(const p of kit.parts){
    const mesh=new T.Mesh(p.geo,m[p.mat]);mesh.name=p.name;p.mesh=mesh;scene.add(mesh);
    if(p.profile&&!soft){
@@ -103,6 +112,7 @@ function load(id,depth){
  }
 }
 function pick(mesh){
+ if(!kit)return;
  selected=kit.sheets.find(p=>p.mesh===mesh);
  get('selection').hidden=!selected;
  if(selected){
@@ -117,7 +127,7 @@ export function dim(p){
 }
 function material(){
  for(let p of kit.sheets){
-   p.mesh.material=p===selected?m.pick:last.style==='solid'&&p.lip?m.guide:m[last.style];
+   p.mesh.material=p===selected?m.pick:last.style==='solid'&&p.lip?m.guide:kit.extents&&last.style==='glass'?m.cyan:m[last.style];
    if(p.lines)p.lines.material=p===selected?edgeHi:last.style==='glass'?edge:outline;
  }
 }
@@ -125,10 +135,30 @@ export function arrange(state,refit=true){
  const {id,depth,mode,lift,spread,check}=state;
  if(!kit||kit.c.id!==id||kit.depth!==depth)load(id,depth);
  last=state;
+ if(kit.kind!==state.joint||kit.highlight!==check.tabs) {
+   clearMarkers();
+   kit.kind=state.joint;kit.highlight=check.tabs;
+   kit.pair=state.joint?inspection(kit,state.joint):null;
+   if(check.tabs&&kit.extents)for(const owner of kit.sheets)for(const tab of owner.profile.tabs){
+     if(kit.pair&&(owner!==kit.pair.from||tab.to!==kit.pair.to.id))continue;
+     const box=new T.Box3(vec(...tab.box[0]),vec(...tab.box[1]));
+     const geo=new T.BoxGeometry(...box.getSize(vec()).addScalar(.018).toArray());
+     geo.translate(...box.getCenter(vec()).toArray());
+     const mesh=new T.Mesh(geo,orange);
+     scene.add(mesh);
+     markers.push({geo,mesh,owner,mat:'orange'});
+   }
+ }
+ const pair=kit.pair;
  const capOnly=mode==='cover',baseOnly=mode==='base';
  const t=mode==='explode'?spread/100:0;
- let cap=mode==='open'?lift:mode==='explode'?t*107:0;
+ let cap=mode==='open'?lift:mode==='explode'?t*(kit.extents?171:107):0;
  for(const p of kit.parts){
+   if(pair){
+     p.mesh.visible=p===pair.from||p===pair.to;
+     p.mesh.position.copy(pair.pull).multiplyScalar(p===pair.from?state.withdraw:0);
+     continue;
+   }
    const lid=p.layer==='lid';
    p.mesh.visible=!(lid&&baseOnly||!lid&&capOnly||
      !check.hardware&&p.tag==='hardware'||!check.rails&&p.layer==='rail'||
@@ -136,15 +166,19 @@ export function arrange(state,refit=true){
    p.mesh.position.set(...p.move).multiplyScalar(t);
    if(lid)p.mesh.position.z+=cap;
  }
+ for(const p of markers){
+   p.mesh.visible=p.owner.mesh.visible;
+   p.mesh.position.copy(p.owner.mesh.position);
+ }
  if(selected&&!selected.mesh.visible)pick();else material();
  if(contact){
-   contact.visible=!capOnly&&t<.05;contact.position.z=kit.c.ten?-40-(kit.c.frame?3.5:0):kit.c.frame?-13:-8;
+   contact.visible=!pair&&!capOnly&&t<.05;contact.position.z=kit.c.ten?-40-(kit.c.frame?3.5:0):kit.c.frame?-13:-8;
    contact.position.y=2;contact.scale.set(kit.c.x*3.16,kit.c.y*3.14,1);
  }
  if(refit)fit();else schedule();return kit;
 }
 export function direction(id){
- const v=vec(...VIEWS[id]).normalize().multiplyScalar(2000);
+ const v=vec(...(id==='iso'&&kit?.pair?kit.pair.view:VIEWS[id])).normalize().multiplyScalar(2000);
  camera.position.copy(ctrl.target).add(v);camera.lookAt(ctrl.target);ctrl.update();fit();
 }
 export function fit(){
@@ -162,15 +196,20 @@ export function fit(){
    }
  }
  const center=right.clone().multiplyScalar((l+r)*.5).addScaledVector(up,(b+t)*.5).addScaledVector(dir,(near+far)*.5);
- const scale=Math.max((r-l)/(stageW*(stageW<600?.882:.86)),(t-b)/(stageH*.865));
+ let scale=Math.max((r-l)/(stageW*(stageW<600?.882:.86)),(t-b)/(stageH*.865));
+ if(kit.pair){
+   const {center:target,pull,length}=kit.pair;
+   center.copy(target).addScaledVector(pull,12);
+   scale=Math.max(Math.max(95,length*2)/stageW,100/stageH);
+ }
  camera.left=-stageW*scale*.5;camera.right=-camera.left;camera.top=stageH*scale*.5;camera.bottom=-camera.top;
  camera.zoom=1;camera.updateProjectionMatrix();ctrl.target.copy(center);camera.position.copy(center).addScaledVector(dir,2000);camera.lookAt(center);ctrl.update();schedule();
 }
 export function zoom(f){camera.zoom=T.MathUtils.clamp(camera.zoom*f,.32,18);camera.updateProjectionMatrix();ctrl.update();schedule()}
 function paint(){
- if(!kit||!stageW||get('workspace').hidden)return;
+ if(!kit||!stageW||get('workspace').hidden||canvas.getAttribute('aria-busy')==='true')return;
  camera.updateMatrixWorld();scene.updateMatrixWorld();
- if(soft)ren.render(kit,last,selected,dragging);else ren.render(scene,camera);
+ if(soft)ren.render(kit,last,selected,dragging,markers);else ren.render(scene,camera);
  const px=stageW*camera.zoom/(camera.right-camera.left),n=[200,100,50,25,20,10,5,2,1].find(q=>q*px<(stageW<560?80:110))||1;
  get('scale').style.width=n*px+'px';get('scale').firstElementChild.textContent=n+' mm';
  get('loading').hidden=true;

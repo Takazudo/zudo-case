@@ -12,7 +12,7 @@ import { PreviewLink, PreviewFrame } from '../../../components/preview-links.jsx
 
 - PA12枠の7U　<PreviewLink path="/previews/acrylic-case/glass-cyan.html#7u40-metal">40HP</PreviewLink> ／ <PreviewLink path="/previews/acrylic-case/glass-cyan.html#7u60-metal">60HP</PreviewLink> ／ <PreviewLink path="/previews/acrylic-case/glass-cyan.html#7u84-metal">84HP</PreviewLink>
 - PA12枠の3Uと段付き　<PreviewLink path="/previews/acrylic-case/glass-cyan.html#3u60-metal">3U 60HP</PreviewLink> ／ <PreviewLink path="/previews/acrylic-case/glass-cyan.html#3u84-metal">3U 84HP</PreviewLink> ／ <PreviewLink path="/previews/acrylic-case/glass-cyan.html#10box-metal">10BOX-metal</PreviewLink>
-- 板のかみ合わせ　<PreviewLink path="/previews/acrylic-case/glass-cyan.html#tenbox-v2">10BOX-v2</PreviewLink> ／ <PreviewLink path="/previews/acrylic-case/glass-cyan.html#printed-5mm">zudo-block-v2-7U40HP</PreviewLink>
+- 矩形穴試作 R1　<PreviewLink path="/previews/acrylic-case/glass-cyan.html#tenbox-v2">10BOX-v2</PreviewLink> ／ <PreviewLink path="/previews/acrylic-case/glass-cyan.html#printed-5mm">zudo-block-v2-7U40HP</PreviewLink>
 
 <PreviewFrame path="/previews/acrylic-case/glass-cyan.html" title="アクリルケース試作の3D比較と接合部の断面" height={1040} />
 
@@ -24,6 +24,12 @@ import { PreviewLink, PreviewFrame } from '../../../components/preview-links.jsx
 
 レールや締結部品を隠し、板をタップすると外形寸法が分かります。「形状を強調」で板の縁を見分け、「接合部を断面で見る」で蓋を持ち上げると、前板から位置決め部が抜ける様子を追えます。自宅造形由来の2機種ではM5ねじと内ヘリが見えます。
 
+## 矩形穴のタブを抜いてみる
+
+10BOX-v2 または zudo-block-v2-7U40HP を選び、「前板 → 底板」などのボタンを押します。本体と蓋で各3種類の接合部を拡大できます。オレンジが差し込みタブです。「タブを強調」で色を切り替えられます。「引き抜き」を 0 mm にすると着座、16 mm で途中、32 mm で離れます。「全体に戻る」で元の表示に戻ります。
+
 ## GLBと未検証の範囲
 
-GLBはブラウザー内で生成し、表示中の部品と開き量を保存します。画面の寸法はmm、GLBはメートル単位でY軸が上です。84HPのレール断面や10BOXの中央レール、金具は近似形状です。実物の隙間、嵌合、強度、工具の入り方は未検証です。加工図や製造承認済みのデータとしては使えません。
+[本体と蓋を組んだ完全な GLB・板の CAD](./files.mdx) は表示操作に影響されません。
+
+「表示中のGLB」はブラウザー内で生成し、表示中の部品と開き量を保存します。画面の寸法はmm、GLBはメートル単位でY軸が上です。84HPのレール断面や10BOXの中央レール、金具は近似形状です。実物の隙間、嵌合、強度、工具の入り方は未検証です。加工図や製造承認済みのデータとしては使えません。
