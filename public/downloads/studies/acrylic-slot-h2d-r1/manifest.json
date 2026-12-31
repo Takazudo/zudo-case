@@ -1,0 +1,1074 @@
+{
+  "10BOX-v2-Acrylic-H2D-Right": {
+    "sha256": "88b8004298968089a59e6fd7d1ef954c9951ad5498578b3631f5427ed81143b6",
+    "plates": [
+      {
+        "id": 1,
+        "label": "body board 1",
+        "objects": [
+          {
+            "name": "body-board-10BOX-body-front.1",
+            "support": false,
+            "triangles": 92,
+            "bbox": [
+              27.0,
+              2.0,
+              0.0,
+              298.4669819745882,
+              206.41046708078193,
+              5.0
+            ],
+            "angle": 32
+          },
+          {
+            "name": "body-board-10BOX-body-back.1",
+            "support": false,
+            "triangles": 624,
+            "bbox": [
+              27.0,
+              81.05980145758673,
+              0.0,
+              317.14047707025736,
+              236.94019854241327,
+              5.0
+            ],
+            "angle": 212
+          }
+        ],
+        "min_gap": 17.937194750814857,
+        "seconds": 6494.2900390625,
+        "grams": 128.43443298339844,
+        "filament": "GFA00",
+        "warning_message": "",
+        "paths": {}
+      },
+      {
+        "id": 2,
+        "label": "body board 2",
+        "objects": [
+          {
+            "name": "body-board-10BOX-body-left.1",
+            "support": false,
+            "triangles": 8640,
+            "bbox": [
+              453.5,
+              113.25,
+              0.0,
+              308.0,
+              83.5,
+              5.0
+            ],
+            "angle": 0
+          },
+          {
+            "name": "body-board-10BOX-body-right.1",
+            "support": false,
+            "triangles": 8640,
+            "bbox": [
+              447.0,
+              2.0,
+              0.0,
+              308.0,
+              83.5,
+              5.0
+            ],
+            "angle": 0
+          }
+        ],
+        "min_gap": 27.75,
+        "seconds": 7391.66650390625,
+        "grams": 127.90167999267578,
+        "filament": "GFA00",
+        "warning_message": "",
+        "paths": {}
+      },
+      {
+        "id": 3,
+        "label": "body board 3",
+        "objects": [
+          {
+            "name": "body-board-10BOX-body-floor-front-minus.1",
+            "support": false,
+            "triangles": 2124,
+            "bbox": [
+              867.0,
+              2.0,
+              0.0,
+              154.0,
+              216.4,
+              5.0
+            ],
+            "angle": 90
+          },
+          {
+            "name": "body-board-10BOX-body-floor-back-minus.1",
+            "support": false,
+            "triangles": 2124,
+            "bbox": [
+              1034.0,
+              2.0,
+              0.0,
+              154.0,
+              216.4,
+              5.0
+            ],
+            "angle": 90
+          }
+        ],
+        "min_gap": 13.0,
+        "seconds": 8305.732421875,
+        "grams": 202.06069946289062,
+        "filament": "GFA00",
+        "warning_message": "",
+        "paths": {}
+      },
+      {
+        "id": 4,
+        "label": "body board 4",
+        "objects": [
+          {
+            "name": "body-board-10BOX-body-floor-front-plus.1",
+            "support": false,
+            "triangles": 2104,
+            "bbox": [
+              1287.0,
+              2.0,
+              0.0,
+              120.4,
+              154.0,
+              5.0
+            ],
+            "angle": 0
+          },
+          {
+            "name": "body-board-10BOX-body-floor-back-plus.1",
+            "support": false,
+            "triangles": 2104,
+            "bbox": [
+              1287.0,
+              160.0,
+              0.0,
+              120.4,
+              154.0,
+              5.0
+            ],
+            "angle": 0
+          }
+        ],
+        "min_gap": 4.0,
+        "seconds": 4907.69091796875,
+        "grams": 112.08853912353516,
+        "filament": "GFA00",
+        "warning_message": "",
+        "paths": {}
+      },
+      {
+        "id": 5,
+        "label": "lid30 board 5",
+        "objects": [
+          {
+            "name": "lid30-board-10BOX-lid30-front.1",
+            "support": false,
+            "triangles": 4156,
+            "bbox": [
+              30.79331469919788,
+              -316.3047356084753,
+              0.0,
+              313.41337060160424,
+              174.60947121695062,
+              5.0
+            ],
+            "angle": 25
+          },
+          {
+            "name": "lid30-board-10BOX-lid30-back.1",
+            "support": false,
+            "triangles": 4156,
+            "bbox": [
+              27.0,
+              -382.0,
+              0.0,
+              313.41337060160424,
+              174.60947121695054,
+              5.0
+            ],
+            "angle": 205
+          },
+          {
+            "name": "lid30-board-10BOX-lid30-lip-front.1",
+            "support": false,
+            "triangles": 2068,
+            "bbox": [
+              27.0,
+              -228.78154112332405,
+              0.0,
+              307.25960232922444,
+              162.78154112332405,
+              5.0
+            ],
+            "angle": 25
+          },
+          {
+            "name": "lid30-board-10BOX-lid30-lip-back.1",
+            "support": false,
+            "triangles": 2068,
+            "bbox": [
+              27.0,
+              -266.68373297800105,
+              0.0,
+              307.25960232922444,
+              162.78154112332405,
+              5.0
+            ],
+            "angle": 25
+          }
+        ],
+        "min_gap": 4.000000000000039,
+        "seconds": 6888.376953125,
+        "grams": 152.156982421875,
+        "filament": "GFA00",
+        "warning_message": "",
+        "paths": {}
+      },
+      {
+        "id": 6,
+        "label": "lid30 board 6",
+        "objects": [
+          {
+            "name": "lid30-board-10BOX-lid30-roof-minus.1",
+            "support": false,
+            "triangles": 4236,
+            "bbox": [
+              454.1,
+              -337.2,
+              0.0,
+              306.8,
+              216.4,
+              5.0
+            ],
+            "angle": 90
+          }
+        ],
+        "min_gap": null,
+        "seconds": 8087.33642578125,
+        "grams": 199.45367431640625,
+        "filament": "GFA00",
+        "warning_message": "",
+        "paths": {}
+      },
+      {
+        "id": 7,
+        "label": "lid30 board 7",
+        "objects": [
+          {
+            "name": "lid30-board-10BOX-lid30-roof-plus.1",
+            "support": false,
+            "triangles": 4196,
+            "bbox": [
+              874.1,
+              -289.2,
+              0.0,
+              306.8,
+              120.4,
+              5.0
+            ],
+            "angle": 90
+          },
+          {
+            "name": "lid30-board-10BOX-lid30-left.1",
+            "support": false,
+            "triangles": 2204,
+            "bbox": [
+              867.0,
+              -382.0,
+              0.0,
+              306.8,
+              48.631,
+              5.0
+            ],
+            "angle": 0
+          },
+          {
+            "name": "lid30-board-10BOX-lid30-right.1",
+            "support": false,
+            "triangles": 2204,
+            "bbox": [
+              867.0,
+              -124.63099999999997,
+              0.0,
+              306.8,
+              48.631,
+              5.0
+            ],
+            "angle": 0
+          }
+        ],
+        "min_gap": 44.16900000000001,
+        "seconds": 9073.70703125,
+        "grams": 204.82310485839844,
+        "filament": "GFA00",
+        "warning_message": "",
+        "paths": {}
+      },
+      {
+        "id": 8,
+        "label": "lid50 board 8",
+        "objects": [
+          {
+            "name": "lid50-board-10BOX-lid50-front.1",
+            "support": false,
+            "triangles": 4188,
+            "bbox": [
+              1287.0,
+              -382.0,
+              0.0,
+              273.813665985648,
+              273.813665985648,
+              5.0
+            ],
+            "angle": 45
+          },
+          {
+            "name": "lid50-board-10BOX-lid50-lip-front.1",
+            "support": false,
+            "triangles": 2068,
+            "bbox": [
+              1357.896331494318,
+              -382.0,
+              0.0,
+              250.1036685056819,
+              250.1036685056818,
+              5.0
+            ],
+            "angle": 45
+          }
+        ],
+        "min_gap": 6.315776760881724,
+        "seconds": 4186.673828125,
+        "grams": 96.1382827758789,
+        "filament": "GFA00",
+        "warning_message": "",
+        "paths": {}
+      },
+      {
+        "id": 9,
+        "label": "lid50 board 9",
+        "objects": [
+          {
+            "name": "lid50-board-10BOX-lid50-back.1",
+            "support": false,
+            "triangles": 4188,
+            "bbox": [
+              27.0,
+              -766.0,
+              0.0,
+              273.813665985648,
+              273.813665985648,
+              5.0
+            ],
+            "angle": 45
+          },
+          {
+            "name": "lid50-board-10BOX-lid50-lip-back.1",
+            "support": false,
+            "triangles": 2068,
+            "bbox": [
+              97.8963314943181,
+              -766.0,
+              0.0,
+              250.1036685056819,
+              250.1036685056818,
+              5.0
+            ],
+            "angle": 45
+          }
+        ],
+        "min_gap": 6.315776760881744,
+        "seconds": 4198.27587890625,
+        "grams": 96.1382827758789,
+        "filament": "GFA00",
+        "warning_message": "",
+        "paths": {}
+      },
+      {
+        "id": 10,
+        "label": "lid50 board 10",
+        "objects": [
+          {
+            "name": "lid50-board-10BOX-lid50-roof-minus.1",
+            "support": false,
+            "triangles": 4236,
+            "bbox": [
+              454.1,
+              -721.2,
+              0.0,
+              306.8,
+              216.4,
+              5.0
+            ],
+            "angle": 90
+          }
+        ],
+        "min_gap": null,
+        "seconds": 8087.3359375,
+        "grams": 199.45367431640625,
+        "filament": "GFA00",
+        "warning_message": "",
+        "paths": {}
+      },
+      {
+        "id": 11,
+        "label": "lid50 board 11",
+        "objects": [
+          {
+            "name": "lid50-board-10BOX-lid50-roof-plus.1",
+            "support": false,
+            "triangles": 4196,
+            "bbox": [
+              874.1,
+              -673.2,
+              0.0,
+              306.8,
+              120.4,
+              5.0
+            ],
+            "angle": 90
+          },
+          {
+            "name": "lid50-board-10BOX-lid50-left.1",
+            "support": false,
+            "triangles": 2244,
+            "bbox": [
+              867.0,
+              -766.0,
+              0.0,
+              306.8,
+              68.631,
+              5.0
+            ],
+            "angle": 0
+          },
+          {
+            "name": "lid50-board-10BOX-lid50-right.1",
+            "support": false,
+            "triangles": 2244,
+            "bbox": [
+              867.0,
+              -528.631,
+              0.0,
+              306.8,
+              68.631,
+              5.0
+            ],
+            "angle": 0
+          }
+        ],
+        "min_gap": 24.168999999999983,
+        "seconds": 10537.970703125,
+        "grams": 242.07192993164062,
+        "filament": "GFA00",
+        "warning_message": "",
+        "paths": {}
+      }
+    ],
+    "studio": {
+      "status": "sliced",
+      "version": "02.09.02.65",
+      "diagnostics": {
+        "cli mode, Current BambuStudio Version 02.09.02.65": 1,
+        "can not find system preset file: ": 2,
+        "no filament colors found in projects": 1,
+        "building nozzle list from filament map and volume types": 11,
+        "tree support default to organic support": 24,
+        "Invalid T command (T1001).": 11,
+        "Invalid T command (T65535).": 11,
+        "Invalid T command (T65279).": 11,
+        "error_code 65544, description: Wayland: Failed to connect to display": 1,
+        "glfwInit return error, code 65544": 1
+      },
+      "errors_by_plate": {
+        "Invalid T command (T1001).": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "Invalid T command (T65535).": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "Invalid T command (T65279).": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "error_code 65544, description: Wayland: Failed to connect to display": [
+          11
+        ],
+        "glfwInit return error, code 65544": [
+          11
+        ]
+      }
+    },
+    "ranges": {
+      "body board": [
+        1,
+        4
+      ],
+      "lid30 board": [
+        5,
+        7
+      ],
+      "lid50 board": [
+        8,
+        11
+      ]
+    }
+  },
+  "7U40HP-v2-Acrylic-H2D-Right": {
+    "sha256": "10818712a930dd1dae2842437a9603a24b482359603844763fbeef0534c0bda5",
+    "plates": [
+      {
+        "id": 1,
+        "label": "body board 1",
+        "objects": [
+          {
+            "name": "body-board-7U40HP-body-left.1",
+            "support": false,
+            "triangles": 9844,
+            "bbox": [
+              27.0,
+              2.0,
+              0.0,
+              291.3279938488576,
+              291.32799384885755,
+              5.0
+            ],
+            "angle": 45
+          },
+          {
+            "name": "body-board-7U40HP-body-front.1",
+            "support": false,
+            "triangles": 396,
+            "bbox": [
+              143.9289829495624,
+              2.0,
+              0.0,
+              204.0710170504376,
+              204.0710170504376,
+              5.0
+            ],
+            "angle": 45
+          }
+        ],
+        "min_gap": 15.931276760881762,
+        "seconds": 6762.3837890625,
+        "grams": 127.24597930908203,
+        "filament": "GFA00",
+        "warning_message": "",
+        "paths": {}
+      },
+      {
+        "id": 2,
+        "label": "body board 2",
+        "objects": [
+          {
+            "name": "body-board-7U40HP-body-right.1",
+            "support": false,
+            "triangles": 9844,
+            "bbox": [
+              447.0,
+              2.0,
+              0.0,
+              291.3279938488576,
+              291.32799384885755,
+              5.0
+            ],
+            "angle": 45
+          },
+          {
+            "name": "body-board-7U40HP-body-back.1",
+            "support": false,
+            "triangles": 396,
+            "bbox": [
+              563.9289829495624,
+              2.0,
+              0.0,
+              204.0710170504376,
+              204.0710170504376,
+              5.0
+            ],
+            "angle": 45
+          }
+        ],
+        "min_gap": 15.931276760881742,
+        "seconds": 6762.3837890625,
+        "grams": 127.24597930908203,
+        "filament": "GFA00",
+        "warning_message": "",
+        "paths": {}
+      },
+      {
+        "id": 3,
+        "label": "body board 3",
+        "objects": [
+          {
+            "name": "body-board-7U40HP-body-floor-minus.1",
+            "support": false,
+            "triangles": 4228,
+            "bbox": [
+              867.0,
+              2.0,
+              0.0,
+              235.8,
+              174.5,
+              5.0
+            ],
+            "angle": 0
+          }
+        ],
+        "min_gap": null,
+        "seconds": 5136.5146484375,
+        "grams": 121.55375671386719,
+        "filament": "GFA00",
+        "warning_message": "",
+        "paths": {}
+      },
+      {
+        "id": 4,
+        "label": "body board 4",
+        "objects": [
+          {
+            "name": "body-board-7U40HP-body-floor-plus.1",
+            "support": false,
+            "triangles": 4228,
+            "bbox": [
+              1287.0,
+              2.0,
+              0.0,
+              174.5,
+              235.8,
+              5.0
+            ],
+            "angle": 90
+          }
+        ],
+        "min_gap": null,
+        "seconds": 5141.029296875,
+        "grams": 121.55555725097656,
+        "filament": "GFA00",
+        "warning_message": "",
+        "paths": {}
+      },
+      {
+        "id": 5,
+        "label": "lid30 board 5",
+        "objects": [
+          {
+            "name": "lid30-board-7U40HP-lid30-left.1",
+            "support": false,
+            "triangles": 2204,
+            "bbox": [
+              111.32197266917592,
+              -382.0,
+              0.0,
+              236.67802733082408,
+              307.60026290330273,
+              5.0
+            ],
+            "angle": 55
+          },
+          {
+            "name": "lid30-board-7U40HP-lid30-right.1",
+            "support": false,
+            "triangles": 2204,
+            "bbox": [
+              27.0,
+              -382.0,
+              0.0,
+              240.98929544210472,
+              304.88102255552326,
+              5.0
+            ],
+            "angle": 54
+          }
+        ],
+        "min_gap": 12.565598072706093,
+        "seconds": 5175.0068359375,
+        "grams": 112.37090301513672,
+        "filament": "GFA00",
+        "warning_message": "",
+        "paths": {}
+      },
+      {
+        "id": 6,
+        "label": "lid30 board 6",
+        "objects": [
+          {
+            "name": "lid30-board-7U40HP-lid30-roof-minus.1",
+            "support": false,
+            "triangles": 4228,
+            "bbox": [
+              447.0,
+              -382.0,
+              0.0,
+              235.8,
+              173.9,
+              5.0
+            ],
+            "angle": 0
+          },
+          {
+            "name": "lid30-board-7U40HP-lid30-front.1",
+            "support": false,
+            "triangles": 4140,
+            "bbox": [
+              447.0,
+              -123.19999999999999,
+              0.0,
+              235.8,
+              47.2,
+              5.0
+            ],
+            "angle": 0
+          },
+          {
+            "name": "lid30-board-7U40HP-lid30-back.1",
+            "support": false,
+            "triangles": 4140,
+            "bbox": [
+              447.0,
+              -204.1,
+              0.0,
+              235.8,
+              47.2,
+              5.0
+            ],
+            "angle": 0
+          }
+        ],
+        "min_gap": 4.0,
+        "seconds": 8087.1162109375,
+        "grams": 186.95669555664062,
+        "filament": "GFA00",
+        "warning_message": "",
+        "paths": {}
+      },
+      {
+        "id": 7,
+        "label": "lid30 board 7",
+        "objects": [
+          {
+            "name": "lid30-board-7U40HP-lid30-roof-plus.1",
+            "support": false,
+            "triangles": 4228,
+            "bbox": [
+              867.0,
+              -382.0,
+              0.0,
+              235.8,
+              173.9,
+              5.0
+            ],
+            "angle": 0
+          },
+          {
+            "name": "lid30-board-7U40HP-lid30-lip-front.1",
+            "support": false,
+            "triangles": 2036,
+            "bbox": [
+              867.0,
+              -103.5,
+              0.0,
+              225.2,
+              27.5,
+              5.0
+            ],
+            "angle": 0
+          },
+          {
+            "name": "lid30-board-7U40HP-lid30-lip-back.1",
+            "support": false,
+            "triangles": 2036,
+            "bbox": [
+              867.0,
+              -204.1,
+              0.0,
+              225.2,
+              27.5,
+              5.0
+            ],
+            "angle": 0
+          }
+        ],
+        "min_gap": 4.0,
+        "seconds": 7039.68212890625,
+        "grams": 163.02749633789062,
+        "filament": "GFA00",
+        "warning_message": "",
+        "paths": {}
+      },
+      {
+        "id": 8,
+        "label": "lid50 board 8",
+        "objects": [
+          {
+            "name": "lid50-board-7U40HP-lid50-left.1",
+            "support": false,
+            "triangles": 2244,
+            "bbox": [
+              1287.0,
+              -382.0,
+              0.0,
+              290.47946571143376,
+              290.4794657114337,
+              5.0
+            ],
+            "angle": 45
+          },
+          {
+            "name": "lid50-board-7U40HP-lid50-front.1",
+            "support": false,
+            "triangles": 4172,
+            "bbox": [
+              1287.0,
+              -280.0710170504376,
+              0.0,
+              204.0710170504376,
+              204.0710170504376,
+              5.0
+            ],
+            "angle": 45
+          },
+          {
+            "name": "lid50-board-7U40HP-lid50-back.1",
+            "support": false,
+            "triangles": 4172,
+            "bbox": [
+              1403.9289829495624,
+              -382.0,
+              0.0,
+              204.0710170504376,
+              204.0710170504376,
+              5.0
+            ],
+            "angle": 45
+          }
+        ],
+        "min_gap": 5.3246750430834995,
+        "seconds": 7359.8359375,
+        "grams": 171.91416931152344,
+        "filament": "GFA00",
+        "warning_message": "",
+        "paths": {}
+      },
+      {
+        "id": 9,
+        "label": "lid50 board 9",
+        "objects": [
+          {
+            "name": "lid50-board-7U40HP-lid50-right.1",
+            "support": false,
+            "triangles": 2244,
+            "bbox": [
+              27.0,
+              -766.0,
+              0.0,
+              290.47946571143376,
+              290.4794657114337,
+              5.0
+            ],
+            "angle": 45
+          },
+          {
+            "name": "lid50-board-7U40HP-lid50-lip-front.1",
+            "support": false,
+            "triangles": 2036,
+            "bbox": [
+              122.80000000000001,
+              -766.0,
+              0.0,
+              225.2,
+              27.5,
+              5.0
+            ],
+            "angle": 0
+          }
+        ],
+        "min_gap": 12.795393155041184,
+        "seconds": 4460.5341796875,
+        "grams": 98.82271575927734,
+        "filament": "GFA00",
+        "warning_message": "",
+        "paths": {}
+      },
+      {
+        "id": 10,
+        "label": "lid50 board 10",
+        "objects": [
+          {
+            "name": "lid50-board-7U40HP-lid50-roof-minus.1",
+            "support": false,
+            "triangles": 4228,
+            "bbox": [
+              447.0,
+              -766.0,
+              0.0,
+              235.8,
+              173.9,
+              5.0
+            ],
+            "angle": 0
+          },
+          {
+            "name": "lid50-board-7U40HP-lid50-lip-back.1",
+            "support": false,
+            "triangles": 2036,
+            "bbox": [
+              447.0,
+              -487.5,
+              0.0,
+              225.2,
+              27.5,
+              5.0
+            ],
+            "angle": 0
+          }
+        ],
+        "min_gap": 104.60000000000002,
+        "seconds": 6080.59228515625,
+        "grams": 142.07125854492188,
+        "filament": "GFA00",
+        "warning_message": "",
+        "paths": {}
+      },
+      {
+        "id": 11,
+        "label": "lid50 board 11",
+        "objects": [
+          {
+            "name": "lid50-board-7U40HP-lid50-roof-plus.1",
+            "support": false,
+            "triangles": 4228,
+            "bbox": [
+              867.0,
+              -766.0,
+              0.0,
+              235.8,
+              173.9,
+              5.0
+            ],
+            "angle": 0
+          }
+        ],
+        "min_gap": null,
+        "seconds": 5109.4501953125,
+        "grams": 121.12035369873047,
+        "filament": "GFA00",
+        "warning_message": "",
+        "paths": {}
+      }
+    ],
+    "studio": {
+      "status": "sliced",
+      "version": "02.09.02.65",
+      "diagnostics": {
+        "cli mode, Current BambuStudio Version 02.09.02.65": 1,
+        "can not find system preset file: ": 2,
+        "no filament colors found in projects": 1,
+        "building nozzle list from filament map and volume types": 11,
+        "tree support default to organic support": 22,
+        "Invalid T command (T1001).": 11,
+        "Invalid T command (T65535).": 11,
+        "Invalid T command (T65279).": 11,
+        "error_code 65544, description: Wayland: Failed to connect to display": 1,
+        "glfwInit return error, code 65544": 1
+      },
+      "errors_by_plate": {
+        "Invalid T command (T1001).": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "Invalid T command (T65535).": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "Invalid T command (T65279).": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "error_code 65544, description: Wayland: Failed to connect to display": [
+          11
+        ],
+        "glfwInit return error, code 65544": [
+          11
+        ]
+      }
+    },
+    "ranges": {
+      "body board": [
+        1,
+        4
+      ],
+      "lid30 board": [
+        5,
+        7
+      ],
+      "lid50 board": [
+        8,
+        11
+      ]
+    }
+  }
+}
