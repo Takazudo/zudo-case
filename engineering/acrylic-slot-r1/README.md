@@ -25,3 +25,17 @@ node --test tests/acrylic-slot-r1.test.mjs
 現行8機種のうちこの2機種だけを `public/previews/acrylic-case/current.js` で差し替えます。残り6機種と従来の見積・細枠検査は元の生成器を使います。板・穴と金具の原点は共通で、橙色は表示専用です。拡大時の GLB は移動後の2枚を出力します。
 
 組立資料は既存のアクリルケース試作の下に置きました。3D で接合を調べた読者が同じ機種の板と蓋を取得でき、見積専用 STL や採用済み自宅造形版と区別できるためです。
+
+### 実画面の確認
+
+Node 26.15.1、pnpm 10.30.3 と check.yml の Playwright 1.62.0 / Chromium を使います。Playwright を別ディレクトリに入れる場合は NODE_PATH にその node_modules を指定します。以下はリポジトリ直下で実行します。
+
+```sh
+pnpm install --frozen-lockfile
+pnpm build
+pnpm prepare:worker-assets
+node scripts/verify-acrylic-case.mjs
+node scripts/verify-acrylic-slot-r1.mjs
+```
+
+後者はローカルの dist と dist-preview を2つの配信元に対応させ、ファイルの SHA、iframe、全画面、6接合部の操作・色、GLB の絞り込み、表示失敗と復帰を確認します。SLOT_PROOF に保存先を指定すると比較用画面を記録します。実機の検証とは別です。

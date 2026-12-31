@@ -151,7 +151,7 @@ export function fallback(canvas,camera){
      const key=p===selected?'pick':p.profile?state.style:p.mat;
      if(key==='glass')clear.push(p);else draw(p,key,false);
    }
-   for(const marker of markers)draw(marker,'orange',false);
+   for(const marker of markers)if(marker.mesh.visible)draw(marker,'orange',false);
    if(!drag)ao();
    for(const p of clear)draw(p,'glass',true);
    ctx.putImageData(img,0,0);

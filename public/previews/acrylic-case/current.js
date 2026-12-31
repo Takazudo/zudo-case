@@ -52,7 +52,7 @@ export function currentCase(id,depth,data=records.get(id)) {
     const rail=['rail','pcb','spacer'].includes(type)||p.id.includes('rail-');
     const stand=['feet','foot'].includes(type);
     const layer=p.depth?'lid':stand?'base':rail?'rail':'body';
-    const lip=type==='lip';
+    const lip=type==='lip'||p.ref.startsWith('guide');
     const tag=profile?(lip?'guide':'sheet'):stand||['rail','pcb'].includes(type)?type:'hardware';
     const name=profile?.title || (type==='lipBolt'?'ヘリ固定 M5 · 軸':p.title+' · '+p.id);
     return {id:p.id,type,profile,geo,name,layer,lip,tag,move,mat:materials[type]||'glass',

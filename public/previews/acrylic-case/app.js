@@ -19,7 +19,7 @@ const icons={
  section:'M4 3h7v18H4zM14 7h6v14h-6zM4 10l7-7M4 17l7-7M7 21l4-4',download:'M12 3v11m-4-4 4 4 4-4M4 15v5h16v-5'};
 for(let el of document.querySelectorAll('[data-i]'))el.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[el.dataset.i]+'"/></svg>';
 const hashId=()=>Object.hasOwn(specs,location.hash.slice(1))?location.hash.slice(1):'7u40-metal';
-let state={joint:null,withdraw:16,id:hashId(),depth:30,mode:'open',lift:80,spread:82,dir:'iso',style:'glass',check:{hardware:true,stand:true,rails:true,detail:true}},k,cut=false;
+let state={joint:null,withdraw:16,id:hashId(),depth:30,mode:'open',lift:80,spread:82,dir:'iso',style:'glass',check:{tabs:true,hardware:true,stand:true,rails:true,detail:true}},k,cut=false;
 if(location.hash && location.hash!=="#"+state.id)history.replaceState(null,"","#"+state.id);
 let lastMetal=specs[state.id].frame?state.id:'7u40-metal';
 const txt=(id,v)=>$(id).textContent=v;
@@ -57,7 +57,7 @@ function notes(){
 function drawing(){
  const open=Number($('sep').value);
  $('drawing').innerHTML=section(k.c,open);txt('sepLabel',open+' mm');
- txt('sectionNote',k.c.frame?'黒いPA12で板端を保護。前後の位置決め片が本体の内側に入ります。破線は元のアルミ板の外面です。':'前後の蓋壁を0.6 mm内寄せし、裏面に5 mmの別板をM5でねじ留め。組立時はヘリが本体の内側に5.5 mm入ります。寸法は仮設定です。');
+ txt('sectionNote',k.c.frame?'黒いPA12で板端を保護。前後の位置決め片が本体の内側に入ります。破線は元のアルミ板の外面です。':'前後の蓋壁を0.6 mm内寄せし、裏面に5 mmの別板をM5でねじ留め。組立時はヘリが本体の内側に5.5 mm入ります。軸は本体上縁＋16 mm。ねじ頭は模式図です。');
 }
 function cutMode(b){
  cut=b;$('workspace').hidden=b;$('cutaway').hidden=!b;$('section').querySelector('span').textContent=b?'3Dに戻る':'接合部を断面で見る';
@@ -68,7 +68,7 @@ function slider(){
  const inspecting=!!state.joint;
  $('modes').hidden=inspecting;
  $('inspection').hidden=!inspecting;
- for(const key of Object.keys(state.check))$(key).disabled=inspecting;
+ for(const key of Object.keys(state.check))$(key).disabled=inspecting&&key!=='tabs';
  const ex=state.mode==='explode',t=$('travel');
  if(inspecting){
    t.closest('.travel').style.visibility='visible';
@@ -87,11 +87,11 @@ function draw({refit=true,orient=false}={}){
  toggle('families',c.frame?'metal':c.id);toggle('sizes',c.id);toggle('height',state.depth);toggle('surfaceStyle',state.style);
  toggle('modes',state.mode);toggle('directions',state.dir);
  $('sizeField').hidden=!c.frame;slider();
- $('jointControls').hidden=c.frame;
+ $('jointControls').hidden=c.frame;$('tabLabel').hidden=c.frame;
  toggle('joints',state.joint);
  const failed=unavailable.has(state.id);
  for(const key of ['export','about'])$(key).disabled=failed;
- document.querySelector('main').inert=failed;
+ for(const el of document.querySelectorAll('aside, #workspace .bar, .dock, .zoom'))el.inert=failed;
  $('view').setAttribute('aria-busy',String(failed));
  if(failed){
    k=null;$('selection').hidden=true;$('loading').hidden=false;
@@ -147,7 +147,7 @@ listen('height',v=>{state.depth=+v;draw();if(innerWidth<=900&&(window.self!==win
 listen('joints',v=>{
  if(cut)cutMode(false);
  if(v===state.joint)return mode(state.mode);
- $('unselect').click();state.joint=v;state.withdraw=16;state.dir='iso';
+ $('unselect').click();state.joint=v;state.check.tabs=true;state.withdraw=16;state.dir='iso';
  draw({orient:true});
  if(innerWidth<=900)$('workspace').parentElement.scrollIntoView({block:'start'});
 });

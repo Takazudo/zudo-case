@@ -9,6 +9,7 @@ const glass=(color='#ffffff')=>new T.MeshPhysicalMaterial({color,metalness:0,rou
 const m={pa:standard('#24292e',.02,.76),stand:standard('#2e3338',.02,.81),washer:standard('#24282b',.06,.69),
   recess:standard('#101416',.14,.67),alloy:standard('#d2d3cf',.86,.28),satin:standard('#a8aead',.72,.35),
   strip:standard('#a1a3a1',.77,.41),pcb:standard('#283637',.2,.52),rail:standard('#22282d',.2,.42),
+  cyan:[glass('#c2eeed'),glass('#78d6cf')],
   glass:[glass(),glass('#c8e9e3')],solid:[standard('#9bd6ce',.06,.38),standard('#3d968b',.09,.4)],
   guide:[standard('#358f86',.06,.48),standard('#20635f',.06,.5)],pick:[standard('#f9be6d',.04,.38),standard('#b67330',.04,.52)]};
 const edge=new T.LineBasicMaterial({color:'#379e98',opacity:.52,transparent:true,depthWrite:false});
@@ -126,7 +127,7 @@ export function dim(p){
 }
 function material(){
  for(let p of kit.sheets){
-   p.mesh.material=p===selected?m.pick:last.style==='solid'&&p.lip?m.guide:m[last.style];
+   p.mesh.material=p===selected?m.pick:last.style==='solid'&&p.lip?m.guide:kit.extents&&last.style==='glass'?m.cyan:m[last.style];
    if(p.lines)p.lines.material=p===selected?edgeHi:last.style==='glass'?edge:outline;
  }
 }
@@ -134,22 +135,24 @@ export function arrange(state,refit=true){
  const {id,depth,mode,lift,spread,check}=state;
  if(!kit||kit.c.id!==id||kit.depth!==depth)load(id,depth);
  last=state;
- if(kit.kind!==state.joint) {
+ if(kit.kind!==state.joint||kit.highlight!==check.tabs) {
    clearMarkers();
-   kit.kind=state.joint;
+   kit.kind=state.joint;kit.highlight=check.tabs;
    kit.pair=state.joint?inspection(kit,state.joint):null;
-   for(const box of kit.pair?.tabs||[]){
+   if(check.tabs&&kit.extents)for(const owner of kit.sheets)for(const tab of owner.profile.tabs){
+     if(kit.pair&&(owner!==kit.pair.from||tab.to!==kit.pair.to.id))continue;
+     const box=new T.Box3(vec(...tab.box[0]),vec(...tab.box[1]));
      const geo=new T.BoxGeometry(...box.getSize(vec()).addScalar(.018).toArray());
      geo.translate(...box.getCenter(vec()).toArray());
      const mesh=new T.Mesh(geo,orange);
      scene.add(mesh);
-     markers.push({geo,mesh,mat:'orange'});
+     markers.push({geo,mesh,owner,mat:'orange'});
    }
  }
  const pair=kit.pair;
  const capOnly=mode==='cover',baseOnly=mode==='base';
  const t=mode==='explode'?spread/100:0;
- let cap=mode==='open'?lift:mode==='explode'?t*107:0;
+ let cap=mode==='open'?lift:mode==='explode'?t*(kit.extents?171:107):0;
  for(const p of kit.parts){
    if(pair){
      p.mesh.visible=p===pair.from||p===pair.to;
@@ -163,7 +166,10 @@ export function arrange(state,refit=true){
    p.mesh.position.set(...p.move).multiplyScalar(t);
    if(lid)p.mesh.position.z+=cap;
  }
- for(const p of markers)p.mesh.position.copy(pair.from.mesh.position);
+ for(const p of markers){
+   p.mesh.visible=p.owner.mesh.visible;
+   p.mesh.position.copy(p.owner.mesh.position);
+ }
  if(selected&&!selected.mesh.visible)pick();else material();
  if(contact){
    contact.visible=!pair&&!capOnly&&t<.05;contact.position.z=kit.c.ten?-40-(kit.c.frame?3.5:0):kit.c.frame?-13:-8;
@@ -201,7 +207,7 @@ export function fit(){
 }
 export function zoom(f){camera.zoom=T.MathUtils.clamp(camera.zoom*f,.32,18);camera.updateProjectionMatrix();ctrl.update();schedule()}
 function paint(){
- if(!kit||!stageW||get('workspace').hidden)return;
+ if(!kit||!stageW||get('workspace').hidden||canvas.getAttribute('aria-busy')==='true')return;
  camera.updateMatrixWorld();scene.updateMatrixWorld();
  if(soft)ren.render(kit,last,selected,dragging,markers);else ren.render(scene,camera);
  const px=stageW*camera.zoom/(camera.right-camera.left),n=[200,100,50,25,20,10,5,2,1].find(q=>q*px<(stageW<560?80:110))||1;
