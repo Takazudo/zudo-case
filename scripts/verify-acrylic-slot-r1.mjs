@@ -48,7 +48,7 @@ async function bounds(p){
  const failed=await p.evaluate(()=>{
    const issues=[];
    if(document.documentElement.scrollWidth>innerWidth)issues.push('overflow');
-   for(const button of document.querySelectorAll('button')){
+   for(const button of document.querySelectorAll('button, #checks label, .travel input')){
      const r=button.getBoundingClientRect();
      if(!r.width)continue;
      if(r.x<0||r.right>innerWidth+.5||r.height<36||button.scrollWidth>button.clientWidth+1)
@@ -65,6 +65,17 @@ async function checkFiles(page){
  await page.waitForURL(docs+'/docs/acrylic-case/files/');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await snapshot(page,'files-'+page.viewportSize().width);
+ const printed=JSON.parse(readFileSync('project/acrylic-slot-h2d-r1/assets.json'));
+ for(const [file,{sha256,bytes}] of Object.entries(printed)){
+   const path='/downloads/studies/acrylic-slot-h2d-r1/'+file;
+   if(!file.startsWith('source/')||['source/h2d.json','source/parts.manifest.json'].includes(file))
+     assert.equal(await page.locator('main a[href="'+preview+path+'"]').count(),1,file);
+   const res=await fetch(servers.get(preview).origin+path);
+   assert.ok(res.ok,file);
+   const data=Buffer.from(await res.arrayBuffer());
+   assert.equal(data.length,bytes,file);
+   assert.equal(createHash('sha256').update(data).digest('hex'),sha256,file);
+ }
  for(const record of Object.values(index.models))for(const [file,hash] of Object.entries(record.files)){
    const path=file.endsWith('.bin')?'/previews/acrylic-case/'+file:'/downloads/studies/acrylic-slot-r1/'+file;
    if(!file.endsWith('.bin'))assert.equal(await page.locator('main a[href="'+preview+path+'"]').count(),1);
@@ -133,7 +144,14 @@ async function checkModel(p,id,depth,soft,width){
  assert.equal(view.meshes.length,doc.meshes.length-14);
  assert.ok(!view.meshes.some(m=>/ヘリ|guide/.test(m.name)));
  await p.check('#detail');
+ await click(p,'modes','base');
  await click(p,'modes','open');
+ await p.press('#travel','End');
+ assert.equal(await p.textContent('#travelLabel'),'160 mm');
+ for(const id of ['hardware','rails','stand']){
+   await p.uncheck('#'+id);
+   await p.check('#'+id);
+ }
  await click(p,'families','metal');
  assert.ok(await p.locator('#jointControls').isHidden());
  await click(p,'families',id);

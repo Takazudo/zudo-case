@@ -91,3 +91,40 @@ for(const [id,record] of Object.entries(index.models)){
   }
  });
 }
+
+test('R1 preview and H2D copies share the 39 assembly profiles and all 401 apertures',()=>{
+ const read=path=>JSON.parse(readFileSync(path));
+ const printed=read('project/acrylic-slot-h2d-r1/geometry.json');
+ const copies=new Map(printed.sheets.map(s=>[s.parent,s]));
+ let openings=0,pieces=0;
+ for(const [id,{files}] of Object.entries(index.models)){
+  const name=sources[id], prefix=id==='tenbox-v2'?'10BOX-':'7U40HP-';
+  assert.equal(printed.cad_sha256[name],files[name+'-cad.zip']);
+  const data=JSON.parse(gunzipSync(readFileSync('public/previews/acrylic-case/'+name+'.bin')));
+  const masters=new Map([30,50].flatMap(d=>currentCase(id,d,data).sheets.map(p=>[p.id,p])));
+  for(const part of masters.values()){
+   const copy=copies.get(prefix+part.id);
+   assert.ok(copy,part.id);
+   assert.deepEqual(copy.holes,part.profile.holes);
+   assert.deepEqual(copy.tabs,part.profile.tabs);
+   assert.deepEqual(copy.pieces.flatMap(p=>p.hole_indices).sort((a,b)=>a-b),copy.holes.map((_,i)=>i));
+   openings+=copy.holes.length;
+   const bounds=[[Infinity,Infinity,Infinity],[-Infinity,-Infinity,-Infinity]];
+   for(const piece of copy.pieces){
+    pieces++;
+    const mesh=read('public/downloads/studies/acrylic-slot-h2d-r1/source/'+piece.id+'.json');
+    const transform=new Matrix4().set(...piece.to_assembly.flat(),0,0,0,1);
+    assert.equal(transform.determinant(),1);
+    for(const v of mesh.vertices){
+     new Vector3(...v).applyMatrix4(transform).toArray().forEach((value,i)=>{
+      bounds[0][i]=Math.min(bounds[0][i],value);
+      bounds[1][i]=Math.max(bounds[1][i],value);
+     });
+    }
+   }
+   bounds.flat().forEach((n,i)=>assert.ok(Math.abs(n-part.bounds.flat()[i])<.001,part.id));
+   copies.delete(copy.parent);
+  }
+ }
+ assert.deepEqual([copies.size,openings,pieces],[0,401,46]);
+});

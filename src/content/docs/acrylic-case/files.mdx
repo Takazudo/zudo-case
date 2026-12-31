@@ -46,6 +46,32 @@ import { PreviewLink } from '../../../components/preview-links.jsx';
 
 板厚は公称5 mm。矩形穴の隙間はタブの各辺で0.20 mmです。肩の逃げ0.15 mm、先端が外面より内側に入る量0.30 mmとは別の寸法です。ねじ用の丸穴は φ5.5 mm、位置調整用の長穴は 5.5 × 10.5 mm で両端が丸くなっています。
 
+## H2D の右ノズルで原寸を試す
+
+同じ機種の **本体1〜4番に、浅蓋5〜7番または深蓋8〜11番** を合わせます。浅蓋なら7プレート、深蓋なら8プレートです。各3MFには両方の蓋を含む11プレートが入っています。
+
+| 原寸試作 | 本体＋浅蓋＋深蓋の部品数 | 1台に使う部品 |
+|---|---|---|
+| <PreviewLink path="/downloads/studies/acrylic-slot-h2d-r1/10BOX-v2-Acrylic-H2D-Right.3mf">10BOX-v2（3MF）</PreviewLink> | 8＋8＋8 | 16点 |
+| <PreviewLink path="/downloads/studies/acrylic-slot-h2d-r1/7U40HP-v2-Acrylic-H2D-Right.3mf">7U40HP（3MF）</PreviewLink> | 6＋8＋8 | 14点 |
+
+<PreviewLink path="/downloads/studies/acrylic-slot-h2d-r1/Plates.html">22プレートの配置図</PreviewLink> ／ <PreviewLink path="/downloads/studies/acrylic-slot-h2d-r1/projects.zip">2機種と生成用データ一式（ZIP）</PreviewLink> ／ <PreviewLink path="/downloads/studies/acrylic-slot-h2d-r1/index.json">索引とSHA-256</PreviewLink> ／ <PreviewLink path="/downloads/studies/acrylic-slot-h2d-r1/manifest.json">スライスの診断記録</PreviewLink>
+
+アクリルの原板39枚のうち、32枚は原寸のまま収まります。残る7枚は向きを変えても収まらないため、造形用コピーだけを各2点に分け、合計46点にしました。表の位置は組立座標です。レール、金具、ねじ、シム、脚は造形対象外です。
+
+| 分ける板 | 突き合わせ位置 | 分けた寸法 | 最も近い開口まで |
+|---|---|---|---|
+| 10BOX 前・後の底板 | X=+48 mm | 幅216.4／120.4 mm | 15.8 mm |
+| 10BOX 浅・深の天板 | X=+48 mm | 幅216.4／120.4 mm | 15.8 mm |
+| 7U 底板 | Y=0 | 奥行各174.5 mm | 22.25 mm |
+| 7U 浅・深の天板 | Y=0 | 奥行各173.9 mm | 82.5 mm |
+
+10BOX では X=0 が中央の受け穴を横切るため、右隣の穴との間で分けています。前後の底板は段差を保ったまま、各板の左右を合わせます。7U は前後を合わせます。継ぎ目は平らな端面どうしで、連結部品はありません。仮組み中の保持力や荷重に耐えるかは未確認です。
+
+Bambu Studio 02.09.02.65 で右ノズル0.6 mm、PLA、支持オフの配置を検査しました。全22プレートでスライスが完了し、支持とブリムの押出はありません。各プレートに開始・終了マクロの T1001、T65535、T65279 の無効命令診断があります。プリセット検索と表示初期化の診断も残っています。実機での動作は未確認です。配布する3MFは編集用で、印刷用の機械コードを含みません。
+
+<PreviewLink path="/downloads/studies/acrylic-slot-h2d-r1/source/parts.manifest.json">部品一覧</PreviewLink>と<PreviewLink path="/downloads/studies/acrylic-slot-h2d-r1/source/h2d.json">設定</PreviewLink>は一式ZIPにも含まれます。[再生成手順](https://github.com/Takazudo/zudo-case/blob/74039e7e3638fd03abc138cbe6c64e92734b66cd/engineering/acrylic-slot-h2d-r1/README.md)に検証方法をまとめました。[見積用STL](./index.mdx)・[細枠の12仕様](../fdm-guard/h2d.mdx)・自宅造形の採用モデルは別の資料です。
+
 ## 設計値と確認範囲
 
 ZIP 内の `source/` と README で板を再生成できます。`checks.json` は本体と選んだ蓋の板同士の共通体積、`clearance.json` は表示部品との干渉の予備検査です。10BOX は各78組、7U は各66組で、4構成の板同士に重なりは検出されませんでした。開いた基板メッシュや金具同士の体積は判定対象外です。

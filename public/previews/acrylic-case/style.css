@@ -114,3 +114,5 @@ aside .buttons button[aria-pressed=true]:hover,aside .buttons button[aria-presse
  #inspection small{font-size:.68rem}
 }
 @media(max-width:360px){.directions button{padding:0 4px;font-size:.75rem}}
+#checks label,.travel,.travel input{min-height:36px}
+#checks{row-gap:0}
