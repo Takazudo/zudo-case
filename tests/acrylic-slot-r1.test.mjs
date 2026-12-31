@@ -62,6 +62,18 @@ for(const [id,record] of Object.entries(index.models)){
   }
   assert.equal(sockets.size,0);
   const full=json(readFileSync(base+name+'-'+d+'.glb'));
+  if(ten){
+   const mounts=data.parts.filter(p=>p.ref==='flat-t05');
+   assert.equal(mounts.length,8);
+   for(const pad of mounts){
+    const bolt=pad.id.replace('pad-floor-','floor-bolt-');
+    const shaft=data.parts.find(p=>p.id===bolt);
+    assert.deepEqual([pad.matrix[3],pad.matrix[7]],[shaft.matrix[3],shaft.matrix[7]],pad.id);
+    assert.equal(pad.matrix[11],pad.id.includes('-front-')?41:5);
+    const node=id=>full.nodes.find(n=>n.name===id).matrix;
+    for(const axis of [12,14])assert.ok(Math.abs(node(pad.id)[axis]-node(bolt)[axis])<1e-12,pad.id);
+   }
+  }
   const scene=json(glb(kit));
   assert.equal(scene.extras.reference,index.revision);
   assert.equal(scene.meshes.length,parts.length);

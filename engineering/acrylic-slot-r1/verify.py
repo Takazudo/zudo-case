@@ -1,5 +1,6 @@
 """Compare the shipped STEP, DXF, two scenes and preview with the new build."""
 import copy
+import csv
 import gzip
 import json
 from pathlib import Path
@@ -93,7 +94,52 @@ def mesh(data):
     return tr.Trimesh(np.array(pos).reshape(-1,3),np.array(tri).reshape(-1,3),process=False)
 
 
+def check_floor_shims(model):
+    """Check the nominal M5 shaft, independent of the mesh bounding box."""
+    root = Path('tenbox-v2')
+    with (root/'BOM.csv').open() as source:
+        bom = {row['part']: row for row in csv.DictReader(source)}
+    parts = {p['id']: p for p in model['parts']}
+    pads = {name for name in parts if parts[name]['ref'] == 'flat-t05'}
+    assert pads == {f'pad-floor-bracket-{side}-{i}' for side in ('front','back') for i in (1,2,8,9)}
+    ring = cq.Workplane('XY').circle(7.5).circle(2.5).extrude(.5).val()
+    ring.exportStep('flat-t05.step')
+    shim = cq.importers.importStep('flat-t05.step').val()
+    for pad in sorted(pads):
+        bolt = pad.replace('pad-floor-', 'floor-bolt-')
+        row = bom[bolt]
+        mount = np.array(json.loads(row['transform_mm']))
+        np.testing.assert_array_equal(mount[:,:3], np.diag([1,-1,-1]))
+        np.testing.assert_array_equal(mount.ravel(), parts[bolt]['matrix'])
+        pos = np.array(parts[pad]['matrix']).reshape(3,4)[:,3]
+        np.testing.assert_array_equal(pos[:2], mount[:2,3])
+        assert pos[2] == (41 if '-front-' in pad else 5)
+        shaft = cq.importers.importStep(str(root/row['step'])).val()
+        shaft = shaft.rotate((0,0,0),(1,0,0),180).translate(tuple(mount[:,3]))
+        assert shaft.intersect(shim.translate(tuple(pos))).Volume() < 1e-5, pad
+    print('10BOX: 8 shim axes and STEP shaft clearances verified')
+
+
+def check_shim_meshes(scene, active):
+    # GLB uses metres. Check the placed mesh pair in mm, including the bore.
+    def solid(name):
+        matrix, key = scene.graph[name]
+        part = scene.geometry[key].copy().apply_transform(matrix).apply_scale(1000)
+        body = md.Manifold(md.Mesh64(vert_properties=np.array(part.vertices),
+                                     tri_verts=np.array(part.faces,dtype=np.uint64)))
+        assert body.status() == md.Error.NoError and not body.is_empty(), name
+        return body
+    for p in active:
+        if p['ref'] == 'flat-t05':
+            pad = p['id']
+            bolt = pad.replace('pad-floor-', 'floor-bolt-')
+            overlap = solid(pad) ^ solid(bolt)
+            assert overlap.status() == md.Error.NoError and abs(overlap.volume()) < 1e-5, pad
+
+
 def compare_scene(model, case):
+    if case == '10box-v2':
+        check_floor_shims(model)
     fresh = json.loads(gzip.decompress(Path('data',case+'.bin').read_bytes()))
     assert model['parts']==fresh['parts']
     geo = {k:mesh(data) for k,data in model['geometries'].items()}
@@ -116,6 +162,8 @@ def compare_scene(model, case):
         assert sum(p['ref']=='flat-t05' for p in active)==(8 if case=='10box-v2' else 0)
         for directory in (DIST,Path('data')):
             scene = tr.load(directory/f'{case}-{depth}.glb',force='scene',process=False)
+            if case == '10box-v2':
+                check_shim_meshes(scene, active)
             assert set(scene.graph.nodes_geometry)=={p['id'] for p in active}
             for p in active:
                 matrix, key = scene.graph[p['id']]

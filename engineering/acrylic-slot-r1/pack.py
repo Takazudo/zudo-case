@@ -33,7 +33,11 @@ def run(ten):
         key=p['id']; pmap[key]=p
         geo[key]=triang(design.make(p))
         register(key,'lip' if 'lip' in key else 'sheet',p['depth'],key,np.eye(4),p['move'],{'profile':p})
-    for row in csv.DictReader(open(m+'/BOM.csv')):
+    with open(m+'/BOM.csv') as source:
+        rows=list(csv.DictReader(source))
+    floor_bolts={row['part']:matrix(json.loads(row['transform_mm'])) for row in rows
+                 if row['part'].startswith('floor-bolt-bracket-')}
+    for row in rows:
         group=row['group']; path=Path(m)/row['step']
         if group not in TYPES:continue
         key=path.stem; n=row['part']; d=int(row['lid_mm'])
@@ -61,7 +65,11 @@ def run(ten):
             M[axis,3]=offset
         # Delete the old FDM half-depth floor seat. A loose half-millimetre shim preserves the bolt axes.
         if ten and n.startswith('pad-floor-bracket'):
-            key='flat-t05';geo.setdefault(key,triang(ring(7.5,2.5,.5)));M=T(x,b,z)
+            # A tessellated circle's bounds can be asymmetric. Use the bolt datum
+            # for X/Y and the original pad's seating plane for Z.
+            bolt=floor_bolts[n.replace('pad-floor-', 'floor-bolt-')]
+            key='flat-t05';geo.setdefault(key,triang(ring(7.5,2.5,.5)))
+            M=T(bolt[0,3],bolt[1,3],M[2,3])
         if group=='feet':move=[np.sign(x)*16,0,-84]
         elif group in ['rails','railPCB','railPads']: move=[0,0,32]
         elif group.startswith('rail') or group=='spacers' or 'rail-' in n:move=[np.sign(x)*80,0,32]
