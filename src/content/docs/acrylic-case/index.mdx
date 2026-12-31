@@ -6,7 +6,9 @@ sidebar_position: 45
 
 import { PreviewLink } from '../../../components/preview-links.jsx';
 
-[3Dで8機種を比較する](./preview.mdx)と、透明な側板を通してレールと蓋の位置関係が分かります。ACRYLIC-01 は既存の8機種から派生した閲覧用の試作です。各系列の採用設計や製作ファイルは変わりません。
+[3Dで8機種を比較する](./preview.mdx)と、透明な側板を通してレールと蓋の位置関係が分かります。ACRYLIC-01 は既存の8機種から派生した比較用の試作です。各系列の採用設計や製作ファイルは変わりません。
+
+[矩形穴とタブの組立・ファイル](./files.mdx)から、10BOX-v2 と zudo-block-v2-7U40HP の試作 R1 を取得できます。板ごとの DXF、STEP と、レール・金具を含む組立 GLB を用意しました。
 
 ## 3つの構成
 
@@ -14,11 +16,13 @@ import { PreviewLink } from '../../../components/preview-links.jsx';
 
 - [金属ケース6機種](../metal-case/index.mdx)では板の内面を保ち、厚さ1.5 mmの板を置き換えた面が外側へ3.5 mmずつ出ます。黒いPA12枠が天板と蓋の四方を囲みます。
 - [10BOX-v2](../tenbox-v2/index.mdx)では前後の底板の高さが36 mm違います。10BOX-metalも同じ段差を保ち、前後2枚の底板で支えます。
-- [zudo-block-v2-7U40HP](../printed-5mm/index.mdx)では平らな底板を1枚で使います。10BOX-v2と同様、本体と蓋の板の縁をかみ合わせます。プリンターに合わせた分割や板面から突き出す位置決め部はありません。
+- [zudo-block-v2-7U40HP](../printed-5mm/index.mdx)では平らな底板を1枚で使います。10BOX-v2と同様、本体・蓋ともにタブを隣の板の閉じた矩形穴に通します。アクリルの原板は分割しません。
 
 自宅造形から派生した2機種は、前後だけに高さ27.5 mmの内ヘリを付けます。各ヘリを蓋にM5ねじ2本で固定し、蓋1枚につきねじ・六角ナット・外座金を各4個使います。蓋壁とヘリの通し穴はφ5.5 mmです。本体への差し込みは5.5 mm、隙間は片側0.6 mmの仮設定です。
 
 ## 3DP部品の見積用STL
+
+以下は従来の価格比較用です。矩形穴試作 R1 の板や、[細枠の試作用12仕様](../fdm-guard/h2d.mdx)とは部品構成が異なります。
 
 <PreviewLink path="/downloads/studies/acrylic-case/quote.html">機種と蓋を選んで部品別のSTLを取得する</PreviewLink>
 

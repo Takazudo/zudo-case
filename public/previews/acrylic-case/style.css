@@ -98,3 +98,19 @@ aside .buttons button[aria-pressed=true]:hover,aside .buttons button[aria-presse
  .embedded .stage{scroll-margin-top:60px}
 }
 @media(max-width:375px){nav button{font-size:.79rem}}
+#jointControls{margin-top:10px}
+#joints button{font-size:.81rem}
+#inspection{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel);border-radius:10px;padding:6px 8px 6px 14px;max-width:100%;width:min(100%,440px);font-size:.87rem}
+#inspection small{display:block;margin-top:3px}
+#inspection strong::before{content:"";display:inline-block;width:10px;height:10px;background:#f58020;margin-right:6px;border-radius:2px}
+#back{background:var(--default);color:#fff}
+#loading{z-index:3;pointer-events:none}
+#view[aria-busy=true]{visibility:hidden}
+@media(max-width:620px){
+ .tools button,.zoom button,.directions button{min-height:36px}
+ .directions button{padding:0 clamp(4px,1.8vw,10px)}
+ #inspection{padding-left:8px;font-size:.78rem}
+ #back{padding:0 7px;font-size:.78rem}
+ #inspection small{font-size:.68rem}
+}
+@media(max-width:360px){.directions button{padding:0 4px;font-size:.75rem}}

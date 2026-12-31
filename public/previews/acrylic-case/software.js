@@ -1,6 +1,6 @@
 // Orthographic CPU rasterizer. Same model, Z-buffer and orbit controls on devices without WebGL.
 import * as T from '../viewer/shared/vendor/three.module.js';
-const colors={pa:[40,45,49],stand:[47,54,59],washer:[30,34,37],recess:[13,19,20],alloy:[186,190,195],satin:[152,161,168],strip:[133,141,143],pcb:[35,48,53],rail:[38,45,51],pick:[255,190,89],solid:[146,209,198]};
+const colors={orange:[255,132,28],pa:[40,45,49],stand:[47,54,59],washer:[30,34,37],recess:[13,19,20],alloy:[186,190,195],satin:[152,161,168],strip:[133,141,143],pcb:[35,48,53],rail:[38,45,51],pick:[255,190,89],solid:[146,209,198]};
 const clamp=(x)=>x>255?255:x<0?0:x;
 function cache(p){
  const g=p.geo.index?p.geo.toNonIndexed():p.geo;
@@ -23,7 +23,7 @@ export function fallback(canvas,camera){
     const c=k.c;
     const z=c.ten?(c.frame?-43.5:-40):c.frame?-12.5:-7.5;
     const x0=tx+z*Z,y0=ty+z*W;
-    const shadow=state.mode!=='cover'&&dir>0&&(state.mode!=='explode'||state.spread<8);
+    const shadow=!state.joint&&state.mode!=='cover'&&dir>0&&(state.mode!=='explode'||state.spread<8);
     const a=X*c.x,b=U*c.x,d=Y*c.y,f=V*c.y;
     const det=a*f-b*d;
     for(let j=0,i=0;j<height;j++){
@@ -136,7 +136,7 @@ export function fallback(canvas,camera){
      const t=1-n*.055;pixel[i*4]*=t;pixel[i*4+1]*=t;pixel[i*4+2]*=t;
    }
  }
- return {setPixelRatio(x){unit=x},setSize(a,b){w=a;h=b},render(kit,state,selected,drag){
+ return {setPixelRatio(x){unit=x},setSize(a,b){w=a;h=b},render(kit,state,selected,drag,markers){
    const f=Math.min(Math.max(unit,1.65),Math.sqrt((drag?240000:2100000)/(w*h)));
    resize(f);
    const m=mat.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).elements;
@@ -151,6 +151,7 @@ export function fallback(canvas,camera){
      const key=p===selected?'pick':p.profile?state.style:p.mat;
      if(key==='glass')clear.push(p);else draw(p,key,false);
    }
+   for(const marker of markers)draw(marker,'orange',false);
    if(!drag)ao();
    for(const p of clear)draw(p,'glass',true);
    ctx.putImageData(img,0,0);

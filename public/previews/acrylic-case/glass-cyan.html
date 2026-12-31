@@ -29,6 +29,10 @@
       <div class="scalebar" id="scale"><span></span></div>
     </div>
     <div class="dock">
+     <div id="inspection" hidden>
+      <div><strong id="pairName"></strong><small id="pairDetail"></small></div>
+      <button id="back">全体に戻る</button>
+     </div>
      <div id="modes" class="buttons">
       <button data-key="closed"><i data-i="closed"></i>組立</button>
       <button data-key="open"><i data-i="open"></i>開く</button>
@@ -57,13 +61,20 @@
   </div></div>
   <div class="sub rise"><div class="label">蓋の深さ <small>パネル面から天板内面</small></div><div class="buttons" id="height"><button data-key="30">浅蓋　30 mm</button><button data-key="50">深蓋　50 mm</button></div></div>
   <div class="sub dim">
-   <div class="label">アクリル外寸 <small>ガード・脚・金具を除く</small></div>
+   <div class="label"><span id="mainDimensions">アクリル外寸</span> <small>ガード・脚・金具を除く</small></div>
    <div class="dimension"><div><small>幅</small><b id="width"></b></div><div><small>奥行</small><b id="depth"></b></div><div><small>閉蓋時の高さ</small><b id="heightValue"></b></div><span>mm</span></div>
    <div class="difference" id="difference"></div>
   </div>
   <div class="sub joint">
    <div class="label" id="jointTitle"></div>
    <p id="jointDesc"></p>
+   <div id="jointControls" hidden>
+    <div class="buttons" id="joints" aria-label="接合部を拡大">
+     <button data-key="foot">前板 → 底板</button><button data-key="roof">蓋前板 → 天板</button>
+     <button data-key="edge">前板 → 側板</button><button data-key="corner">蓋前板 → 側板</button>
+     <button data-key="floor">底板 → 側板</button><button data-key="side">天板 → 側板</button>
+    </div>
+   </div>
    <button class="section-btn" id="section"><i data-i="section"></i><span>接合部を断面で見る</span></button>
   </div>
   <div class="sub controls">
@@ -74,7 +85,7 @@
     <label><input id="stand" type="checkbox" checked><span id="standName">脚</span></label><label><input id="detail" type="checkbox" checked><span id="specialName">PA12</span></label>
    </div>
   </div>
-  <footer><span>設計検討用　/　実機未確認</span><button id="export" title="現在表示中の形状をGLBで保存"><i data-i="download"></i>GLB</button></footer>
+  <footer><span>設計検討用　/　実機未確認</span><button id="export" title="現在表示中の形状をGLBで保存"><i data-i="download"></i>表示中のGLB</button></footer>
  </aside>
 </main>
 <dialog id="info">
@@ -85,10 +96,10 @@
   <table><thead><tr><th>部位</th><th>長辺 × 短辺</th><th>枚数</th></tr></thead><tbody id="sheetList"></tbody></table><p id="lipParts"></p>
   <h3>プレビューの読み方</h3>
   <p>タップでアクリル板を選ぶと、その板の外形寸法を確認できます。内部の板はレールや金具を非表示にするか、分解して選んでください。GLBには現在表示している部品と開き量を反映します。</p>
-  <p>蓋は上に引き抜く方式です。位置決め部にはロック機能がありません。閉蓋時の高さは底板下面から天板上面までです。30 / 50 mm は、厚さ2 mmのモジュールパネルを想定した上面からの空間です。</p>
+  <p id="heightNote">蓋は上に引き抜く方式です。位置決め部にはロック機能がありません。閉蓋時の高さは底板下面から天板上面までです。30 / 50 mm は、厚さ2 mmのモジュールパネルを想定した上面からの空間です。</p>
   <h3>基準と検証範囲</h3>
   <p id="refNote"></p>
-  <p>40 / 60HPのシングルレールは原寸メッシュを使用。84HPの断面、10BOXの中央ダブル、基板、ガードと金具は表示用の近似です。色は zzmod の Glass cyan を参考にした可視化です。</p>
+  <p id="approx">40 / 60HPのシングルレールは原寸メッシュを使用。84HPの断面、10BOXの中央ダブル、基板、ガードと金具は表示用の近似です。色は zzmod の Glass cyan を参考にした可視化です。</p>
   <p>板同士の公称形状を照合しています。切りしろ、板厚公差、ねじの長さ、工具の入り方、締結力・強度と実際の嵌合は未検証です。部品表や加工図には使用できません。</p>
  </article>
 </dialog>
