@@ -2,3 +2,6 @@ packages:
   - "."
 onlyBuiltDependencies:
   - workerd
+
+trustPolicyExclude:
+  - '@takazudo/*'
